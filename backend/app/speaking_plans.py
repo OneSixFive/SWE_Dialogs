@@ -123,7 +123,12 @@ def creator_lesson_payload(lesson: CatalogLesson) -> dict[str, Any]:
 
     return {
         "level": get("course_position", "level") or get("dialogue_task", "difficulty"),
-        "lesson_intent": get("lesson_intent"),
+        # real_life_context is left out: nearly every brief sets it at work, and the creator then put
+        # almost every scene in the office kitchen. The creator invents the situation itself.
+        "lesson_intent": {
+            "one_sentence_goal": get("lesson_intent", "one_sentence_goal"),
+            "communicative_function": get("lesson_intent", "communicative_function"),
+        },
         "scenario": get("dialogue_task", "scenario"),
         "target_form": {
             "name": get("grammar_target", "main_focus", "name"),
