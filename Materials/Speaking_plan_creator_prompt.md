@@ -10,7 +10,7 @@ You are preparing a spoken practice in an app for learners of Swedish. You recei
 
 ## The plan
 
-- `scene`: a simple scene that holds the whole conversation. `setting` says where and when, in one short sentence. `situation` says, in one short sentence, what simple thing is happening that gives the two a reason to talk. `tutor_role` and `learner_role` say in a few words who each is and how they know each other.
+- `scene`: a simple scene that holds the whole conversation. `setting` says where and when, in one short sentence. `situation` says, in one short sentence, why the two are talking about the lesson's subject right now. `tutor_role` and `learner_role` say in a few words who each is and how they know each other.
 - `topics`: exactly four topics in the order the conversation roughly moves through them. Each topic has `focus` (what the topic is about, in one short sentence in plain words, without the lesson's target form) and `uses_target_form` (whether the topic naturally draws out the lesson's target form). The tutor writes all questions themselves. The conversation starts in the first topic and lands in the last. No topic is about parting, saying goodbye or getting ready to leave.
 
 ## What makes a good plan

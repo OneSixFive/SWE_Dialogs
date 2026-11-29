@@ -48,7 +48,7 @@ def speaking_plan_schema() -> dict[str, Any]:
                 "scene": _object(
                     {
                         "setting": _string("Where and when, in one short sentence."),
-                        "situation": _string("What simple thing is happening that gives the two a reason to talk, in one short sentence."),
+                        "situation": _string("Why the two are talking about the lesson's subject right now, in one short sentence."),
                         "tutor_role": _string("Who the tutor is, in a few words."),
                         "learner_role": _string("Who the learner is and how they know the tutor, in a few words."),
                     }
