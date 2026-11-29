@@ -51,6 +51,8 @@ final class SpeakingPracticeViewModel: ObservableObject {
     @Published private(set) var planNotice: String?
 
     static let defaultOpeningWait: TimeInterval = 6
+    /// How long the end of practice waits for the final line's translation before closing the session.
+    static let finalTranslationTimeout: TimeInterval = 8
 
     private let lessonID: String
     private let generationIdentity: LessonGenerationIdentity
@@ -303,7 +305,12 @@ final class SpeakingPracticeViewModel: ObservableObject {
     }
 
     private func loadTutorTranslation() {
-        guard tutorTranslation == nil, tutorTranslationTask == nil, let transport, let line = latestTutorText else { return }
+        guard tutorTranslation == nil, tutorTranslationTask == nil else { return }
+        guard let transport, let line = latestTutorText else {
+            // Nothing to ask (e.g. the session has closed): don't leave the key spinning.
+            isWaitingForTutorTranslation = false
+            return
+        }
         tutorTranslationTask = Task { [weak self] in
             do {
                 let result = try await transport.translateTutorLine()
@@ -425,7 +432,38 @@ final class SpeakingPracticeViewModel: ObservableObject {
         // server session closes.
         connectionState = .completed
         cancelTimers()
+        // The tutor's final line stays on screen with its translate key, but the
+        // server session closes below; fetch its translation first (the server
+        // has usually finished it while the line played).
+        await fetchFinalTutorTranslation()
         await stopTransport()
+    }
+
+    private func fetchFinalTutorTranslation() async {
+        guard tutorTranslation == nil, let transport, let line = latestTutorText else { return }
+        tutorTranslationTask?.cancel()
+        tutorTranslationTask = nil
+        let result = await withTaskGroup(of: SpeakingTutorTranslation?.self) { group in
+            group.addTask { try? await transport.translateTutorLine() }
+            group.addTask {
+                try? await Task.sleep(for: .seconds(Self.finalTranslationTimeout))
+                return nil
+            }
+            let first = await group.next() ?? nil
+            group.cancelAll()
+            return first
+        }
+        let translation = result?.translation.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if let result,
+           result.text.trimmingCharacters(in: .whitespacesAndNewlines)
+               == line.trimmingCharacters(in: .whitespacesAndNewlines),
+           !translation.isEmpty {
+            tutorTranslation = translation
+            if isWaitingForTutorTranslation {
+                isTutorTranslationRevealed = true
+            }
+        }
+        isWaitingForTutorTranslation = false
     }
 
     private func failPractice(_ message: String) async {
