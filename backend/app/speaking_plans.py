@@ -9,7 +9,7 @@ from typing import Any, Awaitable, Callable
 
 from .anthropic_client import send_structured_anthropic_request
 from .config import REPO_ROOT, Settings
-from .learning_catalog import CatalogLesson
+from .learning_catalog import CatalogLesson, get_learning_catalog
 from .openai_client import UsageRecorder, canonical_json, logger, response_input_item, send_structured_request
 from .speaking_service import SPEAKER_TARGET_REPLIES, SpeakingContextError
 
@@ -22,6 +22,8 @@ PLANNED_SPEAKER_TURN_NOTE_PATH = REPO_ROOT / "Materials" / "Speaker_planned_turn
 SPEAKING_PLAN_RECIPE_VERSION = "speaking_plan_v4"
 # Loose topics the conversation can move through, not one step per learner reply.
 SPEAKING_PLAN_TOPICS = 4
+# How many preceding lessons' scenes the creator sees, so it can vary the setting.
+SPEAKING_PLAN_PREVIOUS_SCENES = 7
 SPEAKING_PLAN_TIMEOUT_SECONDS = 180.0
 
 
@@ -137,6 +139,23 @@ def creator_lesson_payload(lesson: CatalogLesson) -> dict[str, Any]:
     }
 
 
+def previous_scenes(database: Any, lesson: CatalogLesson) -> list[dict[str, str]]:
+    """Setting and situation of the preceding lessons' latest plans, newest lesson first. Course order, not
+    the learner's own history, because plans are shared. Deliberately not part of the fingerprint: a new plan
+    would otherwise invalidate the plans of the lessons after it."""
+    catalog = get_learning_catalog()
+    index = catalog.lesson_order[lesson.lesson_id]
+    preceding = catalog.lessons[max(0, index - SPEAKING_PLAN_PREVIOUS_SCENES) : index]
+    scenes = []
+    for previous in reversed(preceding):
+        plan = database.latest_speaking_plan(lesson_id=previous.lesson_id)
+        if plan is not None:
+            # Plans stored by old recipes have no situation.
+            scene = plan["scene"]
+            scenes.append({key: scene[key] for key in ("setting", "situation") if scene.get(key)})
+    return scenes
+
+
 def speaking_plan_fingerprint(lesson: CatalogLesson, settings: Settings) -> str:
     recipe = {
         "recipe_version": SPEAKING_PLAN_RECIPE_VERSION,
@@ -188,11 +207,13 @@ async def generate_speaking_plan(
     *,
     lesson: CatalogLesson,
     user_id: int,
+    previous_scenes: list[dict[str, str]],
     usage_recorder: UsageRecorder | None = None,
 ) -> dict[str, Any]:
     model = settings.speaking_plan_model
     instructions = _creator_prompt()
     lesson_json = json.dumps(creator_lesson_payload(lesson), ensure_ascii=False, indent=2)
+    scenes_json = json.dumps(previous_scenes, ensure_ascii=False, indent=2)
     if model.strip().lower().startswith("claude-"):
         plan = await send_structured_anthropic_request(
             settings,
@@ -204,7 +225,7 @@ async def generate_speaking_plan(
             model=model,
             reasoning_effort=settings.speaking_plan_reasoning_effort,
             instructions=instructions,
-            user_text=f"LESSON_JSON:\n{lesson_json}",
+            user_text=f"LESSON_JSON:\n{lesson_json}\n\nPREVIOUS_SCENES:\n{scenes_json}",
             schema=speaking_plan_schema(),
             max_tokens=16_000,
             timeout_seconds=SPEAKING_PLAN_TIMEOUT_SECONDS,
@@ -220,7 +241,10 @@ async def generate_speaking_plan(
             model=model,
             reasoning_effort=settings.speaking_plan_reasoning_effort,
             instructions=instructions,
-            input_value=[response_input_item("LESSON_JSON", lesson_json)],
+            input_value=[
+                response_input_item("LESSON_JSON", lesson_json),
+                response_input_item("PREVIOUS_SCENES", scenes_json),
+            ],
             schema=speaking_plan_schema(),
             max_output_tokens=16_000,
             prompt_version=SPEAKING_PLAN_RECIPE_VERSION,
@@ -283,6 +307,7 @@ async def generate_and_store_speaking_plan(
         settings,
         lesson=lesson,
         user_id=user_id,
+        previous_scenes=previous_scenes(database, lesson),
         usage_recorder=database.record_openai_usage,
     )
     stored = database.store_speaking_plan(

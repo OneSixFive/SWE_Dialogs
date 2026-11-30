@@ -1102,6 +1102,15 @@ class Database:
             ).fetchone()
         return json.loads(row["plan_json"]) if row is not None else None
 
+    def latest_speaking_plan(self, *, lesson_id: str) -> dict[str, Any] | None:
+        """The lesson's newest plan from any recipe."""
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT plan_json FROM speaking_plans WHERE lesson_id = ? ORDER BY created_at DESC LIMIT 1",
+                (lesson_id,),
+            ).fetchone()
+        return json.loads(row["plan_json"]) if row is not None else None
+
     def store_speaking_plan(
         self,
         *,
