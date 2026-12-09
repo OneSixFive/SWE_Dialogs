@@ -91,7 +91,16 @@ if [[ "$RESTART_BACKEND" == "1" ]]; then
 fi
 
 if [[ "$CHECK_HEALTH" == "1" ]]; then
-  curl -fsS http://127.0.0.1:8100/health
+  # The backend takes a few seconds to start after a restart; retry for up to 20 s.
+  for attempt in $(seq 1 20); do
+    if curl -fsS http://127.0.0.1:8100/health 2>/dev/null; then
+      break
+    fi
+    if [[ "$attempt" == "20" ]]; then
+      curl -fsS http://127.0.0.1:8100/health
+    fi
+    sleep 1
+  done
   printf '\n'
 fi
 
