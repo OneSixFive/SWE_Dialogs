@@ -1,0 +1,35 @@
+# Android Migration Roadmap
+
+Goal: bring the Jaha iOS app (`SWE_Dialogs/`) to Android (`android/`, package `se.jaha.android`) with the same learner experience, against the same backend.
+
+Status as of 2026-12-09: Android has sign-in only (Google working, Apple pending), session restore via `/me`, and sign-out. Everything below is still to do.
+
+## Decisions so far
+
+- **Thin client, server-first.** Android loads sessions, lessons, audio and practices from the backend. It does not copy the iOS offline-first sync (local file stores, dirty-upload queue, local/remote conflict adoption, uploading phone-made audio, pre-server progress backfill via `/me/lesson-progress/sync`). Those exist because iOS started local-only; Android has no old data to migrate.
+- **Lesson step logic stays in the apps.** The phase machine (`notStarted → generated → listening → comprehension → discussion → translation → completed`), active question / translation index, translation attempts, mistake notes (cap 30) and completion are owned by the client, as on iOS (`LessonSessionStore`, `LessonState.apply`). Android re-implements them. No backend move planned.
+- **Answer grading is server-side** (LLM on the VM). `LessonValidator` on iOS only repeats format checks the backend already does; Android skips it.
+- **Curriculum comes from `GET /curriculum`** (signed-in, ETag / `If-None-Match`, 304 when unchanged). Android caches the last good copy; it never bundles `curriculum.json`. Lesson briefs live only in `Materials/Lessons/`.
+- **Not ported:** the old custom TTS + History screens in `Mer`, legacy `Stage4*` files, `LessonValidator`.
+- **UI:** Jetpack Compose, following `docs/design/README.md` (graphite device direction, `07-*` variants are the build target). Learner-facing labels uppercase Swedish; no curriculum metadata shown.
+- **Git:** commit and push straight to `main` (no PRs). Backend changes deploy with `scripts/vm-sync.sh --restart-backend`.
+
+## Steps
+
+| # | Step | Scope | Main iOS reference | Depends on |
+|---|------|-------|--------------------|------------|
+| 1 | **Foundation** | Compose + navigation, app container, backend client (auth header, JSON, errors, 401 → sign-out), session/auth moved into it, retro theme tokens + assets, tab shell (`LEKTIONER`, `ORD`, `MER`), curriculum fetch + cache | `RetroTheme.swift`, `RetroObjects.swift`, `BackendClient.swift`, `AppSessionStore.swift`, `CurriculumStore.swift` | – |
+| 2 | **Lektioner path** | Step sequencer (one row of 7 keys per week, lamps for finished days), per-level numbering, folding, jump to active lesson, lesson summaries from `GET /me/lesson-sessions?summary_only=true` | `LessonView.swift` (`LessonsHomeView`, `LessonPathWeek`) | 1 |
+| 3 | **Lesson screen** | Artifact resolve + job polling (`/lessons/artifacts/resolve`, `/lessons/artifacts/jobs/{id}`), dialogue tape player (audio status/generate/download), Interactor chat (`/lessons/message`, client-built payload), comprehension → discussion → translation flow, session upsert (`PUT /me/lesson-sessions/{id}`, concurrency token), regenerate, text-selection translation lookup | `LessonView.swift` (`LessonDetailView`), `LessonSessionStore.swift`, `LessonModels.swift`, `AudioPlayerController.swift`, `TranslatableTextView.swift` | 1, 2 |
+| 4 | **Ord** | Vocabulary practices: list/history, generate, chat, next, abandon (`/me/vocabulary-practices…`) | `VocabularyPracticeView.swift`, `VocabularyPracticeStore.swift`, `VocabularyPracticeModels.swift` | 1 |
+| 5 | **Speaking** | Push-to-talk WAV recording (min 0.5 s, max 60 s), NDJSON turn stream with base64 24 kHz s16le PCM playback, loading strip with `expected_wait_seconds`, 3-2-1 countdown, reveal/replay/EN keys, "Hjälp mig svara" reply hint, 10-minute limit, end on background | `SpeakingPracticeView.swift`, `SpeakingPracticeViewModel.swift`, `SpeakingTurnClient.swift` | 1, 3 |
+| 6 | **Mer** | Account plate, sign-out, anything else still relevant (no custom TTS/History) | `ContentView.swift` (Mer) | 1 |
+| 7 | **Release** | Release signing key + its SHA-1 in Google Auth Platform, Apple sign-in finish (Services ID + HTTPS callback, account continuity check), app icon, Play Console internal testing | `android/README.md` | 1–6 |
+
+Apple sign-in on Android (bead `svenska-b97`) can be finished any time once the Apple Services ID and `/auth/android/apple/callback` URL are registered in the Apple developer portal; it does not block steps 1–6.
+
+## Working notes
+
+- Detailed plans live next to this file, one per step: [01-foundation.md](./01-foundation.md). Write the next step's plan before starting it.
+- Build: JDK 21, Android SDK 36, `cd android && ./gradlew assembleDebug`. Emulator: Pixel 8.
+- Keep this roadmap's status line and the step table up to date as steps finish.
