@@ -37,7 +37,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
@@ -51,6 +53,7 @@ import se.jaha.android.data.UserSummary
 import se.jaha.android.ui.theme.Retro
 import se.jaha.android.ui.theme.RetroFont
 import se.jaha.android.ui.theme.RetroKey
+import se.jaha.android.ui.theme.RetroKeyFrame
 import se.jaha.android.ui.theme.RetroKeyTint
 import se.jaha.android.ui.theme.Wordmark
 import se.jaha.android.ui.theme.digitsStyle
@@ -184,6 +187,33 @@ private fun SignOutSwitch(guardOpen: Boolean, onToggleGuard: () -> Unit, onPower
                 style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
             )
         }
-        RetroKey("⏻", onPower, Modifier.width(58.dp), RetroKeyTint.Accent, enabled = guardOpen, height = 52.dp, titleSize = 20.sp)
+        RetroKeyFrame(
+            onPower,
+            Modifier.width(58.dp).semantics { contentDescription = "Logga ut" },
+            RetroKeyTint.Accent,
+            enabled = guardOpen,
+            height = 52.dp,
+        ) {
+            PowerGlyph(RetroKeyTint.Accent.label.copy(alpha = if (guardOpen) 1f else 0.5f))
+        }
+    }
+}
+
+/** Power symbol drawn on canvas: the ⏻ glyph is missing from the bundled and system fonts. */
+@Composable
+private fun PowerGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(22.dp)) {
+        val stroke = size.width * 0.12f
+        val inset = stroke / 2 + size.width * 0.06f
+        drawArc(
+            color,
+            startAngle = -60f,
+            sweepAngle = 300f,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = Size(size.width - 2 * inset, size.height - 2 * inset),
+            style = Stroke(stroke, cap = StrokeCap.Round),
+        )
+        drawLine(color, Offset(size.width / 2, size.height * 0.04f), Offset(size.width / 2, size.height * 0.5f), stroke, StrokeCap.Round)
     }
 }
