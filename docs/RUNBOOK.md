@@ -27,9 +27,9 @@ This repo is an iOS SwiftUI app for Swedish listening and lesson practice, plus 
 
 ## Lesson Engine
 
-- Curriculum authoring source lives under `Materials/`; bundled runtime resources live under `SWE_Dialogs/SWE_Dialogs/Resources/`.
+- Curriculum authoring source lives under `Materials/` (lesson briefs in `Materials/Lessons/*/Lesson_brief_JSONs/`). The apps bundle no curriculum.
 - Lesson payload JSONs are curriculum briefs only. Do not put generated dialogues, answer keys, audio text, or learner chat history in them.
-- `curriculum.json` is the bundled combined lesson resource. It currently contains 224 lessons: 112 B1 and 112 B2, with a 4 stage x 4 week x 7 day grid per level.
+- `GET /curriculum` (signed-in) serves all lesson briefs as one document (`schema_version`, `generated_from`, `lesson_count`, `lessons`), built once per process from the learning catalog, with an ETag; the backend must be restarted to pick up brief edits. iOS (`CurriculumStore`) fetches it when the Lektioner tab first configures a user, sends `If-None-Match`, and caches the last good copy in Application Support (`curriculum.json`, ETag in UserDefaults) so the path works offline. It currently contains 224 lessons: 112 B1 and 112 B2, with a 4 stage x 4 week x 7 day grid per level.
 - Prompt source files live only in `Materials/`: `Shared_base_prompt.md` plus the Generator, lesson Interactor, Vocabulary Interactor, Evaluator, `Speaker_prompt.md` (classic Speaker), `Speaking_plan_creator_prompt.md`, `Speaker_planned_prompt.md`, and `Speaker_replier_prompt.md` role prompts. The backend reads them directly from `Materials/`; do not add duplicate bundled prompt copies.
 - Generated dialogue TTS text is derived from parsed dialogue lines (`Anna: ...\nErik: ...`). Do not store `tts_text` as independent model output.
 
