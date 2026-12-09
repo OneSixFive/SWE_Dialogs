@@ -32,6 +32,7 @@ import se.jaha.android.ui.lessons.LessonsScreen
 import se.jaha.android.ui.more.MoreScreen
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
+import se.jaha.android.ui.words.PracticeScreen
 import se.jaha.android.ui.words.WordsScreen
 import se.jaha.android.ui.theme.woodBackground
 
@@ -69,7 +70,16 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                     }
                 }
                 navigation(startDestination = RetroTab.Words.rootRoute, route = RetroTab.Words.route) {
-                    composable(RetroTab.Words.rootRoute) { WordsScreen() }
+                    composable(RetroTab.Words.rootRoute) {
+                        WordsScreen(container, onOpenPractice = { id -> nav.navigate("words/practice/$id") })
+                    }
+                    composable("words/practice/{id}") { backStack ->
+                        PracticeScreen(
+                            container,
+                            practiceId = backStack.arguments?.getString("id").orEmpty(),
+                            onBack = { nav.popBackStack() },
+                        )
+                    }
                 }
                 navigation(startDestination = RetroTab.More.rootRoute, route = RetroTab.More.route) {
                     composable(RetroTab.More.rootRoute) { MoreScreen(session.user, onSignOut = auth::signOut) }

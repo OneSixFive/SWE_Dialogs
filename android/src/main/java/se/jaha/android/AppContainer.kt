@@ -14,6 +14,7 @@ import se.jaha.android.data.LessonRepository
 import se.jaha.android.data.SessionState
 import se.jaha.android.data.SessionStorage
 import se.jaha.android.data.SessionStore
+import se.jaha.android.data.VocabularyRepository
 import java.util.concurrent.TimeUnit
 
 /** Manual dependency container: one instance per process, owned by [JahaApp]. */
@@ -50,6 +51,8 @@ class AppContainer(context: Context) {
 
     val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
 
+    val vocabulary = VocabularyRepository(backend)
+
     init {
         appScope.launch { curriculum.loadCache() }
         appScope.launch { sessionStore.restore(backend) }
@@ -61,9 +64,11 @@ class AppContainer(context: Context) {
                     refreshedFor = state.user.id
                     launch { curriculum.refresh() }
                     launch { runCatching { progress.refresh() } }
+                    launch { runCatching { vocabulary.refresh() } }
                 } else if (state == SessionState.SignedOut) {
                     refreshedFor = null
                     progress.clear()
+                    vocabulary.clear()
                 }
             }
         }

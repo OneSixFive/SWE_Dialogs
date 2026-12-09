@@ -133,7 +133,13 @@ fun AmberReadout(text: String, modifier: Modifier = Modifier, size: TextUnit = 1
 
 /** Odometer-style digit wheels with an optional printed prefix (iOS `CounterWheels`). */
 @Composable
-fun CounterWheels(digits: String, modifier: Modifier = Modifier, size: Dp = 24.dp, prefix: String? = null) {
+fun CounterWheels(
+    digits: String,
+    modifier: Modifier = Modifier,
+    size: Dp = 24.dp,
+    prefix: String? = null,
+    highlighted: Set<Int>? = null,
+) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (prefix != null) {
             BasicText(prefix, style = RetroFont.label((size.value * 0.5f).sp, color = Retro.labelOnDarkSoft))
@@ -146,7 +152,7 @@ fun CounterWheels(digits: String, modifier: Modifier = Modifier, size: Dp = 24.d
                 .padding(3.dp),
             horizontalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            digits.forEach { digit ->
+            digits.forEachIndexed { index, digit ->
                 Box(
                     Modifier
                         .size(width = size, height = size * 1.3f)
@@ -156,7 +162,8 @@ fun CounterWheels(digits: String, modifier: Modifier = Modifier, size: Dp = 24.d
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    BasicText(digit.toString(), style = digitsStyle((size.value * 0.74f).sp))
+                    val lit = highlighted == null || index in highlighted
+                    BasicText(digit.toString(), style = digitsStyle((size.value * 0.74f).sp, if (lit) Retro.amber else Retro.amber.copy(alpha = 0.25f)))
                 }
             }
         }
