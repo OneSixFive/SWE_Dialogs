@@ -29,7 +29,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -323,9 +322,13 @@ private fun TapeStrip(vm: LessonViewModel, player: TapePlayer) {
 @Composable
 private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
     val lines = vm.generated?.dialogue.orEmpty()
-    SelectionContainer(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).translateSelectionMenu { vm.translateSelection(it, LessonPanel.Dialogue.lookupSurface) }) {
+    val scroll = rememberScrollState()
+    TranslatableSelection(
+        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        onTranslate = { vm.translateSelection(it, LessonPanel.Dialogue.lookupSurface) },
+    ) {
         Column(
-            Modifier.fillMaxSize().background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(rememberScrollState()).padding(14.dp),
+            Modifier.fillMaxSize().background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(scroll).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             lines.forEach { line ->
@@ -341,9 +344,13 @@ private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
 @Composable
 private fun PracticePanel(vm: LessonViewModel) {
     val sentence = vm.activeSentence
-    SelectionContainer(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).translateSelectionMenu { vm.translateSelection(it, LessonPanel.Practice.lookupSurface) }) {
+    val scroll = rememberScrollState()
+    TranslatableSelection(
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        onTranslate = { vm.translateSelection(it, LessonPanel.Practice.lookupSurface) },
+    ) {
         Column(
-            Modifier.fillMaxWidth().heightIn(max = 240.dp).background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(rememberScrollState()).padding(14.dp),
+            Modifier.fillMaxWidth().heightIn(max = 240.dp).background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(scroll).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             if (sentence != null) {
@@ -421,7 +428,7 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
                 RoundedCornerShape(5.dp),
             ),
         )
-        SelectionContainer(Modifier.weight(1f).padding(horizontal = 6.dp).translateSelectionMenu { vm.translateSelection(it, "lesson_chat") }) {
+        TranslatableSelection(Modifier.weight(1f).padding(horizontal = 6.dp), onTranslate = { vm.translateSelection(it, "lesson_chat") }) {
             LazyColumn(
                 Modifier.fillMaxSize().background(Retro.paper),
                 state = list,

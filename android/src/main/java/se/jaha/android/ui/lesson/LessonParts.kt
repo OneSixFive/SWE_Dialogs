@@ -40,6 +40,7 @@ import androidx.compose.ui.platform.TextToolbarStatus
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
@@ -52,18 +53,29 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** `**bold**` spans as bold; everything else plain (iOS renders the same subset). */
+/** Renders the tutor's **bold** and *italic* markdown; other text is kept as is. */
 fun boldMarkdown(text: String): AnnotatedString = buildAnnotatedString {
-    var rest = text
-    while (true) {
-        val start = rest.indexOf("**")
-        val end = if (start >= 0) rest.indexOf("**", start + 2) else -1
-        if (start < 0 || end < 0) {
-            append(rest)
-            break
+    var i = 0
+    while (i < text.length) {
+        val bold = text.startsWith("**", i)
+        val marker = when {
+            bold -> "**"
+            text[i] == '*' -> "*"
+            else -> null
         }
-        append(rest.substring(0, start))
-        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(rest.substring(start + 2, end)) }
-        rest = rest.substring(end + 2)
+        if (marker != null) {
+            val open = i + marker.length
+            val close = text.indexOf(marker, open)
+            val valid = close > open && (bold || (!text[open].isWhitespace() && !text[close - 1].isWhitespace()))
+            if (valid) {
+                val style = if (bold) SpanStyle(fontWeight = FontWeight.Bold) else SpanStyle(fontStyle = FontStyle.Italic)
+                withStyle(style) { append(boldMarkdown(text.substring(open, close))) }
+                i = close + marker.length
+                continue
+            }
+        }
+        append(text[i])
+        i++
     }
 }
 

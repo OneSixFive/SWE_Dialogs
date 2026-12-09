@@ -8,8 +8,13 @@ import androidx.compose.foundation.text.contextmenu.data.TextContextMenuKeys
 import androidx.compose.foundation.text.contextmenu.data.TextContextMenuSession
 import androidx.compose.foundation.text.contextmenu.modifier.appendTextContextMenuComponents
 import androidx.compose.foundation.text.contextmenu.modifier.filterTextContextMenuComponents
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalClipboardManager
 
@@ -42,4 +47,30 @@ fun Modifier.translateSelectionMenu(onTranslate: (String) -> Unit): Modifier {
                 close()
             }
         }
+}
+
+/**
+ * SelectionContainer with the Kopiera/Översätt menu. After Översätt the container is
+ * recreated so the selection and its menu go away (Copy alone keeps the selection).
+ * Keep scroll state outside [content]: it is recreated with the container.
+ */
+@Composable
+fun TranslatableSelection(
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    onTranslate: (String) -> Unit,
+    content: @Composable () -> Unit,
+) {
+    var generation by remember { mutableIntStateOf(0) }
+    key(generation) {
+        val menu = if (enabled) {
+            Modifier.translateSelectionMenu { text ->
+                onTranslate(text)
+                generation++
+            }
+        } else {
+            Modifier.filterTextContextMenuComponents { it.key == TextContextMenuKeys.CopyKey }
+        }
+        SelectionContainer(modifier.then(menu), content = content)
+    }
 }

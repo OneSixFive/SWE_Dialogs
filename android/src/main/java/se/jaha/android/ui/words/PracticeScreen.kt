@@ -30,7 +30,6 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
@@ -60,7 +59,7 @@ import se.jaha.android.data.TranslationLookup
 import se.jaha.android.data.VocabularyPractice
 import se.jaha.android.ui.lesson.ChatLine
 import se.jaha.android.ui.lesson.TypingDots
-import se.jaha.android.ui.lesson.translateSelectionMenu
+import se.jaha.android.ui.lesson.TranslatableSelection
 import se.jaha.android.ui.theme.AmberReadout
 import se.jaha.android.ui.theme.CounterWheels
 import se.jaha.android.ui.theme.Retro
@@ -292,8 +291,7 @@ private fun PracticeChat(
                 RoundedCornerShape(5.dp),
             ),
         )
-        val selection = if (practice.isActive) Modifier.translateSelectionMenu(onTranslate) else Modifier
-        SelectionContainer(Modifier.weight(1f).padding(horizontal = 6.dp).then(selection)) {
+        TranslatableSelection(Modifier.weight(1f).padding(horizontal = 6.dp), enabled = practice.isActive, onTranslate = onTranslate) {
             LazyColumn(Modifier.fillMaxSize().background(Retro.paper), state = list, contentPadding = PaddingValues(14.dp)) {
                 items(practice.messages, key = { it.id }) { message -> ChatLine(message.isUser, message.content) }
                 if (sending) item { TypingDots(Modifier.padding(vertical = 10.dp)) }
