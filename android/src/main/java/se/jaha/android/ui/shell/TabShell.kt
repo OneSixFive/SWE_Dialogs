@@ -19,12 +19,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.compose.ui.unit.dp
 import se.jaha.android.AppContainer
 import se.jaha.android.auth.AuthViewModel
 import se.jaha.android.data.SessionState
+import se.jaha.android.ui.lessons.LessonPlaceholderScreen
 import se.jaha.android.ui.lessons.LessonsScreen
 import se.jaha.android.ui.more.MoreScreen
 import se.jaha.android.ui.theme.RetroKey
@@ -32,32 +35,55 @@ import se.jaha.android.ui.theme.RetroKeyTint
 import se.jaha.android.ui.words.WordsScreen
 import se.jaha.android.ui.theme.woodBackground
 
-enum class RetroTab(val route: String, val title: String) {
-    Lessons("lessons", "Lektioner"),
-    Words("words", "Ord"),
-    More("more", "Mer"),
+enum class RetroTab(val route: String, val rootRoute: String, val title: String) {
+    Lessons("lessons", "lessons/path", "Lektioner"),
+    Words("words", "words/root", "Ord"),
+    More("more", "more/root", "Mer"),
 }
 
-/** Signed-in shell: one NavHost, top-level tabs keep their own back stacks. */
+private const val LESSON_ROUTE = "lesson/{id}"
+
+/** Signed-in shell: one NavHost, each tab a nested graph that keeps its own back stack. */
 @Composable
 fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState.SignedIn) {
     val nav = rememberNavController()
     val entry by nav.currentBackStackEntryAsState()
-    val current = RetroTab.entries.firstOrNull { it.route == entry?.destination?.route } ?: RetroTab.Lessons
+    val destination = entry?.destination
+    val current = RetroTab.entries.firstOrNull { tab -> destination?.hierarchy?.any { it.route == tab.route } == true }
+        ?: RetroTab.Lessons
+    val onTabRoot = destination == null || RetroTab.entries.any { it.rootRoute == destination.route }
 
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth().statusBarsPadding()) {
             NavHost(nav, startDestination = RetroTab.Lessons.route) {
-                composable(RetroTab.Lessons.route) { LessonsScreen(container) }
-                composable(RetroTab.Words.route) { WordsScreen() }
-                composable(RetroTab.More.route) { MoreScreen(session.user, onSignOut = auth::signOut) }
+                navigation(startDestination = RetroTab.Lessons.rootRoute, route = RetroTab.Lessons.route) {
+                    composable(RetroTab.Lessons.rootRoute) {
+                        LessonsScreen(container, onOpenLesson = { id -> nav.navigate("lesson/$id") })
+                    }
+                    composable(LESSON_ROUTE) { backStack ->
+                        LessonPlaceholderScreen(
+                            container,
+                            lessonId = backStack.arguments?.getString("id").orEmpty(),
+                            onBack = { nav.popBackStack() },
+                        )
+                    }
+                }
+                navigation(startDestination = RetroTab.Words.rootRoute, route = RetroTab.Words.route) {
+                    composable(RetroTab.Words.rootRoute) { WordsScreen() }
+                }
+                navigation(startDestination = RetroTab.More.rootRoute, route = RetroTab.More.route) {
+                    composable(RetroTab.More.rootRoute) { MoreScreen(session.user, onSignOut = auth::signOut) }
+                }
             }
         }
-        RetroTabBar(current) { tab ->
-            nav.navigate(tab.route) {
-                popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                launchSingleTop = true
-                restoreState = true
+        // Like iOS `retroTabBar()`: only root screens show the key bar.
+        if (onTabRoot) {
+            RetroTabBar(current) { tab ->
+                nav.navigate(tab.route) {
+                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                    launchSingleTop = true
+                    restoreState = true
+                }
             }
         }
     }

@@ -1,7 +1,7 @@
 package se.jaha.android.ui.theme
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -167,12 +167,13 @@ fun RetroKeyFrame(
     enabled: Boolean = true,
     height: Dp = 46.dp,
     cornerRadius: Dp = 6.dp,
+    edge: Dp = 4.dp,
+    onLongClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val down = pressed || latched
-    val edge = 4.dp
     val shape = RoundedCornerShape(cornerRadius)
     val capHeight = height - edge
     Box(
@@ -180,7 +181,14 @@ fun RetroKeyFrame(
             .height(height)
             .alpha(if (enabled) 1f else 0.5f)
             .semantics { if (latched) selected = true }
-            .clickable(interaction, indication = null, enabled = enabled, role = Role.Button, onClick = onClick),
+            .combinedClickable(
+                interactionSource = interaction,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onLongClick = onLongClick,
+                onClick = onClick,
+            ),
     ) {
         // Side wall, darker toward the base, with the gap to the panel around it.
         Box(

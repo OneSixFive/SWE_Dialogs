@@ -9,6 +9,7 @@ import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import se.jaha.android.data.BackendClient
 import se.jaha.android.data.CurriculumRepository
+import se.jaha.android.data.LessonProgressRepository
 import se.jaha.android.data.SessionState
 import se.jaha.android.data.SessionStorage
 import se.jaha.android.data.SessionStore
@@ -43,6 +44,8 @@ class AppContainer(context: Context) {
 
     val curriculum = CurriculumRepository(context.filesDir, backend)
 
+    val progress = LessonProgressRepository(backend)
+
     init {
         appScope.launch { curriculum.loadCache() }
         appScope.launch { sessionStore.restore(backend) }
@@ -53,8 +56,10 @@ class AppContainer(context: Context) {
                 if (state is SessionState.SignedIn && state.user.id != refreshedFor) {
                     refreshedFor = state.user.id
                     launch { curriculum.refresh() }
+                    launch { runCatching { progress.refresh() } }
                 } else if (state == SessionState.SignedOut) {
                     refreshedFor = null
+                    progress.clear()
                 }
             }
         }
