@@ -115,7 +115,7 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
     /** Called by the screen when RECORD_AUDIO was refused. */
     fun microphoneRefused() {
         microphoneDenied = true
-        connection = Connection.Failed("Microphone access is required for Speaking practice.")
+        connection = Connection.Failed("Appen behöver tillgång till mikrofonen för talövningen.")
     }
 
     fun start() {

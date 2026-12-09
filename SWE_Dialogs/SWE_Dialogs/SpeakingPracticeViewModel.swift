@@ -169,7 +169,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
 
         guard await microphonePermissionProvider() else {
             microphoneDenied = true
-            connectionState = .failed("Microphone access is required for Speaking practice.")
+            connectionState = .failed("Appen behöver tillgång till mikrofonen för talövningen.")
             return
         }
 
