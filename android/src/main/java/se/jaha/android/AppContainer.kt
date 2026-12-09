@@ -10,6 +10,7 @@ import okhttp3.OkHttpClient
 import se.jaha.android.data.BackendClient
 import se.jaha.android.data.CurriculumRepository
 import se.jaha.android.data.LessonProgressRepository
+import se.jaha.android.data.LessonRepository
 import se.jaha.android.data.SessionState
 import se.jaha.android.data.SessionStorage
 import se.jaha.android.data.SessionStore
@@ -45,6 +46,8 @@ class AppContainer(context: Context) {
     val curriculum = CurriculumRepository(context.filesDir, backend)
 
     val progress = LessonProgressRepository(backend)
+
+    val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
 
     init {
         appScope.launch { curriculum.loadCache() }

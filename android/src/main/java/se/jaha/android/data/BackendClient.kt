@@ -29,7 +29,7 @@ sealed class BackendError(message: String, cause: Throwable? = null) : Exception
     class Network(cause: Throwable) : BackendError("Network error.", cause)
 
     /** Non-2xx answer. [detail] is FastAPI's `{"detail": "..."}` when present. */
-    class Api(val status: Int, val detail: String) : BackendError("HTTP $status: $detail")
+    class Api(val status: Int, val detail: String, val body: String = "") : BackendError("HTTP $status: $detail")
 }
 
 /** Raw answer for calls that need headers or bytes (ETag, audio). */
@@ -95,7 +95,7 @@ class BackendClient(
         val result = response.use { BackendResponse(it.code, it.headers, it.body?.bytes() ?: ByteArray(0)) }
         if (result.status in 200..299 || result.status in passStatuses) return result
         if (auth && result.status == 401) onUnauthorized()
-        throw BackendError.Api(result.status, errorDetail(result.body))
+        throw BackendError.Api(result.status, errorDetail(result.body), result.body.toString(Charsets.UTF_8))
     }
 
     private fun errorDetail(body: ByteArray): String {

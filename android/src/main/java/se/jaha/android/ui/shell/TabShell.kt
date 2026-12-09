@@ -27,7 +27,7 @@ import androidx.compose.ui.unit.dp
 import se.jaha.android.AppContainer
 import se.jaha.android.auth.AuthViewModel
 import se.jaha.android.data.SessionState
-import se.jaha.android.ui.lessons.LessonPlaceholderScreen
+import se.jaha.android.ui.lesson.LessonRoute
 import se.jaha.android.ui.lessons.LessonsScreen
 import se.jaha.android.ui.more.MoreScreen
 import se.jaha.android.ui.theme.RetroKey
@@ -61,7 +61,7 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                         LessonsScreen(container, onOpenLesson = { id -> nav.navigate("lesson/$id") })
                     }
                     composable(LESSON_ROUTE) { backStack ->
-                        LessonPlaceholderScreen(
+                        LessonRoute(
                             container,
                             lessonId = backStack.arguments?.getString("id").orEmpty(),
                             onBack = { nav.popBackStack() },

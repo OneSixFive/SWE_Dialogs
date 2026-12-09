@@ -1,0 +1,289 @@
+package se.jaha.android.ui.lesson
+
+import android.media.MediaPlayer
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.TextToolbar
+import androidx.compose.ui.platform.TextToolbarStatus
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import se.jaha.android.ui.theme.Retro
+import se.jaha.android.ui.theme.RetroFont
+import se.jaha.android.ui.theme.digitsStyle
+import java.io.File
+import kotlin.math.cos
+import kotlin.math.sin
+
+/** `**bold**` spans as bold; everything else plain (iOS renders the same subset). */
+fun boldMarkdown(text: String): AnnotatedString = buildAnnotatedString {
+    var rest = text
+    while (true) {
+        val start = rest.indexOf("**")
+        val end = if (start >= 0) rest.indexOf("**", start + 2) else -1
+        if (start < 0 || end < 0) {
+            append(rest)
+            break
+        }
+        append(rest.substring(0, start))
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(rest.substring(start + 2, end)) }
+        rest = rest.substring(end + 2)
+    }
+}
+
+fun formatClock(millis: Int): String {
+    val seconds = (millis / 1000).coerceAtLeast(0)
+    return "%d:%02d".format(seconds / 60, seconds % 60)
+}
+
+/** Wraps a MediaPlayer on the cached lesson WAV. */
+class TapePlayer {
+    private var player: MediaPlayer? = null
+    private var loadedPath: String? = null
+    var playing by mutableStateOf(false)
+        private set
+    var position by mutableIntStateOf(0)
+        private set
+    var duration by mutableIntStateOf(0)
+        private set
+
+    fun load(file: File) {
+        if (loadedPath == file.path) return
+        release()
+        val next = runCatching {
+            MediaPlayer().apply {
+                setDataSource(file.path)
+                prepare()
+                setOnCompletionListener {
+                    this@TapePlayer.playing = false
+                    seekTo(0)
+                    this@TapePlayer.position = 0
+                }
+            }
+        }.getOrNull() ?: return
+        player = next
+        loadedPath = file.path
+        duration = next.duration.coerceAtLeast(0)
+        position = 0
+    }
+
+    fun toggle() {
+        val p = player ?: return
+        if (p.isPlaying) p.pause() else p.start()
+        playing = p.isPlaying
+    }
+
+    fun back5() = seekTo((player?.currentPosition ?: 0) - 5000)
+
+    fun seekTo(millis: Int) {
+        val p = player ?: return
+        p.seekTo(millis.coerceIn(0, duration))
+        position = p.currentPosition
+    }
+
+    fun pause() {
+        player?.takeIf { it.isPlaying }?.pause()
+        playing = false
+    }
+
+    fun tick() {
+        player?.let { position = it.currentPosition }
+    }
+
+    fun release() {
+        player?.release()
+        player = null
+        loadedPath = null
+        playing = false
+        position = 0
+        duration = 0
+    }
+}
+
+/** Thin amber progress bar; tap to seek. */
+@Composable
+fun TapeProgress(position: Int, duration: Int, onSeek: (Int) -> Unit, modifier: Modifier = Modifier) {
+    val fraction = if (duration > 0) position.toFloat() / duration else 0f
+    Box(
+        modifier
+            .height(18.dp)
+            .pointerInput(duration) {
+                detectTapGestures { offset -> if (duration > 0) onSeek((offset.x / size.width * duration).toInt()) }
+            },
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Box(Modifier.fillMaxWidth().height(4.dp).background(Color.Black, RoundedCornerShape(2.dp)))
+        Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(4.dp).background(Retro.amber, RoundedCornerShape(2.dp)))
+    }
+}
+
+/** Drawn cassette: shell, label, window, two reels that turn while [spinning]. */
+@Composable
+fun Cassette(spinning: Boolean, modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "reels")
+    val turn by transition.animateFloat(
+        0f,
+        360f,
+        infiniteRepeatable(tween(1600, easing = LinearEasing), RepeatMode.Restart),
+        label = "turn",
+    )
+    val angle = if (spinning) turn else 0f
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val r = 10.dp.toPx()
+        drawRoundRect(Color(0.12f, 0.11f, 0.10f), size = size, cornerRadius = CornerRadius(r))
+        drawRoundRect(Color.White.copy(alpha = 0.08f), size = size, cornerRadius = CornerRadius(r), style = Stroke(1.dp.toPx()))
+        // Paper label.
+        val label = Rect(Offset(w * 0.07f, h * 0.08f), Size(w * 0.86f, h * 0.62f))
+        drawRoundRect(Retro.paper, label.topLeft, label.size, CornerRadius(4.dp.toPx()))
+        drawRect(Retro.accent, Offset(label.left, label.top + label.height * 0.12f), Size(label.width, 3.dp.toPx()))
+        // Window with the reels.
+        val window = Rect(Offset(w * 0.22f, h * 0.30f), Size(w * 0.56f, h * 0.30f))
+        drawRoundRect(Color(0.08f, 0.07f, 0.06f), window.topLeft, window.size, CornerRadius(window.height / 2))
+        val reelRadius = window.height * 0.38f
+        listOf(window.left + window.height / 2, window.right - window.height / 2).forEach { x ->
+            val center = Offset(x, window.center.y)
+            drawCircle(Retro.bone, reelRadius, center)
+            drawCircle(Color(0.08f, 0.07f, 0.06f), reelRadius * 0.45f, center)
+            rotate(angle, center) {
+                repeat(3) { i ->
+                    val a = Math.toRadians(i * 120.0)
+                    val tip = Offset(center.x + (reelRadius * 0.8f * cos(a)).toFloat(), center.y + (reelRadius * 0.8f * sin(a)).toFloat())
+                    drawLine(Color(0.08f, 0.07f, 0.06f), center, tip, 3.dp.toPx())
+                }
+            }
+        }
+        // Bottom trapezoid hint.
+        drawRoundRect(
+            Color(0.18f, 0.17f, 0.16f),
+            Offset(w * 0.2f, h * 0.76f),
+            Size(w * 0.6f, h * 0.18f),
+            CornerRadius(3.dp.toPx()),
+        )
+    }
+}
+
+/** Typing dots for the tutor while a reply is on its way. */
+@Composable
+fun TypingDots(modifier: Modifier = Modifier) {
+    val transition = rememberInfiniteTransition(label = "typing")
+    val phase by transition.animateFloat(0f, 3f, infiniteRepeatable(tween(900, easing = LinearEasing)), label = "dots")
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+        repeat(3) { i ->
+            val lit = phase.toInt() == i
+            Box(Modifier.size(7.dp).background(if (lit) Retro.ink else Retro.inkSoft.copy(alpha = 0.3f), RoundedCornerShape(50)))
+        }
+    }
+}
+
+@Composable
+fun LoadingStrip(text: String, modifier: Modifier = Modifier) {
+    Row(
+        modifier.fillMaxWidth().background(Color.Black, RoundedCornerShape(4.dp)).padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        val transition = rememberInfiniteTransition(label = "strip")
+        val alpha by transition.animateFloat(0.3f, 1f, infiniteRepeatable(tween(700), RepeatMode.Reverse), label = "blink")
+        Box(Modifier.size(8.dp).background(Retro.amber.copy(alpha = alpha), RoundedCornerShape(50)))
+        BasicText(text, style = digitsStyle(12.sp))
+    }
+}
+
+@Composable
+fun SectionHeading(text: String, modifier: Modifier = Modifier) {
+    Row(modifier.fillMaxWidth().padding(vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.weight(1f).height(1.dp).background(Retro.inkSoft.copy(alpha = 0.35f)))
+        BasicText(
+            text.uppercase(),
+            style = RetroFont.label(10.sp, color = Retro.inkSoft),
+            modifier = Modifier.padding(horizontal = 8.dp),
+        )
+        Box(Modifier.weight(1f).height(1.dp).background(Retro.inkSoft.copy(alpha = 0.35f)))
+    }
+}
+
+/**
+ * Selection toolbar with "Kopiera" and "Översätt" (iOS adds Översätt to the
+ * edit menu). The host draws the menu from [menu]; Översätt copies first, then
+ * reads the selection back from the clipboard.
+ */
+class TranslateTextToolbar : TextToolbar {
+    data class Menu(val rect: Rect, val copy: () -> Unit)
+
+    var menu by mutableStateOf<Menu?>(null)
+        private set
+
+    override val status: TextToolbarStatus
+        get() = if (menu != null) TextToolbarStatus.Shown else TextToolbarStatus.Hidden
+
+    override fun showMenu(
+        rect: Rect,
+        onCopyRequested: (() -> Unit)?,
+        onPasteRequested: (() -> Unit)?,
+        onCutRequested: (() -> Unit)?,
+        onSelectAllRequested: (() -> Unit)?,
+    ) {
+        menu = onCopyRequested?.let { Menu(rect, it) }
+    }
+
+    override fun hide() {
+        menu = null
+    }
+}
+
+/** Paper column of a chat line: speaker label, then the text. */
+@Composable
+fun ChatLine(isUser: Boolean, text: String, modifier: Modifier = Modifier) {
+    Column(
+        modifier.fillMaxWidth().padding(vertical = 6.dp),
+        horizontalAlignment = if (isUser) Alignment.End else Alignment.Start,
+    ) {
+        BasicText(
+            if (isUser) "DU" else "LÄRAREN",
+            style = RetroFont.label(10.sp, color = if (isUser) Retro.inkAccent else Retro.inkSoft),
+        )
+        BasicText(
+            boldMarkdown(text),
+            style = RetroFont.reading(15.sp, color = if (isUser) Retro.inkAccent else Retro.ink),
+            modifier = Modifier.padding(top = 2.dp, start = if (isUser) 36.dp else 0.dp, end = if (isUser) 0.dp else 36.dp),
+        )
+    }
+}
