@@ -69,6 +69,28 @@ final class BackendClient {
         )
     }
 
+    /// Returns nil when the server answers 304 for `etag`.
+    func curriculum(etag: String?) async throws -> BackendCurriculumDownload? {
+        var request = URLRequest(url: baseURL.appending(path: "/curriculum"))
+        request.httpMethod = "GET"
+        if let etag {
+            request.setValue(etag, forHTTPHeaderField: "If-None-Match")
+        }
+        try applyAuthentication(to: &request)
+
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw BackendError.invalidResponse
+        }
+        if http.statusCode == 304 {
+            return nil
+        }
+        guard (200...299).contains(http.statusCode) else {
+            throw BackendError.apiError(status: http.statusCode, message: errorMessage(from: data))
+        }
+        return BackendCurriculumDownload(data: data, etag: http.value(forHTTPHeaderField: "ETag"))
+    }
+
     func syncCompletedLessonProgress(lessonIDs: [String]) async throws -> BackendLessonProgressSyncResponse {
         try await sendJSON(
             path: "/me/lesson-progress/sync",
@@ -701,6 +723,11 @@ struct BackendLessonAudioStatus: Decodable, Equatable {
         case updatedAt = "updated_at"
         case errorCode = "error_code"
     }
+}
+
+struct BackendCurriculumDownload {
+    let data: Data
+    let etag: String?
 }
 
 struct BackendLessonAudioDownload {

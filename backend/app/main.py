@@ -2,12 +2,14 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import hashlib
 import html
 import json
 import logging
 import time as monotonic_time
 from datetime import UTC, date, datetime, time, timedelta
 from contextlib import asynccontextmanager, suppress
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -272,6 +274,37 @@ async def me(current_user: CurrentUser = Depends(require_user), database: Databa
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unknown session user.")
     return UserSummary(id=user.id, email=user.email)
+
+
+@app.get("/curriculum")
+def get_curriculum(
+    if_none_match: str | None = Header(default=None, alias="If-None-Match"),
+    current_user: CurrentUser = Depends(require_user),
+) -> Response:
+    """Serves the combined lesson briefs from `Materials/Lessons` to the apps.
+
+    The apps cache the body and send its ETag back, so an unchanged curriculum
+    costs a 304. The catalog is loaded once per process: restart
+    `svenska-api.service` after editing lesson briefs.
+    """
+    body, etag = _curriculum_document()
+    headers = {"ETag": etag, "Cache-Control": "no-cache"}
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+@lru_cache(maxsize=1)
+def _curriculum_document() -> tuple[bytes, str]:
+    lessons = [lesson.payload for lesson in get_learning_catalog().lessons]
+    document = {
+        "schema_version": 1,
+        "generated_from": "Materials/Lessons",
+        "lesson_count": len(lessons),
+        "lessons": lessons,
+    }
+    body = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    return body, f'"{hashlib.sha256(body).hexdigest()}"'
 
 
 @app.get("/me/lesson-sessions", response_model=LessonSessionsResponse)

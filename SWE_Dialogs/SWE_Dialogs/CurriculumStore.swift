@@ -1,8 +1,6 @@
 import Combine
 import Foundation
 
-private final class BundleAnchor {}
-
 struct CurriculumResource: Codable {
     let schemaVersion: Int
     let generatedFrom: String
@@ -24,8 +22,50 @@ final class CurriculumStore: ObservableObject {
 
     private var lessonsByID: [String: LessonPayload] = [:]
 
+    /// True while the first backend fetch is running and no cached copy
+    /// exists yet, so the path can show a loading line instead of an error.
+    @Published private(set) var isLoading = false
+
+    private var isRefreshing = false
+
     init() {
-        load()
+        if let data = try? Data(contentsOf: Self.cacheURL),
+           let resource = try? Self.decodeResource(from: data) {
+            apply(resource)
+        }
+    }
+
+    /// Fetches the curriculum from the backend, which serves the lesson
+    /// briefs in `Materials/Lessons`. The last good copy is cached on disk
+    /// with its ETag, so an unchanged curriculum costs a 304 and the path
+    /// still works offline.
+    func refresh() async {
+        guard !isRefreshing else { return }
+        isRefreshing = true
+        isLoading = lessons.isEmpty
+        defer {
+            isRefreshing = false
+            isLoading = false
+        }
+
+        let cachedETag = lessons.isEmpty ? nil : UserDefaults.standard.string(forKey: Self.etagKey)
+        do {
+            guard let download = try await BackendClient.shared.curriculum(etag: cachedETag) else {
+                return
+            }
+            let resource = try Self.decodeResource(from: download.data)
+            apply(resource)
+            try? FileManager.default.createDirectory(
+                at: Self.cacheURL.deletingLastPathComponent(),
+                withIntermediateDirectories: true
+            )
+            try download.data.write(to: Self.cacheURL, options: .atomic)
+            UserDefaults.standard.set(download.etag, forKey: Self.etagKey)
+        } catch {
+            if lessons.isEmpty {
+                errorMessage = "Kunde inte hämta lektionerna. \(error.localizedDescription)"
+            }
+        }
     }
 
     var availableLevels: [LessonLevel] {
@@ -67,30 +107,13 @@ final class CurriculumStore: ObservableObject {
             .first { !sessionStore.state(for: $0.id).isCompleted }
     }
 
-    private func load() {
-        do {
-            let resource = try CurriculumStore.loadCurriculumResource()
-            let duplicateIDs = Dictionary(grouping: resource.lessons, by: \.id)
-                .filter { $0.value.count > 1 }
-                .map(\.key)
-            guard duplicateIDs.isEmpty else {
-                throw CurriculumStoreError.duplicateLessonIDs(duplicateIDs.sorted())
-            }
-
-            lessons = resource.lessons.sorted(by: lessonOrder)
-            lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
-            pathWeeks = LessonPathWeek.makeWeeks(from: lessons)
-            lessonNumbers = Self.levelNumbers(for: lessons, id: \.id, level: \.courseLevel)
-            weekNumbers = Self.levelNumbers(for: pathWeeks, id: \.id, level: \.level)
-            errorMessage = nil
-        } catch {
-            lessons = []
-            lessonsByID = [:]
-            pathWeeks = []
-            lessonNumbers = [:]
-            weekNumbers = [:]
-            errorMessage = error.localizedDescription
-        }
+    private func apply(_ resource: CurriculumResource) {
+        lessons = resource.lessons.sorted(by: lessonOrder)
+        lessonsByID = Dictionary(uniqueKeysWithValues: lessons.map { ($0.id, $0) })
+        pathWeeks = LessonPathWeek.makeWeeks(from: lessons)
+        lessonNumbers = Self.levelNumbers(for: lessons, id: \.id, level: \.courseLevel)
+        weekNumbers = Self.levelNumbers(for: pathWeeks, id: \.id, level: \.level)
+        errorMessage = nil
     }
 
     private static func levelNumbers<Item>(
@@ -125,13 +148,14 @@ final class CurriculumStore: ObservableObject {
         return lhs.coursePosition.day < rhs.coursePosition.day
     }
 
-    static func loadCurriculumResource() throws -> CurriculumResource {
-        let url = try ResourceLoader.url(
-            forResource: "curriculum",
-            withExtension: "json",
-            subdirectory: "Resources"
-        )
-        let data = try Data(contentsOf: url)
+    private static let etagKey = "curriculum_etag"
+
+    private static var cacheURL: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("curriculum.json")
+    }
+
+    static func decodeResource(from data: Data) throws -> CurriculumResource {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let resource = try decoder.decode(CurriculumResource.self, from: data)
@@ -139,38 +163,23 @@ final class CurriculumStore: ObservableObject {
         guard resource.lessonCount == resource.lessons.count else {
             throw CurriculumStoreError.lessonCountMismatch(expected: resource.lessonCount, actual: resource.lessons.count)
         }
+        let duplicateIDs = Dictionary(grouping: resource.lessons, by: \.id)
+            .filter { $0.value.count > 1 }
+            .map(\.key)
+        guard duplicateIDs.isEmpty else {
+            throw CurriculumStoreError.duplicateLessonIDs(duplicateIDs.sorted())
+        }
 
         return resource
     }
 }
 
-enum ResourceLoader {
-    static var bundle: Bundle {
-        Bundle(for: BundleAnchor.self)
-    }
-
-    static func url(forResource name: String, withExtension ext: String, subdirectory: String?) throws -> URL {
-        if let url = bundle.url(forResource: name, withExtension: ext, subdirectory: subdirectory) {
-            return url
-        }
-
-        if let url = bundle.url(forResource: name, withExtension: ext) {
-            return url
-        }
-
-        throw CurriculumStoreError.missingResource("\(subdirectory.map { "\($0)/" } ?? "")\(name).\(ext)")
-    }
-}
-
 enum CurriculumStoreError: LocalizedError {
-    case missingResource(String)
     case lessonCountMismatch(expected: Int, actual: Int)
     case duplicateLessonIDs([String])
 
     var errorDescription: String? {
         switch self {
-        case .missingResource(let resource):
-            return "Missing bundled resource: \(resource)."
         case .lessonCountMismatch(let expected, let actual):
             return "Curriculum lesson count mismatch: expected \(expected), found \(actual)."
         case .duplicateLessonIDs(let ids):

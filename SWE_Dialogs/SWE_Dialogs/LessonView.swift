@@ -49,7 +49,7 @@ struct LessonsHomeView: View {
                                 }
 
                                 if displayWeeks.isEmpty, curriculumStore.errorMessage == nil {
-                                    Text("Inga lektioner hittades.")
+                                    Text(curriculumStore.isLoading ? "Hämtar lektioner…" : "Inga lektioner hittades.")
                                         .font(RetroFont.label(14, weight: .medium))
                                         .foregroundStyle(Retro.labelOnDarkSoft)
                                         .frame(maxWidth: .infinity, alignment: .center)
@@ -303,6 +303,9 @@ struct LessonsHomeView: View {
         guard let userID, userID != syncedUserID else { return }
         syncedUserID = userID
         Task {
+            await curriculumStore.refresh()
+        }
+        Task {
             await sessionStore.syncFromBackend(generationStore: generationStore)
         }
     }
@@ -313,7 +316,9 @@ struct LessonsHomeView: View {
     }
 
     private func scrollToActiveLessonIfNeeded(with proxy: ScrollViewProxy) {
-        guard !didInitialScroll else { return }
+        // On a first launch the curriculum arrives after the view appears;
+        // wait for it so the initial scroll still lands on the active lesson.
+        guard !didInitialScroll, activeLesson != nil else { return }
         didInitialScroll = true
         unfoldActiveLesson()
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {

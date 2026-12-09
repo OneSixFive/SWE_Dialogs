@@ -42,8 +42,7 @@ Avoid direct file copying between local and VM as a routine workflow. Use `scp` 
 
 - Prompt source files live only in `Materials/`.
 - The backend reads prompts directly from `Materials/`; do not add duplicate bundled prompt copies.
-- The current lesson engine is structured around curriculum briefs in `Materials/Lessons/` and bundled resources in `SWE_Dialogs/SWE_Dialogs/Resources/`.
-- Keep source materials and bundled runtime copies in sync when editing curriculum.
+- The current lesson engine is structured around curriculum briefs in `Materials/Lessons/`. The backend serves them to the apps at `GET /curriculum`; the apps do not bundle a copy. Restart `svenska-api.service` after editing lesson briefs.
 
 # Encoding
 
