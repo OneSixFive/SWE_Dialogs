@@ -22,6 +22,7 @@ class AppContainer(context: Context) {
 
     val json = Json {
         ignoreUnknownKeys = true
+        encodeDefaults = true
         explicitNulls = false
     }
 
