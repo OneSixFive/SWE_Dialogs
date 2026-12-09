@@ -691,7 +691,7 @@ async def create_speaking_turn(
             if not transcription.text:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail="No speech was detected. Please try again.",
+                    detail="Inget tal hördes. Försök igen.",
                 )
             transcript = transcription.text[:MAX_SPEAKER_TEXT_CHARACTERS]
 
