@@ -2,7 +2,7 @@
 
 Goal: bring the Jaha iOS app (`SWE_Dialogs/`) to Android (`android/`, package `se.jaha.android`) with the same learner experience, against the same backend.
 
-Status as of 2026-12-09: steps 1 (Foundation, d48faa7) and 2 (Lektioner path, 9556516) done and verified on the emulator. Step 3 (Lesson screen, bf4318c + fixes 39e8498, 965bdd4) done: one full paid lesson verified on the emulator for $0.056. Steps 4–7 to do.
+Status as of 2026-12-09: steps 1 (Foundation, d48faa7) and 2 (Lektioner path, 9556516) done and verified on the emulator. Step 3 (Lesson screen, bf4318c + fixes 39e8498, 965bdd4) done: one full paid lesson verified on the emulator for $0.056. Step 4 (Ord) in progress, plan in [04-ord.md](./04-ord.md). Steps 5–7 to do.
 
 ## Decisions so far
 
@@ -21,7 +21,7 @@ Status as of 2026-12-09: steps 1 (Foundation, d48faa7) and 2 (Lektioner path, 95
 | 1 ✅ | **Foundation** | Compose + navigation, app container, backend client (auth header, JSON, errors, 401 → sign-out), session/auth moved into it, retro theme tokens + assets, tab shell (`LEKTIONER`, `ORD`, `MER`), curriculum fetch + cache | `RetroTheme.swift`, `RetroObjects.swift`, `BackendClient.swift`, `AppSessionStore.swift`, `CurriculumStore.swift` | – |
 | 2 ✅ | **Lektioner path** | Step sequencer (one row of 7 keys per week, lamps for finished days), per-level numbering, folding, jump to active lesson, lesson summaries from `GET /me/lesson-sessions?summary_only=true` | `LessonView.swift` (`LessonsHomeView`, `LessonPathWeek`) | 1 |
 | 3 ✅ | **Lesson screen** | Artifact resolve + job polling (`/lessons/artifacts/resolve`, `/lessons/artifacts/jobs/{id}`), dialogue tape player (audio status/generate/download), Interactor chat (`/lessons/message`, client-built payload), comprehension → discussion → translation flow, session upsert (`PUT /me/lesson-sessions/{id}`, concurrency token), regenerate, text-selection translation lookup | `LessonView.swift` (`LessonDetailView`), `LessonSessionStore.swift`, `LessonModels.swift`, `AudioPlayerController.swift`, `TranslatableTextView.swift` | 1, 2 |
-| 4 | **Ord** | Vocabulary practices: list/history, generate, chat, next, abandon (`/me/vocabulary-practices…`) | `VocabularyPracticeView.swift`, `VocabularyPracticeStore.swift`, `VocabularyPracticeModels.swift` | 1 |
+| 4 🔨 | **Ord** | Vocabulary practices: list/history, generate, chat, next, abandon (`/me/vocabulary-practices…`) | `VocabularyPracticeView.swift`, `VocabularyPracticeStore.swift`, `VocabularyPracticeModels.swift` | 1 |
 | 5 | **Speaking** | Push-to-talk WAV recording (min 0.5 s, max 60 s), NDJSON turn stream with base64 24 kHz s16le PCM playback, loading strip with `expected_wait_seconds`, 3-2-1 countdown, reveal/replay/EN keys, "Hjälp mig svara" reply hint, 10-minute limit, end on background | `SpeakingPracticeView.swift`, `SpeakingPracticeViewModel.swift`, `SpeakingTurnClient.swift` | 1, 3 |
 | 6 | **Mer** | Account plate, sign-out, anything else still relevant (no custom TTS/History) | `ContentView.swift` (Mer) | 1 |
 | 7 | **Release** | Enable R8 minification for release (strips the unused debug test sign-in code), release signing key + its SHA-1 in Google Auth Platform, Apple sign-in finish (Services ID + HTTPS callback, account continuity check), app icon, Play Console internal testing | `android/README.md` | 1–6 |
@@ -36,6 +36,6 @@ Apple sign-in on Android (bead `svenska-b97`) can be finished any time once the 
 - **Pick cache-hit lessons for paid tests.** A saved lesson only resolves for free if it was made with the current generation model and audio setup; older saved versions (e.g. B1 weeks 1–2, made with gpt-5.6-sol) regenerate. Check the cache key on the VM first. Stop and ask dima if a test loops, retries, or drifts above its estimate.
 - Emulator tests use the debug test sign-in (account `dev:android-test`, user id 8); see `android/README.md`.
 
-- Detailed plans live next to this file, one per step: [01-foundation.md](./01-foundation.md), [02-lektioner.md](./02-lektioner.md), [03-lesson-screen.md](./03-lesson-screen.md). Workflow per step: write the plan, update this roadmap, implement, verify on the Pixel 8 emulator with the debug test sign-in, push to main.
+- Detailed plans live next to this file, one per step: [01-foundation.md](./01-foundation.md), [02-lektioner.md](./02-lektioner.md), [03-lesson-screen.md](./03-lesson-screen.md), [04-ord.md](./04-ord.md). Workflow per step: write the plan, update this roadmap, implement, verify on the Pixel 8 emulator with the debug test sign-in, push to main.
 - Build: JDK 21, Android SDK 36, `cd android && ./gradlew assembleDebug`. Emulator: Pixel 8.
 - Keep this roadmap's status line and the step table up to date as steps finish.
