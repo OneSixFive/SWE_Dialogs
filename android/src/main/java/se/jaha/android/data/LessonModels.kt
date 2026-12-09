@@ -137,7 +137,12 @@ data class ArtifactResolveRequest(
     @SerialName("lesson_id") val lessonId: String,
     val mode: String = "shared",
     @SerialName("request_audio") val requestAudio: Boolean = true,
+    /** Only look up the shared cache; the server answers "not_cached" instead of generating. */
+    @SerialName("only_if_cached") val onlyIfCached: Boolean = false,
 )
+
+@Serializable
+data class ArtifactAudioSummary(val status: String, @SerialName("content_hash") val contentHash: String? = null)
 
 @Serializable
 data class ArtifactSummary(
@@ -150,6 +155,7 @@ data class ArtifactSummary(
 data class ArtifactResolveResponse(
     val resolution: String? = null,
     val artifact: ArtifactSummary? = null,
+    val audio: ArtifactAudioSummary? = null,
     @SerialName("job_id") val jobId: Int? = null,
     val status: String? = null,
     @SerialName("retry_after_seconds") val retryAfterSeconds: Int? = null,

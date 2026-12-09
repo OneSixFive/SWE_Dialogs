@@ -57,6 +57,20 @@ class LessonRepository(private val backend: BackendClient, private val audioDir:
     }
 
     /** Resolves the shared lesson artifact, polling a running generation job. */
+    /**
+     * The shared lesson someone already generated, without generating one
+     * (free). Returns null when none exists yet; the Boolean says whether its
+     * audio is ready too.
+     */
+    suspend fun cachedSharedLesson(lessonId: String): Pair<GeneratedLesson, Boolean>? {
+        val response: ArtifactResolveResponse = backend.post(
+            "/lessons/artifacts/resolve",
+            ArtifactResolveRequest(lessonId, requestAudio = false, onlyIfCached = true),
+        )
+        val artifact = response.artifact ?: return null
+        return GeneratedLesson.parse(artifact.generatedLesson) to (response.audio?.status == "ready")
+    }
+
     suspend fun resolveArtifact(lessonId: String, requestAudio: Boolean): GeneratedLesson {
         var response: ArtifactResolveResponse =
             backend.post("/lessons/artifacts/resolve", ArtifactResolveRequest(lessonId, requestAudio = requestAudio))

@@ -1012,6 +1012,8 @@ struct LessonDetailView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var isGeneratingLesson = false
+    /// First visit: checking for a shared copy someone already generated.
+    @State private var isOpeningSharedLesson = false
     @State private var chatVisibleHeight: CGFloat = 0
     @State private var isSending = false
     @State private var draft = ""
@@ -1087,6 +1089,9 @@ struct LessonDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear {
             loadExistingAudio()
+            if generatedLesson == nil {
+                Task { await openSharedLessonIfCached() }
+            }
             if audioAvailability.isInFlight {
                 audioWaitStartedAt = Date()
             }
@@ -1164,7 +1169,10 @@ struct LessonDetailView: View {
                 CassetteView(isPlaying: isGeneratingLesson, label: cassetteLabel, width: 250)
                     .padding(.vertical, 8)
 
-                AmberReadout(text: isGeneratingLesson ? "SPELAR IN…" : "TOMT BAND", size: 14)
+                AmberReadout(
+                    text: isGeneratingLesson ? "SPELAR IN…" : (isOpeningSharedLesson ? "HÄMTAR…" : "TOMT BAND"),
+                    size: 14
+                )
             }
 
             lessonActionSection
@@ -1436,7 +1444,7 @@ struct LessonDetailView: View {
             }
             .buttonStyle(RetroKeyStyle(tint: .accent))
             .frame(height: 70)
-            .disabled(isGeneratingLesson)
+            .disabled(isGeneratingLesson || isOpeningSharedLesson)
 
             Button {
                 Task {
@@ -1447,13 +1455,37 @@ struct LessonDetailView: View {
             }
             .buttonStyle(RetroKeyStyle(tint: .graphite))
             .frame(height: 58)
-            .disabled(isGeneratingLesson)
+            .disabled(isGeneratingLesson || isOpeningSharedLesson)
         }
     }
 
     private var currentAudioURL: URL? {
         guard case .ready(let fileURL, _) = audioAvailability else { return nil }
         return fileURL
+    }
+
+    /// First visit: if anyone already generated this lesson, open that shared copy
+    /// straight away (free) instead of waiting for Skapa lektion. Audio is only
+    /// loaded when it is already ready, so this never starts a paid generation.
+    private func openSharedLessonIfCached() async {
+        guard generatedLesson == nil, !isGeneratingLesson, !isOpeningSharedLesson else { return }
+        isOpeningSharedLesson = true
+        defer { isOpeningSharedLesson = false }
+        // A server session (e.g. this learner's own Ny dialog variant) wins over the shared copy.
+        if (try? await BackendClient.shared.lessonSession(lessonID: payload.id)) != nil {
+            await sessionStore.syncFromBackend(generationStore: generationStore)
+            return
+        }
+        guard generatedLesson == nil, !isGeneratingLesson,
+              let cached = try? await BackendClient.shared.cachedSharedLesson(payload: payload) else { return }
+        generationStore.save(cached.lesson)
+        sessionStore.markGenerated(lessonID: payload.id)
+        dialogueScrollOffsetY = 0
+        if cached.audioReady {
+            await generateAudio(for: cached.lesson)
+        } else {
+            appendInitialQuestionMessageIfNeeded(for: cached.lesson)
+        }
     }
 
     private func generateLesson(replacingExisting: Bool, requestAudio: Bool = true) async {

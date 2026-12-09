@@ -371,6 +371,20 @@ final class BackendClient {
         throw BackendError.apiError(status: 504, message: "Lesson generation timed out.")
     }
 
+    /// The shared lesson someone already generated, without generating one (free).
+    /// Nil when none exists yet; `audioReady` says whether its audio is ready too.
+    func cachedSharedLesson(payload: LessonPayload) async throws -> (lesson: GeneratedLesson, audioReady: Bool)? {
+        var request = LessonArtifactResolveRequest(lessonID: payload.id, mode: "shared", requestAudio: false)
+        request.onlyIfCached = true
+        let response: BackendLessonArtifactResolveResponse = try await sendJSON(
+            path: "/lessons/artifacts/resolve",
+            body: request,
+            requiresAuth: true
+        )
+        guard let lesson = response.artifact?.generatedLesson else { return nil }
+        return (lesson, response.audio?.status == "ready")
+    }
+
     func regenerateLesson(
         payload: LessonPayload,
         operationKey: String,
@@ -856,11 +870,14 @@ private struct LessonArtifactResolveRequest: Encodable {
     let lessonID: String
     let mode: String
     let requestAudio: Bool
+    /// Only look up the shared cache; the server answers "not_cached" instead of generating.
+    var onlyIfCached = false
 
     enum CodingKeys: String, CodingKey {
         case lessonID = "lesson_id"
         case mode
         case requestAudio = "request_audio"
+        case onlyIfCached = "only_if_cached"
     }
 }
 
@@ -877,6 +894,7 @@ private struct LessonRegenerationRequest: Encodable {
 private struct BackendLessonArtifactResolveResponse: Decodable {
     let resolution: String
     let artifact: Artifact?
+    let audio: Audio?
     let jobID: Int?
     let status: String?
     let retryAfterSeconds: Int?
@@ -889,9 +907,14 @@ private struct BackendLessonArtifactResolveResponse: Decodable {
         }
     }
 
+    struct Audio: Decodable {
+        let status: String
+    }
+
     enum CodingKeys: String, CodingKey {
         case resolution
         case artifact
+        case audio
         case jobID = "job_id"
         case status
         case retryAfterSeconds = "retry_after_seconds"

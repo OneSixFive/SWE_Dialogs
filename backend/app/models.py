@@ -30,6 +30,8 @@ class LessonArtifactResolveRequest(BaseModel):
     lesson_id: str = Field(min_length=1, max_length=200)
     mode: str = Field(default="shared", pattern="^(shared|private)$")
     request_audio: bool = True
+    # Only look up the shared cache: answer "not_cached" instead of generating (free).
+    only_if_cached: bool = False
 
 
 class LessonRegenerationRequest(BaseModel):

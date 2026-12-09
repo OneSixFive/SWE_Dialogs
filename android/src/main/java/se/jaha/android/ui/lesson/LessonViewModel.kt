@@ -94,14 +94,28 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     private suspend fun load() {
         try {
-            repo.loadSession(lessonId)?.let { adopt(it) }
+            val session = repo.loadSession(lessonId)
+            if (session != null) adopt(session) else openSharedIfCached()
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
             error = "Kunde inte hämta lektionen."
         }
         loading = false
-        if (generated != null) reconcileAudio(requestIfMissing = true)
+        if (generated != null) reconcileAudio(requestIfMissing = !audioOptional)
+    }
+
+    /**
+     * First visit: if anyone already generated this lesson, open that shared copy
+     * straight away (free) instead of showing SKAPA LEKTION. Audio is only used
+     * when it is already ready, so this never starts a paid generation.
+     */
+    private suspend fun openSharedIfCached() {
+        val (lesson, audioReady) = repo.cachedSharedLesson(lessonId) ?: return
+        generated = lesson
+        audioOptional = !audioReady
+        save(state.copy(phase = Phase.GENERATED))
+        if (!audioReady) appendOpeningIfNeeded()
     }
 
     private fun adopt(session: ServerSession) {

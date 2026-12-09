@@ -1713,6 +1713,8 @@ async def resolve_lesson_artifact(
             return _artifact_resolve_response(
                 resolution="cache_hit", artifact=existing, database=database, settings=settings
             )
+    if request.only_if_cached:
+        return LessonArtifactResolveResponse(resolution="not_cached")
 
     job, claimed = database.begin_lesson_generation(
         lesson_id=catalog_lesson.lesson_id,
