@@ -1,4 +1,4 @@
-package se.jaha.android
+package se.jaha.android.data
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec

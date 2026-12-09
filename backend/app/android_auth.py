@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import re
 import secrets
 from typing import Literal
@@ -26,6 +27,12 @@ from .models import AppleAuthResponse, UserSummary
 router = APIRouter(prefix="/auth")
 TOKEN_PATTERN = r"^[A-Za-z0-9_-]{43}$"
 APPLE_CALLBACK_PATH = "/auth/android/apple/callback"
+# Test-only sign-in for debug Android builds on an emulator. Enabled only while
+# `dev_login.sha256` (SHA-256 hex of the secret) exists beside the SQLite file;
+# the plaintext secret lives only in the developer's ~/.gradle/gradle.properties.
+# It always signs in one dedicated test account, never a real learner.
+DEV_LOGIN_SUBJECT = "dev:android-test"
+DEV_LOGIN_HASH_FILE = "dev_login.sha256"
 
 
 class StartRequest(BaseModel):
@@ -41,6 +48,10 @@ class StartResponse(BaseModel):
 class ExchangeRequest(BaseModel):
     state: str = Field(pattern=TOKEN_PATTERN)
     verifier: str = Field(pattern=TOKEN_PATTERN)
+
+
+class DevLoginRequest(BaseModel):
+    secret: str = Field(min_length=32, max_length=256)
 
 
 class GoogleExchangeRequest(ExchangeRequest):
@@ -156,6 +167,25 @@ def auth_google(
     email = claims.get("email") if claims.get("email_verified") is True else None
     # The original users.apple_sub column also serves as the session subject.
     return _sign_in(database, settings, f"google:{claims['sub']}", email)
+
+
+@router.post("/dev", response_model=AppleAuthResponse)
+def auth_dev(
+    request: DevLoginRequest,
+    settings: Settings = Depends(get_settings),
+    database: Database = Depends(get_database),
+) -> AppleAuthResponse:
+    hash_path = settings.database_path.parent / DEV_LOGIN_HASH_FILE
+    try:
+        expected = hash_path.read_text(encoding="ascii").strip().lower()
+    except OSError:
+        raise HTTPException(status_code=404, detail="Not Found") from None
+    if not re.fullmatch(r"[0-9a-f]{64}", expected):
+        raise HTTPException(status_code=404, detail="Not Found")
+    actual = hashlib.sha256(request.secret.encode("utf-8")).hexdigest()
+    if not hmac.compare_digest(actual, expected):
+        raise HTTPException(status_code=401, detail="Invalid test sign-in.")
+    return _sign_in(database, settings, DEV_LOGIN_SUBJECT, None)
 
 
 def _verifier_hash(request: ExchangeRequest) -> str:

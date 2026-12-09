@@ -66,7 +66,12 @@ No DI framework; one `AppContainer` is enough at this size.
 ### 8. Mer (minimal)
 - Account plate (email or "Inloggad") and `LOGGA UT` (clears Credential Manager state and the session, as today). Full `Mer` is step 6.
 
-### 9. Docs
+### 9. Debug test sign-in (emulator testing without a person)
+- Backend `POST /auth/dev {"secret": "..."}` (`backend/app/android_auth.py`). Enabled only while `dev_login.sha256` (SHA-256 hex of the secret) exists beside the SQLite file on the VM (`backend/data/`); otherwise 404. Wrong secret: 401. Always signs in the one dedicated account with subject `dev:android-test`, never a real learner. Delete the file to turn it off.
+- The plaintext secret lives only in the developer Mac's `~/.gradle/gradle.properties` as `jahaDevLoginSecret`. Only the `debug` build type gets it (`BuildConfig.DEV_LOGIN_SECRET`); `release` compiles it to `""`, and the sign-in screen shows `TESTINLOGGNING (DEBUG)` only when `BuildConfig.DEBUG` and the secret is set.
+- Use it for every emulator check in later steps.
+
+### 10. Docs
 - Update `android/README.md` (build, structure) and the roadmap status line.
 
 ## Verification

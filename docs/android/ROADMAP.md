@@ -2,7 +2,7 @@
 
 Goal: bring the Jaha iOS app (`SWE_Dialogs/`) to Android (`android/`, package `se.jaha.android`) with the same learner experience, against the same backend.
 
-Status as of 2026-12-09: Android has sign-in only (Google working, Apple pending), session restore via `/me`, and sign-out. Everything below is still to do.
+Status as of 2026-12-09: step 1 (Foundation) implemented: Compose shell, backend client, sign-in moved over, retro theme, curriculum cache, debug test sign-in. Steps 2–7 to do.
 
 ## Decisions so far
 
