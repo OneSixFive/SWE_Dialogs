@@ -10,7 +10,7 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-internal class SessionStorage(context: Context) {
+class SessionStorage(context: Context) {
     private val preferences = context.getSharedPreferences("auth", Context.MODE_PRIVATE)
 
     fun load(): String? {
