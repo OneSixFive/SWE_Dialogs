@@ -323,7 +323,7 @@ private fun TapeStrip(vm: LessonViewModel, player: TapePlayer) {
 @Composable
 private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
     val lines = vm.generated?.dialogue.orEmpty()
-    SelectionContainer(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+    SelectionContainer(modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).translateSelectionMenu { vm.translateSelection(it, LessonPanel.Dialogue.lookupSurface) }) {
         Column(
             Modifier.fillMaxSize().background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(rememberScrollState()).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -341,7 +341,7 @@ private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
 @Composable
 private fun PracticePanel(vm: LessonViewModel) {
     val sentence = vm.activeSentence
-    SelectionContainer(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp)) {
+    SelectionContainer(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).translateSelectionMenu { vm.translateSelection(it, LessonPanel.Practice.lookupSurface) }) {
         Column(
             Modifier.fillMaxWidth().heightIn(max = 240.dp).background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(rememberScrollState()).padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -421,7 +421,7 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
                 RoundedCornerShape(5.dp),
             ),
         )
-        SelectionContainer(Modifier.weight(1f).padding(horizontal = 6.dp)) {
+        SelectionContainer(Modifier.weight(1f).padding(horizontal = 6.dp).translateSelectionMenu { vm.translateSelection(it, "lesson_chat") }) {
             LazyColumn(
                 Modifier.fillMaxSize().background(Retro.paper),
                 state = list,
