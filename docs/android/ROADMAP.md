@@ -24,7 +24,7 @@ Status as of 2026-12-09: step 1 (Foundation) implemented: Compose shell, backend
 | 4 | **Ord** | Vocabulary practices: list/history, generate, chat, next, abandon (`/me/vocabulary-practices…`) | `VocabularyPracticeView.swift`, `VocabularyPracticeStore.swift`, `VocabularyPracticeModels.swift` | 1 |
 | 5 | **Speaking** | Push-to-talk WAV recording (min 0.5 s, max 60 s), NDJSON turn stream with base64 24 kHz s16le PCM playback, loading strip with `expected_wait_seconds`, 3-2-1 countdown, reveal/replay/EN keys, "Hjälp mig svara" reply hint, 10-minute limit, end on background | `SpeakingPracticeView.swift`, `SpeakingPracticeViewModel.swift`, `SpeakingTurnClient.swift` | 1, 3 |
 | 6 | **Mer** | Account plate, sign-out, anything else still relevant (no custom TTS/History) | `ContentView.swift` (Mer) | 1 |
-| 7 | **Release** | Release signing key + its SHA-1 in Google Auth Platform, Apple sign-in finish (Services ID + HTTPS callback, account continuity check), app icon, Play Console internal testing | `android/README.md` | 1–6 |
+| 7 | **Release** | Enable R8 minification for release (strips the unused debug test sign-in code), release signing key + its SHA-1 in Google Auth Platform, Apple sign-in finish (Services ID + HTTPS callback, account continuity check), app icon, Play Console internal testing | `android/README.md` | 1–6 |
 
 Apple sign-in on Android (bead `svenska-b97`) can be finished any time once the Apple Services ID and `/auth/android/apple/callback` URL are registered in the Apple developer portal; it does not block steps 1–6.
 
