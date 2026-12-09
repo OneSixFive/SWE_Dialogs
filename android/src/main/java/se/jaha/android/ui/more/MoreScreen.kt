@@ -1,58 +1,189 @@
 package se.jaha.android.ui.more
 
 import android.app.Activity
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import se.jaha.android.BuildConfig
 import se.jaha.android.data.UserSummary
 import se.jaha.android.ui.theme.Retro
 import se.jaha.android.ui.theme.RetroFont
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
 import se.jaha.android.ui.theme.Wordmark
+import se.jaha.android.ui.theme.digitsStyle
+import se.jaha.android.ui.theme.retroRecess
 
-/** Minimal Mer: account plate and sign-out. The full screen is roadmap step 6. */
+/** Mer tab (iOS `MoreView`, without the legacy custom-TTS and history screens). */
 @Composable
 fun MoreScreen(user: UserSummary, onSignOut: (Activity) -> Unit) {
     val activity = LocalContext.current as Activity
-    val plate = RoundedCornerShape(8.dp)
+    var guardOpen by remember { mutableStateOf(false) }
+    var confirm by remember { mutableStateOf(false) }
+
     Column(
-        Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 20.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp),
     ) {
-        Wordmark(40.sp)
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .background(Retro.walnutDeep, plate)
-                .border(2.dp, Brush.verticalGradient(listOf(Retro.brass, Retro.brassDark)), plate)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            BasicText("KONTO", style = RetroFont.label(10.sp, color = Retro.brass))
-            BasicText(user.email ?: "Inloggad", style = RetroFont.reading(15.sp, color = Retro.labelOnDark))
-        }
-        Spacer(Modifier.weight(1f))
-        RetroKey(
-            "Logga ut",
-            onClick = { onSignOut(activity) },
-            modifier = Modifier.fillMaxWidth(),
-            tint = RetroKeyTint.Bone,
+        Wordmark(40.sp, Modifier.padding(top = 8.dp))
+        AccountPlate(user)
+        SignOutSwitch(
+            guardOpen = guardOpen,
+            onToggleGuard = { guardOpen = !guardOpen },
+            onPower = { confirm = true },
+            modifier = Modifier.padding(top = 10.dp),
         )
+        BasicText(
+            "Svenska · Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+            style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
+            modifier = Modifier.padding(top = 4.dp),
+        )
+    }
+
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false; guardOpen = false },
+            title = { Text("Logga ut?") },
+            confirmButton = {
+                TextButton({
+                    confirm = false
+                    guardOpen = false
+                    onSignOut(activity)
+                }) { Text("Logga ut") }
+            },
+            dismissButton = { TextButton({ confirm = false; guardOpen = false }) { Text("Avbryt") } },
+        )
+    }
+}
+
+@Composable
+private fun AccountPlate(user: UserSummary) {
+    val shape = RoundedCornerShape(8.dp)
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .shadow(4.dp, shape)
+            .background(Brush.verticalGradient(listOf(lerp(Retro.brass, Color.White, 0.15f), Retro.brassDark)), shape),
+    ) {
+        Canvas(Modifier.matchParentSize()) {
+            val r = 3.5.dp.toPx()
+            val inset = 6.dp.toPx() + r
+            listOf(
+                Offset(inset, inset),
+                Offset(size.width - inset, inset),
+                Offset(inset, size.height - inset),
+                Offset(size.width - inset, size.height - inset),
+            ).forEach { c ->
+                drawCircle(Brush.linearGradient(listOf(Retro.brass, Retro.brassDark), c - Offset(r, r), c + Offset(r, r)), r, c)
+                drawLine(Retro.walnutDeep.copy(alpha = 0.6f), c - Offset(r * 0.7f, -r * 0.7f), c + Offset(r * 0.7f, -r * 0.7f), 1.dp.toPx())
+            }
+        }
+        Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            PlateRow("Användare", user.email ?: "Apple-ID")
+            PlateRow("Modell", "1983")
+            PlateRow("Tillverkad", "i Sverige")
+        }
+    }
+}
+
+@Composable
+private fun PlateRow(title: String, value: String) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        BasicText(title.uppercase(), style = RetroFont.label(10.sp, color = Retro.walnutDeep.copy(alpha = 0.75f)))
+        Spacer(Modifier.width(12.dp).weight(1f))
+        BasicText(
+            value,
+            style = digitsStyle(13.sp, Retro.walnutDeep),
+            maxLines = 1,
+            overflow = TextOverflow.MiddleEllipsis,
+        )
+    }
+}
+
+/** Rust switch under a hinged guard; the power key works only with the guard up. */
+@Composable
+private fun SignOutSwitch(guardOpen: Boolean, onToggleGuard: () -> Unit, onPower: () -> Unit, modifier: Modifier) {
+    val flip by animateFloatAsState(if (guardOpen) 70f else 0f, tween(200), label = "guard")
+    Row(
+        modifier.fillMaxWidth().retroRecess().padding(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Box(
+            Modifier
+                .size(44.dp)
+                .semantics { contentDescription = if (guardOpen) "Stäng skyddet" else "Öppna skyddet för utloggning" }
+                .clickable(remember { MutableInteractionSource() }, indication = null, onClick = onToggleGuard),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(Modifier.size(width = 26.dp, height = 34.dp).background(Retro.accent, RoundedCornerShape(4.dp)))
+            Canvas(
+                Modifier
+                    .size(width = 34.dp, height = 40.dp)
+                    .graphicsLayer {
+                        rotationX = flip
+                        cameraDistance = 8f * density
+                        transformOrigin = TransformOrigin(0.5f, 0f)
+                    },
+            ) {
+                drawRoundRect(
+                    Brush.horizontalGradient(listOf(Retro.ochre, Retro.ink)),
+                    size = Size(size.width, size.height),
+                    cornerRadius = CornerRadius(4.dp.toPx()),
+                    alpha = 0.85f,
+                )
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            BasicText("LOGGA UT", style = RetroFont.label(14.sp))
+            BasicText(
+                if (guardOpen) "Tryck igen för att logga ut" else "Lyft skyddet först",
+                style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
+            )
+        }
+        RetroKey("⏻", onPower, Modifier.width(58.dp), RetroKeyTint.Accent, enabled = guardOpen, height = 52.dp, titleSize = 20.sp)
     }
 }
