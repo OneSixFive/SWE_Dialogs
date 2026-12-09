@@ -79,7 +79,7 @@ import se.jaha.android.ui.theme.woodBackground
 
 /** Route entry: finds the lesson in the curriculum, then shows it. */
 @Composable
-fun LessonRoute(container: AppContainer, lessonId: String, onBack: () -> Unit) {
+fun LessonRoute(container: AppContainer, lessonId: String, onBack: () -> Unit, onSpeak: () -> Unit = {}) {
     val curriculum by container.curriculum.state.collectAsStateWithLifecycle()
     val lesson = curriculum.lessons.firstOrNull { it.id == lessonId }
     if (lesson == null) {
@@ -87,11 +87,11 @@ fun LessonRoute(container: AppContainer, lessonId: String, onBack: () -> Unit) {
         return
     }
     val vm: LessonViewModel = viewModel(key = lessonId) { LessonViewModel(container, lesson) }
-    LessonScreen(vm, lesson, onBack)
+    LessonScreen(vm, lesson, onBack, onSpeak)
 }
 
 @Composable
-fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Unit) {
+fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Unit, onSpeak: () -> Unit = {}) {
     BackHandler(onBack = onBack)
     val toolbar = remember { TranslateTextToolbar() }
     val clipboard = LocalClipboardManager.current
@@ -118,7 +118,7 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
             when {
                 vm.loading -> LoadingView(lesson, onBack)
                 vm.generated == null -> PreGeneration(vm, lesson, onBack)
-                else -> LessonBody(vm, player, onBack)
+                else -> LessonBody(vm, player, onBack, onSpeak = { player.pause(); vm.panel = null; onSpeak() })
             }
         }
         toolbar.menu?.let { menu ->
@@ -223,10 +223,10 @@ private fun ErrorNote(text: String) {
 }
 
 @Composable
-private fun LessonBody(vm: LessonViewModel, player: TapePlayer, onBack: () -> Unit) {
+private fun LessonBody(vm: LessonViewModel, player: TapePlayer, onBack: () -> Unit, onSpeak: () -> Unit) {
     var confirm by remember { mutableStateOf<String?>(null) }
     Column(Modifier.fillMaxSize()) {
-        TopStrip(vm, onBack)
+        TopStrip(vm, onBack, onSpeak)
         TapeStrip(vm, player)
         when (vm.panel) {
             LessonPanel.Dialogue -> DialoguePanel(vm, Modifier.weight(1f))
@@ -257,7 +257,7 @@ private fun LessonBody(vm: LessonViewModel, player: TapePlayer, onBack: () -> Un
 }
 
 @Composable
-private fun TopStrip(vm: LessonViewModel, onBack: () -> Unit) {
+private fun TopStrip(vm: LessonViewModel, onBack: () -> Unit, onSpeak: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp).retroRecess(screws = false).padding(8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -281,8 +281,7 @@ private fun TopStrip(vm: LessonViewModel, onBack: () -> Unit) {
             )
         }
         Divider()
-        // Speaking arrives in roadmap step 5.
-        RetroKey("Tala", {}, Modifier.width(62.dp), RetroKeyTint.Bone, enabled = false, height = 40.dp, titleSize = 11.sp)
+        RetroKey("Tala", onSpeak, Modifier.width(62.dp), RetroKeyTint.Bone, enabled = !vm.isGenerating, height = 40.dp, titleSize = 11.sp)
     }
 }
 

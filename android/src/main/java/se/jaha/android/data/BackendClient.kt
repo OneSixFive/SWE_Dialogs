@@ -98,6 +98,33 @@ class BackendClient(
         throw BackendError.Api(result.status, errorDetail(result.body), result.body.toString(Charsets.UTF_8))
     }
 
+    /**
+     * Opens a streamed answer (e.g. NDJSON); the caller reads and closes it.
+     * Non-2xx answers throw [BackendError.Api] like [send].
+     */
+    suspend fun openStream(
+        method: String,
+        path: String,
+        body: RequestBody? = null,
+        timeoutSeconds: Long = 60,
+    ): Response {
+        val builder = Request.Builder().url((baseUrl + path).toHttpUrl()).method(method, body)
+            .header("Accept", "application/x-ndjson, application/json")
+        val token = tokenProvider() ?: throw BackendError.MissingSession()
+        builder.header("Authorization", "Bearer $token")
+        val call = http.newCall(builder.build())
+        call.timeout().timeout(timeoutSeconds, java.util.concurrent.TimeUnit.SECONDS)
+        val response = try {
+            call.await()
+        } catch (error: IOException) {
+            throw BackendError.Network(error)
+        }
+        if (response.isSuccessful) return response
+        val bytes = response.use { it.body?.bytes() ?: ByteArray(0) }
+        if (response.code == 401) onUnauthorized()
+        throw BackendError.Api(response.code, errorDetail(bytes), bytes.toString(Charsets.UTF_8))
+    }
+
     private fun errorDetail(body: ByteArray): String {
         val text = body.toString(Charsets.UTF_8)
         return runCatching {

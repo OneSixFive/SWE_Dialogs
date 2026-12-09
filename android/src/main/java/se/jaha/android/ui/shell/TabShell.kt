@@ -32,6 +32,7 @@ import se.jaha.android.ui.lessons.LessonsScreen
 import se.jaha.android.ui.more.MoreScreen
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
+import se.jaha.android.ui.speaking.SpeakingScreen
 import se.jaha.android.ui.words.PracticeScreen
 import se.jaha.android.ui.words.WordsScreen
 import se.jaha.android.ui.theme.woodBackground
@@ -66,6 +67,14 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                             container,
                             lessonId = backStack.arguments?.getString("id").orEmpty(),
                             onBack = { nav.popBackStack() },
+                            onSpeak = { nav.navigate("lesson/${backStack.arguments?.getString("id").orEmpty()}/speaking") },
+                        )
+                    }
+                    composable("lesson/{id}/speaking") { backStack ->
+                        SpeakingScreen(
+                            container,
+                            lessonId = backStack.arguments?.getString("id").orEmpty(),
+                            onClose = { nav.popBackStack() },
                         )
                     }
                 }
