@@ -5,6 +5,7 @@ import SwiftUI
 struct SignInView: View {
     @EnvironmentObject private var sessionStore: AppSessionStore
     @State private var currentNonce: String?
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
 
     var body: some View {
         VStack(spacing: 26) {
@@ -51,6 +52,18 @@ struct SignInView: View {
             .retroPanel(cornerRadius: 12, padding: 8)
             .padding(.horizontal, 30)
             .disabled(sessionStore.isSigningIn)
+
+            if GoogleSignInFlow.isAvailable {
+                Button {
+                    Task { await sessionStore.signInWithGoogle(using: webAuthenticationSession) }
+                } label: {
+                    RetroKeyLabel(title: "Logga in med Google", titleSize: 14)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .accent))
+                .frame(height: 54)
+                .padding(.horizontal, 30)
+                .disabled(sessionStore.isSigningIn)
+            }
 
             if sessionStore.isSigningIn {
                 ProgressView()

@@ -55,6 +55,13 @@ class SessionStore(
         _state.value = SessionState.SignedIn(response.user)
     }
 
+    /** Replaces the signed-in user, e.g. after linking another sign-in method. */
+    fun updateUser(user: UserSummary) {
+        if (token == null) return
+        cacheUser(user)
+        _state.value = SessionState.SignedIn(user)
+    }
+
     fun signOut() {
         storage.clear()
         token = null

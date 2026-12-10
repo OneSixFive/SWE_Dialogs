@@ -1,3 +1,4 @@
+import AuthenticationServices
 import SwiftUI
 import UIKit
 import Combine
@@ -40,6 +41,7 @@ private struct MoreView: View {
     @ObservedObject var historyAudioPlayer: AudioPlayerController
     @State private var showSignOutConfirmation = false
     @State private var isSignOutGuardOpen = false
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
 
     var body: some View {
         NavigationStack {
@@ -49,6 +51,8 @@ private struct MoreView: View {
                         .padding(.top, 8)
 
                     accountPlate
+
+                    linkedAccounts
 
                     VStack(spacing: 12) {
                         NavigationLink {
@@ -92,7 +96,7 @@ private struct MoreView: View {
 
     private var accountPlate: some View {
         VStack(alignment: .leading, spacing: 8) {
-            plateRow("Användare", sessionStore.user?.email ?? "Apple-ID")
+            plateRow("Användare", sessionStore.user?.email ?? (providers == ["google"] ? "Google-konto" : "Apple-ID"))
             plateRow("Modell", "1983")
             plateRow("Tillverkad", "i Sverige")
         }
@@ -107,6 +111,63 @@ private struct MoreView: View {
         .overlay(alignment: .bottomLeading) { BrassScrew().padding(6) }
         .overlay(alignment: .bottomTrailing) { BrassScrew().padding(6) }
         .shadow(color: .black.opacity(0.4), radius: 4, y: 3)
+    }
+
+    /// Kopplade konton: once linked, either sign-in opens this account. The
+    /// server refuses to link an account that already has its own progress.
+    private var linkedAccounts: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("KOPPLADE KONTON")
+                .font(RetroFont.label(10))
+                .tracking(1)
+                .foregroundStyle(Retro.labelOnDarkSoft)
+            linkRow("Apple", linked: providers.contains("apple"), available: true) {
+                Task { await sessionStore.linkApple() }
+            }
+            linkRow("Google", linked: providers.contains("google"), available: GoogleSignInFlow.isAvailable) {
+                Task { await sessionStore.linkGoogle(using: webAuthenticationSession) }
+            }
+            if let message = sessionStore.linkMessage {
+                Text(message)
+                    .font(RetroFont.label(11, weight: .medium))
+                    .foregroundStyle(Retro.labelOnDark)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Older cached users have no provider list; an iOS account then signed in with Apple.
+    private var providers: [String] {
+        sessionStore.user?.providers ?? ["apple"]
+    }
+
+    private func linkRow(_ provider: String, linked: Bool, available: Bool, action: @escaping () -> Void) -> some View {
+        HStack {
+            Text(provider.uppercased())
+                .font(RetroFont.label(12))
+                .tracking(1)
+                .foregroundStyle(Retro.labelOnDark)
+            Spacer()
+            if linked {
+                Text("KOPPLAT")
+                    .font(RetroFont.digits(13))
+                    .foregroundStyle(Retro.amber)
+                    .padding(.vertical, 10)
+            } else {
+                Button(action: action) {
+                    RetroKeyLabel(title: "Koppla", titleSize: 12)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .bone, cornerRadius: 6))
+                .frame(width: 110, height: 40)
+                .disabled(!available || sessionStore.isLinking)
+            }
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 6)
+        .background(
+            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Retro.walnutDeep.opacity(0.55))
+        )
     }
 
     private func plateRow(_ title: String, _ value: String) -> some View {

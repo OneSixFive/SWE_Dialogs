@@ -91,7 +91,7 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                     }
                 }
                 navigation(startDestination = RetroTab.More.rootRoute, route = RetroTab.More.route) {
-                    composable(RetroTab.More.rootRoute) { MoreScreen(session.user, onSignOut = auth::signOut) }
+                    composable(RetroTab.More.rootRoute) { MoreScreen(session.user, auth) }
                 }
             }
         }

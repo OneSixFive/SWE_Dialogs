@@ -28,6 +28,7 @@ import se.jaha.android.data.AuthStartResponse
 import se.jaha.android.data.BackendError
 import se.jaha.android.data.DevLoginRequest
 import se.jaha.android.data.GoogleExchangeRequest
+import se.jaha.android.data.LinkResponse
 import java.security.MessageDigest
 import java.security.SecureRandom
 
@@ -45,6 +46,10 @@ class AuthViewModel(
     var message by mutableStateOf<String?>(null)
         private set
 
+    /** Result line for linking in Mer ("Google är kopplat." or an error). */
+    var linkMessage by mutableStateOf<String?>(null)
+        private set
+
     val googleAvailable = BuildConfig.GOOGLE_CLIENT_ID.isNotEmpty()
 
     /** Only debug builds with `jahaDevLoginSecret` set have a secret; release builds compile it to "". */
@@ -53,24 +58,43 @@ class AuthViewModel(
     private val backend get() = container.backend
 
     fun signInWithGoogle(activity: Activity) = launchAuth {
+        finish(backend.post<GoogleExchangeRequest, AuthResponse>("/auth/google", googleProof(activity), auth = false))
+    }
+
+    fun startAppleSignIn(activity: Activity) = launchAuth { openApple(activity, link = false) }
+
+    /** Mer: attach a Google sign-in to the signed-in account. */
+    fun linkGoogle(activity: Activity) = launchAuth(linking = true) {
+        linked(backend.post<GoogleExchangeRequest, LinkResponse>("/me/identities/google", googleProof(activity)), "Google")
+    }
+
+    /** Mer: attach an Apple sign-in; finishes in [finishAppleSignIn] on the browser's return. */
+    fun startAppleLink(activity: Activity) = launchAuth(linking = true) { openApple(activity, link = true) }
+
+    private suspend fun googleProof(activity: Activity): GoogleExchangeRequest {
         val verifier = newVerifier()
         val state = start("google", verifier).state
         val option = GetSignInWithGoogleOption.Builder(BuildConfig.GOOGLE_CLIENT_ID).setNonce(state).build()
         val request = GetCredentialRequest.Builder().addCredentialOption(option).build()
         val credential = CredentialManager.create(activity).getCredential(activity, request).credential
         check(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL)
-        val idToken = GoogleIdTokenCredential.createFrom(credential.data).idToken
-        finish(backend.post<GoogleExchangeRequest, AuthResponse>("/auth/google", GoogleExchangeRequest(state, verifier, idToken), auth = false))
+        return GoogleExchangeRequest(state, verifier, GoogleIdTokenCredential.createFrom(credential.data).idToken)
     }
 
-    fun startAppleSignIn(activity: Activity) = launchAuth {
+    private suspend fun openApple(activity: Activity, link: Boolean) {
         val verifier = newVerifier()
         val response = start("apple", verifier)
         val url = Uri.parse(requireNotNull(response.authorizationUrl))
         check(url.scheme == "https" && url.host == "appleid.apple.com" && url.path == "/auth/authorize")
         saved[APPLE_STATE] = response.state
         saved[APPLE_VERIFIER] = verifier
+        saved[APPLE_LINK] = link
         activity.startActivity(Intent(Intent.ACTION_VIEW, url))
+    }
+
+    private fun linked(response: LinkResponse, provider: String) {
+        container.sessionStore.updateUser(response.user)
+        linkMessage = if (response.outcome == "already_linked") "$provider var redan kopplat." else "$provider är kopplat."
     }
 
     /** Handles the `jaha-auth://apple?state=…` return. Returns false when the intent is not ours. */
@@ -80,10 +104,17 @@ class AuthViewModel(
         val state = saved.get<String>(APPLE_STATE) ?: return false
         val verifier = saved.get<String>(APPLE_VERIFIER) ?: return false
         if (url.getQueryParameter("state") != state || busy) return false
-        launchAuth {
-            finish(backend.post<AuthExchangeRequest, AuthResponse>("/auth/android/apple/exchange", AuthExchangeRequest(state, verifier), auth = false))
+        val link = saved.get<Boolean>(APPLE_LINK) == true
+        launchAuth(linking = link) {
+            val proof = AuthExchangeRequest(state, verifier)
             saved.remove<String>(APPLE_STATE)
             saved.remove<String>(APPLE_VERIFIER)
+            saved.remove<Boolean>(APPLE_LINK)
+            if (link) {
+                linked(backend.post<AuthExchangeRequest, LinkResponse>("/me/identities/apple/android", proof), "Apple")
+            } else {
+                finish(backend.post<AuthExchangeRequest, AuthResponse>("/auth/android/apple/exchange", proof, auth = false))
+            }
         }
         return true
     }
@@ -96,6 +127,7 @@ class AuthViewModel(
     }
 
     fun signOut(activity: Activity) {
+        linkMessage = null
         container.sessionStore.signOut()
         viewModelScope.launch {
             runCatching { CredentialManager.create(activity).clearCredentialState(ClearCredentialStateRequest()) }
@@ -118,27 +150,32 @@ class AuthViewModel(
         return Base64.encodeToString(bytes, Base64.NO_WRAP or Base64.URL_SAFE or Base64.NO_PADDING)
     }
 
-    private fun launchAuth(action: suspend () -> Unit) {
+    private fun launchAuth(linking: Boolean = false, action: suspend () -> Unit) {
         if (busy) return
         busy = true
-        message = null
+        if (linking) linkMessage = null else message = null
         viewModelScope.launch {
-            try {
+            val failure = try {
                 action()
+                null
             } catch (error: CancellationException) {
                 throw error
             } catch (_: GetCredentialCancellationException) {
-                message = null
+                null
             } catch (error: BackendError.Api) {
-                message = when (error.status) {
-                    404, 503 -> "Inloggningen är inte tillgänglig just nu."
-                    401 -> "Inloggningen kunde inte verifieras. Försök igen."
-                    else -> "Inloggningen misslyckades. Försök igen."
+                when (error.status) {
+                    409 -> error.detail
+                    404, 503 -> if (linking) "Kopplingen är inte tillgänglig just nu." else "Inloggningen är inte tillgänglig just nu."
+                    401 -> if (linking) "Kopplingen kunde inte verifieras. Försök igen." else "Inloggningen kunde inte verifieras. Försök igen."
+                    else -> if (linking) "Kopplingen misslyckades. Försök igen." else "Inloggningen misslyckades. Försök igen."
                 }
             } catch (_: Exception) {
-                message = "Inloggningen misslyckades. Försök igen."
+                if (linking) "Kopplingen misslyckades. Försök igen." else "Inloggningen misslyckades. Försök igen."
             } finally {
                 busy = false
+            }
+            if (failure != null) {
+                if (linking) linkMessage = failure else message = failure
             }
         }
     }
@@ -146,5 +183,6 @@ class AuthViewModel(
     private companion object {
         const val APPLE_STATE = "appleState"
         const val APPLE_VERIFIER = "appleVerifier"
+        const val APPLE_LINK = "appleLink"
     }
 }

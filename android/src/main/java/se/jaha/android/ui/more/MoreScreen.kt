@@ -49,6 +49,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import se.jaha.android.BuildConfig
+import se.jaha.android.auth.AuthViewModel
 import se.jaha.android.data.UserSummary
 import se.jaha.android.ui.theme.Retro
 import se.jaha.android.ui.theme.RetroFont
@@ -61,7 +62,7 @@ import se.jaha.android.ui.theme.retroRecess
 
 /** Mer tab (iOS `MoreView`, without the legacy custom-TTS and history screens). */
 @Composable
-fun MoreScreen(user: UserSummary, onSignOut: (Activity) -> Unit) {
+fun MoreScreen(user: UserSummary, auth: AuthViewModel) {
     val activity = LocalContext.current as Activity
     var guardOpen by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
@@ -73,6 +74,7 @@ fun MoreScreen(user: UserSummary, onSignOut: (Activity) -> Unit) {
     ) {
         Wordmark(40.sp, Modifier.padding(top = 8.dp))
         AccountPlate(user)
+        LinkedAccounts(user, auth, activity)
         SignOutSwitch(
             guardOpen = guardOpen,
             onToggleGuard = { guardOpen = !guardOpen },
@@ -94,7 +96,7 @@ fun MoreScreen(user: UserSummary, onSignOut: (Activity) -> Unit) {
                 TextButton({
                     confirm = false
                     guardOpen = false
-                    onSignOut(activity)
+                    auth.signOut(activity)
                 }) { Text("Logga ut") }
             },
             dismissButton = { TextButton({ confirm = false; guardOpen = false }) { Text("Avbryt") } },
@@ -125,9 +127,49 @@ private fun AccountPlate(user: UserSummary) {
             }
         }
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PlateRow("Användare", user.email ?: "Apple-ID")
+            PlateRow("Användare", user.email ?: if ("google" in user.providers && "apple" !in user.providers) "Google-konto" else "Apple-ID")
             PlateRow("Modell", "1983")
             PlateRow("Tillverkad", "i Sverige")
+        }
+    }
+}
+
+/**
+ * Kopplade konton: either sign-in method opens the same account once linked.
+ * Linking an account that already has its own progress is refused by the server.
+ */
+@Composable
+private fun LinkedAccounts(user: UserSummary, auth: AuthViewModel, activity: Activity) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        BasicText("KOPPLADE KONTON", style = RetroFont.label(10.sp, color = Retro.labelOnDarkSoft))
+        LinkRow("Apple", "apple" in user.providers, enabled = !auth.busy) { auth.startAppleLink(activity) }
+        LinkRow("Google", "google" in user.providers, enabled = !auth.busy && auth.googleAvailable) { auth.linkGoogle(activity) }
+        auth.linkMessage?.let {
+            BasicText(it, style = RetroFont.label(11.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium))
+        }
+    }
+}
+
+@Composable
+private fun LinkRow(provider: String, linked: Boolean, enabled: Boolean, onLink: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().retroRecess(cornerRadius = 8.dp, screws = false).padding(horizontal = 14.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        BasicText(provider.uppercase(), style = RetroFont.label(12.sp))
+        Spacer(Modifier.weight(1f))
+        if (linked) {
+            BasicText("KOPPLAT", style = digitsStyle(13.sp), modifier = Modifier.padding(vertical = 10.dp))
+        } else {
+            RetroKey(
+                "Koppla",
+                onClick = onLink,
+                modifier = Modifier.width(110.dp),
+                tint = RetroKeyTint.Bone,
+                enabled = enabled,
+                height = 38.dp,
+                titleSize = 12.sp,
+            )
         }
     }
 }

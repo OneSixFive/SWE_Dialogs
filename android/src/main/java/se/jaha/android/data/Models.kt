@@ -7,6 +7,14 @@ import kotlinx.serialization.Serializable
 data class UserSummary(
     val id: Int,
     val email: String? = null,
+    /** Linked sign-in methods: "apple", "google" ("dev" for the test account). */
+    val providers: List<String> = emptyList(),
+)
+
+@Serializable
+data class LinkResponse(
+    val outcome: String,
+    val user: UserSummary,
 )
 
 @Serializable

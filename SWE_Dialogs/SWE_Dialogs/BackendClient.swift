@@ -46,6 +46,28 @@ final class BackendClient {
         return try await sendJSON(path: "/auth/apple", body: request, requiresAuth: false)
     }
 
+    /// One-time state + nonce for a Google sign-in (shared with Android, hence the path).
+    func startGoogleAuth(verifierHash: String) async throws -> String {
+        let response: AuthStartResponse = try await sendJSON(
+            path: "/auth/android/start",
+            body: AuthStartRequest(provider: "google", verifierHash: verifierHash),
+            requiresAuth: false
+        )
+        return response.state
+    }
+
+    func exchangeGoogleToken(_ proof: GoogleAuthProof) async throws -> BackendAuthResponse {
+        try await sendJSON(path: "/auth/google", body: proof, requiresAuth: false)
+    }
+
+    func linkGoogle(_ proof: GoogleAuthProof) async throws -> BackendLinkResponse {
+        try await sendJSON(path: "/me/identities/google", body: proof, requiresAuth: true)
+    }
+
+    func linkApple(idToken: String, nonce: String?) async throws -> BackendLinkResponse {
+        try await sendJSON(path: "/me/identities/apple", body: AppleAuthRequest(idToken: idToken, nonce: nonce), requiresAuth: true)
+    }
+
     func currentUser() async throws -> BackendUser {
         try await sendJSON(path: "/me", queryItems: [], requiresAuth: true)
     }
@@ -670,12 +692,46 @@ struct BackendUser: Codable {
     let id: Int
     let appleSub: String?
     let email: String?
+    /// Linked sign-in methods ("apple", "google"); nil from older cached users.
+    var providers: [String]? = nil
 
     enum CodingKeys: String, CodingKey {
         case id
         case appleSub = "apple_sub"
         case email
+        case providers
     }
+}
+
+struct BackendLinkResponse: Decodable {
+    let outcome: String
+    let user: BackendUser
+}
+
+struct GoogleAuthProof: Encodable {
+    let state: String
+    let verifier: String
+    let idToken: String
+
+    enum CodingKeys: String, CodingKey {
+        case state
+        case verifier
+        case idToken = "id_token"
+    }
+}
+
+private struct AuthStartRequest: Encodable {
+    let provider: String
+    let verifierHash: String
+
+    enum CodingKeys: String, CodingKey {
+        case provider
+        case verifierHash = "verifier_hash"
+    }
+}
+
+private struct AuthStartResponse: Decodable {
+    let state: String
 }
 
 struct BackendLessonSessionsResponse: Decodable {
