@@ -12,7 +12,7 @@ DEFAULT_ENV_PATH = Path("/home/dima/secure-secrets/llm.env")
 JAHA_GOOGLE_CLIENT_ID = "188787889453-dbh710ki2ne15udp160u9k59a9afhb9o.apps.googleusercontent.com"
 # iOS OAuth client (Google Auth Platform, bundle dima.SWE-Dialogs). Not a secret.
 # Empty until it is created; GOOGLE_IOS_CLIENT_ID overrides it.
-JAHA_GOOGLE_IOS_CLIENT_ID = ""
+JAHA_GOOGLE_IOS_CLIENT_ID = "188787889453-1cf308910ncs707pcegs568hrc556me3.apps.googleusercontent.com"
 DEFAULT_SPEAKER_MISHEARD_RETRY_MODE = "on_when_last"
 
 # ElevenLabs voice bank, shared by Speaking and lesson dialog audio. Any voice works in either mode.
