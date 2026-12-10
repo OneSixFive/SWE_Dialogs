@@ -10,6 +10,9 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ENV_PATH = Path("/home/dima/secure-secrets/llm.env")
 JAHA_GOOGLE_CLIENT_ID = "188787889453-dbh710ki2ne15udp160u9k59a9afhb9o.apps.googleusercontent.com"
+# iOS OAuth client (Google Auth Platform, bundle dima.SWE-Dialogs). Not a secret.
+# Empty until it is created; GOOGLE_IOS_CLIENT_ID overrides it.
+JAHA_GOOGLE_IOS_CLIENT_ID = ""
 DEFAULT_SPEAKER_MISHEARD_RETRY_MODE = "on_when_last"
 
 # ElevenLabs voice bank, shared by Speaking and lesson dialog audio. Any voice works in either mode.
@@ -75,6 +78,7 @@ class Settings:
     apple_client_id: str
     database_path: Path
     google_client_id: str | None = None
+    google_ios_client_id: str | None = None
     apple_services_id: str | None = None
     apple_android_redirect_uri: str | None = None
     openai_admin_key: str | None = None
@@ -213,6 +217,7 @@ def load_settings() -> Settings:
         apple_client_id=_required(values, "APPLE_CLIENT_ID"),
         database_path=database_path,
         google_client_id=_optional(values, "GOOGLE_CLIENT_ID") or JAHA_GOOGLE_CLIENT_ID,
+        google_ios_client_id=_optional(values, "GOOGLE_IOS_CLIENT_ID") or JAHA_GOOGLE_IOS_CLIENT_ID or None,
         apple_services_id=_optional(values, "APPLE_SERVICES_ID"),
         apple_android_redirect_uri=_optional(values, "APPLE_ANDROID_REDIRECT_URI"),
         openai_admin_key=_optional(values, "OPENAI_ADMIN_KEY"),

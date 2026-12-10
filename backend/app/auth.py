@@ -81,7 +81,9 @@ def verify_apple_identity_token(
 
 
 def verify_google_identity_token(id_token: str, nonce: str, settings: Settings) -> dict[str, Any]:
-    if not settings.google_client_id:
+    # Android tokens carry the web client id; iOS tokens (PKCE in the app) the iOS client id.
+    audiences = [aud for aud in (settings.google_client_id, settings.google_ios_client_id) if aud]
+    if not audiences:
         raise HTTPException(status_code=503, detail="Google sign-in is unavailable.")
     try:
         signing_key = _google_jwks_client.get_signing_key_from_jwt(id_token)
@@ -89,10 +91,12 @@ def verify_google_identity_token(id_token: str, nonce: str, settings: Settings) 
             id_token,
             signing_key.key,
             algorithms=["RS256"],
-            audience=settings.google_client_id,
+            audience=audiences,
             issuer=("https://accounts.google.com", "accounts.google.com"),
-            options={"require": ["iss", "sub", "aud", "exp", "iat"], "strict_aud": True},
+            options={"require": ["iss", "sub", "aud", "exp", "iat"]},
         )
+        if not isinstance(claims["aud"], str) or claims["aud"] not in audiences:
+            raise jwt.InvalidAudienceError()
         if not claims["sub"] or claims.get("nonce") != nonce:
             raise jwt.InvalidTokenError()
     except jwt.PyJWKClientConnectionError as error:

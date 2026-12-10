@@ -17,7 +17,7 @@ import httpx
 from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Response, status
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 
-from .android_auth import router as android_auth_router
+from .android_auth import link_router as account_link_router, router as android_auth_router, user_summary
 from .auth import CurrentUser, get_database, get_settings, issue_session_token, require_user, verify_apple_identity_token
 from .config import Settings
 from .db import Database, LessonArtifact, LessonSession, LessonSessionConflict, VocabularyPracticeSession
@@ -186,6 +186,7 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Svenska Backend", version="0.2.0", lifespan=lifespan)
 app.include_router(android_auth_router)
+app.include_router(account_link_router)
 
 
 @app.get("/health")
@@ -261,10 +262,10 @@ async def auth_apple(
         apple_sub=str(claims["sub"]),
         email=claims.get("email"),
     )
-    session_token = issue_session_token(user.apple_sub, settings)
+    session_token = issue_session_token(str(claims["sub"]), settings)
     return AppleAuthResponse(
         session_token=session_token,
-        user=UserSummary(id=user.id, email=user.email),
+        user=user_summary(database, user),
     )
 
 
@@ -273,7 +274,7 @@ async def me(current_user: CurrentUser = Depends(require_user), database: Databa
     user = database.find_user_by_apple_sub(current_user.apple_sub)
     if user is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Unknown session user.")
-    return UserSummary(id=user.id, email=user.email)
+    return user_summary(database, user)
 
 
 @app.get("/curriculum")

@@ -13,14 +13,16 @@ from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
 from .auth import (
+    CurrentUser,
     get_database,
     get_settings,
     issue_session_token,
+    require_user,
     verify_apple_identity_token,
     verify_google_identity_token,
 )
 from .config import Settings
-from .db import Database
+from .db import Database, User
 from .models import AppleAuthResponse, UserSummary
 
 
@@ -147,12 +149,8 @@ def exchange_android_apple(
     settings: Settings = Depends(get_settings),
     database: Database = Depends(get_database),
 ) -> AppleAuthResponse:
-    if not settings.apple_services_id:
-        raise HTTPException(status_code=503, detail="Apple sign-in is unavailable.")
-    auth_request = database.consume_android_auth_request(request.state, "apple", _verifier_hash(request))
-    if auth_request is None:
-        raise HTTPException(status_code=401, detail="Invalid or expired Apple sign-in.")
-    return _sign_in(database, settings, auth_request["apple_subject"], auth_request["email"])
+    subject, email = _android_apple_identity(request, settings, database)
+    return _sign_in(database, settings, subject, email)
 
 
 @router.post("/google", response_model=AppleAuthResponse)
@@ -161,12 +159,8 @@ def auth_google(
     settings: Settings = Depends(get_settings),
     database: Database = Depends(get_database),
 ) -> AppleAuthResponse:
-    claims = verify_google_identity_token(request.id_token, request.state, settings)
-    if database.consume_android_auth_request(request.state, "google", _verifier_hash(request)) is None:
-        raise HTTPException(status_code=401, detail="Invalid or expired Google sign-in.")
-    email = claims.get("email") if claims.get("email_verified") is True else None
-    # The original users.apple_sub column also serves as the session subject.
-    return _sign_in(database, settings, f"google:{claims['sub']}", email)
+    subject, email = _google_identity(request, settings, database)
+    return _sign_in(database, settings, subject, email)
 
 
 @router.post("/dev", response_model=AppleAuthResponse)
@@ -188,6 +182,96 @@ def auth_dev(
     return _sign_in(database, settings, DEV_LOGIN_SUBJECT, None)
 
 
+# Linking: a signed-in learner proves another sign-in (same flows as above) and it
+# is attached to their account, so either sign-in opens the same progress.
+link_router = APIRouter(prefix="/me/identities")
+
+
+class AppleLinkRequest(BaseModel):
+    id_token: str = Field(min_length=1, max_length=8192)
+    nonce: str | None = Field(default=None, max_length=256)
+
+
+class LinkResponse(BaseModel):
+    outcome: Literal["linked", "already_linked"]
+    user: UserSummary
+
+
+@link_router.post("/apple", response_model=LinkResponse)
+def link_apple(
+    request: AppleLinkRequest,
+    current_user: CurrentUser = Depends(require_user),
+    settings: Settings = Depends(get_settings),
+    database: Database = Depends(get_database),
+) -> LinkResponse:
+    """iOS: the native Sign in with Apple id_token (audience = the app's bundle id)."""
+    claims = verify_apple_identity_token(request.id_token, request.nonce, settings)
+    return _link(database, current_user, str(claims["sub"]), claims.get("email"))
+
+
+@link_router.post("/apple/android", response_model=LinkResponse)
+def link_android_apple(
+    request: ExchangeRequest,
+    current_user: CurrentUser = Depends(require_user),
+    settings: Settings = Depends(get_settings),
+    database: Database = Depends(get_database),
+) -> LinkResponse:
+    subject, email = _android_apple_identity(request, settings, database)
+    return _link(database, current_user, subject, email)
+
+
+@link_router.post("/google", response_model=LinkResponse)
+def link_google(
+    request: GoogleExchangeRequest,
+    current_user: CurrentUser = Depends(require_user),
+    settings: Settings = Depends(get_settings),
+    database: Database = Depends(get_database),
+) -> LinkResponse:
+    subject, email = _google_identity(request, settings, database)
+    return _link(database, current_user, subject, email)
+
+
+def _link(database: Database, current_user: CurrentUser, subject: str, email: str | None) -> LinkResponse:
+    outcome, user = database.link_identity(current_user.user_id, subject, email)
+    if outcome == "conflict":
+        raise HTTPException(
+            status_code=409,
+            detail="Det kontot har redan egna framsteg och kan inte kopplas hit.",
+        )
+    return LinkResponse(outcome=outcome, user=user_summary(database, user))
+
+
+def provider_for_subject(subject: str) -> str:
+    if subject.startswith("google:"):
+        return "google"
+    if subject.startswith("dev:"):
+        return "dev"
+    return "apple"
+
+
+def user_summary(database: Database, user: User) -> UserSummary:
+    providers = sorted({provider_for_subject(subject) for subject in database.user_identity_subjects(user.id)})
+    return UserSummary(id=user.id, email=user.email, providers=providers)
+
+
+def _android_apple_identity(request: ExchangeRequest, settings: Settings, database: Database) -> tuple[str, str | None]:
+    if not settings.apple_services_id:
+        raise HTTPException(status_code=503, detail="Apple sign-in is unavailable.")
+    auth_request = database.consume_android_auth_request(request.state, "apple", _verifier_hash(request))
+    if auth_request is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired Apple sign-in.")
+    return auth_request["apple_subject"], auth_request["email"]
+
+
+def _google_identity(request: GoogleExchangeRequest, settings: Settings, database: Database) -> tuple[str, str | None]:
+    claims = verify_google_identity_token(request.id_token, request.state, settings)
+    if database.consume_android_auth_request(request.state, "google", _verifier_hash(request)) is None:
+        raise HTTPException(status_code=401, detail="Invalid or expired Google sign-in.")
+    email = claims.get("email") if claims.get("email_verified") is True else None
+    # The original users.apple_sub column also serves as the session subject.
+    return f"google:{claims['sub']}", email
+
+
 def _verifier_hash(request: ExchangeRequest) -> str:
     return hashlib.sha256(request.verifier.encode("ascii")).hexdigest()
 
@@ -196,5 +280,5 @@ def _sign_in(database: Database, settings: Settings, subject: str, email: str | 
     user = database.find_or_create_user(subject, email)
     return AppleAuthResponse(
         session_token=issue_session_token(subject, settings),
-        user=UserSummary(id=user.id, email=user.email),
+        user=user_summary(database, user),
     )

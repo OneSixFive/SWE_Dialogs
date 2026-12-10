@@ -17,6 +17,16 @@ from .lesson_audio import DEFAULT_TTS_MODEL, VOICE_CONFIG_VERSION, lesson_audio_
 
 logger = logging.getLogger("uvicorn.error")
 
+# Tables whose rows mean an account has learning progress worth keeping. An
+# account with none of these can be folded into another when sign-ins are linked.
+_PROGRESS_TABLES = (
+    "lesson_progress",
+    "lesson_sessions",
+    "vocabulary_practice_sessions",
+    "speaking_turns",
+    "dialog_sessions",
+)
+
 
 @dataclass(frozen=True)
 class User:
@@ -742,6 +752,24 @@ class Database:
                 );
                 """,
             )
+            # One account can have several sign-ins (Apple, Google). `users.apple_sub`
+            # stays the account's original subject; `user_identities` maps every
+            # sign-in subject (session tokens carry it) to its account.
+            self._apply_migration(
+                connection,
+                20,
+                """
+                CREATE TABLE IF NOT EXISTS user_identities (
+                    subject TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    email TEXT,
+                    created_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_user_identities_user ON user_identities(user_id);
+                INSERT OR IGNORE INTO user_identities (subject, user_id, email, created_at)
+                    SELECT apple_sub, id, email, created_at FROM users;
+                """,
+            )
             connection.execute(
                 """
                 UPDATE vocabulary_practice_sessions
@@ -986,20 +1014,106 @@ class Database:
         )
 
     def find_or_create_user(self, apple_sub: str, email: str | None) -> User:
+        """Returns the account a sign-in subject belongs to, creating one for a new subject."""
         now = _now_iso()
         with self._connect() as connection:
+            row = connection.execute(
+                "SELECT user_id FROM user_identities WHERE subject = ?", (apple_sub,)
+            ).fetchone()
+            if row is not None:
+                user_id = int(row["user_id"])
+                connection.execute(
+                    "UPDATE user_identities SET email = COALESCE(email, ?) WHERE subject = ?",
+                    (email, apple_sub),
+                )
+                row = connection.execute(
+                    """
+                    UPDATE users SET email = COALESCE(email, ?), last_seen_at = ?
+                    WHERE id = ? RETURNING id, apple_sub, email
+                    """,
+                    (email, now, user_id),
+                ).fetchone()
+                return User(id=int(row["id"]), apple_sub=row["apple_sub"], email=row["email"])
             row = connection.execute(
                 """
                 INSERT INTO users (apple_sub, email, created_at, last_seen_at)
                 VALUES (?, ?, ?, ?)
-                ON CONFLICT(apple_sub) DO UPDATE SET
-                    email = COALESCE(users.email, excluded.email),
-                    last_seen_at = excluded.last_seen_at
                 RETURNING id, apple_sub, email
                 """,
                 (apple_sub, email, now, now),
             ).fetchone()
+            connection.execute(
+                "INSERT INTO user_identities (subject, user_id, email, created_at) VALUES (?, ?, ?, ?)",
+                (apple_sub, int(row["id"]), email, now),
+            )
             return User(id=int(row["id"]), apple_sub=row["apple_sub"], email=row["email"])
+
+    def user_identity_subjects(self, user_id: int) -> list[str]:
+        with self._connect() as connection:
+            rows = connection.execute(
+                "SELECT subject FROM user_identities WHERE user_id = ? ORDER BY created_at, subject",
+                (user_id,),
+            ).fetchall()
+            return [str(row["subject"]) for row in rows]
+
+    def _user_has_progress(self, connection: sqlite3.Connection, user_id: int) -> bool:
+        for table in _PROGRESS_TABLES:
+            if connection.execute(f"SELECT 1 FROM {table} WHERE user_id = ? LIMIT 1", (user_id,)).fetchone():
+                return True
+        return False
+
+    def link_identity(self, user_id: int, subject: str, email: str | None) -> tuple[str, User]:
+        """Attaches the sign-in `subject` to account `user_id`.
+
+        If the subject already belongs to another account, the two are joined only
+        when at least one of them has no progress: the empty account's sign-ins move
+        to the other one (whose id is returned). Two accounts that both have progress
+        are never merged. Returns (outcome, resulting user), outcome being one of
+        "linked", "already_linked", "conflict".
+        """
+        now = _now_iso()
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            row = connection.execute(
+                "SELECT user_id FROM user_identities WHERE subject = ?", (subject,)
+            ).fetchone()
+            target = user_id
+            if row is None:
+                connection.execute(
+                    "INSERT INTO user_identities (subject, user_id, email, created_at) VALUES (?, ?, ?, ?)",
+                    (subject, user_id, email, now),
+                )
+                outcome = "linked"
+            elif int(row["user_id"]) == user_id:
+                outcome = "already_linked"
+            else:
+                other = int(row["user_id"])
+                if not self._user_has_progress(connection, other):
+                    source, target = other, user_id
+                elif not self._user_has_progress(connection, user_id):
+                    source, target = user_id, other
+                else:
+                    return "conflict", self._user_by_id(connection, user_id)
+                connection.execute(
+                    "UPDATE user_identities SET user_id = ? WHERE user_id = ?", (target, source)
+                )
+                # Keep the emptied account's rows (usage history) but free its
+                # original subject so it can never be signed in to again.
+                connection.execute(
+                    "UPDATE users SET apple_sub = 'merged:' || ? || ':' || apple_sub WHERE id = ?",
+                    (target, source),
+                )
+                outcome = "linked"
+            connection.execute(
+                "UPDATE users SET email = COALESCE(email, ?), last_seen_at = ? WHERE id = ?",
+                (email, now, target),
+            )
+            return outcome, self._user_by_id(connection, target)
+
+    @staticmethod
+    def _user_by_id(connection: sqlite3.Connection, user_id: int) -> User:
+        row = connection.execute("SELECT id, apple_sub, email FROM users WHERE id = ?", (user_id,)).fetchone()
+        return User(id=int(row["id"]), apple_sub=row["apple_sub"], email=row["email"])
 
     def create_android_auth_request(self, state: str, provider: str, verifier_hash: str) -> None:
         expires_at = (datetime.now(UTC) + timedelta(minutes=10)).isoformat(timespec="microseconds").replace("+00:00", "Z")
@@ -1036,15 +1150,20 @@ class Database:
     def user_exists(self, apple_sub: str) -> bool:
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT 1 FROM users WHERE apple_sub = ? LIMIT 1",
+                "SELECT 1 FROM user_identities WHERE subject = ? LIMIT 1",
                 (apple_sub,),
             ).fetchone()
             return row is not None
 
     def find_user_by_apple_sub(self, apple_sub: str) -> User | None:
+        """Resolves any sign-in subject (session token `sub`) to its account."""
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT id, apple_sub, email FROM users WHERE apple_sub = ?",
+                """
+                SELECT users.id, users.apple_sub, users.email
+                FROM user_identities JOIN users ON users.id = user_identities.user_id
+                WHERE user_identities.subject = ?
+                """,
                 (apple_sub,),
             ).fetchone()
             if row is None:

@@ -13,6 +13,8 @@ class AppleAuthRequest(BaseModel):
 class UserSummary(BaseModel):
     id: int
     email: str | None = None
+    # Sign-in methods linked to this account: "apple", "google" (and "dev" for the test account).
+    providers: list[str] = Field(default_factory=list)
 
 
 class AppleAuthResponse(BaseModel):
