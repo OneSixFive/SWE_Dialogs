@@ -49,7 +49,11 @@ def speaking_plan_schema() -> dict[str, Any]:
             {
                 "scene": _object(
                     {
-                        "setting": _string("Where and when, in one short sentence."),
+                        "scene_matters": {
+                            "type": "boolean",
+                            "description": "Whether the lesson needs a particular place; false for talk about the learner's own life that could happen anywhere.",
+                        },
+                        "setting": _string("Where and when, in one short sentence; empty when scene_matters is false."),
                         "situation": _string("Why the two are talking about the lesson's subject right now, in one short sentence."),
                         "tutor_role": _string("Who the tutor is, in a few words."),
                         "learner_role": _string("Who the learner is and how they know the tutor, in a few words."),
@@ -177,9 +181,18 @@ def validate_speaking_plan(plan: dict[str, Any]) -> dict[str, Any]:
     for topic in topics:
         if not str(topic.get("focus", "")).strip():
             raise SpeakingContextError("Speaking plan has an empty topic.")
-    if not str((plan.get("scene") or {}).get("setting", "")).strip():
+    scene = plan.get("scene") or {}
+    if not str(scene.get("situation", "")).strip():
         raise SpeakingContextError("Speaking plan has no scene.")
+    if scene.get("scene_matters") is not False and not str(scene.get("setting", "")).strip():
+        raise SpeakingContextError("Speaking plan has no setting.")
     return plan
+
+
+def tutor_scene(plan: dict[str, Any]) -> dict[str, Any]:
+    """The plan's scene as the tutor prompts see it: no `scene_matters` flag, and no setting when the lesson
+    needs no particular place, so the tutor does not stage one."""
+    return {key: value for key, value in plan["scene"].items() if key != "scene_matters" and value != ""}
 
 
 def build_planned_speaker_instructions(
@@ -193,6 +206,7 @@ def build_planned_speaker_instructions(
         raise SpeakingContextError("Planned Speaker prompt is empty.")
     numbered = {
         **plan,
+        "scene": tutor_scene(plan),
         "topics": [{"topic": index, **topic} for index, topic in enumerate(plan["topics"], start=1)],
     }
     lesson_context = json.dumps(planned_lesson_context(lesson), ensure_ascii=False, indent=2)

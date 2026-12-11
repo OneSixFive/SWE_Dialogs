@@ -33,7 +33,7 @@ from .openai_client import (
     send_structured_request,
     send_text_request,
 )
-from .speaking_plans import planned_lesson_context
+from .speaking_plans import planned_lesson_context, tutor_scene
 from .speaking_service import SPEAKER_TARGET_REPLIES, SpeakerConversation, SpeakingContextError
 
 CONVERSATION_PROMPT_PATH = REPO_ROOT / "Materials" / "Speaker_conversation_prompt.md"
@@ -77,7 +77,7 @@ def build_split_instructions(plan: dict[str, Any], lesson: CatalogLesson) -> str
         "avoid_grammar": context["avoid_grammar"],
         "style": "Short, simple sentences.",
     }
-    scene = {**plan["scene"], "topics": [topic["focus"] for topic in plan["topics"]]}
+    scene = {**tutor_scene(plan), "topics": [topic["focus"] for topic in plan["topics"]]}
     return (
         f"{_read_prompt(CONVERSATION_PROMPT_PATH)}\n\n=== LEARNER ===\n{json.dumps(learner, ensure_ascii=False, indent=2)}"
         f"\n\n=== SCENE ===\n{json.dumps(scene, ensure_ascii=False, indent=2)}"

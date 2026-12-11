@@ -18,7 +18,7 @@ from .anthropic_client import _client, _create, _effort, _log_anthropic_usage
 from .config import REPO_ROOT, Settings
 from .learning_catalog import CatalogLesson
 from .openai_client import UsageRecorder, scoped_prompt_cache_key, send_text_request
-from .speaking_plans import planned_lesson_context
+from .speaking_plans import planned_lesson_context, tutor_scene
 from .speaking_service import SpeakerConversation, SpeakingContextError
 
 REPLIER_PROMPT_PATH = REPO_ROOT / "Materials" / "Speaker_replier_prompt.md"
@@ -38,7 +38,7 @@ def build_replier_instructions(lesson: CatalogLesson, plan: dict[str, Any] | Non
         raise SpeakingContextError("Speaker_replier_prompt.md is empty.")
     lesson_context = planned_lesson_context(lesson)
     if plan is not None:
-        scene: dict[str, Any] = dict(plan["scene"])
+        scene: dict[str, Any] = tutor_scene(plan)
     else:
         scene = {"scenario": (lesson.payload.get("dialogue_task") or {}).get("scenario")}
     return (

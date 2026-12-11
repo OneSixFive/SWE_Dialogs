@@ -42,6 +42,7 @@ Avoid direct file copying between local and VM as a routine workflow. Use `scp` 
 
 - Prompt source files live only in `Materials/`.
 - The backend reads prompts directly from `Materials/`; do not add duplicate bundled prompt copies.
+- Every prompt change in `Materials/`, however small, gets a bead (an exception to the small-task rule below). Its description says why the change was made: quote the dialog that caused it (lesson ID, session ID or date, and the relevant turns, trimmed to what shows the problem) and the reasoning behind the chosen fix. Put the bead ID in the commit message, add the commit hash to the bead's notes, then close it.
 - The current lesson engine is structured around curriculum briefs in `Materials/Lessons/`. The backend serves them to the apps at `GET /curriculum`; the apps do not bundle a copy. Restart `svenska-api.service` after editing lesson briefs.
 
 # Encoding
