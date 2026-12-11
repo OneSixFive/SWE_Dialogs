@@ -100,6 +100,7 @@ from .speech_clients import (
     SPEAKER_PCM_SAMPLE_RATE,
     SpeechProviderError,
     open_speech_stream,
+    sentence_keyterms,
     speech_usage_event,
     transcribe_learner_audio,
     wav_duration_seconds,
@@ -670,12 +671,25 @@ async def create_speaking_turn(
                 raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Recording is too short.")
             if audio_seconds > MAX_TURN_AUDIO_SECONDS:
                 raise HTTPException(status_code=status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, detail="Recording is too long.")
+            # On a correction repeat the learner says a known sentence: bias Scribe towards its words.
+            keyterms = (
+                sentence_keyterms(conversation.pending_sentence) if conversation.correction_pending else []
+            )
             transcription = await transcribe_learner_audio(
                 settings,
                 wav=audio,
                 context=conversation.transcription_context,
+                keyterms=keyterms,
             )
             timings["stt_ms"] = transcription.elapsed_ms
+            if keyterms:
+                logger.info(
+                    "speaker_transcription_keyterms session_id=%s model=%s keyterms=%s transcript=%r",
+                    session_id,
+                    transcription.model,
+                    keyterms,
+                    transcription.text,
+                )
             database.record_openai_usage(
                 speech_usage_event(
                     settings,

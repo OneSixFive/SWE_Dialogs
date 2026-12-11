@@ -3,6 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import math
+import re
 import struct
 import time
 from collections.abc import AsyncIterator
@@ -22,6 +23,11 @@ SPEAKER_PCM_SAMPLE_RATE = 24_000
 SPEAKER_PCM_OUTPUT_FORMAT = "pcm_24000"
 MAX_TURN_AUDIO_SECONDS = 65.0
 MIN_TURN_AUDIO_SECONDS = 0.3
+# Scribe keyterm limits (batch): at most 5 words and 50 characters per term. Using any keyterms adds 20% to the cost.
+KEYTERM_MAX_WORDS = 5
+KEYTERM_WINDOW_WORDS = 4
+KEYTERM_MAX_CHARACTERS = 50
+KEYTERMS_SURCHARGE = 1.2
 logger = logging.getLogger("uvicorn.error")
 
 
@@ -84,19 +90,57 @@ def _error_reason(response: httpx.Response, *, limit: int = 300) -> str:
     return repr(str(payload)[:limit])
 
 
-async def transcribe_learner_audio(settings: Settings, *, wav: bytes, context: str) -> Transcription:
+def sentence_keyterms(sentence: str | None) -> list[str]:
+    """Split a sentence the learner was asked to repeat into Scribe keyterms.
+
+    A sentence of up to 5 words is one term; a longer one becomes overlapping 4-word pieces
+    (step 2), so every word is biased together with its neighbours.
+    """
+    words = re.sub(r"[^\w\s'-]", " ", sentence or "").split()
+    if not words:
+        return []
+    if len(words) <= KEYTERM_MAX_WORDS and len(" ".join(words)) <= KEYTERM_MAX_CHARACTERS:
+        return [" ".join(words)]
+    terms: list[str] = []
+    start = 0
+    while start < len(words):
+        piece = words[start : start + KEYTERM_WINDOW_WORDS]
+        while len(piece) > 1 and len(" ".join(piece)) > KEYTERM_MAX_CHARACTERS:
+            piece = piece[:-1]
+        term = " ".join(piece)[:KEYTERM_MAX_CHARACTERS]
+        if term not in terms:
+            terms.append(term)
+        if start + KEYTERM_WINDOW_WORDS >= len(words):
+            break
+        start += KEYTERM_WINDOW_WORDS // 2
+    return terms
+
+
+async def transcribe_learner_audio(
+    settings: Settings,
+    *,
+    wav: bytes,
+    context: str,
+    keyterms: list[str] | None = None,
+) -> Transcription:
     """Transcribe with the main model, backed up by the fallback model.
 
     The fallback starts at once when the main model fails, or in parallel when the main model
     has not answered within `speaker_transcription_hedge_seconds`; the first success wins.
+    `keyterms` bias Scribe towards the expected words (used only on correction repeats);
+    the OpenAI path ignores them.
     """
     primary = settings.speaker_transcription_model
     fallback = settings.speaker_transcription_fallback_model
     if not fallback or fallback == primary:
-        return await _transcribe_with(settings, primary, wav=wav, context=context)
+        return await _transcribe_with(settings, primary, wav=wav, context=context, keyterms=keyterms)
 
     started = time.perf_counter()
-    tasks = {asyncio.create_task(_transcribe_with(settings, primary, wav=wav, context=context)): primary}
+    tasks = {
+        asyncio.create_task(
+            _transcribe_with(settings, primary, wav=wav, context=context, keyterms=keyterms)
+        ): primary
+    }
     try:
         done, _ = await asyncio.wait(tasks, timeout=settings.speaker_transcription_hedge_seconds)
         if done:
@@ -116,7 +160,9 @@ async def transcribe_learner_audio(settings: Settings, *, wav: bytes, context: s
             fallback,
             reason,
         )
-        tasks[asyncio.create_task(_transcribe_with(settings, fallback, wav=wav, context=context))] = fallback
+        tasks[
+            asyncio.create_task(_transcribe_with(settings, fallback, wav=wav, context=context, keyterms=keyterms))
+        ] = fallback
         last_error: BaseException | None = None
         while tasks:
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
@@ -138,15 +184,28 @@ async def transcribe_learner_audio(settings: Settings, *, wav: bytes, context: s
             task.cancel()
 
 
-async def _transcribe_with(settings: Settings, model: str, *, wav: bytes, context: str) -> Transcription:
+async def _transcribe_with(
+    settings: Settings,
+    model: str,
+    *,
+    wav: bytes,
+    context: str,
+    keyterms: list[str] | None = None,
+) -> Transcription:
     """ElevenLabs Scribe when the model is `scribe_*`, otherwise OpenAI."""
     if model.startswith("scribe"):
-        return await _transcribe_elevenlabs(settings, model, wav=wav)
+        return await _transcribe_elevenlabs(settings, model, wav=wav, keyterms=keyterms)
     return await _transcribe_openai(settings, model, wav=wav, context=context)
 
 
-async def _transcribe_elevenlabs(settings: Settings, model: str, *, wav: bytes) -> Transcription:
-    # Scribe takes no free-text prompt; it transcribes what it hears.
+async def _transcribe_elevenlabs(
+    settings: Settings,
+    model: str,
+    *,
+    wav: bytes,
+    keyterms: list[str] | None = None,
+) -> Transcription:
+    # Scribe takes no free-text prompt; `keyterms` (a list form field) only biases it towards those words.
     if not settings.elevenlabs_api_key:
         raise SpeechProviderError("ElevenLabs transcription")
     audio_seconds = wav_duration_seconds(wav)
@@ -160,6 +219,7 @@ async def _transcribe_elevenlabs(settings: Settings, model: str, *, wav: bytes) 
                 "model_id": model,
                 "language_code": "sv",
                 "tag_audio_events": "false",
+                **({"keyterms": keyterms} if keyterms else {}),
             },
         )
     elapsed_ms = int((time.perf_counter() - started) * 1000)
@@ -179,7 +239,7 @@ async def _transcribe_elevenlabs(settings: Settings, model: str, *, wav: bytes) 
         audio_seconds=audio_seconds,
         elapsed_ms=elapsed_ms,
         request_id=request_id,
-        raw_usage={},
+        raw_usage={"keyterms": len(keyterms)} if keyterms else {},
         model=model,
     )
 
@@ -317,6 +377,8 @@ def speech_usage_event(
     estimated_cost: float | None = None
     if audio_seconds is not None and _price(prices.get("per_minute")) is not None:
         estimated_cost = audio_seconds / 60 * float(prices["per_minute"])
+        if (raw_usage or {}).get("keyterms"):
+            estimated_cost *= KEYTERMS_SURCHARGE
     elif characters is not None and _price(prices.get("per_1k_characters")) is not None:
         estimated_cost = characters / 1000 * float(prices["per_1k_characters"])
     usage = dict(raw_usage or {})
