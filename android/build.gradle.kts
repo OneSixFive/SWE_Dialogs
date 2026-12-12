@@ -26,6 +26,25 @@ android {
         buildConfigField("String", "GOOGLE_CLIENT_ID", "\"$googleClientId\"")
     }
 
+    // Play upload key. All four values come from the developer's ~/.gradle/gradle.properties
+    // (never committed); without them release builds stay unsigned and still build.
+    val uploadStoreFile = providers.gradleProperty("jahaUploadStoreFile").orNull
+    val uploadStorePassword = providers.gradleProperty("jahaUploadStorePassword").orNull
+    val uploadKeyAlias = providers.gradleProperty("jahaUploadKeyAlias").orNull
+    val uploadKeyPassword = providers.gradleProperty("jahaUploadKeyPassword").orNull
+    val uploadSigning = if (
+        uploadStoreFile != null && uploadStorePassword != null && uploadKeyAlias != null && uploadKeyPassword != null
+    ) {
+        signingConfigs.create("upload") {
+            storeFile = file(uploadStoreFile)
+            storePassword = uploadStorePassword
+            keyAlias = uploadKeyAlias
+            keyPassword = uploadKeyPassword
+        }
+    } else {
+        null
+    }
+
     buildTypes {
         debug {
             // Test sign-in for emulator runs. The secret comes from the developer's
@@ -36,6 +55,7 @@ android {
         }
         release {
             buildConfigField("String", "DEV_LOGIN_SECRET", "\"\"")
+            if (uploadSigning != null) signingConfig = uploadSigning
         }
     }
 
@@ -58,7 +78,7 @@ kotlin {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.06.00")
+    val composeBom = platform("androidx.compose:compose-bom:2025.08.00")
     implementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.foundation:foundation")
