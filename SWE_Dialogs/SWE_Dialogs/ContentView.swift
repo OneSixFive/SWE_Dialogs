@@ -40,6 +40,7 @@ private struct MoreView: View {
     @State private var showSignOutConfirmation = false
     @State private var isSignOutGuardOpen = false
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @Environment(\.retroTabSelection) private var tabSelection
 
     var body: some View {
         NavigationStack {
@@ -51,6 +52,8 @@ private struct MoreView: View {
                     accountPlate
 
                     linkedAccounts
+
+                    replayIntroduction
 
                     // A guest has no other way back to its progress, so it cannot sign out.
                     if !sessionStore.isGuest {
@@ -78,6 +81,32 @@ private struct MoreView: View {
                 }
             }
         }
+    }
+
+    /// Replays the onboarding cards from the learner's next lesson (the
+    /// placement lesson for a new learner). Progress is not touched.
+    private var replayIntroduction: some View {
+        HStack(spacing: 14) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("INTRODUKTION")
+                    .font(RetroFont.label(14))
+                    .foregroundStyle(Retro.labelOnDark)
+                Text("Visa guiden igen från din nästa lektion")
+                    .font(RetroFont.label(10, weight: .medium))
+                    .foregroundStyle(Retro.labelOnDarkSoft)
+            }
+            Spacer()
+            Button {
+                Walkthrough.replay()
+                tabSelection?.wrappedValue = .lessons
+            } label: {
+                RetroKeyLabel(systemImage: "arrow.counterclockwise")
+            }
+            .buttonStyle(RetroKeyStyle(tint: .bone))
+            .frame(width: 58, height: 52)
+            .accessibilityLabel("Visa introduktionen igen")
+        }
+        .retroPanel(padding: 12)
     }
 
     private var accountPlate: some View {

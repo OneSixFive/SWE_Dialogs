@@ -90,12 +90,20 @@ struct OnboardingView: View {
             .frame(height: 50)
             .disabled(isBusy)
 
-            Button("Har du redan ett konto? Logga in") {
-                showSignIn = true
+            HStack(spacing: 12) {
+                Text("Har du redan ett konto?")
+                    .font(RetroFont.label(12, weight: .medium))
+                    .foregroundStyle(Retro.labelOnDarkSoft)
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                Button {
+                    showSignIn = true
+                } label: {
+                    RetroKeyLabel(title: "Logga in", titleSize: 12)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .graphite, cornerRadius: 6))
+                .frame(width: 120, height: 42)
+                .disabled(isBusy)
             }
-            .font(RetroFont.label(12, weight: .medium))
-            .foregroundStyle(Retro.labelOnDark)
-            .disabled(isBusy)
         }
     }
 

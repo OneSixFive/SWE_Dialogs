@@ -33,6 +33,15 @@ enum Walkthrough {
         defaults.set(true, forKey: activeKey)
     }
 
+    /// Bumped by Mer's "Visa introduktionen igen": Lektioner opens the path at
+    /// the learner's next lesson and the cards start over from there.
+    static let replayKey = "walkthrough_replay"
+
+    static func replay() {
+        start()
+        defaults.set(defaults.integer(forKey: replayKey) + 1, forKey: replayKey)
+    }
+
     /// Sign-out: the next learner on this device starts from onboarding again.
     static func reset() {
         WalkthroughStep.allCases.forEach { defaults.removeObject(forKey: seenKey($0)) }

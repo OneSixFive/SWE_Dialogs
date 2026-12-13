@@ -137,18 +137,90 @@ struct CassetteDeckLayout: Layout {
     }
 }
 
+/// Reel hub, drawn rather than a bitmap: the old `CassetteHub` image had its
+/// lighting and an off-centre rim baked in, so turning it wobbled and the
+/// shading went round with it. Here only the flat ring and its six teeth turn;
+/// the light and shadow stay put, so the hub reads as a true circle.
 private struct CassetteHub: View {
     let isTurning: Bool
     let diameter: CGFloat
 
+    private static let bone = Color(red: 0.90, green: 0.88, blue: 0.82)
+
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: !isTurning)) { context in
-            let angle = isTurning ? context.date.timeIntervalSinceReferenceDate * 140 : 0
-            Image("CassetteHub")
-                .resizable()
-                .frame(width: diameter, height: diameter)
-                .rotationEffect(.degrees(angle.truncatingRemainder(dividingBy: 360)))
+        ZStack {
+            TimelineView(.animation(minimumInterval: 1 / 30, paused: !isTurning)) { context in
+                let angle = isTurning ? context.date.timeIntervalSinceReferenceDate * 140 : 0
+                ZStack {
+                    CassetteHubRing().fill(Self.bone, style: FillStyle(eoFill: true))
+                    CassetteHubShape().fill(Self.bone)
+                }
+                    .rotationEffect(.degrees(angle.truncatingRemainder(dividingBy: 360)))
+            }
+            // Fixed lighting over the ring: lit from the top left.
+            CassetteHubRing()
+                .fill(
+                    LinearGradient(
+                        colors: [Color.white.opacity(0.35), Color.clear, Color.black.opacity(0.28)],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    ),
+                    style: FillStyle(eoFill: true)
+                )
+            Circle()
+                .strokeBorder(Color.black.opacity(0.35), lineWidth: max(diameter * 0.025, 0.5))
+            Circle()
+                .strokeBorder(Color.black.opacity(0.25), lineWidth: max(diameter * 0.02, 0.5))
+                .padding(diameter * (0.5 - CassetteHubShape.innerRadiusRatio))
         }
+        .frame(width: diameter, height: diameter)
+        .shadow(color: .black.opacity(0.45), radius: diameter * 0.03, y: diameter * 0.02)
+    }
+}
+
+/// The six inward teeth of the hub (the ring itself is `CassetteHubRing`).
+struct CassetteHubShape: Shape {
+    static let innerRadiusRatio: CGFloat = 0.33
+    static let toothLengthRatio: CGFloat = 0.065
+    static let toothWidthRatio: CGFloat = 0.085
+
+    func path(in rect: CGRect) -> Path {
+        let centre = CGPoint(x: rect.midX, y: rect.midY)
+        let outer = min(rect.width, rect.height) / 2
+        let inner = outer * 2 * Self.innerRadiusRatio
+        var path = Path()
+        let length = outer * 2 * Self.toothLengthRatio
+        let half = outer * Self.toothWidthRatio
+        for index in 0..<6 {
+            let angle = Double(index) * .pi / 3
+            // Tooth from just inside the ring to `length` towards the centre.
+            let corners = [
+                CGPoint(x: inner + outer * 0.02, y: -half),
+                CGPoint(x: inner + outer * 0.02, y: half),
+                CGPoint(x: inner - length, y: half),
+                CGPoint(x: inner - length, y: -half),
+            ].map { point in
+                CGPoint(
+                    x: centre.x + point.x * cos(angle) - point.y * sin(angle),
+                    y: centre.y + point.x * sin(angle) + point.y * cos(angle)
+                )
+            }
+            path.addLines(corners)
+            path.closeSubpath()
+        }
+        return path
+    }
+}
+
+/// The ring alone (for the fixed lighting), even-odd filled.
+struct CassetteHubRing: Shape {
+    func path(in rect: CGRect) -> Path {
+        let outer = min(rect.width, rect.height) / 2
+        let inner = outer * 2 * CassetteHubShape.innerRadiusRatio
+        var path = Path()
+        path.addEllipse(in: CGRect(x: rect.midX - outer, y: rect.midY - outer, width: outer * 2, height: outer * 2))
+        path.addEllipse(in: CGRect(x: rect.midX - inner, y: rect.midY - inner, width: inner * 2, height: inner * 2))
+        return path
     }
 }
 

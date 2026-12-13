@@ -27,6 +27,7 @@ struct LessonsHomeView: View {
     /// Set by onboarding: the lesson the placement test placed the learner at.
     @AppStorage(OnboardingKeys.pendingLessonID) private var pendingPlacementLessonID = ""
     @State private var walkthroughCard: WalkthroughCard?
+    @AppStorage(Walkthrough.replayKey) private var walkthroughReplay = 0
 
     var body: some View {
         let activeLessonID = activeLesson?.id
@@ -176,6 +177,15 @@ struct LessonsHomeView: View {
                     .onChange(of: firstLessonID) { _, _ in
                         scrollTracking.visibleWeekID = scrollTracking.visibleWeekID ?? firstWeekID
                         scrollToActiveLessonIfNeeded(with: proxy)
+                    }
+                    .onChange(of: walkthroughReplay) { _, _ in
+                        // Mer replayed the introduction: back to the path, at the next lesson.
+                        path = []
+                        walkthroughCard = nil
+                        scrollToActiveLesson(with: proxy)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                            presentPathWalkthrough(activeLessonID: activeLessonID)
+                        }
                     }
                     .onChange(of: activeLessonID) { _, newID in
                         // After onboarding placement the placed lesson becomes current only

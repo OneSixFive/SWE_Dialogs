@@ -4,7 +4,7 @@ import SwiftUI
 
 struct SignInView: View {
     @EnvironmentObject private var sessionStore: AppSessionStore
-    @State private var currentNonce: String?
+    @State private var appleAuthorizer = AppleIDAuthorizer()
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
 
     var body: some View {
@@ -38,20 +38,27 @@ struct SignInView: View {
 
             Spacer()
 
-            SignInWithAppleButton(.signIn) { request in
-                let nonce = Self.randomNonceString()
-                currentNonce = nonce
-                request.requestedScopes = [.email]
-                request.nonce = Self.sha256(nonce)
-            } onCompletion: { result in
-                sessionStore.handleSignInCompletion(result, nonce: currentNonce)
-                currentNonce = nil
+            // A Jaha key rather than Apple's stock button, which sat sunk into a
+            // panel and did not match the Google key below it.
+            Button {
+                Task { await signInWithApple() }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "apple.logo")
+                        .font(.system(size: 18, weight: .semibold))
+                    Text("LOGGA IN MED APPLE")
+                        .font(RetroFont.label(14))
+                        .tracking(0.8)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                .padding(.horizontal, 6)
             }
-            .signInWithAppleButtonStyle(.black)
-            .frame(height: 50)
-            .retroPanel(cornerRadius: 12, padding: 8)
+            .buttonStyle(RetroKeyStyle(tint: .bone))
+            .frame(height: 54)
             .padding(.horizontal, 30)
             .disabled(sessionStore.isSigningIn)
+            .accessibilityLabel("Logga in med Apple")
 
             if GoogleSignInFlow.isAvailable {
                 Button {
@@ -88,6 +95,18 @@ struct SignInView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .retroScreenBackground()
         .preferredColorScheme(.dark)
+    }
+
+    private func signInWithApple() async {
+        let nonce = Self.randomNonceString()
+        do {
+            let authorization = try await appleAuthorizer.authorize(hashedNonce: Self.sha256(nonce))
+            sessionStore.handleSignInCompletion(.success(authorization), nonce: nonce)
+        } catch let error as ASAuthorizationError where error.code == .canceled {
+            return
+        } catch {
+            sessionStore.handleSignInCompletion(.failure(error), nonce: nil)
+        }
     }
 
     private static func sha256(_ input: String) -> String {
