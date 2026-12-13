@@ -8,10 +8,17 @@ session expires. Signing in later from Mer links Apple/Google to that account
 The placement test shows at most `MAX_QUESTIONS` short English sentences from
 `Materials/Placement/Assessment_sentences.json`. The backend picks the first
 one; after each answer the Level assessor grades it and either picks the next
-sentence or places the learner at a Level, Stage and Week (Week 1 unless the
-test showed the earlier weeks of that stage). Applying the placement marks
-every lesson before Day 1 of that week done (lessons only, not Speaking), so
-the path opens there.
+sentence or places the learner at a Level, Stage and Week. Applying the
+placement marks every lesson before Day 1 of that week done (lessons only, not
+Speaking), so the path opens there.
+
+Adaptive testing: the backend keeps a Bayesian posterior over the 32 course
+weeks (where the learner should start), updated from each grade with a simple
+item-response model. For every grade the assessor might give, it works out the
+next sentences that would shrink the posterior's entropy the most (expected
+information gain) and the placement the posterior would support. The assessor
+judges the Swedish, then picks from the options that match its grade. The LLM
+does the language judgment; the arithmetic stays in code.
 """
 
 from __future__ import annotations
@@ -19,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import math
 import random
 import secrets
 import time
@@ -54,8 +62,8 @@ MAX_TESTS_PER_DAY = 5
 # New guest accounts per client IP per hour; existing guests renewing a session are not counted.
 GUEST_CREATIONS_PER_HOUR = 10
 GUEST_SUBJECT_PREFIX = "guest:"
-# The first sentence comes from the middle of the ladder, so one answer already halves it.
-FIRST_SENTENCE_IDS = ("b1s3w1a", "b1s3w2a", "b1s3w3a")
+# The first sentence is one of the few most informative ones under the flat prior.
+FIRST_SENTENCE_CHOICES = 3
 STAGES = [(level, stage) for level in ("B1", "B2") for stage in (1, 2, 3, 4)]
 GRADES = ("correct", "minor_errors", "target_wrong", "failed")
 
@@ -180,11 +188,6 @@ def _stage_index(level: str, stage: int) -> int:
     return STAGES.index((level, stage))
 
 
-def _sentence_stage_index(sentence_id: str) -> int:
-    sentence = _pool()[sentence_id]
-    return _stage_index(sentence["level"], int(sentence["stage"]))
-
-
 def _placed_lesson_id(level: str, stage: int, week: int) -> str:
     return f"{level.lower()}_stage_{stage}_week_{week}_day_1"
 
@@ -214,7 +217,10 @@ def start_placement(
     if database.count_placement_assessments_since(user_id=current_user.user_id, since=since) >= MAX_TESTS_PER_DAY:
         raise HTTPException(status_code=429, detail="Du har gjort testet många gånger idag. Försök igen imorgon.")
     assessment_id = secrets.token_urlsafe(16)
-    state = {"items": [], "current_sentence_id": random.choice(FIRST_SENTENCE_IDS), "result": None}
+    # The most informative first sentence under the flat prior; ties broken at random
+    # so learners do not all see the same opening sentence.
+    first = random.choice(_ranked_candidates(_posterior([]), set(), None)[:FIRST_SENTENCE_CHOICES])[0]
+    state = {"items": [], "current_sentence_id": first, "result": None}
     database.create_placement_assessment(assessment_id=assessment_id, user_id=current_user.user_id, state=state)
     return _response(assessment_id, "asking", state)
 
@@ -367,14 +373,14 @@ async def _assess(
     test_so_far = [
         {
             "sentence_id": item["sentence_id"],
-            "stage": f"{pool[item['sentence_id']]['level']} Stage {pool[item['sentence_id']]['stage']}",
-            "week": pool[item["sentence_id"]]["week"],
+            "position": _week_label(_sentence_position(item["sentence_id"])),
             "english": pool[item["sentence_id"]]["en"],
             **({"skipped": True} if item["skipped"] else {"answer": item["answer"]}),
             **({"your_grade": item["grade"]} if "grade" in item else {}),
         }
         for item in items
     ]
+    options = _options_by_grade(items)
     test_state = {
         "answers_given": len(items),
         "answers_left": MAX_QUESTIONS - len(items),
@@ -382,11 +388,12 @@ async def _assess(
     }
     model = settings.level_assessor_model
     explicit_cache = supports_explicit_prompt_cache(model)
-    # Stable prefix first (prompt, requirements, pool), then this test's answers and state.
+    # Stable prefix first (prompt, requirements, pool), then this test's answers, options and state.
     input_value = [
         response_input_item("PLACEMENT_REQUIREMENTS", _requirements()),
         response_input_item("ASSESSMENT_SENTENCES", _pool_document(), cache_breakpoint=explicit_cache),
         response_input_item("TEST_SO_FAR", json_string(test_so_far)),
+        response_input_item("OPTIONS_BY_GRADE", json_string(options)),
         response_input_item("TEST_STATE", json_string(test_state)),
     ]
     decision = await send_structured_request(
@@ -400,70 +407,196 @@ async def _assess(
         instructions=PROMPT_PATH.read_text(encoding="utf-8"),
         input_value=input_value,
         schema=level_assessor_schema(),
-        max_output_tokens=3_000,
+        max_output_tokens=4_000,
         prompt_cache_key=LEVEL_ASSESSOR_PROMPT_CACHE_KEY,
         explicit_prompt_cache=explicit_cache,
-        prompt_version="level_assessor_v1",
+        prompt_version="level_assessor_v2",
         usage_recorder=database.record_openai_usage,
     )
-    return _checked_decision(decision, items, must_place)
+    return _checked_decision(decision, items, options)
 
 
-def _checked_decision(decision: dict[str, Any], items: list[dict[str, Any]], must_place: bool) -> dict[str, Any]:
-    """Keeps the assessor inside the rules; repairs a bad pick instead of failing the learner's test."""
+def _checked_decision(
+    decision: dict[str, Any], items: list[dict[str, Any]], options: dict[str, dict[str, Any]]
+) -> dict[str, Any]:
+    """Keeps the assessor inside the options for its grade; repairs a bad pick instead of failing the test."""
     grade = decision.get("grade") if decision.get("grade") in GRADES else ("failed" if items[-1]["skipped"] else "target_wrong")
-    checked = {
+    option = options[grade]
+    checked: dict[str, Any] = {
         "grade": grade,
         "grade_note": str(decision.get("grade_note") or "")[:300],
-        "decision": "place" if must_place or decision.get("decision") == "place" else "ask",
+        "decision": "ask",
         "next_sentence_id": None,
         "level": None,
         "stage": None,
         "week": None,
         "learner_message": None,
     }
-    graded = [*items[:-1], {**items[-1], "grade": grade}]
-    if checked["decision"] == "ask":
-        used = {item["sentence_id"] for item in items}
-        next_id = decision.get("next_sentence_id")
-        if next_id not in _pool() or next_id in used:
-            next_id = _fallback_next_sentence(graded, used)
-            logger.warning("level_assessor_bad_next_sentence got=%r using=%s", decision.get("next_sentence_id"), next_id)
-        checked["next_sentence_id"] = next_id
+    wants_place = decision.get("decision") == "place"
+    if option["must_place"] or (wants_place and option["may_place"]):
+        allowed = range(option["placement"]["earliest_position"], option["placement"]["latest_position"] + 1)
+        chosen = _position_of(decision.get("level"), decision.get("stage"), decision.get("week"))
+        if chosen not in allowed:
+            if chosen is not None:
+                logger.warning("level_assessor_placement_outside_range got=%s allowed=%s", chosen, allowed)
+            chosen = option["placement"]["suggested_position"]
+        level, stage, week = _position_parts(chosen)
+        message = str(decision.get("learner_message") or "").strip()
+        checked.update(
+            decision="place",
+            level=level,
+            stage=stage,
+            week=week,
+            learner_message=message[:400] or "Bra jobbat! Vi börjar där du kan lära dig mest.",
+        )
         return checked
 
-    level, stage = decision.get("level"), decision.get("stage")
-    if (level, stage) not in STAGES:
-        level, stage = STAGES[_fallback_stage_index(graded)]
-        logger.warning("level_assessor_bad_placement got=%r/%r using=%sS%s", decision.get("level"), decision.get("stage"), level, stage)
-    checked["level"], checked["stage"] = level, stage
-    week = decision.get("week")
-    checked["week"] = week if week in (1, 2, 3, 4) and (level, stage) == (decision.get("level"), decision.get("stage")) else 1
-    message = str(decision.get("learner_message") or "").strip()
-    checked["learner_message"] = message[:400] or "Bra jobbat! Vi börjar där du kan lära dig mest."
+    choices = [candidate["sentence_id"] for candidate in option["next_sentence_choices"]]
+    next_id = decision.get("next_sentence_id")
+    if next_id not in choices:
+        logger.warning("level_assessor_next_sentence_not_offered got=%r using=%s", next_id, choices[0])
+        next_id = choices[0]
+    checked["next_sentence_id"] = next_id
     return checked
 
 
-def _passed(item: dict[str, Any]) -> bool:
-    return item.get("grade") in {"correct", "minor_errors"}
+# Adaptive testing: a posterior over the 32 course weeks.
+#
+# theta = the week the learner should start at (0 = B1 Stage 1 Week 1, 31 = B2 Stage 4 Week 4).
+# A learner at theta controls the sentences of earlier weeks. An item-response curve
+# with guessing and slipping turns that into a pass probability, so one surprising
+# answer moves the estimate without ruling anything out.
+
+POSITIONS = 32
+IRT_SLOPE = 1.1  # how sharply mastery switches on around a week
+IRT_GUESS = 0.08  # passing a sentence from beyond one's level (cognates, luck)
+IRT_SLIP = 0.12  # failing a sentence one does know (slips, an unknown word)
+# How much each grade counts as a pass (minor errors mostly pass, a wrong target structure mostly fails).
+GRADE_PASS_WEIGHT = {"correct": 1.0, "minor_errors": 0.75, "target_wrong": 0.2, "failed": 0.0}
+NEXT_SENTENCE_CHOICES = 3
+# Stop early once this much of the posterior lies within one week either side of the suggestion.
+EARLY_STOP_MIN_ANSWERS = 3
+EARLY_STOP_MASS = 0.85
+# Place a little low: going over known material is cheap, a stage that is too hard makes learners quit.
+PLACEMENT_QUANTILE = 0.4
+ALLOWED_RANGE_QUANTILES = (0.2, 0.6)
 
 
-def _fallback_stage_index(items: list[dict[str, Any]]) -> int:
-    """Just above the highest stage passed, but never above the lowest stage failed."""
-    passed = [_sentence_stage_index(item["sentence_id"]) for item in items if _passed(item)]
-    failed = [_sentence_stage_index(item["sentence_id"]) for item in items if not _passed(item)]
-    index = max(passed) + 1 if passed else 0
-    if failed:
-        index = min(index, min(failed))
-    return max(0, min(index, len(STAGES) - 1))
+def _sentence_position(sentence_id: str) -> int:
+    sentence = _pool()[sentence_id]
+    return _stage_index(sentence["level"], int(sentence["stage"])) * 4 + int(sentence["week"]) - 1
 
 
-def _fallback_next_sentence(items: list[dict[str, Any]], used: set[str]) -> str:
-    last = items[-1]
-    step = 2 if _passed(last) else -2
-    target = max(0, min(_sentence_stage_index(last["sentence_id"]) + step, len(STAGES) - 1))
-    candidates = sorted(
-        (sentence_id for sentence_id in _pool() if sentence_id not in used),
-        key=lambda sentence_id: (abs(_sentence_stage_index(sentence_id) - target), sentence_id),
-    )
-    return candidates[0]
+def _position_parts(position: int) -> tuple[str, int, int]:
+    level, stage = STAGES[position // 4]
+    return level, stage, position % 4 + 1
+
+
+def _position_of(level: Any, stage: Any, week: Any) -> int | None:
+    if (level, stage) not in STAGES or week not in (1, 2, 3, 4):
+        return None
+    return _stage_index(level, stage) * 4 + week - 1
+
+
+def _week_label(position: int) -> str:
+    level, stage, week = _position_parts(position)
+    return f"{level} Stage {stage} Week {week}"
+
+
+def _pass_probability(theta: int, item_position: int) -> float:
+    mastery = 1.0 / (1.0 + math.exp(-IRT_SLOPE * (theta - item_position - 0.5)))
+    return IRT_GUESS + (1.0 - IRT_GUESS - IRT_SLIP) * mastery
+
+
+def _update(posterior: list[float], item_position: int, pass_weight: float) -> list[float]:
+    updated = []
+    for theta, mass in enumerate(posterior):
+        p = _pass_probability(theta, item_position)
+        updated.append(mass * (p**pass_weight) * ((1.0 - p) ** (1.0 - pass_weight)))
+    total = sum(updated)
+    return [mass / total for mass in updated]
+
+
+def _posterior(items: list[dict[str, Any]]) -> list[float]:
+    posterior = [1.0 / POSITIONS] * POSITIONS
+    for item in items:
+        posterior = _update(posterior, _sentence_position(item["sentence_id"]), GRADE_PASS_WEIGHT[item["grade"]])
+    return posterior
+
+
+def _entropy(posterior: list[float]) -> float:
+    return -sum(mass * math.log2(mass) for mass in posterior if mass > 0)
+
+
+def _ranked_candidates(posterior: list[float], used: set[str], last_week: int | None) -> list[tuple[str, float]]:
+    """Unused sentences by expected information gain (entropy drop, in bits) for a pass/fail answer."""
+    current = _entropy(posterior)
+    ranked = []
+    for sentence_id in _pool():
+        if sentence_id in used:
+            continue
+        position = _sentence_position(sentence_id)
+        if position == last_week:
+            continue  # vary the weeks; the same week twice tells little new
+        p_pass = sum(mass * _pass_probability(theta, position) for theta, mass in enumerate(posterior))
+        expected = p_pass * _entropy(_update(posterior, position, 1.0)) + (1 - p_pass) * _entropy(
+            _update(posterior, position, 0.0)
+        )
+        ranked.append((sentence_id, current - expected))
+    ranked.sort(key=lambda entry: (-entry[1], entry[0]))
+    return ranked
+
+
+def _quantile(posterior: list[float], q: float) -> int:
+    running = 0.0
+    for theta, mass in enumerate(posterior):
+        running += mass
+        if running >= q:
+            return theta
+    return POSITIONS - 1
+
+
+def _placement_summary(posterior: list[float]) -> dict[str, Any]:
+    suggested = _quantile(posterior, PLACEMENT_QUANTILE)
+    earliest = min(_quantile(posterior, ALLOWED_RANGE_QUANTILES[0]), suggested)
+    latest = max(_quantile(posterior, ALLOWED_RANGE_QUANTILES[1]), suggested)
+    near = sum(posterior[max(0, suggested - 1) : suggested + 2])
+    return {
+        "suggested_position": suggested,
+        "suggested": _week_label(suggested),
+        "earliest_position": earliest,
+        "earliest": _week_label(earliest),
+        "latest_position": latest,
+        "latest": _week_label(latest),
+        "probability_within_one_week": round(near, 2),
+    }
+
+
+def _options_by_grade(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """For each grade of the newest answer: the posterior's placement and the best next sentences."""
+    used = {item["sentence_id"] for item in items}
+    graded_before = items[:-1]
+    last_week = _sentence_position(items[-1]["sentence_id"])
+    options = {}
+    for grade in GRADES:
+        posterior = _posterior([*graded_before, {**items[-1], "grade": grade}])
+        placement = _placement_summary(posterior)
+        must_place = len(items) >= MAX_QUESTIONS
+        may_place = must_place or (
+            len(items) >= EARLY_STOP_MIN_ANSWERS and placement["probability_within_one_week"] >= EARLY_STOP_MASS
+        )
+        choices = [] if must_place else _ranked_candidates(posterior, used, last_week)[:NEXT_SENTENCE_CHOICES]
+        options[grade] = {
+            "placement": placement,
+            "may_place": may_place,
+            "must_place": must_place,
+            "next_sentence_choices": [
+                {
+                    "sentence_id": sentence_id,
+                    "position": _week_label(_sentence_position(sentence_id)),
+                    "information_gain_bits": round(gain, 2),
+                }
+                for sentence_id, gain in choices
+            ],
+        }
+    return options
