@@ -1,5 +1,10 @@
 package se.jaha.android.ui.lessons
 
+import se.jaha.android.ui.onboarding.Walkthrough
+import se.jaha.android.ui.onboarding.WalkthroughCard
+import se.jaha.android.ui.onboarding.WalkthroughCardHost
+import se.jaha.android.ui.onboarding.WalkthroughStep
+import se.jaha.android.ui.onboarding.presentIfPending
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -155,6 +160,13 @@ fun LessonsScreen(container: AppContainer, onOpenLesson: (String) -> Unit) {
             scrollToActive(animated = false)
         }
     }
+
+    // Onboarding walkthrough: explain the path once the current lesson is lit.
+    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
+    LaunchedEffect(active?.id) {
+        if (active != null) walkthroughCard.presentIfPending(WalkthroughStep.Path) { Walkthrough.path() }
+    }
+    WalkthroughCardHost(walkthroughCard)
 
     Box(Modifier.fillMaxSize()) {
         when {

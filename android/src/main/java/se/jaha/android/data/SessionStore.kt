@@ -1,5 +1,6 @@
 package se.jaha.android.data
 
+import se.jaha.android.ui.onboarding.Walkthrough
 import android.content.Context
 import android.util.Base64
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +31,10 @@ class SessionStore(
     private val json: Json,
 ) {
     private val preferences = context.getSharedPreferences("session_user", Context.MODE_PRIVATE)
+
+    init {
+        Walkthrough.init(context)
+    }
     private val _state = MutableStateFlow<SessionState>(SessionState.Restoring)
     val state: StateFlow<SessionState> = _state.asStateFlow()
 
@@ -101,6 +106,7 @@ class SessionStore(
     }
 
     fun completeOnboarding() {
+        Walkthrough.start()
         preferences.edit().putBoolean(ONBOARDING_KEY, true).apply()
         _onboardingCompleted.value = true
     }
@@ -111,6 +117,7 @@ class SessionStore(
         token = null
         // The next start on this device begins with onboarding again.
         preferences.edit().remove(USER_KEY).remove(ONBOARDING_KEY).apply()
+        Walkthrough.reset()
         _onboardingCompleted.value = false
         _state.value = SessionState.SignedOut
     }

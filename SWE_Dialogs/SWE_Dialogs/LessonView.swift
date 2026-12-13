@@ -26,6 +26,7 @@ struct LessonsHomeView: View {
     @AppStorage("lessons_path_fold_overrides") private var foldOverridesRaw = ""
     /// Set by onboarding: the lesson the placement test placed the learner at.
     @AppStorage(OnboardingKeys.pendingLessonID) private var pendingPlacementLessonID = ""
+    @State private var walkthroughCard: WalkthroughCard?
 
     var body: some View {
         let activeLessonID = activeLesson?.id
@@ -167,6 +168,7 @@ struct LessonsHomeView: View {
                         configureStoresForCurrentUser()
                         scrollTracking.visibleWeekID = scrollTracking.visibleWeekID ?? firstWeekID
                         scrollToActiveLessonIfNeeded(with: proxy)
+                        presentPathWalkthrough(activeLessonID: activeLessonID)
                     }
                     .onChange(of: appSessionStore.user?.id) { _, _ in
                         configureStoresForCurrentUser()
@@ -178,6 +180,7 @@ struct LessonsHomeView: View {
                     .onChange(of: activeLessonID) { _, newID in
                         // After onboarding placement the placed lesson becomes current only
                         // once the marked-done lessons have synced; jump there then.
+                        presentPathWalkthrough(activeLessonID: newID)
                         guard !pendingPlacementLessonID.isEmpty, newID == pendingPlacementLessonID else { return }
                         pendingPlacementLessonID = ""
                         scrollToActiveLesson(with: proxy)
@@ -186,6 +189,7 @@ struct LessonsHomeView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .retroTabBar()
+            .walkthroughCard($walkthroughCard)
             .navigationDestination(for: String.self) { lessonID in
                 if let lesson = curriculumStore.lesson(id: lessonID) {
                     LessonDetailView(
@@ -226,6 +230,14 @@ struct LessonsHomeView: View {
             overrides[String(parts[0])] = parts[1] == "1"
         }
         return overrides
+    }
+
+    /// Onboarding walkthrough: explain the path once the current lesson is lit.
+    /// While the placement's done-marks still sync, wait for the placed lesson.
+    private func presentPathWalkthrough(activeLessonID: String?) {
+        guard activeLessonID != nil, path.isEmpty,
+              pendingPlacementLessonID.isEmpty || activeLessonID == pendingPlacementLessonID else { return }
+        $walkthroughCard.presentIfPending(.path) { Walkthrough.path() }
     }
 
     private func setFoldOverride(_ folded: Bool?, for id: String) {
@@ -1037,6 +1049,7 @@ struct LessonDetailView: View {
     @State private var lessonTextWaitStartedAt: Date?
     @State private var audioWaitStartedAt: Date?
     @State private var loadingEstimates = LoadingEstimates.fallback
+    @State private var walkthroughCard: WalkthroughCard?
     @FocusState private var isChatFocused: Bool
 
     private var generatedLesson: GeneratedLesson? {
@@ -1096,10 +1109,14 @@ struct LessonDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
+        .walkthroughCard($walkthroughCard)
         .onAppear {
             loadExistingAudio()
-            if generatedLesson == nil {
-                Task { await openSharedLessonIfCached() }
+            Task {
+                if generatedLesson == nil {
+                    await openSharedLessonIfCached()
+                }
+                presentOpeningWalkthrough()
             }
             if audioAvailability.isInFlight {
                 audioWaitStartedAt = Date()
@@ -1128,6 +1145,15 @@ struct LessonDetailView: View {
             if availability.isReady, let generatedLesson {
                 appendInitialQuestionMessageIfNeeded(for: generatedLesson)
             }
+        }
+        .onChange(of: isGeneratingLesson) { _, isGenerating in
+            // Fresh lesson: explain the lesson while it is being written.
+            guard isGenerating else { return }
+            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audioWaitSeconds: nil) }
+        }
+        .onChange(of: lessonState.translationQuiz != nil) { _, hasQuiz in
+            guard hasQuiz, !isLessonFlowFinished else { return }
+            $walkthroughCard.presentIfPending(.translation) { Walkthrough.translation() }
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, generatedLesson != nil else { return }
@@ -1476,6 +1502,21 @@ struct LessonDetailView: View {
     /// First visit: if anyone already generated this lesson, open that shared copy
     /// straight away (free) instead of waiting for Skapa lektion. Audio is only
     /// loaded when it is already ready, so this never starts a paid generation.
+    /// Onboarding walkthrough, first branch: a lesson someone already wrote opens
+    /// at once and gets the lesson steps; one nobody has written yet gets the
+    /// "new lesson" card, and the steps follow while it is being written.
+    private func presentOpeningWalkthrough() {
+        if generatedLesson == nil {
+            guard !isGeneratingLesson else { return }
+            $walkthroughCard.presentIfPending(.newLesson) {
+                Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds)
+            }
+        } else {
+            let audioWait = audioAvailability.isInFlight ? loadingEstimates.lessonAudioSeconds : nil
+            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audioWaitSeconds: audioWait) }
+        }
+    }
+
     private func openSharedLessonIfCached() async {
         guard generatedLesson == nil, !isGeneratingLesson, !isOpeningSharedLesson else { return }
         isOpeningSharedLesson = true

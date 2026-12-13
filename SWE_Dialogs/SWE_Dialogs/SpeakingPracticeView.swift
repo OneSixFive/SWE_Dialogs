@@ -9,6 +9,7 @@ struct SpeakingPracticeView: View {
     @StateObject private var viewModel: SpeakingPracticeViewModel
     // Taps here keep the tutor's text and the suggested reply open: the talk key,
     // the replay key, the translate key, and the reveal and hint keys (which close their own text).
+    @State private var walkthroughCard: WalkthroughCard?
     @State private var talkKeyFrame: CGRect = .zero
     @State private var revealKeyFrame: CGRect = .zero
     @State private var replayKeyFrame: CGRect = .zero
@@ -100,8 +101,13 @@ struct SpeakingPracticeView: View {
             guard phase == .background else { return }
             endAndDismiss()
         }
+        .walkthroughCard($walkthroughCard)
         .task {
             await viewModel.loadPlanStatus()
+            // Onboarding walkthrough, second branch: a stored plan starts in
+            // seconds, a new one makes the first Starta wait up to a minute.
+            let planReady = viewModel.hasSpeakingPlan
+            $walkthroughCard.presentIfPending(.speaking) { Walkthrough.speaking(planReady: planReady) }
         }
         .onDisappear {
             Task { await viewModel.end() }

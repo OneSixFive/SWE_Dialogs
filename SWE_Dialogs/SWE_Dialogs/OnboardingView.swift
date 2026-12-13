@@ -240,6 +240,7 @@ struct OnboardingView: View {
         await run {
             let response = try await BackendClient.shared.applyPlacement(assessmentID: assessmentID)
             pendingLessonID = response.lessonID
+            Walkthrough.start()
             onboardingCompleted = true
         }
     }
@@ -248,6 +249,7 @@ struct OnboardingView: View {
         await run {
             try await ensureGuestSession()
             pendingLessonID = ""
+            Walkthrough.start()
             onboardingCompleted = true
         }
     }

@@ -1,5 +1,12 @@
 package se.jaha.android.ui.speaking
 
+import se.jaha.android.ui.onboarding.Walkthrough
+import se.jaha.android.ui.onboarding.WalkthroughCard
+import se.jaha.android.ui.onboarding.WalkthroughCardHost
+import se.jaha.android.ui.onboarding.WalkthroughStep
+import se.jaha.android.ui.onboarding.presentIfPending
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -46,7 +53,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -94,6 +100,13 @@ enum class OperatorPose { Resting, Working, Listening, Talking }
 @Composable
 fun SpeakingScreen(container: AppContainer, lessonId: String, onClose: () -> Unit) {
     val vm: SpeakingViewModel = viewModel(key = "speaking-$lessonId") { SpeakingViewModel(container, lessonId) }
+    // Onboarding walkthrough, second branch: a stored plan starts in seconds,
+    // a new one makes the first Starta wait up to a minute.
+    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
+    LaunchedEffect(vm.planChecked) {
+        if (vm.planChecked) walkthroughCard.presentIfPending(WalkthroughStep.Speaking) { Walkthrough.speaking(planReady = vm.hasPlan) }
+    }
+    WalkthroughCardHost(walkthroughCard)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val view = LocalView.current

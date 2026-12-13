@@ -60,6 +60,9 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
         private set
     var hasPlan by mutableStateOf(false)
         private set
+    /** The plan status call has answered (or failed); the walkthrough card waits for it. */
+    var planChecked by mutableStateOf(false)
+        private set
     var recreatingPlan by mutableStateOf(false)
         private set
     var planRecreated by mutableStateOf(false)
@@ -79,6 +82,7 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
         viewModelScope.launch {
             runCatching { SpeakingClient.planStatus(container.backend, lessonId) }
                 .onSuccess { hasPlan = it.exists && !it.generating }
+            planChecked = true
         }
     }
 

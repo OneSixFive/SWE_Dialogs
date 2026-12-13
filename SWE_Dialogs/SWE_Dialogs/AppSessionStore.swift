@@ -73,6 +73,7 @@ final class AppSessionStore: ObservableObject {
         KeychainStore.deleteGuestSecret()
         // The next start on this device begins with onboarding again.
         UserDefaults.standard.removeObject(forKey: OnboardingKeys.completed)
+        Walkthrough.reset()
         Self.clearCachedUser()
         user = nil
         errorMessage = nil

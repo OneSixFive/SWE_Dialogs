@@ -1,5 +1,11 @@
 package se.jaha.android.ui.lesson
 
+import se.jaha.android.ui.onboarding.Walkthrough
+import se.jaha.android.ui.onboarding.WalkthroughCard
+import se.jaha.android.ui.onboarding.WalkthroughCardHost
+import se.jaha.android.ui.onboarding.WalkthroughStep
+import se.jaha.android.ui.onboarding.presentIfPending
+import androidx.compose.runtime.mutableStateOf
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -37,7 +43,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -96,6 +101,30 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     val toolbar = remember { TranslateTextToolbar() }
     val clipboard = LocalClipboardManager.current
     val player = remember { TapePlayer() }
+
+    // Onboarding walkthrough, first branch: a lesson someone already wrote opens at
+    // once and gets the lesson steps; one nobody has written yet gets "Ny lektion",
+    // and the steps follow while it is being written.
+    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
+    LaunchedEffect(vm.loading) {
+        if (vm.loading) return@LaunchedEffect
+        if (vm.generated == null) {
+            if (!vm.isGenerating) {
+                walkthroughCard.presentIfPending(WalkthroughStep.NewLesson) { Walkthrough.newLesson(vm.estimates.lessonTextSeconds) }
+            }
+        } else {
+            val audioWait = if (vm.audio is AudioAvailability.InFlight) vm.estimates.lessonAudioSeconds else null
+            walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(audioWait) }
+        }
+    }
+    LaunchedEffect(vm.isGenerating) {
+        if (vm.isGenerating) walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(null) }
+    }
+    val hasTranslationQuiz = vm.state.translationQuiz != null
+    LaunchedEffect(hasTranslationQuiz) {
+        if (hasTranslationQuiz && !vm.isFlowFinished) walkthroughCard.presentIfPending(WalkthroughStep.Translation) { Walkthrough.translation() }
+    }
+    WalkthroughCardHost(walkthroughCard)
 
     val ready = vm.audio as? AudioAvailability.Ready
     LaunchedEffect(ready?.file) { ready?.file?.let(player::load) }
