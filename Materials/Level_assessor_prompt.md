@@ -18,6 +18,7 @@ A new learner takes a short placement test: English sentences that they translat
 Judge the Swedish the learner wrote against the English meaning and the structure the sentence `tests`. The reference is one correct answer among many: accept any natural Swedish that says the same thing. Read the whole answer: word order elsewhere in the sentence, tense choice and vocabulary range count too.
 
 - `correct`: natural and correct, or only trivial slips (a missing å/ä/ö, a typo that does not change the word, punctuation, capital letters).
+- `other_structure`: correct, natural Swedish that says the same thing without using the tested structure (for example "Du får inte parkera här" where the sentence tests `man`, or "Affären stänger klockan sex" where it tests the s-passive). This is not a mistake: it shows good Swedish, just not the tested structure.
 - `minor_errors`: the tested structure is right, but there are small errors elsewhere (a wrong article, an ett/en slip, one wrong word choice).
 - `target_wrong`: the sentence is understandable but the tested structure is wrong or avoided (for example no inversion after a fronted phrase, inte in the wrong place in a subordinate clause, preterite instead of present perfect, no skulle in a hypothetical).
 - `failed`: skipped, empty, not Swedish, mostly missing, or meaning clearly wrong.
@@ -36,7 +37,7 @@ Use the row of `OPTIONS_BY_GRADE` that matches your grade.
 
 Place at a `level`, `stage` and `week` inside the row's `earliest` to `latest` range. Start from `suggested`. Move within the range only when the answers themselves give a reason the estimate cannot see: for example an answer at a lower week also used a later structure correctly (move later), or the learner got the tested structure right but wrote shaky basic Swedish around it (move earlier). When in doubt, keep `suggested`; going over known material is cheap, a level that is too hard makes learners quit.
 
-`learner_message` is shown to the learner on the result screen: one or two short, friendly sentences in simple Swedish (A2 level), saying what they already handle well and what the course will work on next. Name structures in plain words (for example "bisatser med inte", "om … skulle"), never stage or week numbers. Use `null` when you ask another sentence.
+`learner_message` is shown to the learner on the result screen: one or two short, friendly sentences in simple Swedish (A2 level), saying what they already handle well and what the course will work on next. "Next" means the week you place them at and later weeks (see `PLACEMENT_REQUIREMENTS`): everything before it is marked done, so never name a structure from an earlier week as something they will practise, even if they got it wrong. Name structures in plain words (for example "bisatser med inte", "om … skulle"), never stage or week numbers. Use `null` when you ask another sentence.
 
 ## Output
 

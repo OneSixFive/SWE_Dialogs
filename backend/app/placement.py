@@ -65,7 +65,7 @@ GUEST_SUBJECT_PREFIX = "guest:"
 # The first sentence is one of the few most informative ones under the flat prior.
 FIRST_SENTENCE_CHOICES = 3
 STAGES = [(level, stage) for level in ("B1", "B2") for stage in (1, 2, 3, 4)]
-GRADES = ("correct", "minor_errors", "target_wrong", "failed")
+GRADES = ("correct", "other_structure", "minor_errors", "target_wrong", "failed")
 
 guest_router = APIRouter(prefix="/auth")
 router = APIRouter(prefix="/me/placement")
@@ -263,7 +263,11 @@ async def answer_placement(
     item = {"sentence_id": state["current_sentence_id"], "answer": None if skipped else answer, "skipped": skipped}
     _answers_in_flight.add(assessment_id)
     try:
-        decision = await _assess(settings, database, current_user.user_id, assessment_id, [*items, item])
+        if skipped and len(items) + 1 < MAX_QUESTIONS:
+            # "Jag vet inte" needs no judging; the model is only called when a placement message is due.
+            decision = _skipped_decision([*items, item])
+        else:
+            decision = await _assess(settings, database, current_user.user_id, assessment_id, [*items, item])
     finally:
         _answers_in_flight.discard(assessment_id)
 
@@ -416,6 +420,20 @@ async def _assess(
     return _checked_decision(decision, items, options)
 
 
+def _skipped_decision(items: list[dict[str, Any]]) -> dict[str, Any]:
+    option = _options_by_grade(items)["failed"]
+    return {
+        "grade": "failed",
+        "grade_note": "skipped",
+        "decision": "ask",
+        "next_sentence_id": option["next_sentence_choices"][0]["sentence_id"],
+        "level": None,
+        "stage": None,
+        "week": None,
+        "learner_message": None,
+    }
+
+
 def _checked_decision(
     decision: dict[str, Any], items: list[dict[str, Any]], options: dict[str, dict[str, Any]]
 ) -> dict[str, Any]:
@@ -472,7 +490,9 @@ IRT_SLOPE = 1.1  # how sharply mastery switches on around a week
 IRT_GUESS = 0.08  # passing a sentence from beyond one's level (cognates, luck)
 IRT_SLIP = 0.12  # failing a sentence one does know (slips, an unknown word)
 # How much each grade counts as a pass (minor errors mostly pass, a wrong target structure mostly fails).
-GRADE_PASS_WEIGHT = {"correct": 1.0, "minor_errors": 0.75, "target_wrong": 0.2, "failed": 0.0}
+# "other_structure": correct, natural Swedish that says the same thing without the tested
+# structure; it shows general level but not the structure, so it counts as a weak pass.
+GRADE_PASS_WEIGHT = {"correct": 1.0, "other_structure": 0.6, "minor_errors": 0.75, "target_wrong": 0.2, "failed": 0.0}
 NEXT_SENTENCE_CHOICES = 3
 # Stop early once this much of the posterior lies within one week either side of the suggestion.
 EARLY_STOP_MIN_ANSWERS = 3
@@ -556,11 +576,17 @@ def _quantile(posterior: list[float], q: float) -> int:
     return POSITIONS - 1
 
 
-def _placement_summary(posterior: list[float]) -> dict[str, Any]:
+def _placement_summary(posterior: list[float], any_pass: bool = True) -> dict[str, Any]:
     suggested = _quantile(posterior, PLACEMENT_QUANTILE)
     earliest = min(_quantile(posterior, ALLOWED_RANGE_QUANTILES[0]), suggested)
     latest = max(_quantile(posterior, ALLOWED_RANGE_QUANTILES[1]), suggested)
+    # Measured before the all-fail guard below, so the guard never stops a test early.
     near = sum(posterior[max(0, suggested - 1) : suggested + 2])
+    if not any_pass:
+        # Nothing translated well: start at the very beginning (the posterior alone leaves
+        # some mass above Week 1 because a failed sentence never fully rules a week out).
+        suggested = earliest = latest = 0
+
     return {
         "suggested_position": suggested,
         "suggested": _week_label(suggested),
@@ -579,8 +605,10 @@ def _options_by_grade(items: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
     last_week = _sentence_position(items[-1]["sentence_id"])
     options = {}
     for grade in GRADES:
-        posterior = _posterior([*graded_before, {**items[-1], "grade": grade}])
-        placement = _placement_summary(posterior)
+        graded = [*graded_before, {**items[-1], "grade": grade}]
+        posterior = _posterior(graded)
+        any_pass = any(GRADE_PASS_WEIGHT[item["grade"]] >= 0.5 for item in graded)
+        placement = _placement_summary(posterior, any_pass)
         must_place = len(items) >= MAX_QUESTIONS
         may_place = must_place or (
             len(items) >= EARLY_STOP_MIN_ANSWERS and placement["probability_within_one_week"] >= EARLY_STOP_MASS

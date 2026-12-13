@@ -27,7 +27,7 @@
     {"id": "b1s3w2b", "level": "B1", "stage": 3, "week": 2, "en": "He said that he didn't have time.", "sv": "Han sa att han inte hade tid.", "tests": "reported speech with inte in the att-clause"},
     {"id": "b1s3w3a", "level": "B1", "stage": 3, "week": 3, "en": "If I had more time, I would learn to play the guitar.", "sv": "Om jag hade mer tid skulle jag lära mig spela gitarr.", "tests": "second conditional om … skulle"},
     {"id": "b1s3w3b", "level": "B1", "stage": 3, "week": 3, "en": "I would rather stay at home tonight.", "sv": "Jag skulle hellre stanna hemma ikväll.", "tests": "preference with skulle hellre"},
-    {"id": "b1s3w4a", "level": "B1", "stage": 3, "week": 4, "en": "The shop closes at six o'clock on Sundays.", "sv": "Affären stängs klockan sex på söndagar.", "tests": "s-passive in a notice"},
+    {"id": "b1s3w4a", "level": "B1", "stage": 3, "week": 4, "en": "The doors are opened at nine, and tickets are sold at the entrance.", "sv": "Dörrarna öppnas klockan nio, och biljetter säljs vid entrén.", "tests": "s-passive in a notice"},
     {"id": "b1s3w4b", "level": "B1", "stage": 3, "week": 4, "en": "The meeting was cancelled because the boss was ill.", "sv": "Mötet blev inställt eftersom chefen var sjuk.", "tests": "bli + participle"},
 
     {"id": "b1s4w1a", "level": "B1", "stage": 4, "week": 1, "en": "By the way, have you heard that Anna has got a new job?", "sv": "Förresten, har du hört att Anna har fått ett nytt jobb?", "tests": "topic shift with förresten; present perfect for news"},
@@ -36,7 +36,7 @@
     {"id": "b1s4w2b", "level": "B1", "stage": 4, "week": 2, "en": "I stayed at home because I didn't feel well.", "sv": "Jag stannade hemma eftersom jag inte mådde bra.", "tests": "eftersom with inte before the verb"},
     {"id": "b1s4w3a", "level": "B1", "stage": 4, "week": 3, "en": "We could take the boat instead, if you want.", "sv": "Vi skulle kunna ta båten istället, om du vill.", "tests": "soft suggestion with skulle kunna"},
     {"id": "b1s4w3b", "level": "B1", "stage": 4, "week": 3, "en": "I would most like to travel in June.", "sv": "Jag skulle helst vilja resa i juni.", "tests": "preference with helst"},
-    {"id": "b1s4w4a", "level": "B1", "stage": 4, "week": 4, "en": "You aren't allowed to park here at night.", "sv": "Man får inte parkera här på natten.", "tests": "general pronoun man"},
+    {"id": "b1s4w4a", "level": "B1", "stage": 4, "week": 4, "en": "In Sweden people usually take their shoes off indoors.", "sv": "I Sverige brukar man ta av sig skorna inomhus.", "tests": "general pronoun man"},
     {"id": "b1s4w4b", "level": "B1", "stage": 4, "week": 4, "en": "It seems that nobody read my email.", "sv": "Det verkar som att ingen läste mitt mejl.", "tests": "det verkar som att"},
 
     {"id": "b2s1w1a", "level": "B2", "stage": 1, "week": 1, "en": "On Fridays I can't stay late, because I pick up my son.", "sv": "På fredagar kan jag inte stanna sent, eftersom jag hämtar min son.", "tests": "inversion after fronted time; inte with a modal; eftersom"},
