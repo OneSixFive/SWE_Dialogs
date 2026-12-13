@@ -182,19 +182,24 @@ private struct WalkthroughCardOverlay: View {
                                     .font(RetroFont.reading())
                                     .foregroundStyle(Retro.ink.opacity(0.7))
                                     .frame(maxWidth: .infinity, alignment: .leading)
+                                    .id("englishEnd")
                             }
                         }
                     }
                     .scrollBounceBehavior(.basedOnSize)
                     .scrollIndicators(.visible)
-                    .scrollIndicatorsFlash(trigger: showsEnglish)
+                    .scrollIndicatorsFlash(onAppear: true)
                     .frame(maxHeight: 460)
                     .fixedSize(horizontal: false, vertical: true)
                     // EN shows the English under the Swedish; bring it into view,
                     // since a long card scrolls.
                     .onChange(of: showsEnglish) { _, shows in
                         guard shows else { return }
-                        withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo("english", anchor: .top) }
+                        // Wait one layout pass: the English is inserted in this same update.
+                        Task { @MainActor in
+                            try? await Task.sleep(for: .milliseconds(80))
+                            withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo("englishEnd", anchor: .bottom) }
+                        }
                     }
                     }
 
