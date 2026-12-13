@@ -110,7 +110,7 @@ class Settings:
     vocabulary_interactor_reasoning_effort: str = "low"
     # Onboarding placement test: grades each answer and picks the next sentence or the placement.
     level_assessor_model: str = "gpt-6.1-sol"
-    level_assessor_reasoning_effort: str = "low"
+    level_assessor_reasoning_effort: str = "medium"
     evaluation_worker_enabled: bool = False
     evaluation_worker_interval_seconds: float = 2.0
     lesson_audio_worker_enabled: bool = False
@@ -304,7 +304,7 @@ def load_settings() -> Settings:
         or "gpt-6.1-sol",
         level_assessor_reasoning_effort=values.get("OPENAI_LEVEL_ASSESSOR_REASONING_EFFORT")
         or os.environ.get("OPENAI_LEVEL_ASSESSOR_REASONING_EFFORT")
-        or "low",
+        or "medium",
         evaluation_worker_enabled=(
             values.get("SVENSKA_EVALUATION_WORKER_ENABLED")
             or os.environ.get("SVENSKA_EVALUATION_WORKER_ENABLED")

@@ -8,9 +8,10 @@ session expires. Signing in later from Mer links Apple/Google to that account
 The placement test shows at most `MAX_QUESTIONS` short English sentences from
 `Materials/Placement/Assessment_sentences.json`. The backend picks the first
 one; after each answer the Level assessor grades it and either picks the next
-sentence or places the learner at a Level and Stage. Applying the placement
-marks every lesson before Week 1 Day 1 of that stage done (lessons only, not
-Speaking), so the path opens there.
+sentence or places the learner at a Level, Stage and Week (Week 1 unless the
+test showed the earlier weeks of that stage). Applying the placement marks
+every lesson before Day 1 of that week done (lessons only, not Speaking), so
+the path opens there.
 """
 
 from __future__ import annotations
@@ -184,8 +185,8 @@ def _sentence_stage_index(sentence_id: str) -> int:
     return _stage_index(sentence["level"], int(sentence["stage"]))
 
 
-def _placed_lesson_id(level: str, stage: int) -> str:
-    return f"{level.lower()}_stage_{stage}_week_1_day_1"
+def _placed_lesson_id(level: str, stage: int, week: int) -> str:
+    return f"{level.lower()}_stage_{stage}_week_{week}_day_1"
 
 
 def _response(assessment_id: str, status: str, state: dict[str, Any]) -> PlacementResponse:
@@ -264,12 +265,12 @@ async def answer_placement(
     item["grade_note"] = decision["grade_note"]
     items.append(item)
     if decision["decision"] == "place":
-        level, stage = decision["level"], decision["stage"]
+        level, stage, week = decision["level"], decision["stage"], decision["week"]
         state["result"] = {
             "level": level,
             "stage": stage,
-            "week": 1,
-            "lesson_id": _placed_lesson_id(level, stage),
+            "week": week,
+            "lesson_id": _placed_lesson_id(level, stage, week),
             "message": decision["learner_message"],
         }
         state["current_sentence_id"] = None
@@ -287,7 +288,7 @@ async def answer_placement(
         item["grade"],
         decision["decision"],
         decision.get("next_sentence_id"),
-        f"{decision.get('level')}S{decision.get('stage')}" if status == "placed" else None,
+        f"{decision.get('level')}S{decision.get('stage')}W{decision.get('week')}" if status == "placed" else None,
     )
     return _response(assessment_id, status, state)
 
@@ -337,6 +338,7 @@ def level_assessor_schema() -> dict[str, Any]:
                 "next_sentence_id": {"type": ["string", "null"]},
                 "level": {"type": ["string", "null"]},
                 "stage": {"type": ["integer", "null"]},
+                "week": {"type": ["integer", "null"]},
                 "learner_message": {"type": ["string", "null"]},
             },
             "required": [
@@ -346,6 +348,7 @@ def level_assessor_schema() -> dict[str, Any]:
                 "next_sentence_id",
                 "level",
                 "stage",
+                "week",
                 "learner_message",
             ],
         },
@@ -416,6 +419,7 @@ def _checked_decision(decision: dict[str, Any], items: list[dict[str, Any]], mus
         "next_sentence_id": None,
         "level": None,
         "stage": None,
+        "week": None,
         "learner_message": None,
     }
     graded = [*items[:-1], {**items[-1], "grade": grade}]
@@ -433,6 +437,8 @@ def _checked_decision(decision: dict[str, Any], items: list[dict[str, Any]], mus
         level, stage = STAGES[_fallback_stage_index(graded)]
         logger.warning("level_assessor_bad_placement got=%r/%r using=%sS%s", decision.get("level"), decision.get("stage"), level, stage)
     checked["level"], checked["stage"] = level, stage
+    week = decision.get("week")
+    checked["week"] = week if week in (1, 2, 3, 4) and (level, stage) == (decision.get("level"), decision.get("stage")) else 1
     message = str(decision.get("learner_message") or "").strip()
     checked["learner_message"] = message[:400] or "Bra jobbat! Vi börjar där du kan lära dig mest."
     return checked

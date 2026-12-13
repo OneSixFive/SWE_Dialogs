@@ -1,8 +1,8 @@
 # Placement requirements: what each Stage and Week asks for
 
 Condensed from the lesson briefs in `Materials/Lessons/*/Lesson_brief_JSONs/` for the Level assessor.
-The course is one ordered ladder of 8 stages, 4 weeks each. A learner placed at a stage starts at
-its Week 1, Day 1; every earlier lesson counts as done.
+The course is one ordered ladder of 8 stages, 4 weeks each. A learner placed at a stage and week
+starts at Day 1 of that week; every earlier lesson counts as done.
 
 Order: B1 S1 < B1 S2 < B1 S3 < B1 S4 < B2 S1 < B2 S2 < B2 S3 < B2 S4.
 
