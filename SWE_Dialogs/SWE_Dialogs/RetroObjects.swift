@@ -446,10 +446,16 @@ struct CoiledCord: View {
 /// greeting and blinking cursor drawn on its CRT, resting on a contact shadow.
 struct SchoolComputerView: View {
     var width: CGFloat = 300
+    /// Pages of terminal lines typed out on the screen one after another, then
+    /// looped. nil shows the static "HEJ! / VÄLKOMMEN" greeting.
+    var pages: [[String]]? = nil
 
     // Geometry of the artwork, in source pixels (1351 x 934).
     private static let source = CGSize(width: 1351, height: 934)
     private static let glass = CGRect(x: 280, y: 140, width: 580, height: 330)
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var startedAt = Date()
 
     var body: some View {
         let scale = width / Self.source.width
@@ -457,17 +463,13 @@ struct SchoolComputerView: View {
             .resizable()
             .frame(width: width, height: Self.source.height * scale)
             .overlay(alignment: .topLeading) {
-                TimelineView(.periodic(from: .now, by: 0.6)) { context in
-                    let cursorOn = Int(context.date.timeIntervalSinceReferenceDate / 0.6) % 2 == 0
-                    VStack(alignment: .leading, spacing: 6) {
-                        Text("> HEJ!")
-                        Text("> VÄLKOMMEN" + (cursorOn ? "█" : " "))
-                    }
-                    .font(RetroFont.digits(54 * scale))
-                    .foregroundStyle(Retro.amber)
-                    .shadow(color: Retro.amber.opacity(0.75), radius: 4)
-                    .frame(width: Self.glass.width * scale, height: Self.glass.height * scale, alignment: .leading)
-                    .offset(x: Self.glass.minX * scale, y: Self.glass.minY * scale)
+                TimelineView(.periodic(from: .now, by: pages == nil ? 0.6 : 0.04)) { context in
+                    let cursorOn = Int(context.date.timeIntervalSinceReferenceDate / 0.5) % 2 == 0
+                    screen(at: context.date, cursorOn: cursorOn, scale: scale)
+                        .foregroundStyle(Retro.amber)
+                        .shadow(color: Retro.amber.opacity(0.75), radius: 4)
+                        .frame(width: Self.glass.width * scale, height: Self.glass.height * scale, alignment: .leading)
+                        .offset(x: Self.glass.minX * scale, y: Self.glass.minY * scale)
                 }
             }
             .background(alignment: .bottom) {
@@ -477,7 +479,82 @@ struct SchoolComputerView: View {
                     .blur(radius: 10)
                     .offset(y: 8)
             }
-            .accessibilityHidden(true)
+            .onAppear { startedAt = Date() }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(pages.map { $0.joined().map { line in line.replacingOccurrences(of: "> ", with: "") }.joined(separator: " ") } ?? "")
+            .accessibilityHidden(pages == nil)
+    }
+
+    @ViewBuilder
+    private func screen(at date: Date, cursorOn: Bool, scale: CGFloat) -> some View {
+        if let pages, !pages.isEmpty {
+            let lines = TerminalTyping.visibleLines(
+                pages: pages,
+                elapsed: date.timeIntervalSince(startedAt),
+                animated: !reduceMotion
+            )
+            VStack(alignment: .leading, spacing: 4 * scale) {
+                ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                    Text(line + (index == lines.count - 1 && cursorOn ? "█" : " "))
+                        .lineLimit(1)
+                        .fixedSize()
+                }
+            }
+            .font(RetroFont.digits(40 * scale))
+            .padding(.leading, 26 * scale)
+            .frame(maxHeight: .infinity, alignment: .top)
+            .padding(.top, 30 * scale)
+        } else {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("> HEJ!")
+                Text("> VÄLKOMMEN" + (cursorOn ? "█" : " "))
+            }
+            .font(RetroFont.digits(54 * scale))
+        }
+    }
+}
+
+/// Typewriter timing for `SchoolComputerView`'s pages: a pure function of
+/// elapsed time, so the screen needs no timers or state of its own.
+enum TerminalTyping {
+    static let secondsPerCharacter = 0.05
+    static let pauseAfterLine = 0.3
+    static let holdPage = 3.5
+    static let blankBetweenPages = 0.4
+
+    static func visibleLines(pages: [[String]], elapsed: TimeInterval, animated: Bool) -> [String] {
+        let durations = pages.map(pageDuration)
+        let cycle = durations.reduce(0, +)
+        guard animated else {
+            // Reduce Motion: whole pages, switched without typing.
+            let page = Int(max(elapsed, 0) / 6) % pages.count
+            return pages[page]
+        }
+        var t = max(elapsed, 0).truncatingRemainder(dividingBy: max(cycle, 0.1))
+        for (page, duration) in zip(pages, durations) {
+            if t >= duration {
+                t -= duration
+                continue
+            }
+            var lines: [String] = []
+            for line in page {
+                let typing = Double(line.count) * secondsPerCharacter
+                if t >= typing + pauseAfterLine {
+                    lines.append(line)
+                    t -= typing + pauseAfterLine
+                } else {
+                    lines.append(String(line.prefix(max(0, Int(t / secondsPerCharacter)))))
+                    return lines
+                }
+            }
+            // The page is typed: hold it, then a blank screen before the next one.
+            return t < holdPage ? lines : [""]
+        }
+        return [""]
+    }
+
+    private static func pageDuration(_ page: [String]) -> TimeInterval {
+        page.reduce(0) { $0 + Double($1.count) * secondsPerCharacter + pauseAfterLine } + holdPage + blankBetweenPages
     }
 }
 

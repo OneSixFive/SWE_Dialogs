@@ -69,19 +69,8 @@ struct OnboardingView: View {
 
     private var welcome: some View {
         VStack(spacing: 18) {
-            PaperSheet {
-                VStack(alignment: .leading, spacing: 10) {
-                    PaperCaption(text: "Välkommen")
-                    Text("Jaha lär dig vardagssvenska från B1 till B2 med korta dialoger.")
-                        .font(RetroFont.reading())
-                        .foregroundStyle(Retro.ink)
-                    Text("Gör ett kort nivåtest: översätt högst fem meningar från engelska till svenska, så börjar du på rätt ställe.")
-                        .font(RetroFont.reading(.subheadline))
-                        .foregroundStyle(Retro.ink)
-                }
-            }
-
-            SchoolComputerView(width: 260)
+            SchoolComputerView(width: 320, pages: Self.welcomePages)
+                .padding(.vertical, 8)
 
             Button {
                 Task { await startTest() }
@@ -288,6 +277,14 @@ struct OnboardingView: View {
     private static func lessonNumber(for result: PlacementResult) -> Int {
         (result.stage - 1) * 28 + (result.week - 1) * 7 + 1
     }
+}
+
+extension OnboardingView {
+    /// The welcome text, typed out on the computer's screen (about 20 characters a line, 5 lines a page).
+    static let welcomePages: [[String]] = [
+        ["> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> B1–B2 MED KORTA", "> DIALOGER."],
+        ["> GÖR ETT NIVÅTEST:", "> ÖVERSÄTT HÖGST", "> 5 MENINGAR, SÅ", "> BÖRJAR DU PÅ", "> RÄTT STÄLLE."],
+    ]
 }
 
 enum OnboardingKeys {

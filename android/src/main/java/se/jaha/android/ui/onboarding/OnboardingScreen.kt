@@ -39,6 +39,7 @@ import se.jaha.android.ui.theme.Retro
 import se.jaha.android.ui.theme.RetroFont
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
+import se.jaha.android.ui.theme.SchoolComputer
 import se.jaha.android.ui.theme.Wordmark
 
 /** No login wall: welcome, optional placement test, then the tabs (iOS `OnboardingView`). */
@@ -104,14 +105,7 @@ private fun Caption(text: String) {
 
 @Composable
 private fun Welcome(vm: OnboardingViewModel) {
-    Paper {
-        Caption("Välkommen")
-        BasicText("Jaha lär dig vardagssvenska från B1 till B2 med korta dialoger.", style = RetroFont.reading(16.sp))
-        BasicText(
-            "Gör ett kort nivåtest: översätt högst fem meningar från engelska till svenska, så börjar du på rätt ställe.",
-            style = RetroFont.reading(14.sp),
-        )
-    }
+    SchoolComputer(300.dp, Modifier.padding(vertical = 8.dp), pages = WELCOME_PAGES)
     RetroKey(
         "Gör nivåtestet",
         onClick = vm::startTest,
@@ -218,3 +212,9 @@ private fun Result(vm: OnboardingViewModel, result: PlacementResult) {
         titleSize = 12.sp,
     )
 }
+
+/** The welcome text, typed out on the computer's screen (same lines as iOS `OnboardingView.welcomePages`). */
+private val WELCOME_PAGES = listOf(
+    listOf("> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> B1–B2 MED KORTA", "> DIALOGER."),
+    listOf("> GÖR ETT NIVÅTEST:", "> ÖVERSÄTT HÖGST", "> 5 MENINGAR, SÅ", "> BÖRJAR DU PÅ", "> RÄTT STÄLLE."),
+)
