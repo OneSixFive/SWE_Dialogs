@@ -181,9 +181,11 @@ struct OnboardingView: View {
                         .font(RetroFont.reading())
                         .foregroundStyle(Retro.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.")
-                        .font(RetroFont.reading(.footnote))
-                        .foregroundStyle(Retro.inkSoft)
+                    if result.level != "B1" || Self.lessonNumber(for: result) > 1 {
+                        Text("Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.")
+                            .font(RetroFont.reading(.footnote))
+                            .foregroundStyle(Retro.inkSoft)
+                    }
                 }
             }
 

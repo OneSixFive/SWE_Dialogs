@@ -192,10 +192,12 @@ private fun Result(vm: OnboardingViewModel, result: PlacementResult) {
             style = RetroFont.reading(18.sp).copy(fontWeight = FontWeight.SemiBold),
         )
         BasicText(result.message, style = RetroFont.reading(16.sp))
-        BasicText(
-            "Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.",
-            style = RetroFont.reading(13.sp, color = Retro.inkSoft),
-        )
+        if (result.level != "B1" || result.lessonNumber > 1) {
+            BasicText(
+                "Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.",
+                style = RetroFont.reading(13.sp, color = Retro.inkSoft),
+            )
+        }
     }
     RetroKey(
         "Börja här",
