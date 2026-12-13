@@ -8,7 +8,7 @@ import SwiftUI
 /// slot, leaving the label and reels.
 struct CassetteView: View {
     let isPlaying: Bool
-    var label = "Svenska"
+    var label = "Jaha"
     var width: CGFloat?
     var isInserted = false
 

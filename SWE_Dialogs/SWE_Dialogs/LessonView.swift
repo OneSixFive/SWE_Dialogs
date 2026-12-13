@@ -1215,7 +1215,7 @@ struct LessonDetailView: View {
     }
 
     private var cassetteLabel: String {
-        lessonNumber.map { "Lektion \($0)" } ?? "Svenska"
+        lessonNumber.map { "Lektion \($0)" } ?? "Jaha"
     }
 
     private func generatedLessonExperience(_ generatedLesson: GeneratedLesson) -> some View {

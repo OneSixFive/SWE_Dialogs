@@ -229,7 +229,7 @@ fun RetroKeyFrame(
 
 @Composable
 fun Wordmark(size: TextUnit = 30.sp, modifier: Modifier = Modifier) {
-    BasicText("Svenska", style = RetroFont.wordmark(size), modifier = modifier)
+    BasicText("Jaha", style = RetroFont.wordmark(size), modifier = modifier)
 }
 
 /** Plain paper surface for learning text and simple notices. */

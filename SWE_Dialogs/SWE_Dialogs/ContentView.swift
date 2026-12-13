@@ -81,7 +81,7 @@ private struct MoreView: View {
                             .padding(.top, 10)
                     }
 
-                    Text("Svenska · Version \(Self.versionText)")
+                    Text("Jaha · Version \(Self.versionText)")
                         .font(RetroFont.label(10, weight: .medium))
                         .foregroundStyle(Retro.labelOnDarkSoft)
                         .padding(.top, 4)

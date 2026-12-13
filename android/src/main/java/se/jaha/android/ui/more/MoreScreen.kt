@@ -85,7 +85,7 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel) {
             )
         }
         BasicText(
-            "Svenska · Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+            "Jaha · Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
             modifier = Modifier.padding(top = 4.dp),
         )

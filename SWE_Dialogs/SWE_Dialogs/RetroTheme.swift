@@ -607,7 +607,7 @@ struct SvenskaWordmark: View {
     var size: CGFloat = 30
 
     var body: some View {
-        Text("Svenska")
+        Text("Jaha")
             .font(RetroFont.wordmark(size))
             .foregroundStyle(Retro.labelOnDark)
             .shadow(color: .black.opacity(0.5), radius: 0, x: 0, y: 1)
