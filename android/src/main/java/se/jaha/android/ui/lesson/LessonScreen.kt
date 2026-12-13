@@ -106,19 +106,25 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     // once and gets the lesson steps; one nobody has written yet gets "Ny lektion",
     // and the steps follow while it is being written.
     val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
-    LaunchedEffect(vm.loading) {
+    val audioKnown = vm.audio !is AudioAvailability.Unknown || vm.audioOptional
+    LaunchedEffect(vm.loading, audioKnown) {
         if (vm.loading) return@LaunchedEffect
         if (vm.generated == null) {
             if (!vm.isGenerating) {
                 walkthroughCard.presentIfPending(WalkthroughStep.NewLesson) { Walkthrough.newLesson(vm.estimates.lessonTextSeconds) }
             }
-        } else {
-            val audioWait = if (vm.audio is AudioAvailability.InFlight) vm.estimates.lessonAudioSeconds else null
-            walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(audioWait) }
+        } else if (audioKnown) {
+            // Know whether the audio exists before the card says what to do.
+            val audio = when (vm.audio) {
+                is AudioAvailability.InFlight -> Walkthrough.LessonAudio.Recording(vm.estimates.lessonAudioSeconds)
+                AudioAvailability.Missing, AudioAvailability.Unknown -> Walkthrough.LessonAudio.Missing(vm.estimates.lessonAudioSeconds)
+                else -> Walkthrough.LessonAudio.Ready
+            }
+            walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(audio) }
         }
     }
     LaunchedEffect(vm.isGenerating) {
-        if (vm.isGenerating) walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(null) }
+        if (vm.isGenerating) walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(Walkthrough.LessonAudio.Ready) }
     }
     val hasTranslationQuiz = vm.state.translationQuiz != null
     LaunchedEffect(hasTranslationQuiz) {

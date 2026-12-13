@@ -19,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -108,14 +109,29 @@ object Walkthrough {
         )
     }
 
-    /** [audioWaitSeconds] is set when the dialogue's audio is still being recorded. */
-    fun lessonSteps(audioWaitSeconds: Int?): WalkthroughCard {
+    sealed interface LessonAudio {
+        data object Ready : LessonAudio
+        /** Being recorded now, about this many seconds. */
+        data class Recording(val seconds: Int) : LessonAudio
+        /** Nobody has recorded it yet: the learner taps Skapa ljud. */
+        data class Missing(val seconds: Int) : LessonAudio
+    }
+
+    fun lessonSteps(audio: LessonAudio): WalkthroughCard {
         var body = "1. Lyssna på dialogen. Under DIALOG finns texten.\n2. Svara på lärarens frågor i chatten, på svenska. Korta svar räcker, och misstag är okej.\n3. Översätt några meningar.\n4. Tryck på TALA och prata med läraren.\n\nMarkera ett ord för att översätta det."
         var bodyEn = "1. Listen to the dialogue. DIALOG has the text.\n2. Answer the teacher's questions in the chat, in Swedish. Short answers are fine, and mistakes are okay.\n3. Translate a few sentences.\n4. Tap TALA and talk with the teacher.\n\nSelect a word to translate it."
-        if (audioWaitSeconds != null) {
-            val s = rounded(audioWaitSeconds)
-            body += "\n\nLjudet spelas in just nu, det tar ungefär $s sekunder."
-            bodyEn += "\n\nThe audio is being recorded right now. It takes about $s seconds."
+        when (audio) {
+            LessonAudio.Ready -> Unit
+            is LessonAudio.Recording -> {
+                val s = rounded(audio.seconds)
+                body += "\n\nLjudet spelas in just nu, det tar ungefär $s sekunder."
+                bodyEn += "\n\nThe audio is being recorded right now. It takes about $s seconds."
+            }
+            is LessonAudio.Missing -> {
+                val s = rounded(audio.seconds)
+                body += "\n\nDen här dialogen har inget ljud än. Tryck på SKAPA LJUD, det tar ungefär $s sekunder."
+                bodyEn += "\n\nThis dialogue has no audio yet. Tap SKAPA LJUD. It takes about $s seconds."
+            }
         }
         return WalkthroughCard(WalkthroughStep.LessonSteps, "Så går en lektion till", body, "How a lesson works", bodyEn)
     }
@@ -179,8 +195,11 @@ fun WalkthroughCardHost(card: MutableState<WalkthroughCard?>) {
                         titleSize = 11.sp,
                     )
                 }
+                val scroll = rememberScrollState()
+                // EN shows the English under the Swedish; bring it into view, since a long card scrolls.
+                LaunchedEffect(showsEnglish) { if (showsEnglish) scroll.animateScrollTo(scroll.maxValue) }
                 Column(
-                    Modifier.heightIn(max = 420.dp).verticalScroll(rememberScrollState()),
+                    Modifier.heightIn(max = 460.dp).verticalScroll(scroll),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     BasicText(current.body, style = RetroFont.reading(16.sp))

@@ -16,7 +16,7 @@ The branch is the first lesson the learner opens: was it already written by some
 Lektioner ── card 1 "Din väg"
    │
    tap a lesson
-   ├─ lesson already written (shared) ──────────► card 3 "Så går en lektion till" (+ "ljudet spelas in" line if audio still in flight)
+   ├─ lesson already written (shared) ──────────► card 3 "Så går en lektion till" (+ "ljudet spelas in" if audio in flight, + "tryck på SKAPA LJUD" if the shared copy has no audio)
    └─ lesson not written yet ── card 2 "Ny lektion" (Skapa lektion / Bara tal, ~N s)
                                    │ tap Skapa lektion / Bara tal
                                    └─ while it writes ──► card 3 "Så går en lektion till" (uses the wait)
@@ -35,13 +35,15 @@ Lektioner ── card 1 "Din väg"
 2. **Ny lektion** — Ingen har gjort den här lektionen än, så den skrivs nu bara för dig. Tryck på Skapa lektion. Texten tar ungefär N sekunder, sedan spelas ljudet in. Vill du hoppa över ljudet och bara prata? Välj Bara tal.
    EN: *A new lesson.* Nobody has done this lesson yet, so it is written now, just for you. Tap Skapa lektion. The text takes about N seconds, then the audio is recorded. Want to skip the audio and just talk? Choose Bara tal.
 3. **Så går en lektion till** — 1. Lyssna på dialogen. Under DIALOG finns texten. 2. Svara på lärarens frågor i chatten, på svenska. Korta svar räcker, och misstag är okej. 3. Översätt några meningar. 4. Tryck på TALA och prata med läraren. Markera ett ord för att översätta det.
-   (+ when audio is still being recorded: Ljudet spelas in just nu, det tar ungefär N sekunder.)
+   (+ audio being recorded: Ljudet spelas in just nu, det tar ungefär N sekunder. / + shared text without audio: Den här dialogen har inget ljud än. Tryck på SKAPA LJUD, det tar ungefär N sekunder.)
    EN: *How a lesson works.* 1. Listen to the dialogue. DIALOG has the text. 2. Answer the teacher's questions in the chat, in Swedish. Short answers are fine, and mistakes are okay. 3. Translate a few sentences. 4. Tap TALA and talk with the teacher. Select a word to translate it.
 4. **Översätt** — Nu får du fem meningar på engelska. Skriv dem på svenska, en i taget. Läraren rättar och förklarar.
    EN: *Translate.* Now you get five sentences in English. Write them in Swedish, one at a time. The teacher corrects and explains.
 5. **Prata med läraren** — Tryck på Starta. Telefonen frågar om mikrofonen, svara Tillåt. Tryck på luren för att svara, och tryck igen när du är klar. Visa lärarens ord visar texten, och Hjälp mig svara ger ett förslag. Övningen är ungefär tio svar.
    5b adds: Första gången förbereder läraren samtalet. Det kan ta upp till en minut efter Starta.
    EN: *Talk with the teacher.* Tap Starta. Your phone asks about the microphone: choose Allow. Tap the handset to answer, and tap again when you are done. Visa lärarens ord shows the text, and Hjälp mig svara suggests a reply. The practice is about ten replies. (5b: The first time, the teacher prepares the conversation. It can take up to a minute after Starta.)
+
+EN scrolls the card to the English text (long cards scroll; iOS also flashes the scroll bar).
 
 ## Code
 

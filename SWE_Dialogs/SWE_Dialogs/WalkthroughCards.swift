@@ -70,14 +70,28 @@ enum Walkthrough {
         )
     }
 
-    /// `audioWaitSeconds` is set when the dialogue's audio is still being recorded.
-    static func lessonSteps(audioWaitSeconds: TimeInterval?) -> WalkthroughCard {
+    enum LessonAudio {
+        case ready
+        /// Being recorded now, about this many seconds.
+        case recording(TimeInterval)
+        /// Nobody has recorded it yet: the learner taps SKAPA LJUD.
+        case missing(TimeInterval)
+    }
+
+    static func lessonSteps(audio: LessonAudio) -> WalkthroughCard {
         var body = "1. Lyssna på dialogen. Under DIALOG finns texten.\n2. Svara på lärarens frågor i chatten, på svenska. Korta svar räcker, och misstag är okej.\n3. Översätt några meningar.\n4. Tryck på TALA och prata med läraren.\n\nMarkera ett ord för att översätta det."
         var bodyEN = "1. Listen to the dialogue. DIALOG has the text.\n2. Answer the teacher's questions in the chat, in Swedish. Short answers are fine, and mistakes are okay.\n3. Translate a few sentences.\n4. Tap TALA and talk with the teacher.\n\nSelect a word to translate it."
-        if let audioWaitSeconds {
-            let seconds = roundedSeconds(audioWaitSeconds)
+        switch audio {
+        case .ready:
+            break
+        case .recording(let wait):
+            let seconds = roundedSeconds(wait)
             body += "\n\nLjudet spelas in just nu, det tar ungefär \(seconds) sekunder."
             bodyEN += "\n\nThe audio is being recorded right now. It takes about \(seconds) seconds."
+        case .missing(let wait):
+            let seconds = roundedSeconds(wait)
+            body += "\n\nDen här dialogen har inget ljud än. Tryck på SKAPA LJUD, det tar ungefär \(seconds) sekunder."
+            bodyEN += "\n\nThis dialogue has no audio yet. Tap SKAPA LJUD. It takes about \(seconds) seconds."
         }
         return WalkthroughCard(
             step: .lessonSteps,
@@ -149,6 +163,7 @@ private struct WalkthroughCardOverlay: View {
                         .accessibilityLabel(showsEnglish ? "Hide the English translation" : "Translate to English")
                     }
 
+                    ScrollViewReader { proxy in
                     ScrollView {
                         VStack(alignment: .leading, spacing: 10) {
                             Text(card.body)
@@ -162,6 +177,7 @@ private struct WalkthroughCardOverlay: View {
                                 Text(card.titleEN)
                                     .font(RetroFont.label(13, weight: .semibold))
                                     .foregroundStyle(Retro.ink.opacity(0.7))
+                                    .id("english")
                                 Text(card.bodyEN)
                                     .font(RetroFont.reading())
                                     .foregroundStyle(Retro.ink.opacity(0.7))
@@ -170,8 +186,17 @@ private struct WalkthroughCardOverlay: View {
                         }
                     }
                     .scrollBounceBehavior(.basedOnSize)
-                    .frame(maxHeight: 420)
+                    .scrollIndicators(.visible)
+                    .scrollIndicatorsFlash(trigger: showsEnglish)
+                    .frame(maxHeight: 460)
                     .fixedSize(horizontal: false, vertical: true)
+                    // EN shows the English under the Swedish; bring it into view,
+                    // since a long card scrolls.
+                    .onChange(of: showsEnglish) { _, shows in
+                        guard shows else { return }
+                        withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo("english", anchor: .top) }
+                    }
+                    }
 
                     Button(action: onDismiss) {
                         RetroKeyLabel(title: "Okej", titleSize: 15)

@@ -1116,6 +1116,10 @@ struct LessonDetailView: View {
                 if generatedLesson == nil {
                     await openSharedLessonIfCached()
                 }
+                if generatedLesson != nil, Walkthrough.isPending(.lessonSteps) {
+                    // Know whether the audio exists before the card says what to do.
+                    await sessionStore.reconcileLessonAudio(lessonID: payload.id, requestIfMissing: false)
+                }
                 presentOpeningWalkthrough()
             }
             if audioAvailability.isInFlight {
@@ -1149,7 +1153,7 @@ struct LessonDetailView: View {
         .onChange(of: isGeneratingLesson) { _, isGenerating in
             // Fresh lesson: explain the lesson while it is being written.
             guard isGenerating else { return }
-            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audioWaitSeconds: nil) }
+            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audio: .ready) }
         }
         .onChange(of: lessonState.translationQuiz != nil) { _, hasQuiz in
             guard hasQuiz, !isLessonFlowFinished else { return }
@@ -1512,8 +1516,15 @@ struct LessonDetailView: View {
                 Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds)
             }
         } else {
-            let audioWait = audioAvailability.isInFlight ? loadingEstimates.lessonAudioSeconds : nil
-            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audioWaitSeconds: audioWait) }
+            let audio: Walkthrough.LessonAudio
+            if audioAvailability.isInFlight {
+                audio = .recording(loadingEstimates.lessonAudioSeconds)
+            } else if case .missing = audioAvailability, !sessionStore.isAudioOptional(for: payload.id) {
+                audio = .missing(loadingEstimates.lessonAudioSeconds)
+            } else {
+                audio = .ready
+            }
+            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audio: audio) }
         }
     }
 
