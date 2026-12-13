@@ -1,6 +1,6 @@
 # Step 6: Mer
 
-Part of the [Android migration roadmap](./ROADMAP.md). Goal: the Mer tab matches iOS `MoreView` in `SWE_Dialogs/SWE_Dialogs/ContentView.swift`, minus the legacy parts dima chose to skip (custom TTS "Berätta egen dialog" and "Mina dialoger" history, 2026-12-09).
+Part of the [Android migration roadmap](./ROADMAP.md). Goal: the Mer tab matches iOS `MoreView` in `SWE_Dialogs/SWE_Dialogs/ContentView.swift`.
 
 No backend calls beyond sign-out, and nothing paid.
 

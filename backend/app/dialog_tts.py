@@ -52,7 +52,7 @@ def dialog_usage_event(
     settings: Settings,
     *,
     user_id: int,
-    lesson_id: str | None,
+    lesson_id: str,
     model: str | None,
     dialog: str,
     elapsed_ms: int,
@@ -65,7 +65,7 @@ def dialog_usage_event(
     return speech_usage_event(
         settings,
         user_id=user_id,
-        lesson_id=lesson_id or "custom_tts",
+        lesson_id=lesson_id,
         request_name="dialog_tts",
         model=str(model),
         elapsed_ms=elapsed_ms,

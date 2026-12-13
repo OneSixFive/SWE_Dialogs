@@ -613,33 +613,3 @@ struct SvenskaWordmark: View {
             .shadow(color: .black.opacity(0.5), radius: 0, x: 0, y: 1)
     }
 }
-
-// MARK: - Pushed-screen header
-
-/// Back key plus a printed title strip for pushed screens.
-struct RetroScreenHeader: View {
-    let title: String
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        HStack(spacing: 12) {
-            Button {
-                dismiss()
-            } label: {
-                RetroKeyLabel(systemImage: "arrow.left")
-            }
-            .buttonStyle(RetroKeyStyle(tint: .bone))
-            .frame(width: 56, height: 50)
-            .accessibilityLabel("Tillbaka")
-
-            Text(title.uppercased())
-                .font(RetroFont.label(15))
-                .tracking(1.2)
-                .foregroundStyle(Retro.labelOnDark)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-
-            Spacer()
-        }
-    }
-}

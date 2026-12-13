@@ -57,15 +57,6 @@ enum FileStorage {
         }
     }
 
-    static func saveWavFile(data: Data) throws -> URL {
-        let formatter = DateFormatter()
-        formatter.dateFormat = "yyyyMMdd-HHmmss"
-        let name = "dialog-\(formatter.string(from: .now)).wav"
-        let url = documentsDirectory.appendingPathComponent(name)
-        try data.write(to: url, options: [.atomic])
-        return url
-    }
-
     static func saveLessonWavFile(data: Data, lessonID: String) throws -> URL {
         try FileManager.default.createDirectory(at: lessonAudioDirectory, withIntermediateDirectories: true)
 

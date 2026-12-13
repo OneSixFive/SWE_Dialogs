@@ -92,11 +92,6 @@ class LessonMessageRequest(BaseModel):
     translation_lookup: TranslationLookupRequest | None = None
 
 
-class TTSRequest(BaseModel):
-    dialog: str
-    model: str | None = None
-
-
 class LessonSessionSummary(BaseModel):
     lesson_id: str
     status: str

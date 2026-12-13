@@ -70,9 +70,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8100
 - `POST /me/vocabulary-practices/{id}/messages`
 - `POST /me/vocabulary-practices/{id}/next`
 - `POST /me/vocabulary-practices/{id}/abandon`
-- `POST /tts/dialogue`
 
-`PUT /me/lesson-sessions/{id}/audio` and lesson use of `/tts/dialogue` are compatibility paths for older app builds. New lesson clients use durable audio jobs. `/tts/dialogue` remains the synchronous custom-TTS endpoint.
+`PUT /me/lesson-sessions/{id}/audio` is a compatibility path for older app builds. New lesson clients use durable audio jobs.
 
 `/lessons/artifacts/resolve` accepts only a canonical lesson ID and shared/private mode. The backend owns the curriculum payload and generator recipe. Shared artifacts are immutable and reused only for the exact current recipe fingerprint; private regeneration stays owner-scoped. Artifact audio is stored once as a content-addressed WAV under `SVENSKA_SHARED_AUDIO_DIRECTORY`.
 

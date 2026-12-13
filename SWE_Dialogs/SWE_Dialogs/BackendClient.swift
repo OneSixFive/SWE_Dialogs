@@ -536,11 +536,6 @@ final class BackendClient {
         )
     }
 
-    func generateWav(dialog: String) async throws -> Data {
-        let request = TTSRequest(dialog: dialog)
-        return try await sendData(path: "/tts/dialogue", body: request, requiresAuth: true)
-    }
-
     private func sendJSON<Response: Decodable, Body: Encodable>(
         path: String,
         body: Body,
@@ -1125,10 +1120,6 @@ private struct LessonMessageRequest: Encodable {
         case reasoningEffort = "reasoning_effort"
         case translationLookup = "translation_lookup"
     }
-}
-
-private struct TTSRequest: Encodable {
-    let dialog: String
 }
 
 private struct LessonSessionUpsertRequest: Encodable {
