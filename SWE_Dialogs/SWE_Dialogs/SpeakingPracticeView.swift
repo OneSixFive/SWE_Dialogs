@@ -242,7 +242,8 @@ struct SpeakingPracticeView: View {
             }
         } else if viewModel.isPreparingOpening, let startedAt = viewModel.openingWaitStartedAt {
             EstimatedLoadStrip(startedAt: startedAt, expected: viewModel.expectedOpeningWait) { remaining in
-                remaining.map { "Läraren förbereder samtalet · ca \($0) s" } ?? "Nästan klart…"
+                guard viewModel.hasOpeningEstimate else { return "Ansluter…" }
+                return remaining.map { "Läraren förbereder samtalet · ca \($0) s" } ?? "Nästan klart…"
             }
             .padding(.horizontal, 30)
         } else if hasTutorText {

@@ -56,6 +56,9 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
         private set
     var expectedOpeningWait by mutableStateOf(DEFAULT_OPENING_WAIT)
         private set
+    /** The server's estimate has arrived; until then the strip says "Ansluter…". */
+    var hasOpeningEstimate by mutableStateOf(false)
+        private set
     var countdown by mutableStateOf<Int?>(null)
         private set
     var hasPlan by mutableStateOf(false)
@@ -135,6 +138,7 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
         phase = TurnPhase.WaitingForTutor
         openingWaitStartedAt = System.currentTimeMillis()
         expectedOpeningWait = DEFAULT_OPENING_WAIT
+        hasOpeningEstimate = false
         countdown = null
         startJob = viewModelScope.launch {
             val speaking = SpeakingClient(container.backend)
@@ -142,7 +146,12 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
             try {
                 val info = speaking.start(lessonId)
                 scheduleTimeout(info.timeoutSeconds)
-                info.expectedWaitSeconds?.let { expectedOpeningWait = it.coerceAtLeast(1) }
+                info.expectedWaitSeconds?.let {
+                    // The server's estimate counts from its start; restart the strip with it.
+                    openingWaitStartedAt = System.currentTimeMillis()
+                    expectedOpeningWait = it.coerceAtLeast(1)
+                }
+                hasOpeningEstimate = true
                 connection = Connection.Active
                 runTurn(null)
             } catch (e: CancellationException) {
@@ -392,6 +401,7 @@ class SpeakingViewModel(private val container: AppContainer, private val lessonI
 
     private fun clearOpening() {
         openingWaitStartedAt = null
+        hasOpeningEstimate = false
         countdown = null
     }
 

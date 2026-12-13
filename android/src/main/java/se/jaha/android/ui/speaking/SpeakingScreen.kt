@@ -324,7 +324,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
             RetroKey("Öppna inställningar", onSettings, Modifier.fillMaxWidth().padding(horizontal = 30.dp), RetroKeyTint.Graphite, height = 60.dp, titleSize = 15.sp)
         vm.canRetry ->
             RetroKey("Försök igen", onRetry, Modifier.fillMaxWidth().padding(horizontal = 30.dp), RetroKeyTint.Graphite, height = 60.dp, titleSize = 15.sp)
-        vm.preparingOpening && started != null -> OpeningStrip(started, vm.expectedOpeningWait)
+        vm.preparingOpening && started != null -> OpeningStrip(started, vm.expectedOpeningWait, vm.hasOpeningEstimate)
         hasText -> Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 RetroKey(
@@ -353,7 +353,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
 }
 
 @Composable
-private fun OpeningStrip(startedAt: Long, expectedSeconds: Int) {
+private fun OpeningStrip(startedAt: Long, expectedSeconds: Int, hasEstimate: Boolean) {
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(startedAt) {
         while (true) {
@@ -363,7 +363,11 @@ private fun OpeningStrip(startedAt: Long, expectedSeconds: Int) {
     }
     val remaining = expectedSeconds - ((now - startedAt) / 1000).toInt()
     LoadingStrip(
-        if (remaining > 0) "Läraren förbereder samtalet · ca $remaining s" else "Nästan klart…",
+        when {
+            !hasEstimate -> "Ansluter…"
+            remaining > 0 -> "Läraren förbereder samtalet · ca $remaining s"
+            else -> "Nästan klart…"
+        },
         Modifier.padding(horizontal = 30.dp),
     )
 }

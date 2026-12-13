@@ -41,6 +41,8 @@ final class SpeakingPracticeViewModel: ObservableObject {
     /// Set from Starta until the tutor's opening is ready, for the loading line.
     @Published private(set) var openingWaitStartedAt: Date?
     @Published private(set) var expectedOpeningWait: TimeInterval = SpeakingPracticeViewModel.defaultOpeningWait
+    /// The server's estimate has arrived; until then the strip says "Ansluter…".
+    @Published private(set) var hasOpeningEstimate = false
     /// 3, 2, 1 in the talk key once the opening has arrived, so the tutor does not start speaking unannounced.
     @Published private(set) var countdown: Int?
     /// The creator model has already written this lesson's speaking plan, so it can be recreated.
@@ -163,8 +165,9 @@ final class SpeakingPracticeViewModel: ObservableObject {
         clearTutorTranslation()
         connectionState = .preparing
         phase = .waitingForTutor
-        openingWaitStartedAt = Date()
+        openingWaitStartedAt = nil
         expectedOpeningWait = Self.defaultOpeningWait
+        hasOpeningEstimate = false
         countdown = nil
 
         guard await microphonePermissionProvider() else {
@@ -172,6 +175,8 @@ final class SpeakingPracticeViewModel: ObservableObject {
             connectionState = .failed("Appen behöver tillgång till mikrofonen för talövningen.")
             return
         }
+        // The wait starts after the microphone prompt, not while it is open.
+        openingWaitStartedAt = Date()
 
         do {
             try Task.checkCancellation()
@@ -186,8 +191,11 @@ final class SpeakingPracticeViewModel: ObservableObject {
             try Task.checkCancellation()
             scheduleTimeout(after: info.timeLimit)
             if let expectedWait = info.expectedWait {
+                // The server's estimate counts from its start; restart the strip with it.
+                openingWaitStartedAt = Date()
                 expectedOpeningWait = expectedWait
             }
+            hasOpeningEstimate = true
             connectionState = .active
             runTurn(audio: nil)
         } catch is CancellationError {
@@ -204,6 +212,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
     /// Runs inside the opening turn once its audio has arrived; the tutor speaks when it returns.
     private func countDownToOpening() async {
         openingWaitStartedAt = nil
+        hasOpeningEstimate = false
         for value in [3, 2, 1] {
             guard !Task.isCancelled else { break }
             countdown = value
@@ -214,6 +223,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
 
     private func clearOpeningState() {
         openingWaitStartedAt = nil
+        hasOpeningEstimate = false
         countdown = nil
     }
 
