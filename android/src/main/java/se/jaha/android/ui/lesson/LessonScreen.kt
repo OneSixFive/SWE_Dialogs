@@ -70,6 +70,8 @@ import se.jaha.android.data.ChatMessage
 import se.jaha.android.data.CurriculumLesson
 import se.jaha.android.ui.lessons.LessonPlaceholderScreen
 import se.jaha.android.ui.theme.AmberReadout
+import se.jaha.android.ui.theme.CassetteReelWindow
+import se.jaha.android.ui.theme.CassetteView
 import se.jaha.android.ui.theme.LevelTag
 import se.jaha.android.ui.theme.PaperNote
 import se.jaha.android.ui.theme.Retro
@@ -238,7 +240,7 @@ private fun PreGeneration(vm: LessonViewModel, lesson: CurriculumLesson, onBack:
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Cassette(spinning = vm.isGenerating, modifier = Modifier.fillMaxWidth(0.85f).height(150.dp))
+            CassetteView(isPlaying = vm.isGenerating, modifier = Modifier.width(250.dp), label = "Lektion ${lesson.number}")
             AmberReadout(if (vm.isGenerating) "SPELAR IN…" else "TOMT BAND", size = 13.sp)
         }
         if (vm.isGenerating) LoadingStrip("Skriver lektionen · ca ${vm.estimates.lessonTextSeconds} s")
@@ -325,30 +327,50 @@ private fun Divider() {
     Box(Modifier.width(1.dp).height(30.dp).background(Color.Black.copy(alpha = 0.5f)))
 }
 
+/**
+ * Tape-head strip for the lesson audio (iOS `LessonInlineAudioPlayer`): a
+ * window onto the cassette reels, a 5-second rewind key, the amber readout
+ * over a segmented progress strip, and the play key.
+ */
 @Composable
 private fun TapeStrip(vm: LessonViewModel, player: TapePlayer) {
+    val audio = vm.audio
+    val ready = audio is AudioAvailability.Ready
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp).background(Retro.crt, RoundedCornerShape(6.dp)).padding(horizontal = 8.dp, vertical = 6.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp).retroRecess(10.dp, screws = false).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        when (val audio = vm.audio) {
-            is AudioAvailability.Ready -> {
-                RetroKey(if (player.playing) "Paus" else "Spela", player::toggle, Modifier.width(72.dp), if (player.playing) RetroKeyTint.Graphite else RetroKeyTint.Accent, height = 36.dp, titleSize = 11.sp)
-                RetroKey("−5 s", player::back5, Modifier.width(56.dp), RetroKeyTint.Graphite, height = 36.dp, titleSize = 11.sp)
-                TapeProgress(player.position, player.duration, player::seekTo, Modifier.weight(1f))
-                BasicText("${formatClock(player.position)}/${formatClock(player.duration)}", style = digitsStyle(11.sp))
+        CassetteReelWindow(isPlaying = player.playing, width = 104.dp)
+        RetroKeyFrame(player::back5, Modifier.width(40.dp), RetroKeyTint.Graphite, enabled = ready, height = 48.dp, cornerRadius = 5.dp, edge = 3.dp) {
+            RewindFiveGlyph(Retro.labelOnDark, Modifier.size(22.dp))
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+            val readout = when (audio) {
+                is AudioAvailability.Ready -> "${formatClock(player.position)} / ${formatClock(player.duration)}"
+                is AudioAvailability.InFlight -> "SPELAR IN · CA ${vm.estimates.lessonAudioSeconds} S"
+                AudioAvailability.Failed -> "LJUDFEL"
+                AudioAvailability.Missing -> if (vm.audioOptional) "UTAN LJUD" else "INGET LJUD"
+                AudioAvailability.Unknown -> "…"
             }
-            is AudioAvailability.InFlight -> LoadingStrip("Skapar ljud… ca ${vm.estimates.lessonAudioSeconds} s", Modifier.weight(1f))
-            AudioAvailability.Failed -> {
-                BasicText("Ljudet kunde inte skapas.", style = digitsStyle(12.sp), modifier = Modifier.weight(1f))
-                RetroKey("Försök igen", vm::requestAudioNow, Modifier.width(120.dp), RetroKeyTint.Accent, height = 36.dp, titleSize = 11.sp)
+            BasicText(readout, style = digitsStyle(13.sp).copy(textAlign = androidx.compose.ui.text.style.TextAlign.Start), maxLines = 1)
+            when (audio) {
+                is AudioAvailability.Ready -> SegmentProgress(player.position, player.duration, player::seekTo, Modifier.fillMaxWidth())
+                is AudioAvailability.InFlight -> LoadingStrip("Skapar ljud…", Modifier.fillMaxWidth())
+                AudioAvailability.Failed, AudioAvailability.Missing -> RetroKey(
+                    if (audio == AudioAvailability.Failed) "Försök igen" else "Skapa ljud",
+                    vm::requestAudioNow,
+                    Modifier.width(110.dp),
+                    RetroKeyTint.Graphite,
+                    height = 24.dp,
+                    titleSize = 10.sp,
+                    cornerRadius = 4.dp,
+                )
+                AudioAvailability.Unknown -> Unit
             }
-            AudioAvailability.Missing -> {
-                BasicText(if (vm.audioOptional) "Utan ljud" else "Inget ljud än", style = digitsStyle(12.sp), modifier = Modifier.weight(1f))
-                RetroKey("Skapa ljud", vm::requestAudioNow, Modifier.width(120.dp), RetroKeyTint.Graphite, height = 36.dp, titleSize = 11.sp)
-            }
-            AudioAvailability.Unknown -> BasicText("…", style = digitsStyle(12.sp), modifier = Modifier.weight(1f).padding(vertical = 10.dp))
+        }
+        RetroKeyFrame(player::toggle, Modifier.width(50.dp), RetroKeyTint.Accent, latched = player.playing, enabled = ready, height = 48.dp) {
+            PlayPauseGlyph(player.playing, Retro.paper, Modifier.size(20.dp))
         }
     }
 }

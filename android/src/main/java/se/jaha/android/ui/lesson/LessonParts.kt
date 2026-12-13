@@ -9,6 +9,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,6 +34,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.drawText
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.TextToolbar
@@ -165,50 +167,95 @@ fun TapeProgress(position: Int, duration: Int, onSeek: (Int) -> Unit, modifier: 
     }
 }
 
-/** Drawn cassette: shell, label, window, two reels that turn while [spinning]. */
+/**
+ * LED progress strip of [segments] cells (iOS `SegmentProgressBar`); tap or
+ * drag to seek.
+ */
 @Composable
-fun Cassette(spinning: Boolean, modifier: Modifier = Modifier) {
-    val transition = rememberInfiniteTransition(label = "reels")
-    val turn by transition.animateFloat(
-        0f,
-        360f,
-        infiniteRepeatable(tween(1600, easing = LinearEasing), RepeatMode.Restart),
-        label = "turn",
-    )
-    val angle = if (spinning) turn else 0f
-    Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        val r = 10.dp.toPx()
-        drawRoundRect(Color(0.12f, 0.11f, 0.10f), size = size, cornerRadius = CornerRadius(r))
-        drawRoundRect(Color.White.copy(alpha = 0.08f), size = size, cornerRadius = CornerRadius(r), style = Stroke(1.dp.toPx()))
-        // Paper label.
-        val label = Rect(Offset(w * 0.07f, h * 0.08f), Size(w * 0.86f, h * 0.62f))
-        drawRoundRect(Retro.paper, label.topLeft, label.size, CornerRadius(4.dp.toPx()))
-        drawRect(Retro.accent, Offset(label.left, label.top + label.height * 0.12f), Size(label.width, 3.dp.toPx()))
-        // Window with the reels.
-        val window = Rect(Offset(w * 0.22f, h * 0.30f), Size(w * 0.56f, h * 0.30f))
-        drawRoundRect(Color(0.08f, 0.07f, 0.06f), window.topLeft, window.size, CornerRadius(window.height / 2))
-        val reelRadius = window.height * 0.38f
-        listOf(window.left + window.height / 2, window.right - window.height / 2).forEach { x ->
-            val center = Offset(x, window.center.y)
-            drawCircle(Retro.bone, reelRadius, center)
-            drawCircle(Color(0.08f, 0.07f, 0.06f), reelRadius * 0.45f, center)
-            rotate(angle, center) {
-                repeat(3) { i ->
-                    val a = Math.toRadians(i * 120.0)
-                    val tip = Offset(center.x + (reelRadius * 0.8f * cos(a)).toFloat(), center.y + (reelRadius * 0.8f * sin(a)).toFloat())
-                    drawLine(Color(0.08f, 0.07f, 0.06f), center, tip, 3.dp.toPx())
-                }
+fun SegmentProgress(position: Int, duration: Int, onSeek: (Int) -> Unit, modifier: Modifier = Modifier, segments: Int = 16) {
+    val fraction = if (duration > 0) (position.toFloat() / duration).coerceIn(0f, 1f) else 0f
+    Canvas(
+        modifier
+            .height(20.dp)
+            .pointerInput(duration) {
+                detectTapGestures { offset -> if (duration > 0) onSeek((offset.x / size.width * duration).toInt()) }
             }
+            .pointerInput(duration) {
+                detectHorizontalDragGestures { change, _ ->
+                    if (duration > 0) onSeek((change.position.x / size.width).coerceIn(0f, 1f).times(duration).toInt())
+                }
+            },
+    ) {
+        val gap = 2.dp.toPx()
+        val h = 8.dp.toPx()
+        val top = (size.height - h) / 2
+        val w = (size.width - gap * (segments - 1)) / segments
+        val lit = fraction * segments
+        for (i in 0 until segments) {
+            val x = i * (w + gap)
+            val on = i < lit
+            drawRoundRect(
+                if (on) Retro.amber else Color(0.16f, 0.13f, 0.09f),
+                Offset(x, top),
+                Size(w, h),
+                CornerRadius(1.5.dp.toPx()),
+            )
         }
-        // Bottom trapezoid hint.
-        drawRoundRect(
-            Color(0.18f, 0.17f, 0.16f),
-            Offset(w * 0.2f, h * 0.76f),
-            Size(w * 0.6f, h * 0.18f),
-            CornerRadius(3.dp.toPx()),
+    }
+}
+
+/** SF Symbol `gobackward.5` stand-in: an open arc with an arrowhead and a 5. */
+@Composable
+fun RewindFiveGlyph(color: Color, modifier: Modifier = Modifier) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    Canvas(modifier) {
+        val stroke = size.minDimension * 0.1f
+        val inset = stroke / 2 + size.minDimension * 0.04f
+        drawArc(
+            color,
+            startAngle = -60f,
+            sweepAngle = 300f,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = Size(size.width - inset * 2, size.height - inset * 2),
+            style = Stroke(stroke, cap = androidx.compose.ui.graphics.StrokeCap.Round),
         )
+        // Arrowhead at the arc's start (top, pointing left).
+        val r = (size.minDimension - inset * 2) / 2
+        val cx = size.width / 2
+        val tip = Offset(cx - r * 0.05f, inset)
+        val head = androidx.compose.ui.graphics.Path().apply {
+            moveTo(tip.x - stroke * 1.4f, tip.y)
+            lineTo(tip.x + stroke * 1.1f, tip.y - stroke * 1.5f)
+            lineTo(tip.x + stroke * 1.1f, tip.y + stroke * 1.5f)
+            close()
+        }
+        drawPath(head, color)
+        val layout = measurer.measure(
+            "5",
+            androidx.compose.ui.text.TextStyle(color = color, fontSize = (size.minDimension * 0.42f).toSp(), fontWeight = FontWeight.Bold, fontFamily = RetroFont.monoFamily),
+        )
+        drawText(layout, topLeft = Offset((size.width - layout.size.width) / 2, (size.height - layout.size.height) / 2))
+    }
+}
+
+/** Play triangle or pause bars (iOS `play.fill` / `pause.fill`). */
+@Composable
+fun PlayPauseGlyph(playing: Boolean, color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        if (playing) {
+            val bar = size.width * 0.28f
+            drawRoundRect(color, Offset(size.width * 0.14f, 0f), Size(bar, size.height), CornerRadius(2.dp.toPx()))
+            drawRoundRect(color, Offset(size.width * 0.58f, 0f), Size(bar, size.height), CornerRadius(2.dp.toPx()))
+        } else {
+            val path = androidx.compose.ui.graphics.Path().apply {
+                moveTo(size.width * 0.15f, 0f)
+                lineTo(size.width, size.height / 2)
+                lineTo(size.width * 0.15f, size.height)
+                close()
+            }
+            drawPath(path, color)
+        }
     }
 }
 

@@ -74,7 +74,7 @@ object Retro {
 /**
  * Font tokens. iOS uses American Typewriter (Apple-only) for labels; Courier
  * Prime (OFL) stands in here until the licensed faces (bead svenska-x4s) land.
- * Reading text is system monospace and follows the user's font scale.
+ * Reading text is JetBrains Mono (SF Mono stand-in) and follows the user's font scale.
  */
 object RetroFont {
     val labelFamily = FontFamily(
@@ -88,8 +88,14 @@ object RetroFont {
     fun wordmark(size: TextUnit) =
         TextStyle(fontFamily = labelFamily, fontWeight = FontWeight.Bold, fontSize = size, color = Retro.labelOnDark)
 
+    /** iOS SF Mono stand-in (JetBrains Mono, OFL): reading text, readouts, digits. */
+    val monoFamily = FontFamily(
+        Font(R.font.jetbrains_mono_regular, FontWeight.Normal),
+        Font(R.font.jetbrains_mono_semibold, FontWeight.SemiBold),
+    )
+
     fun reading(size: TextUnit = 16.sp, color: Color = Retro.ink) =
-        TextStyle(fontFamily = FontFamily.Monospace, fontSize = size, color = color)
+        TextStyle(fontFamily = monoFamily, fontSize = size, color = color)
 }
 
 @Composable

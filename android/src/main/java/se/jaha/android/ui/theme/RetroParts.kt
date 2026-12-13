@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -37,10 +38,10 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/** Digits on readouts and counters (iOS `RetroFont.digits`: system monospace). */
+/** Digits on readouts, counters and screens (iOS `RetroFont.digits`: SF Mono semibold). */
 fun digitsStyle(size: TextUnit, color: Color = Retro.amber) = TextStyle(
-    fontFamily = FontFamily.Monospace,
-    fontWeight = FontWeight.Bold,
+    fontFamily = RetroFont.monoFamily,
+    fontWeight = FontWeight.SemiBold,
     fontSize = size,
     color = color,
     textAlign = TextAlign.Center,
@@ -265,6 +266,36 @@ fun ArrowGlyph(up: Boolean, color: Color, modifier: Modifier = Modifier, size: D
             },
             color,
             style = stroke,
+        )
+    }
+}
+
+
+/** Engraved brass plate with a screw at each end (iOS `BrassPlateLabel`). */
+@androidx.compose.runtime.Composable
+fun BrassPlateLabel(text: String, modifier: Modifier = Modifier, size: TextUnit = 15.sp, height: Dp = 38.dp) {
+    val shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp)
+    androidx.compose.foundation.layout.Box(
+        modifier
+            .height(height)
+            .shadow(3.dp, shape, clip = false)
+            .background(Brush.verticalGradient(listOf(Color(0.86f, 0.74f, 0.45f), Retro.brass, Color(0.55f, 0.44f, 0.25f))), shape)
+            .drawBehind {
+                drawRect(Color.Black.copy(alpha = 0.35f), style = Stroke(1.dp.toPx()))
+                val r = this.size.height * 0.13f
+                val y = this.size.height / 2
+                listOf(Offset(this.size.height * 0.4f, y), Offset(this.size.width - this.size.height * 0.4f, y)).forEach { c ->
+                    drawCircle(Retro.brassDark, r, c)
+                    drawLine(Color.Black.copy(alpha = 0.5f), Offset(c.x - r * 0.7f, c.y), Offset(c.x + r * 0.7f, c.y), r * 0.3f)
+                }
+            }
+            .padding(horizontal = height * 0.85f),
+        contentAlignment = androidx.compose.ui.Alignment.Center,
+    ) {
+        androidx.compose.foundation.text.BasicText(
+            text,
+            style = RetroFont.label(size, color = Retro.walnutDeep.copy(alpha = 0.85f)).copy(letterSpacing = if (size.value > 12) 2.sp else 1.2.sp),
+            maxLines = 1,
         )
     }
 }
