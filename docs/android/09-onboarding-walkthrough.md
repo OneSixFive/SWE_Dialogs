@@ -30,8 +30,8 @@ Lektioner ── card 1 "Din väg"
 
 ## Copy
 
-1. **Din väg** — Varje rad är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.
-   EN: *Your path.* Each row is a lesson. The lit one is your next lesson. Tap it to start.
+1. **Din väg** — Varje ruta är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.
+   EN: *Your path.* Each tile is a lesson. The lit one is your next lesson. Tap it to start.
 2. **Ny lektion** — Ingen har gjort den här lektionen än, så den skrivs nu bara för dig. Tryck på Skapa lektion. Texten tar ungefär N sekunder, sedan spelas ljudet in. Vill du hoppa över ljudet och bara prata? Välj Bara tal.
    EN: *A new lesson.* Nobody has done this lesson yet, so it is written now, just for you. Tap Skapa lektion. The text takes about N seconds, then the audio is recorded. Want to skip the audio and just talk? Choose Bara tal.
 3. **Så går en lektion till** — 1. Lyssna på dialogen. Under DIALOG finns texten. 2. Svara på lärarens frågor i chatten, på svenska. Korta svar räcker, och misstag är okej. 3. Översätt några meningar. 4. Tryck på TALA och prata med läraren. Markera ett ord för att översätta det.

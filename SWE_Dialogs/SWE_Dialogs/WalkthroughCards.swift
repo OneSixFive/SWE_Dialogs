@@ -53,9 +53,9 @@ enum Walkthrough {
         WalkthroughCard(
             step: .path,
             title: "Din väg",
-            body: "Varje rad är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.",
+            body: "Varje ruta är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.",
             titleEN: "Your path",
-            bodyEN: "Each row is a lesson. The lit one is your next lesson. Tap it to start."
+            bodyEN: "Each tile is a lesson. The lit one is your next lesson. Tap it to start."
         )
     }
 

@@ -92,9 +92,9 @@ object Walkthrough {
     fun path() = WalkthroughCard(
         WalkthroughStep.Path,
         "Din väg",
-        "Varje rad är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.",
+        "Varje ruta är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.",
         "Your path",
-        "Each row is a lesson. The lit one is your next lesson. Tap it to start.",
+        "Each tile is a lesson. The lit one is your next lesson. Tap it to start.",
     )
 
     fun newLesson(textSeconds: Int): WalkthroughCard {
