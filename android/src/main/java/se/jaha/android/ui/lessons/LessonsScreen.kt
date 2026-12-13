@@ -161,6 +161,15 @@ fun LessonsScreen(container: AppContainer, onOpenLesson: (String) -> Unit) {
         }
     }
 
+    // Mer replayed the introduction: scroll back to the next lesson.
+    var seenReplays by rememberSaveable { mutableStateOf(Walkthrough.replays) }
+    LaunchedEffect(Walkthrough.replays, active?.id) {
+        if (Walkthrough.replays != seenReplays && active != null) {
+            seenReplays = Walkthrough.replays
+            scrollToActive(animated = true)
+        }
+    }
+
     // Onboarding walkthrough: explain the path once the current lesson is lit.
     val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
     LaunchedEffect(active?.id) {

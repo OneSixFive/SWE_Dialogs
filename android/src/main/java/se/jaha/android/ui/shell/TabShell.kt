@@ -30,6 +30,7 @@ import se.jaha.android.data.SessionState
 import se.jaha.android.ui.lesson.LessonRoute
 import se.jaha.android.ui.lessons.LessonsScreen
 import se.jaha.android.ui.more.MoreScreen
+import se.jaha.android.ui.onboarding.Walkthrough
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
 import se.jaha.android.ui.speaking.SpeakingScreen
@@ -91,7 +92,21 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                     }
                 }
                 navigation(startDestination = RetroTab.More.rootRoute, route = RetroTab.More.route) {
-                    composable(RetroTab.More.rootRoute) { MoreScreen(session.user, auth) }
+                    composable(RetroTab.More.rootRoute) {
+                        MoreScreen(
+                            session.user,
+                            auth,
+                            onReplayIntroduction = {
+                                // Back to a fresh path: it scrolls to the next lesson and shows "Din väg".
+                                Walkthrough.replay()
+                                nav.navigate(RetroTab.Lessons.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = false }
+                                    launchSingleTop = true
+                                    restoreState = false
+                                }
+                            },
+                        )
+                    }
                 }
             }
         }

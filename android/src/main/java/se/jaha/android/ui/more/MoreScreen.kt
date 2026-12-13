@@ -62,7 +62,7 @@ import se.jaha.android.ui.theme.retroRecess
 
 /** Mer tab (iOS `MoreView`, without the legacy custom-TTS and history screens). */
 @Composable
-fun MoreScreen(user: UserSummary, auth: AuthViewModel) {
+fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () -> Unit = {}) {
     val activity = LocalContext.current as Activity
     var guardOpen by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
@@ -75,6 +75,7 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel) {
         Wordmark(40.sp, Modifier.padding(top = 8.dp))
         AccountPlate(user)
         LinkedAccounts(user, auth, activity)
+        ReplayIntroduction(onReplayIntroduction)
         // A guest has no other way back to its progress, so it cannot sign out.
         if (!user.isGuest) {
             SignOutSwitch(
@@ -251,6 +252,59 @@ private fun SignOutSwitch(guardOpen: Boolean, onToggleGuard: () -> Unit, onPower
         ) {
             PowerGlyph(RetroKeyTint.Accent.label.copy(alpha = if (guardOpen) 1f else 0.5f))
         }
+    }
+}
+
+/** Replays the onboarding cards from the learner's next lesson (iOS `replayIntroduction`). Progress is untouched. */
+@Composable
+private fun ReplayIntroduction(onReplay: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().retroRecess().padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            BasicText("INTRODUKTION", style = RetroFont.label(14.sp))
+            BasicText(
+                "Visa guiden igen från din nästa lektion",
+                style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
+            )
+        }
+        RetroKeyFrame(
+            onReplay,
+            Modifier.width(58.dp).semantics { contentDescription = "Visa introduktionen igen" },
+            RetroKeyTint.Bone,
+            height = 52.dp,
+        ) {
+            ReplayGlyph(RetroKeyTint.Bone.label)
+        }
+    }
+}
+
+/** `arrow.counterclockwise` stand-in: an open arc with an arrowhead. */
+@Composable
+private fun ReplayGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier.size(22.dp)) {
+        val stroke = size.width * 0.11f
+        val inset = stroke / 2 + size.width * 0.08f
+        drawArc(
+            color,
+            startAngle = -80f,
+            sweepAngle = 290f,
+            useCenter = false,
+            topLeft = Offset(inset, inset),
+            size = Size(size.width - 2 * inset, size.height - 2 * inset),
+            style = Stroke(stroke, cap = StrokeCap.Round),
+        )
+        val tipX = size.width / 2 + size.width * 0.02f
+        val tipY = inset
+        val head = androidx.compose.ui.graphics.Path().apply {
+            moveTo(tipX - stroke * 1.6f, tipY)
+            lineTo(tipX + stroke * 0.9f, tipY - stroke * 1.6f)
+            lineTo(tipX + stroke * 0.9f, tipY + stroke * 1.6f)
+            close()
+        }
+        drawPath(head, color)
     }
 }
 

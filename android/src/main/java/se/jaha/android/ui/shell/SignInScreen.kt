@@ -28,7 +28,16 @@ import se.jaha.android.ui.theme.Retro
 import se.jaha.android.ui.theme.RetroFont
 import se.jaha.android.ui.theme.RetroKey
 import se.jaha.android.ui.theme.RetroKeyTint
+import se.jaha.android.ui.theme.BrassPlateLabel
+import se.jaha.android.ui.theme.RetroKeyFrame
+import se.jaha.android.ui.theme.SchoolComputer
 import se.jaha.android.ui.theme.Wordmark
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.semantics.contentDescription
 
 @Composable
 fun SignInScreen(auth: AuthViewModel) {
@@ -50,8 +59,22 @@ fun SignInScreen(auth: AuthViewModel) {
             Wordmark(54.sp)
             BasicText("SVENSK KONVERSATION · B1–B2", style = RetroFont.label(10.sp, color = Retro.brass))
         }
+        SchoolComputer(320.dp)
         Spacer(Modifier.weight(1f))
 
+        // Apple first, as on iOS: a bone Jaha key with the Apple mark.
+        RetroKeyFrame(
+            onClick = { auth.startAppleSignIn(activity) },
+            modifier = Modifier.fillMaxWidth().semantics { contentDescription = "Logga in med Apple" },
+            tint = RetroKeyTint.Bone,
+            enabled = !auth.busy,
+            height = 54.dp,
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppleGlyph(RetroKeyTint.Bone.label, Modifier.size(18.dp))
+                BasicText("LOGGA IN MED APPLE", style = RetroFont.label(14.sp, color = RetroKeyTint.Bone.label), maxLines = 1)
+            }
+        }
         RetroKey(
             "Logga in med Google",
             onClick = { auth.signInWithGoogle(activity) },
@@ -59,14 +82,7 @@ fun SignInScreen(auth: AuthViewModel) {
             tint = RetroKeyTint.Accent,
             enabled = auth.googleAvailable && !auth.busy,
             height = 54.dp,
-        )
-        RetroKey(
-            "Logga in med Apple",
-            onClick = { auth.startAppleSignIn(activity) },
-            modifier = Modifier.fillMaxWidth(),
-            tint = RetroKeyTint.Bone,
-            enabled = !auth.busy,
-            height = 54.dp,
+            titleSize = 14.sp,
         )
         if (auth.devLoginAvailable) {
             RetroKey(
@@ -86,6 +102,34 @@ fun SignInScreen(auth: AuthViewModel) {
             style = RetroFont.label(12.sp, color = Retro.amber).copy(textAlign = TextAlign.Center),
             modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
         )
-        BasicText("MODELL 1983 · TILLVERKAD I SVERIGE", style = RetroFont.label(9.sp, color = Retro.brass))
+        BrassPlateLabel("MODELL 1983 · TILLVERKAD I SVERIGE", size = 9.sp, height = 26.dp)
+    }
+}
+
+/** The Apple mark for the sign-in key, drawn (no Android font has the glyph). */
+@Composable
+private fun AppleGlyph(color: Color, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        val body = Path().apply {
+            moveTo(w * 0.50f, h * 0.30f)
+            cubicTo(w * 0.40f, h * 0.24f, w * 0.06f, h * 0.22f, w * 0.06f, h * 0.56f)
+            cubicTo(w * 0.06f, h * 0.80f, w * 0.24f, h * 1.00f, w * 0.34f, h * 1.00f)
+            cubicTo(w * 0.42f, h * 1.00f, w * 0.44f, h * 0.95f, w * 0.50f, h * 0.95f)
+            cubicTo(w * 0.56f, h * 0.95f, w * 0.58f, h * 1.00f, w * 0.66f, h * 1.00f)
+            cubicTo(w * 0.78f, h * 1.00f, w * 0.90f, h * 0.84f, w * 0.95f, h * 0.70f)
+            cubicTo(w * 0.80f, h * 0.62f, w * 0.78f, h * 0.40f, w * 0.90f, h * 0.32f)
+            cubicTo(w * 0.80f, h * 0.20f, w * 0.60f, h * 0.24f, w * 0.50f, h * 0.30f)
+            close()
+        }
+        val leaf = Path().apply {
+            moveTo(w * 0.50f, h * 0.24f)
+            cubicTo(w * 0.48f, h * 0.10f, w * 0.60f, h * 0.00f, w * 0.72f, h * 0.00f)
+            cubicTo(w * 0.74f, h * 0.14f, w * 0.62f, h * 0.24f, w * 0.50f, h * 0.24f)
+            close()
+        }
+        drawPath(body, color)
+        drawPath(leaf, color)
     }
 }

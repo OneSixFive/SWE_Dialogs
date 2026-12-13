@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -74,6 +75,18 @@ object Walkthrough {
     /** A learner finished onboarding: every card is shown again once. */
     fun start() {
         preferences.edit().clear().putBoolean(ACTIVE_KEY, true).apply()
+    }
+
+    /**
+     * Bumped by Mer's "Introduktion" key (iOS `Walkthrough.replay()`): the cards
+     * start over and Lektioner opens the path at the learner's next lesson.
+     */
+    var replays by mutableIntStateOf(0)
+        private set
+
+    fun replay() {
+        start()
+        replays++
     }
 
     /** Sign-out: the next learner on this device starts from onboarding again. */

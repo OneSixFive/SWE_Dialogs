@@ -123,11 +123,22 @@ private fun Welcome(vm: OnboardingViewModel) {
         enabled = !vm.busy,
         height = 48.dp,
     )
-    BasicText(
-        "Har du redan ett konto? Logga in",
-        style = RetroFont.label(12.sp, weight = FontWeight.Medium),
-        modifier = Modifier.clickable(enabled = !vm.busy, onClick = vm::showSignIn).padding(8.dp),
-    )
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        BasicText(
+            "Har du redan ett konto?",
+            style = RetroFont.label(12.sp, weight = FontWeight.Medium, color = Retro.labelOnDarkSoft).copy(textAlign = TextAlign.End),
+            modifier = Modifier.weight(1f),
+        )
+        RetroKey(
+            "Logga in",
+            onClick = vm::showSignIn,
+            modifier = Modifier.width(120.dp),
+            tint = RetroKeyTint.Graphite,
+            enabled = !vm.busy,
+            height = 42.dp,
+            titleSize = 12.sp,
+        )
+    }
 }
 
 @Composable
