@@ -76,14 +76,16 @@ enum class WalkthroughStep(val key: String) {
     Speak("speak"),
     Translation("translation"),
     SpeakingStart("speakingStart"),
+    SpeakingMic("speakingMic"),
     SpeakingFirstTime("speakingFirstTime"),
     SpeakingTalk("speakingTalk"),
     SpeakingReveal("speakingReveal"),
+    SpeakingReplay("speakingReplay"),
     SpeakingHint("speakingHint"),
 }
 
 /** Controls a tip can point at. Mark one with [Modifier.coachAnchor]. */
-enum class CoachAnchor { ActiveLesson, CreateLesson, SpeechOnly, TapeDeck, DialogueKey, Chat, ChatInput, SpeakKey, StartKey, TalkKey, RevealKey, HintKey }
+enum class CoachAnchor { ActiveLesson, CreateLesson, SpeechOnly, TapeDeck, DialogueKey, Chat, ChatInput, SpeakKey, StartKey, TalkKey, RevealKey, ReplayKey, HintKey }
 
 data class CoachMark(val step: WalkthroughStep, val anchor: CoachAnchor?, val text: String, val textEn: String)
 
@@ -180,7 +182,9 @@ object Walkthrough {
     /** Before Starta. Without a stored plan the first opening takes up to a minute. */
     fun speakingIdle(planReady: Boolean) = buildList {
         add(CoachMark(WalkthroughStep.SpeakingStart, CoachAnchor.StartKey,
-            "Tryck på Starta och svara Tillåt för mikrofonen.", "Tap Starta and allow the microphone."))
+            "Här börjar du samtalet med läraren.", "Here you start the conversation with the teacher."))
+        add(CoachMark(WalkthroughStep.SpeakingMic, CoachAnchor.StartKey,
+            "Telefonen frågar om mikrofonen, svara Tillåt.", "Your phone asks about the microphone: choose Allow."))
         if (!planReady) {
             add(CoachMark(WalkthroughStep.SpeakingFirstTime, CoachAnchor.StartKey,
                 "Första gången tar det upp till en minut innan läraren börjar.",
@@ -194,6 +198,8 @@ object Walkthrough {
             "Tryck här för att svara, och igen när du är klar.", "Tap here to answer, and again when you are done."),
         CoachMark(WalkthroughStep.SpeakingReveal, CoachAnchor.RevealKey,
             "Här ser du vad läraren sa.", "Here you see what the teacher said."),
+        CoachMark(WalkthroughStep.SpeakingReplay, CoachAnchor.ReplayKey,
+            "Här hör du läraren igen.", "Here you hear the teacher again."),
         CoachMark(WalkthroughStep.SpeakingHint, CoachAnchor.HintKey,
             "Här får du ett förslag på svar.", "Here you get a suggested reply."),
     )

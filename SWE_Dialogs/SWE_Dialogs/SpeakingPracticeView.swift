@@ -266,6 +266,7 @@ struct SpeakingPracticeView: View {
                     .buttonStyle(RetroKeyStyle(tint: .bone))
                     .frame(width: 56, height: 44)
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { replayKeyFrame = $0 }
+                    .coachAnchor(.replayKey)
                     .disabled(!viewModel.canReplayTutor)
                     .accessibilityLabel("Lyssna igen")
                 }

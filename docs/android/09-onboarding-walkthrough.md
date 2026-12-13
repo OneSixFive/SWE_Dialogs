@@ -24,11 +24,13 @@ Lektioner ── "Här är din nästa lektion…" (lit lesson tile)
         "Till sist pratar du med läraren här." (TALA)
    first translation ── "Skriv de engelska meningarna på svenska, en i taget." (input)
    TALA (Speaking), before Starta:
-        "Tryck på Starta och svara Tillåt för mikrofonen." (Starta)
+        "Här börjar du samtalet med läraren." (Starta)
+        "Telefonen frågar om mikrofonen, svara Tillåt." (Starta)
         + no stored plan: "Första gången tar det upp till en minut innan läraren börjar."
    first learner turn in a call:
         "Tryck här för att svara, och igen när du är klar." (talk key)
         "Här ser du vad läraren sa." (Visa lärarens ord)
+        "Här hör du läraren igen." (↺)
         "Här får du ett förslag på svar." (Hjälp mig svara)
 ```
 

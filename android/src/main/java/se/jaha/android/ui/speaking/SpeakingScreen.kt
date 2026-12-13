@@ -336,7 +336,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
                     height = 44.dp,
                     titleSize = 11.sp,
                 )
-                RetroKey("↺", vm::replayTapped, Modifier.width(56.dp), RetroKeyTint.Bone, enabled = vm.canReplayTutor, height = 44.dp, titleSize = 16.sp)
+                RetroKey("↺", vm::replayTapped, Modifier.width(56.dp).coachAnchor(CoachAnchor.ReplayKey), RetroKeyTint.Bone, enabled = vm.canReplayTutor, height = 44.dp, titleSize = 16.sp)
             }
             RetroKey(
                 if (vm.loadingReplyHint) "…" else if (vm.replyHintRevealed) "Dölj förslaget" else "Hjälp mig svara",

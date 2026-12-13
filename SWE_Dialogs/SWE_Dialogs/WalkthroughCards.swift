@@ -16,9 +16,11 @@ enum WalkthroughStep: String, CaseIterable {
     case speak
     case translation
     case speakingStart
+    case speakingMic
     case speakingFirstTime
     case speakingTalk
     case speakingReveal
+    case speakingReplay
     case speakingHint
 }
 
@@ -35,6 +37,7 @@ enum CoachAnchor: Hashable {
     case startKey
     case talkKey
     case revealKey
+    case replayKey
     case hintKey
 }
 
@@ -142,8 +145,11 @@ enum Walkthrough {
     static func speakingIdle(planReady: Bool) -> [CoachMark] {
         var marks = [
             CoachMark(step: .speakingStart, anchor: .startKey,
-                      text: "Tryck på Starta och svara Tillåt för mikrofonen.",
-                      textEN: "Tap Starta and allow the microphone."),
+                      text: "Här börjar du samtalet med läraren.",
+                      textEN: "Here you start the conversation with the teacher."),
+            CoachMark(step: .speakingMic, anchor: .startKey,
+                      text: "Telefonen frågar om mikrofonen, svara Tillåt.",
+                      textEN: "Your phone asks about the microphone: choose Allow."),
         ]
         if !planReady {
             marks.append(CoachMark(step: .speakingFirstTime, anchor: .startKey,
@@ -162,6 +168,9 @@ enum Walkthrough {
             CoachMark(step: .speakingReveal, anchor: .revealKey,
                       text: "Här ser du vad läraren sa.",
                       textEN: "Here you see what the teacher said."),
+            CoachMark(step: .speakingReplay, anchor: .replayKey,
+                      text: "Här hör du läraren igen.",
+                      textEN: "Here you hear the teacher again."),
             CoachMark(step: .speakingHint, anchor: .hintKey,
                       text: "Här får du ett förslag på svar.",
                       textEN: "Here you get a suggested reply."),
