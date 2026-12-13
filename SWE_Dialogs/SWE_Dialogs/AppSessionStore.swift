@@ -14,6 +14,13 @@ final class AppSessionStore: ObservableObject {
     @Published private(set) var isLinking = false
     private let appleAuthorizer = AppleIDAuthorizer()
 
+    /// A guest account (onboarding without sign-in): progress lives on the server
+    /// under a random device secret kept in the Keychain. Signing in from Mer
+    /// links Apple/Google to it.
+    var isGuest: Bool {
+        user?.providers == ["guest"]
+    }
+
     init() {
         #if DEBUG
         // Simulator-only design review: `-UIPreviewUser` shows the signed-in
@@ -26,11 +33,33 @@ final class AppSessionStore: ObservableObject {
         #endif
         user = Self.loadCachedUser()
         isAuthenticated = KeychainStore.loadSessionToken() != nil
-        if isAuthenticated {
+        if KeychainStore.loadGuestSecret() != nil, user == nil || isGuest {
+            // Guest sessions expire like any other; the device secret renews them.
+            isAuthenticated = isAuthenticated || user != nil
+            Task {
+                try? await authenticateGuest()
+            }
+        } else if isAuthenticated {
             Task {
                 await refreshCurrentUser()
             }
         }
+    }
+
+    /// Signs in as this device's guest, creating the guest account on first use.
+    func authenticateGuest() async throws {
+        let secret: String
+        if let stored = KeychainStore.loadGuestSecret() {
+            secret = stored
+        } else {
+            secret = AccountSignInCrypto.randomURLSafe(byteCount: 32)
+            try KeychainStore.saveGuestSecret(secret)
+        }
+        let response = try await BackendClient.shared.authenticateGuest(deviceSecret: secret)
+        try KeychainStore.saveSessionToken(response.sessionToken)
+        user = response.user
+        Self.cacheUser(response.user)
+        isAuthenticated = true
     }
 
     func handleSignInCompletion(_ result: Result<ASAuthorization, Error>, nonce: String?) {
@@ -41,6 +70,9 @@ final class AppSessionStore: ObservableObject {
 
     func signOut() {
         KeychainStore.deleteSessionToken()
+        KeychainStore.deleteGuestSecret()
+        // The next start on this device begins with onboarding again.
+        UserDefaults.standard.removeObject(forKey: OnboardingKeys.completed)
         Self.clearCachedUser()
         user = nil
         errorMessage = nil
@@ -61,6 +93,9 @@ final class AppSessionStore: ObservableObject {
             isAuthenticated = true
         } catch {
             if case BackendError.apiError(let status, _) = error, status == 401 {
+                if KeychainStore.loadGuestSecret() != nil, isGuest, (try? await authenticateGuest()) != nil {
+                    return
+                }
                 signOut()
             } else if user == nil {
                 errorMessage = error.localizedDescription
@@ -86,6 +121,8 @@ final class AppSessionStore: ObservableObject {
 
             let response = try await BackendClient.shared.exchangeAppleToken(idToken: idToken, nonce: nonce)
             try KeychainStore.saveSessionToken(response.sessionToken)
+            // A plain sign-in replaces any guest on this device (its progress stays on the server).
+            KeychainStore.deleteGuestSecret()
             user = response.user
             Self.cacheUser(response.user)
             isAuthenticated = true
@@ -105,6 +142,8 @@ final class AppSessionStore: ObservableObject {
             let proof = try await Self.googleProof(using: webSession)
             let response = try await BackendClient.shared.exchangeGoogleToken(proof)
             try KeychainStore.saveSessionToken(response.sessionToken)
+            // A plain sign-in replaces any guest on this device (its progress stays on the server).
+            KeychainStore.deleteGuestSecret()
             user = response.user
             Self.cacheUser(response.user)
             isAuthenticated = true
@@ -142,10 +181,23 @@ final class AppSessionStore: ObservableObject {
         defer { isLinking = false }
 
         do {
+            let wasGuest = isGuest
             let response = try await action()
+            if let token = response.sessionToken {
+                // The guest is now signed in with Apple/Google; the device secret is no longer needed.
+                try KeychainStore.saveSessionToken(token)
+                KeychainStore.deleteGuestSecret()
+            }
             user = response.user
             Self.cacheUser(response.user)
-            linkMessage = response.outcome == "already_linked" ? "\(provider) var redan kopplat." : "\(provider) är kopplat."
+            switch response.outcome {
+            case "switched":
+                linkMessage = "Du är inloggad på ditt befintliga konto."
+            case "already_linked":
+                linkMessage = "\(provider) var redan kopplat."
+            default:
+                linkMessage = wasGuest ? "Du är inloggad med \(provider)." : "\(provider) är kopplat."
+            }
         } catch let error where AccountSignInCrypto.isCancellation(error) {
             return
         } catch {

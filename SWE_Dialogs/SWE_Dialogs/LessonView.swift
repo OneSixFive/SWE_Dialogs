@@ -24,6 +24,8 @@ struct LessonsHomeView: View {
     /// separated by ";". Rows without an entry follow the default: finished
     /// weeks and levels other than the current one are folded.
     @AppStorage("lessons_path_fold_overrides") private var foldOverridesRaw = ""
+    /// Set by onboarding: the lesson the placement test placed the learner at.
+    @AppStorage(OnboardingKeys.pendingLessonID) private var pendingPlacementLessonID = ""
 
     var body: some View {
         let activeLessonID = activeLesson?.id
@@ -172,6 +174,13 @@ struct LessonsHomeView: View {
                     .onChange(of: firstLessonID) { _, _ in
                         scrollTracking.visibleWeekID = scrollTracking.visibleWeekID ?? firstWeekID
                         scrollToActiveLessonIfNeeded(with: proxy)
+                    }
+                    .onChange(of: activeLessonID) { _, newID in
+                        // After onboarding placement the placed lesson becomes current only
+                        // once the marked-done lessons have synced; jump there then.
+                        guard !pendingPlacementLessonID.isEmpty, newID == pendingPlacementLessonID else { return }
+                        pendingPlacementLessonID = ""
+                        scrollToActiveLesson(with: proxy)
                     }
                 }
             }

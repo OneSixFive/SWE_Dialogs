@@ -9,10 +9,13 @@ struct ContentView: View {
     @StateObject private var historyAudioPlayer = AudioPlayerController()
     @StateObject private var sessionStore = AppSessionStore()
     @State private var selectedTab: RetroTab = .lessons
+    @AppStorage(OnboardingKeys.completed) private var onboardingCompleted = false
 
     var body: some View {
         Group {
-            if sessionStore.isAuthenticated {
+            // No login wall: a new learner goes through onboarding on a guest account;
+            // signed-in accounts (and guests past onboarding) open the tabs.
+            if sessionStore.isAuthenticated, !sessionStore.isGuest || onboardingCompleted {
                 TabView(selection: $selectedTab) {
                     LessonsHomeView()
                         .tag(RetroTab.lessons)
@@ -25,8 +28,11 @@ struct ContentView: View {
                 }
                 .environment(\.retroTabSelection, $selectedTab)
             } else {
-                SignInView()
+                OnboardingView()
             }
+        }
+        .onChange(of: onboardingCompleted) { _, completed in
+            if completed { selectedTab = .lessons }
         }
         .environmentObject(sessionStore)
         .preferredColorScheme(.dark)
@@ -69,8 +75,11 @@ private struct MoreView: View {
                     }
                     .buttonStyle(RetroKeyStyle(tint: .bone))
 
-                    signOutSwitch
-                        .padding(.top, 10)
+                    // A guest has no other way back to its progress, so it cannot sign out.
+                    if !sessionStore.isGuest {
+                        signOutSwitch
+                            .padding(.top, 10)
+                    }
 
                     Text("Svenska · Version \(Self.versionText)")
                         .font(RetroFont.label(10, weight: .medium))
@@ -96,7 +105,7 @@ private struct MoreView: View {
 
     private var accountPlate: some View {
         VStack(alignment: .leading, spacing: 8) {
-            plateRow("Användare", sessionStore.user?.email ?? (providers == ["google"] ? "Google-konto" : "Apple-ID"))
+            plateRow("Användare", sessionStore.isGuest ? "Gäst" : sessionStore.user?.email ?? (providers.contains("google") && !providers.contains("apple") ? "Google-konto" : "Apple-ID"))
             plateRow("Modell", "1983")
             plateRow("Tillverkad", "i Sverige")
         }
@@ -115,12 +124,20 @@ private struct MoreView: View {
 
     /// Kopplade konton: once linked, either sign-in opens this account. The
     /// server refuses to link an account that already has its own progress.
+    /// For a guest this is "Logga in": the sign-in is linked to the guest's
+    /// progress, or, if that Apple/Google account already has progress of its
+    /// own, the app moves to that account.
     private var linkedAccounts: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("KOPPLADE KONTON")
+            Text(sessionStore.isGuest ? "LOGGA IN" : "KOPPLADE KONTON")
                 .font(RetroFont.label(10))
                 .tracking(1)
                 .foregroundStyle(Retro.labelOnDarkSoft)
+            if sessionStore.isGuest {
+                Text("Logga in för att spara dina framsteg och fortsätta på andra enheter.")
+                    .font(RetroFont.label(11, weight: .medium))
+                    .foregroundStyle(Retro.labelOnDark)
+            }
             linkRow("Apple", linked: providers.contains("apple"), available: true) {
                 Task { await sessionStore.linkApple() }
             }
@@ -155,7 +172,7 @@ private struct MoreView: View {
                     .padding(.vertical, 10)
             } else {
                 Button(action: action) {
-                    RetroKeyLabel(title: "Koppla", titleSize: 12)
+                    RetroKeyLabel(title: sessionStore.isGuest ? "Logga in" : "Koppla", titleSize: 12)
                 }
                 .buttonStyle(RetroKeyStyle(tint: .bone, cornerRadius: 6))
                 .frame(width: 110, height: 40)

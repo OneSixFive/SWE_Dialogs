@@ -93,8 +93,19 @@ class AuthViewModel(
     }
 
     private fun linked(response: LinkResponse, provider: String) {
-        container.sessionStore.updateUser(response.user)
-        linkMessage = if (response.outcome == "already_linked") "$provider var redan kopplat." else "$provider är kopplat."
+        val wasGuest = container.sessionStore.isGuest()
+        val token = response.sessionToken
+        if (token != null) {
+            container.sessionStore.replaceGuestSession(token, response.user)
+        } else {
+            container.sessionStore.updateUser(response.user)
+        }
+        linkMessage = when {
+            response.outcome == "switched" -> "Du är inloggad på ditt befintliga konto."
+            response.outcome == "already_linked" -> "$provider var redan kopplat."
+            wasGuest -> "Du är inloggad med $provider."
+            else -> "$provider är kopplat."
+        }
     }
 
     /** Handles the `jaha-auth://apple?state=…` return. Returns false when the intent is not ours. */

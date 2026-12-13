@@ -75,12 +75,15 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel) {
         Wordmark(40.sp, Modifier.padding(top = 8.dp))
         AccountPlate(user)
         LinkedAccounts(user, auth, activity)
-        SignOutSwitch(
-            guardOpen = guardOpen,
-            onToggleGuard = { guardOpen = !guardOpen },
-            onPower = { confirm = true },
-            modifier = Modifier.padding(top = 10.dp),
-        )
+        // A guest has no other way back to its progress, so it cannot sign out.
+        if (!user.isGuest) {
+            SignOutSwitch(
+                guardOpen = guardOpen,
+                onToggleGuard = { guardOpen = !guardOpen },
+                onPower = { confirm = true },
+                modifier = Modifier.padding(top = 10.dp),
+            )
+        }
         BasicText(
             "Svenska · Version ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
             style = RetroFont.label(10.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.labelOnDarkSoft),
@@ -127,7 +130,7 @@ private fun AccountPlate(user: UserSummary) {
             }
         }
         Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PlateRow("Användare", user.email ?: if ("google" in user.providers && "apple" !in user.providers) "Google-konto" else "Apple-ID")
+            PlateRow("Användare", if (user.isGuest) "Gäst" else user.email ?: if ("google" in user.providers && "apple" !in user.providers) "Google-konto" else "Apple-ID")
             PlateRow("Modell", "1983")
             PlateRow("Tillverkad", "i Sverige")
         }
@@ -137,13 +140,23 @@ private fun AccountPlate(user: UserSummary) {
 /**
  * Kopplade konton: either sign-in method opens the same account once linked.
  * Linking an account that already has its own progress is refused by the server.
+ * For a guest this is "Logga in": the sign-in is linked to the guest's progress,
+ * or, if that Apple/Google account already has progress of its own, the app
+ * moves to that account.
  */
 @Composable
 private fun LinkedAccounts(user: UserSummary, auth: AuthViewModel, activity: Activity) {
+    val action = if (user.isGuest) "Logga in" else "Koppla"
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        BasicText("KOPPLADE KONTON", style = RetroFont.label(10.sp, color = Retro.labelOnDarkSoft))
-        LinkRow("Apple", "apple" in user.providers, enabled = !auth.busy) { auth.startAppleLink(activity) }
-        LinkRow("Google", "google" in user.providers, enabled = !auth.busy && auth.googleAvailable) { auth.linkGoogle(activity) }
+        BasicText(if (user.isGuest) "LOGGA IN" else "KOPPLADE KONTON", style = RetroFont.label(10.sp, color = Retro.labelOnDarkSoft))
+        if (user.isGuest) {
+            BasicText(
+                "Logga in för att spara dina framsteg och fortsätta på andra enheter.",
+                style = RetroFont.label(11.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium),
+            )
+        }
+        LinkRow("Apple", "apple" in user.providers, action, enabled = !auth.busy) { auth.startAppleLink(activity) }
+        LinkRow("Google", "google" in user.providers, action, enabled = !auth.busy && auth.googleAvailable) { auth.linkGoogle(activity) }
         auth.linkMessage?.let {
             BasicText(it, style = RetroFont.label(11.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium))
         }
@@ -151,7 +164,7 @@ private fun LinkedAccounts(user: UserSummary, auth: AuthViewModel, activity: Act
 }
 
 @Composable
-private fun LinkRow(provider: String, linked: Boolean, enabled: Boolean, onLink: () -> Unit) {
+private fun LinkRow(provider: String, linked: Boolean, action: String, enabled: Boolean, onLink: () -> Unit) {
     Row(
         Modifier.fillMaxWidth().retroRecess(cornerRadius = 8.dp, screws = false).padding(horizontal = 14.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -162,7 +175,7 @@ private fun LinkRow(provider: String, linked: Boolean, enabled: Boolean, onLink:
             BasicText("KOPPLAT", style = digitsStyle(13.sp), modifier = Modifier.padding(vertical = 10.dp))
         } else {
             RetroKey(
-                "Koppla",
+                action,
                 onClick = onLink,
                 modifier = Modifier.width(110.dp),
                 tint = RetroKeyTint.Bone,

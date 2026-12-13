@@ -68,6 +68,26 @@ final class BackendClient {
         try await sendJSON(path: "/me/identities/apple", body: AppleAuthRequest(idToken: idToken, nonce: nonce), requiresAuth: true)
     }
 
+    func authenticateGuest(deviceSecret: String) async throws -> BackendAuthResponse {
+        try await sendJSON(path: "/auth/guest", body: GuestAuthRequest(deviceSecret: deviceSecret), requiresAuth: false)
+    }
+
+    func startPlacement() async throws -> PlacementResponse {
+        try await sendJSON(path: "/me/placement", method: "POST", requiresAuth: true)
+    }
+
+    func answerPlacement(assessmentID: String, questionNumber: Int, answer: String, skipped: Bool) async throws -> PlacementResponse {
+        try await sendJSON(
+            path: "/me/placement/\(assessmentID)/answers",
+            body: PlacementAnswerRequest(questionNumber: questionNumber, answer: answer, skipped: skipped),
+            requiresAuth: true
+        )
+    }
+
+    func applyPlacement(assessmentID: String) async throws -> PlacementApplyResponse {
+        try await sendJSON(path: "/me/placement/\(assessmentID)/apply", method: "POST", requiresAuth: true)
+    }
+
     func currentUser() async throws -> BackendUser {
         try await sendJSON(path: "/me", queryItems: [], requiresAuth: true)
     }
@@ -704,8 +724,80 @@ struct BackendUser: Codable {
 }
 
 struct BackendLinkResponse: Decodable {
+    /// "linked", "already_linked", or "switched" (a guest signed in to an account with its own progress).
     let outcome: String
     let user: BackendUser
+    /// Set when the app was signed in as a guest: keep this session instead.
+    var sessionToken: String? = nil
+
+    enum CodingKeys: String, CodingKey {
+        case outcome
+        case user
+        case sessionToken = "session_token"
+    }
+}
+
+struct GuestAuthRequest: Encodable {
+    let deviceSecret: String
+
+    enum CodingKeys: String, CodingKey {
+        case deviceSecret = "device_secret"
+    }
+}
+
+struct PlacementSentence: Decodable, Equatable {
+    let id: String
+    let english: String
+}
+
+struct PlacementResult: Decodable, Equatable {
+    let level: String
+    let stage: Int
+    let week: Int
+    let lessonID: String
+    let message: String
+
+    enum CodingKeys: String, CodingKey {
+        case level, stage, week, message
+        case lessonID = "lesson_id"
+    }
+}
+
+struct PlacementResponse: Decodable {
+    let assessmentID: String
+    let status: String
+    let questionNumber: Int
+    let maxQuestions: Int
+    let sentence: PlacementSentence?
+    let result: PlacementResult?
+
+    enum CodingKeys: String, CodingKey {
+        case status, sentence, result
+        case assessmentID = "assessment_id"
+        case questionNumber = "question_number"
+        case maxQuestions = "max_questions"
+    }
+}
+
+struct PlacementAnswerRequest: Encodable {
+    let questionNumber: Int
+    let answer: String
+    let skipped: Bool
+
+    enum CodingKeys: String, CodingKey {
+        case answer, skipped
+        case questionNumber = "question_number"
+    }
+}
+
+struct PlacementApplyResponse: Decodable {
+    let lessonID: String
+    let completedCount: Int
+
+    enum CodingKeys: String, CodingKey {
+        case lessonID = "lesson_id"
+        case completedCount = "completed_count"
+    }
 }
 
 struct GoogleAuthProof: Encodable {

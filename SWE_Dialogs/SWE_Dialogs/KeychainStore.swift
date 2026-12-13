@@ -3,10 +3,36 @@ import Security
 
 enum KeychainStore {
     private static let service = "dima.SWE-Dialogs.backend-session"
-    private static let account = "session-token"
+    private static let sessionAccount = "session-token"
+    /// Onboarding guest: the random device secret that `POST /auth/guest` trades for a session.
+    private static let guestAccount = "guest-device-secret"
 
     static func saveSessionToken(_ token: String) throws {
-        let data = Data(token.utf8)
+        try save(token, account: sessionAccount)
+    }
+
+    static func loadSessionToken() -> String? {
+        load(account: sessionAccount)
+    }
+
+    static func deleteSessionToken() {
+        delete(account: sessionAccount)
+    }
+
+    static func saveGuestSecret(_ secret: String) throws {
+        try save(secret, account: guestAccount)
+    }
+
+    static func loadGuestSecret() -> String? {
+        load(account: guestAccount)
+    }
+
+    static func deleteGuestSecret() {
+        delete(account: guestAccount)
+    }
+
+    private static func save(_ value: String, account: String) throws {
+        let data = Data(value.utf8)
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -34,7 +60,7 @@ enum KeychainStore {
         }
     }
 
-    static func loadSessionToken() -> String? {
+    private static func load(account: String) -> String? {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -51,7 +77,7 @@ enum KeychainStore {
         return String(data: data, encoding: .utf8)
     }
 
-    static func deleteSessionToken() {
+    private static func delete(account: String) {
         let query: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,

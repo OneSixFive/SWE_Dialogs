@@ -770,6 +770,23 @@ class Database:
                     SELECT apple_sub, id, email, created_at FROM users;
                 """,
             )
+            # Onboarding placement test: one row per attempt, its answers and result in state_json.
+            self._apply_migration(
+                connection,
+                21,
+                """
+                CREATE TABLE IF NOT EXISTS placement_assessments (
+                    id TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    status TEXT NOT NULL CHECK (status IN ('asking', 'placed', 'applied')),
+                    state_json TEXT NOT NULL,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS idx_placement_assessments_user_created
+                    ON placement_assessments(user_id, created_at);
+                """,
+            )
             connection.execute(
                 """
                 UPDATE vocabulary_practice_sessions
@@ -1047,6 +1064,115 @@ class Database:
                 (apple_sub, int(row["id"]), email, now),
             )
             return User(id=int(row["id"]), apple_sub=row["apple_sub"], email=row["email"])
+
+    def create_placement_assessment(self, *, assessment_id: str, user_id: int, state: dict[str, Any]) -> None:
+        now = _now_iso()
+        with self._connect() as connection:
+            connection.execute(
+                """
+                INSERT INTO placement_assessments (id, user_id, status, state_json, created_at, updated_at)
+                VALUES (?, ?, 'asking', ?, ?, ?)
+                """,
+                (assessment_id, user_id, _dump_json(state), now, now),
+            )
+
+    def placement_assessment(self, *, assessment_id: str, user_id: int) -> tuple[str, dict[str, Any]] | None:
+        """Returns (status, state) of the user's assessment, or None."""
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT status, state_json FROM placement_assessments WHERE id = ? AND user_id = ?",
+                (assessment_id, user_id),
+            ).fetchone()
+        if row is None:
+            return None
+        return str(row["status"]), json.loads(str(row["state_json"]))
+
+    def update_placement_assessment(
+        self, *, assessment_id: str, user_id: int, status: str, state: dict[str, Any]
+    ) -> None:
+        with self._connect() as connection:
+            connection.execute(
+                """
+                UPDATE placement_assessments SET status = ?, state_json = ?, updated_at = ?
+                WHERE id = ? AND user_id = ?
+                """,
+                (status, _dump_json(state), _now_iso(), assessment_id, user_id),
+            )
+
+    def count_placement_assessments_since(self, *, user_id: int, since: str) -> int:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT COUNT(*) AS count FROM placement_assessments WHERE user_id = ? AND created_at >= ?",
+                (user_id, since),
+            ).fetchone()
+        return int(row["count"])
+
+    def mark_lessons_completed_by_placement(self, *, user_id: int, lesson_ids: list[str]) -> int:
+        """Marks the lessons before a placement done, without evaluator jobs (a placement is not evidence).
+
+        Lessons with no session get a bare completed one (no content, no chat); started
+        sessions keep their content and only become completed. Returns how many changed.
+        """
+        if not lesson_ids:
+            return 0
+        now = _now_iso()
+        changed = 0
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            for lesson_id in lesson_ids:
+                row = connection.execute(
+                    "SELECT is_completed, deleted_at FROM lesson_sessions WHERE user_id = ? AND lesson_id = ?",
+                    (user_id, lesson_id),
+                ).fetchone()
+                if row is not None and int(row["is_completed"]) == 1 and row["deleted_at"] is None:
+                    continue
+                if row is None:
+                    state = {
+                        "lesson_id": lesson_id,
+                        "phase": "completed",
+                        "current_question_id": None,
+                        "translation_quiz": None,
+                        "current_translation_index": None,
+                        "translation_attempts": [],
+                        "mistake_notes": [],
+                        "audio_file_name": None,
+                        "is_completed": True,
+                        "updated_at": now,
+                    }
+                    connection.execute(
+                        """
+                        INSERT INTO lesson_sessions (
+                            user_id, lesson_id, state_json, generated_lesson_json, messages_json,
+                            status, is_completed, completed_at, client_updated_at, server_updated_at
+                        )
+                        VALUES (?, ?, ?, NULL, '[]', 'completed', 1, ?, ?, ?)
+                        """,
+                        (user_id, lesson_id, _dump_json(state), now, now, now),
+                    )
+                else:
+                    connection.execute(
+                        """
+                        UPDATE lesson_sessions
+                        SET state_json = json_set(state_json, '$.phase', 'completed', '$.is_completed', json('true'), '$.updated_at', ?),
+                            status = 'completed', is_completed = 1, completed_at = COALESCE(completed_at, ?),
+                            client_updated_at = ?, server_updated_at = ?, deleted_at = NULL
+                        WHERE user_id = ? AND lesson_id = ?
+                        """,
+                        (now, now, now, now, user_id, lesson_id),
+                    )
+                self._upsert_lesson_progress(
+                    connection,
+                    user_id=user_id,
+                    lesson_id=lesson_id,
+                    status="completed",
+                    is_completed=True,
+                    completed_at=now,
+                    client_updated_at=now,
+                    server_updated_at=now,
+                )
+                changed += 1
+            connection.commit()
+        return changed
 
     def user_identity_subjects(self, user_id: int) -> list[str]:
         with self._connect() as connection:

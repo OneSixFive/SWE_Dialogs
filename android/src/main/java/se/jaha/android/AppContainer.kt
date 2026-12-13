@@ -42,7 +42,14 @@ class AppContainer(context: Context) {
         http = http,
         json = json,
         tokenProvider = sessionStore::token,
-        onUnauthorized = sessionStore::signOut,
+        // A guest's expired session is renewed with its device secret instead of signing out.
+        onUnauthorized = {
+            if (sessionStore.isGuest()) {
+                renewGuestSession()
+            } else {
+                sessionStore.signOut()
+            }
+        },
     )
 
     val curriculum = CurriculumRepository(context.filesDir, backend)
@@ -52,6 +59,10 @@ class AppContainer(context: Context) {
     val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
 
     val vocabulary = VocabularyRepository(backend)
+
+    private fun renewGuestSession() {
+        appScope.launch { runCatching { sessionStore.authenticateGuest(backend) } }
+    }
 
     init {
         appScope.launch { curriculum.loadCache() }

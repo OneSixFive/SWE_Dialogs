@@ -24,6 +24,7 @@ from .auth import (
 from .config import Settings
 from .db import Database, User
 from .models import AppleAuthResponse, UserSummary
+from .placement import is_guest_only
 
 
 router = APIRouter(prefix="/auth")
@@ -193,8 +194,13 @@ class AppleLinkRequest(BaseModel):
 
 
 class LinkResponse(BaseModel):
-    outcome: Literal["linked", "already_linked"]
+    # "switched": a guest signed in to an account that already has its own progress;
+    # the app moves to that account with `session_token` and leaves the guest's progress behind.
+    outcome: Literal["linked", "already_linked", "switched"]
     user: UserSummary
+    # Set when the signed-in account was a guest: the app keeps this token (the real sign-in)
+    # instead of the guest session.
+    session_token: str | None = None
 
 
 @link_router.post("/apple", response_model=LinkResponse)
@@ -206,7 +212,7 @@ def link_apple(
 ) -> LinkResponse:
     """iOS: the native Sign in with Apple id_token (audience = the app's bundle id)."""
     claims = verify_apple_identity_token(request.id_token, request.nonce, settings)
-    return _link(database, current_user, str(claims["sub"]), claims.get("email"))
+    return _link(database, settings, current_user, str(claims["sub"]), claims.get("email"))
 
 
 @link_router.post("/apple/android", response_model=LinkResponse)
@@ -217,7 +223,7 @@ def link_android_apple(
     database: Database = Depends(get_database),
 ) -> LinkResponse:
     subject, email = _android_apple_identity(request, settings, database)
-    return _link(database, current_user, subject, email)
+    return _link(database, settings, current_user, subject, email)
 
 
 @link_router.post("/google", response_model=LinkResponse)
@@ -228,17 +234,34 @@ def link_google(
     database: Database = Depends(get_database),
 ) -> LinkResponse:
     subject, email = _google_identity(request, settings, database)
-    return _link(database, current_user, subject, email)
+    return _link(database, settings, current_user, subject, email)
 
 
-def _link(database: Database, current_user: CurrentUser, subject: str, email: str | None) -> LinkResponse:
+def _link(
+    database: Database, settings: Settings, current_user: CurrentUser, subject: str, email: str | None
+) -> LinkResponse:
+    was_guest = is_guest_only(database, current_user.user_id)
     outcome, user = database.link_identity(current_user.user_id, subject, email)
     if outcome == "conflict":
-        raise HTTPException(
-            status_code=409,
-            detail="Det kontot har redan egna framsteg och kan inte kopplas hit.",
+        if not was_guest:
+            raise HTTPException(
+                status_code=409,
+                detail="Det kontot har redan egna framsteg och kan inte kopplas hit.",
+            )
+        # A guest signing in to an existing account with progress: the account wins.
+        signed_in = database.find_user_by_apple_sub(subject)
+        if signed_in is None:
+            raise HTTPException(status_code=500, detail="Sign-in account is missing.")
+        return LinkResponse(
+            outcome="switched",
+            user=user_summary(database, signed_in),
+            session_token=issue_session_token(subject, settings),
         )
-    return LinkResponse(outcome=outcome, user=user_summary(database, user))
+    return LinkResponse(
+        outcome=outcome,
+        user=user_summary(database, user),
+        session_token=issue_session_token(subject, settings) if was_guest else None,
+    )
 
 
 def provider_for_subject(subject: str) -> str:
@@ -246,6 +269,8 @@ def provider_for_subject(subject: str) -> str:
         return "google"
     if subject.startswith("dev:"):
         return "dev"
+    if subject.startswith("guest:"):
+        return "guest"
     return "apple"
 
 

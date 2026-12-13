@@ -18,6 +18,7 @@ from fastapi import Body, Depends, FastAPI, Header, HTTPException, Query, Respon
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 
 from .android_auth import link_router as account_link_router, router as android_auth_router, user_summary
+from .placement import guest_router as placement_guest_router, router as placement_router
 from .auth import CurrentUser, get_database, get_settings, issue_session_token, require_user, verify_apple_identity_token
 from .config import Settings
 from .db import Database, LessonArtifact, LessonSession, LessonSessionConflict, VocabularyPracticeSession
@@ -159,6 +160,7 @@ USAGE_DASHBOARD_ROLES = (
     "Evaluator",
     "Speaking",
     "SpeakingPlan",
+    "Level Assessor",
 )
 
 
@@ -188,6 +190,8 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="Svenska Backend", version="0.2.0", lifespan=lifespan)
 app.include_router(android_auth_router)
 app.include_router(account_link_router)
+app.include_router(placement_guest_router)
+app.include_router(placement_router)
 
 
 @app.get("/health")
