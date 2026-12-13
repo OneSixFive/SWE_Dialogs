@@ -227,7 +227,7 @@ private object FullWindow : PopupPositionProvider {
 /**
  * Shows the first tip of [queue]: the screen dimmed with a lit cut-out around its
  * control (centred when the control is not on screen), and a small paper bubble
- * with one sentence, the EN key from Speaking, and Nästa/Okej.
+ * with one sentence, the EN key from Speaking, and Vidare/Okej.
  */
 @Composable
 fun CoachMarkHost(queue: MutableState<List<CoachMark>>) {
@@ -244,6 +244,8 @@ fun CoachMarkHost(queue: MutableState<List<CoachMark>>) {
             val hole = mark.anchor?.let { CoachAnchors.rects[it] }
                 ?.takeIf { it.width > 0 && it.height > 0 && Rect(Offset.Zero, screen).contains(it.center) }
                 ?.inflate(pad)
+                // Kept inside the screen, so a full-width control still shows all four edges.
+                ?.intersect(Rect(Offset.Zero, screen).deflate(with(density) { 4.dp.toPx() }))
             val corner = with(density) { 10.dp.toPx() }
             val amber = Retro.amber
             Canvas(Modifier.fillMaxSize()) {
@@ -291,7 +293,7 @@ private fun CoachBubble(mark: CoachMark, isLast: Boolean, modifier: Modifier, on
         }
         Row(Modifier.fillMaxWidth()) {
             Spacer(Modifier.weight(1f))
-            RetroKey(if (isLast) "Okej" else "Nästa", onNext, Modifier.width(120.dp), RetroKeyTint.Accent, height = 42.dp, titleSize = 13.sp)
+            RetroKey(if (isLast) "Okej" else "Vidare", onNext, Modifier.width(120.dp), RetroKeyTint.Accent, height = 42.dp, titleSize = 13.sp)
         }
     }
 }

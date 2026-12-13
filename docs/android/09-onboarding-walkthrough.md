@@ -4,7 +4,7 @@ Asked by dima on 2026-12-13 (bead `svenska-55u`). Follows step 1 ([08-onboarding
 
 ## Shape
 
-Small one-off tips shown in sequence, one short sentence each, pointing at the control they explain: the screen is dimmed with a lit amber cut-out around the control, and a small paper bubble sits above or below it with the sentence, an **EN** key that shows the English (same key as the tutor's text in Speaking), and **Nästa** (or **Okej** on the last tip). Each tip shows once. dima on 2026-12-13 (after the first version, one big card per screen): no single overwhelming guide, several popups in the order a lesson is done, each tied to its UI element, and the lesson tips only once the lesson is ready on the lesson screen, not after Skapa lektion.
+Small one-off tips shown in sequence, one short sentence each, pointing at the control they explain: the screen is dimmed with a lit amber cut-out around the control, and a small paper bubble sits above or below it with the sentence, an **EN** key that shows the English (same key as the tutor's text in Speaking), and **Vidare** (or **Okej** on the last tip; not "Nästa", which is a lesson key). Each tip shows once. dima on 2026-12-13 (after the first version, one big card per screen): no single overwhelming guide, several popups in the order a lesson is done, each tied to its UI element, and the lesson tips only once the lesson is ready on the lesson screen, not after Skapa lektion.
 
 Only learners who finish onboarding on this device see the tips (`walkthrough_active`), and Mer's "Introduktion" replays them. Signing out clears them. The texts are fixed in the apps (no model calls).
 

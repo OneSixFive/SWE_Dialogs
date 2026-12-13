@@ -195,7 +195,7 @@ extension View {
     }
 
     /// Shows the first tip of `queue` over this view, pointing at its anchor
-    /// (or centred when the anchor is not on screen). Nästa/Okej marks it seen
+    /// (or centred when the anchor is not on screen). Vidare/Okej marks it seen
     /// and moves on.
     func coachMarks(_ queue: Binding<[CoachMark]>) -> some View {
         overlayPreferenceValue(CoachAnchorKey.self) { anchors in
@@ -208,12 +208,10 @@ extension View {
                         isLast: queue.wrappedValue.count == 1
                     ) {
                         Walkthrough.markSeen(mark.step)
-                        withAnimation(.easeOut(duration: 0.2)) {
-                            if !queue.wrappedValue.isEmpty { queue.wrappedValue.removeFirst() }
-                        }
+                        // No fade-out: a fading overlay would swallow the learner's next tap.
+                        if !queue.wrappedValue.isEmpty { queue.wrappedValue.removeFirst() }
                     }
                     .id(mark.id)
-                    .transition(.opacity)
                 }
             }
             .ignoresSafeArea()
@@ -232,7 +230,7 @@ extension Binding where Value == [CoachMark] {
 }
 
 /// Dimmed screen with a lit cut-out around the control, and a small paper
-/// bubble with one sentence, the EN key from Speaking, and Nästa/Okej.
+/// bubble with one sentence, the EN key from Speaking, and Vidare/Okej.
 private struct CoachMarkOverlay: View {
     let mark: CoachMark
     let target: CGRect?
@@ -245,7 +243,8 @@ private struct CoachMarkOverlay: View {
         // Off screen (e.g. scrolled away): show the tip centred instead.
         guard let target, target.width > 0, target.height > 0,
               CGRect(origin: .zero, size: size).contains(CGPoint(x: target.midX, y: target.midY)) else { return nil }
-        return target.insetBy(dx: -6, dy: -6)
+        // Kept inside the screen, so a full-width control still shows all four edges.
+        return target.insetBy(dx: -6, dy: -6).intersection(CGRect(origin: .zero, size: size).insetBy(dx: 4, dy: 4))
     }
 
     var body: some View {
@@ -327,7 +326,7 @@ private struct CoachMarkOverlay: View {
                 HStack {
                     Spacer()
                     Button(action: onNext) {
-                        RetroKeyLabel(title: isLast ? "Okej" : "Nästa", titleSize: 13)
+                        RetroKeyLabel(title: isLast ? "Okej" : "Vidare", titleSize: 13)
                     }
                     .buttonStyle(RetroKeyStyle(tint: .accent))
                     .frame(width: 110, height: 42)
