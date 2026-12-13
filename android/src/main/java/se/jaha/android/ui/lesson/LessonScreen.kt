@@ -1,10 +1,11 @@
 package se.jaha.android.ui.lesson
 
+import se.jaha.android.ui.onboarding.presentPending
+import se.jaha.android.ui.onboarding.coachAnchor
+import se.jaha.android.ui.onboarding.CoachAnchor
+import se.jaha.android.ui.onboarding.CoachMarkHost
+import se.jaha.android.ui.onboarding.CoachMark
 import se.jaha.android.ui.onboarding.Walkthrough
-import se.jaha.android.ui.onboarding.WalkthroughCard
-import se.jaha.android.ui.onboarding.WalkthroughCardHost
-import se.jaha.android.ui.onboarding.WalkthroughStep
-import se.jaha.android.ui.onboarding.presentIfPending
 import androidx.compose.runtime.mutableStateOf
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -104,35 +105,24 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     val clipboard = LocalClipboardManager.current
     val player = remember { TapePlayer() }
 
-    // Onboarding walkthrough, first branch: a lesson someone already wrote opens at
-    // once and gets the lesson steps; one nobody has written yet gets "Ny lektion",
-    // and the steps follow while it is being written.
-    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
-    val audioKnown = vm.audio !is AudioAvailability.Unknown || vm.audioOptional
-    LaunchedEffect(vm.loading, audioKnown) {
+    // Onboarding walkthrough, first branch: a lesson nobody has written yet gets
+    // tips on Skapa lektion / Bara tal; the tips for how a lesson is done wait
+    // until it is ready on this screen (text, and audio unless speech only).
+    val coachQueue = remember { mutableStateOf<List<CoachMark>>(emptyList()) }
+    val lessonReady = !vm.loading && vm.generated != null && vm.audioReady
+    LaunchedEffect(vm.loading, vm.generated == null, vm.audio is AudioAvailability.Missing, lessonReady) {
         if (vm.loading) return@LaunchedEffect
-        if (vm.generated == null) {
-            if (!vm.isGenerating) {
-                walkthroughCard.presentIfPending(WalkthroughStep.NewLesson) { Walkthrough.newLesson(vm.estimates.lessonTextSeconds) }
-            }
-        } else if (audioKnown) {
-            // Know whether the audio exists before the card says what to do.
-            val audio = when (vm.audio) {
-                is AudioAvailability.InFlight -> Walkthrough.LessonAudio.Recording(vm.estimates.lessonAudioSeconds)
-                AudioAvailability.Missing, AudioAvailability.Unknown -> Walkthrough.LessonAudio.Missing(vm.estimates.lessonAudioSeconds)
-                else -> Walkthrough.LessonAudio.Ready
-            }
-            walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(audio) }
+        when {
+            vm.generated == null -> if (!vm.isGenerating) coachQueue.presentPending(Walkthrough.newLesson(vm.estimates.lessonTextSeconds))
+            lessonReady -> coachQueue.presentPending(Walkthrough.lessonReady())
+            vm.audio is AudioAvailability.Missing -> coachQueue.presentPending(Walkthrough.audioMissing(vm.estimates.lessonAudioSeconds))
         }
-    }
-    LaunchedEffect(vm.isGenerating) {
-        if (vm.isGenerating) walkthroughCard.presentIfPending(WalkthroughStep.LessonSteps) { Walkthrough.lessonSteps(Walkthrough.LessonAudio.Ready) }
     }
     val hasTranslationQuiz = vm.state.translationQuiz != null
     LaunchedEffect(hasTranslationQuiz) {
-        if (hasTranslationQuiz && !vm.isFlowFinished) walkthroughCard.presentIfPending(WalkthroughStep.Translation) { Walkthrough.translation() }
+        if (hasTranslationQuiz && !vm.isFlowFinished) coachQueue.presentPending(Walkthrough.translation())
     }
-    WalkthroughCardHost(walkthroughCard)
+    CoachMarkHost(coachQueue)
 
     val ready = vm.audio as? AudioAvailability.Ready
     LaunchedEffect(ready?.file) { ready?.file?.let(player::load) }
@@ -245,8 +235,8 @@ private fun PreGeneration(vm: LessonViewModel, lesson: CurriculumLesson, onBack:
         }
         if (vm.isGenerating) LoadingStrip("Skriver lektionen · ca ${vm.estimates.lessonTextSeconds} s")
         vm.error?.let { ErrorNote(it) }
-        RetroKey("Skapa lektion", { vm.createLesson(requestAudio = true) }, Modifier.fillMaxWidth(), RetroKeyTint.Accent, enabled = !vm.isGenerating, height = 70.dp, titleSize = 15.sp)
-        RetroKey("Bara tal", { vm.createLesson(requestAudio = false) }, Modifier.fillMaxWidth(), RetroKeyTint.Graphite, enabled = !vm.isGenerating, height = 58.dp)
+        RetroKey("Skapa lektion", { vm.createLesson(requestAudio = true) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.CreateLesson), RetroKeyTint.Accent, enabled = !vm.isGenerating, height = 70.dp, titleSize = 15.sp)
+        RetroKey("Bara tal", { vm.createLesson(requestAudio = false) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.SpeechOnly), RetroKeyTint.Graphite, enabled = !vm.isGenerating, height = 58.dp)
     }
 }
 
@@ -310,7 +300,7 @@ private fun TopStrip(vm: LessonViewModel, onBack: () -> Unit, onSpeak: () -> Uni
                     vm.panel = if (vm.panel == panel) null else panel
                     if (panel == LessonPanel.Dialogue) vm.flashDialogue = false
                 },
-                modifier = Modifier.weight(if (panel == LessonPanel.Menu) 0.6f else 1f),
+                modifier = Modifier.weight(if (panel == LessonPanel.Menu) 0.6f else 1f).coachAnchor(CoachAnchor.DialogueKey, enabled = panel == LessonPanel.Dialogue),
                 tint = if (vm.panel == panel || flashing) RetroKeyTint.Accent else RetroKeyTint.Graphite,
                 latched = vm.panel == panel,
                 height = 40.dp,
@@ -318,7 +308,7 @@ private fun TopStrip(vm: LessonViewModel, onBack: () -> Unit, onSpeak: () -> Uni
             )
         }
         Divider()
-        RetroKey("Tala", onSpeak, Modifier.width(62.dp), RetroKeyTint.Bone, enabled = !vm.isGenerating, height = 40.dp, titleSize = 11.sp)
+        RetroKey("Tala", onSpeak, Modifier.width(62.dp).coachAnchor(CoachAnchor.SpeakKey), RetroKeyTint.Bone, enabled = !vm.isGenerating, height = 40.dp, titleSize = 11.sp)
     }
 }
 
@@ -337,7 +327,7 @@ private fun TapeStrip(vm: LessonViewModel, player: TapePlayer) {
     val audio = vm.audio
     val ready = audio is AudioAvailability.Ready
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = 12.dp).retroRecess(10.dp, screws = false).padding(10.dp),
+        Modifier.fillMaxWidth().padding(horizontal = 12.dp).coachAnchor(CoachAnchor.TapeDeck).retroRecess(10.dp, screws = false).padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
@@ -484,7 +474,7 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
                 RoundedCornerShape(5.dp),
             ),
         )
-        TranslatableSelection(Modifier.weight(1f).padding(horizontal = 6.dp), onTranslate = { vm.translateSelection(it, "lesson_chat") }) {
+        TranslatableSelection(Modifier.weight(1f).padding(horizontal = 6.dp).coachAnchor(CoachAnchor.Chat), onTranslate = { vm.translateSelection(it, "lesson_chat") }) {
             LazyColumn(
                 Modifier.fillMaxSize().background(Retro.paper),
                 state = list,
@@ -511,7 +501,7 @@ private fun InputLedge(vm: LessonViewModel) {
     Column(Modifier.fillMaxWidth().woodBackground(shade = 0.1f)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color.Black.copy(alpha = 0.6f)))
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp).coachAnchor(CoachAnchor.ChatInput),
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {

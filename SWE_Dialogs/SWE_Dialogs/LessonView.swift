@@ -26,7 +26,7 @@ struct LessonsHomeView: View {
     @AppStorage("lessons_path_fold_overrides") private var foldOverridesRaw = ""
     /// Set by onboarding: the lesson the placement test placed the learner at.
     @AppStorage(OnboardingKeys.pendingLessonID) private var pendingPlacementLessonID = ""
-    @State private var walkthroughCard: WalkthroughCard?
+    @State private var coachQueue: [CoachMark] = []
     @AppStorage(Walkthrough.replayKey) private var walkthroughReplay = 0
 
     var body: some View {
@@ -181,7 +181,7 @@ struct LessonsHomeView: View {
                     .onChange(of: walkthroughReplay) { _, _ in
                         // Mer replayed the introduction: back to the path, at the next lesson.
                         path = []
-                        walkthroughCard = nil
+                        coachQueue = []
                         scrollToActiveLesson(with: proxy)
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
                             presentPathWalkthrough(activeLessonID: activeLessonID)
@@ -199,7 +199,7 @@ struct LessonsHomeView: View {
             }
             .toolbar(.hidden, for: .navigationBar)
             .retroTabBar()
-            .walkthroughCard($walkthroughCard)
+            .coachMarks($coachQueue)
             .navigationDestination(for: String.self) { lessonID in
                 if let lesson = curriculumStore.lesson(id: lessonID) {
                     LessonDetailView(
@@ -247,7 +247,11 @@ struct LessonsHomeView: View {
     private func presentPathWalkthrough(activeLessonID: String?) {
         guard activeLessonID != nil, path.isEmpty,
               pendingPlacementLessonID.isEmpty || activeLessonID == pendingPlacementLessonID else { return }
-        $walkthroughCard.presentIfPending(.path) { Walkthrough.path() }
+        // After the scroll to the lit lesson has settled, so the tip points at it.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+            guard path.isEmpty else { return }
+            $coachQueue.presentPending(Walkthrough.path())
+        }
     }
 
     private func setFoldOverride(_ folded: Bool?, for id: String) {
@@ -638,6 +642,7 @@ private struct LessonPathWeekSection: View {
                         }
                     )
                     .id(lesson.id)
+                    .coachAnchor(.activeLesson, when: lesson.id == activeLessonID)
                 }
                 ForEach(week.lessons.count..<max(week.lessons.count, Self.stepsPerRow), id: \.self) { _ in
                     Color.clear.frame(maxWidth: .infinity)
@@ -1059,7 +1064,7 @@ struct LessonDetailView: View {
     @State private var lessonTextWaitStartedAt: Date?
     @State private var audioWaitStartedAt: Date?
     @State private var loadingEstimates = LoadingEstimates.fallback
-    @State private var walkthroughCard: WalkthroughCard?
+    @State private var coachQueue: [CoachMark] = []
     @FocusState private var isChatFocused: Bool
 
     private var generatedLesson: GeneratedLesson? {
@@ -1119,14 +1124,14 @@ struct LessonDetailView: View {
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(true)
         .toolbar(.hidden, for: .navigationBar)
-        .walkthroughCard($walkthroughCard)
+        .coachMarks($coachQueue)
         .onAppear {
             loadExistingAudio()
             Task {
                 if generatedLesson == nil {
                     await openSharedLessonIfCached()
                 }
-                if generatedLesson != nil, Walkthrough.isPending(.lessonSteps) {
+                if generatedLesson != nil, Walkthrough.isPending(.listen) || Walkthrough.isPending(.audioMissing) {
                     // Know whether the audio exists before the card says what to do.
                     await sessionStore.reconcileLessonAudio(lessonID: payload.id, requestIfMissing: false)
                 }
@@ -1160,14 +1165,14 @@ struct LessonDetailView: View {
                 appendInitialQuestionMessageIfNeeded(for: generatedLesson)
             }
         }
-        .onChange(of: isGeneratingLesson) { _, isGenerating in
-            // Fresh lesson: explain the lesson while it is being written.
-            guard isGenerating else { return }
-            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audio: .ready) }
+        .onChange(of: generatedLesson != nil && isLessonAudioReady) { _, isReady in
+            // The tips for how a lesson is done wait until it is ready on this screen.
+            guard isReady else { return }
+            $coachQueue.presentPending(Walkthrough.lessonReady())
         }
         .onChange(of: lessonState.translationQuiz != nil) { _, hasQuiz in
             guard hasQuiz, !isLessonFlowFinished else { return }
-            $walkthroughCard.presentIfPending(.translation) { Walkthrough.translation() }
+            $coachQueue.presentPending(Walkthrough.translation())
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active, generatedLesson != nil else { return }
@@ -1288,6 +1293,7 @@ struct LessonDetailView: View {
                             Task { await generateAudio() }
                         }
                     )
+                    .coachAnchor(.tapeDeck)
 
                     if expandedPanel == .menu {
                         lessonExpandedPanel(.menu, generatedLesson: generatedLesson)
@@ -1356,6 +1362,7 @@ struct LessonDetailView: View {
                         .padding(.top, 2)
                     }
                     .onVisibleHeightChange { chatVisibleHeight = $0 }
+                    .coachAnchor(.chat)
                     .scrollBounceBehavior(.basedOnSize)
                     .scrollIndicators(.hidden)
                     .paperRoller()
@@ -1403,6 +1410,7 @@ struct LessonDetailView: View {
                     }
                 }
             )
+            .coachAnchor(.chatInput)
             .padding(.horizontal, 16)
             .padding(.top, 12)
             .padding(.bottom, 4)
@@ -1493,6 +1501,7 @@ struct LessonDetailView: View {
             }
             .buttonStyle(RetroKeyStyle(tint: .accent))
             .frame(height: 70)
+            .coachAnchor(.createLesson)
             .disabled(isGeneratingLesson || isOpeningSharedLesson)
 
             Button {
@@ -1504,6 +1513,7 @@ struct LessonDetailView: View {
             }
             .buttonStyle(RetroKeyStyle(tint: .graphite))
             .frame(height: 58)
+            .coachAnchor(.speechOnly)
             .disabled(isGeneratingLesson || isOpeningSharedLesson)
         }
     }
@@ -1522,19 +1532,11 @@ struct LessonDetailView: View {
     private func presentOpeningWalkthrough() {
         if generatedLesson == nil {
             guard !isGeneratingLesson else { return }
-            $walkthroughCard.presentIfPending(.newLesson) {
-                Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds)
-            }
-        } else {
-            let audio: Walkthrough.LessonAudio
-            if audioAvailability.isInFlight {
-                audio = .recording(loadingEstimates.lessonAudioSeconds)
-            } else if case .missing = audioAvailability, !sessionStore.isAudioOptional(for: payload.id) {
-                audio = .missing(loadingEstimates.lessonAudioSeconds)
-            } else {
-                audio = .ready
-            }
-            $walkthroughCard.presentIfPending(.lessonSteps) { Walkthrough.lessonSteps(audio: audio) }
+            $coachQueue.presentPending(Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds))
+        } else if isLessonAudioReady {
+            $coachQueue.presentPending(Walkthrough.lessonReady())
+        } else if case .missing = audioAvailability {
+            $coachQueue.presentPending(Walkthrough.audioMissing(audioSeconds: loadingEstimates.lessonAudioSeconds))
         }
     }
 
@@ -2136,6 +2138,7 @@ private struct LessonTopControlBar: View {
                         }
                     }
                     .frame(width: panel == .menu ? 40 : nil)
+                    .coachAnchor(.dialogueKey, when: panel == .dialogue)
                 }
             }
 
@@ -2154,6 +2157,7 @@ private struct LessonTopControlBar: View {
             }
             .buttonStyle(RetroKeyStyle(tint: .bone, cornerRadius: 5, edge: 3))
             .frame(width: 84, height: 38)
+            .coachAnchor(.speakKey)
             .disabled(!isSpeakEnabled)
             .accessibilityLabel("Tala")
             .accessibilityHint("Öppnar talövningen")

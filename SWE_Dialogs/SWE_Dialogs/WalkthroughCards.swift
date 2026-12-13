@@ -1,22 +1,48 @@
 import SwiftUI
 
-/// Onboarding step 2: short one-off cards that explain what to do, each shown
-/// the first time the learner reaches the thing it explains. Only learners who
-/// finished onboarding on this device see them. See docs/android/09-onboarding-walkthrough.md.
+/// Onboarding step 2: short one-off tips, one small sentence each, pointing at
+/// the control they explain (a lit cut-out in a dimmed screen), shown in sequence
+/// the first time the learner reaches that screen. Only learners who finished
+/// onboarding on this device see them. See docs/android/09-onboarding-walkthrough.md.
 enum WalkthroughStep: String, CaseIterable {
     case path
     case newLesson
-    case lessonSteps
+    case speechOnly
+    case audioMissing
+    case listen
+    case readDialogue
+    case answer
+    case selectWord
+    case speak
     case translation
-    case speaking
+    case speakingStart
+    case speakingFirstTime
+    case speakingTalk
+    case speakingReveal
+    case speakingHint
 }
 
-struct WalkthroughCard: Identifiable, Equatable {
+/// Controls a tip can point at. Mark one with `.coachAnchor(_:)`.
+enum CoachAnchor: Hashable {
+    case activeLesson
+    case createLesson
+    case speechOnly
+    case tapeDeck
+    case dialogueKey
+    case chat
+    case chatInput
+    case speakKey
+    case startKey
+    case talkKey
+    case revealKey
+    case hintKey
+}
+
+struct CoachMark: Identifiable, Equatable {
     let step: WalkthroughStep
-    let title: String
-    let body: String
-    let titleEN: String
-    let bodyEN: String
+    let anchor: CoachAnchor?
+    let text: String
+    let textEN: String
 
     var id: String { step.rawValue }
 }
@@ -27,14 +53,14 @@ enum Walkthrough {
 
     private static func seenKey(_ step: WalkthroughStep) -> String { "walkthrough_seen_\(step.rawValue)" }
 
-    /// Called when a learner finishes onboarding: every card is shown again once.
+    /// Called when a learner finishes onboarding: every tip is shown again once.
     static func start() {
         WalkthroughStep.allCases.forEach { defaults.removeObject(forKey: seenKey($0)) }
         defaults.set(true, forKey: activeKey)
     }
 
     /// Bumped by Mer's "Visa introduktionen igen": Lektioner opens the path at
-    /// the learner's next lesson and the cards start over from there.
+    /// the learner's next lesson and the tips start over from there.
     static let replayKey = "walkthrough_replay"
 
     static func replay() {
@@ -56,85 +82,90 @@ enum Walkthrough {
         defaults.set(true, forKey: seenKey(step))
     }
 
-    // MARK: Cards
+    // MARK: Sequences
 
-    static func path() -> WalkthroughCard {
-        WalkthroughCard(
-            step: .path,
-            title: "Din väg",
-            body: "Varje ruta är en lektion. Den som lyser är din nästa lektion. Tryck på den för att börja.",
-            titleEN: "Your path",
-            bodyEN: "Each tile is a lesson. The lit one is your next lesson. Tap it to start."
-        )
+    static func path() -> [CoachMark] {
+        [CoachMark(step: .path, anchor: .activeLesson,
+                   text: "Här är din nästa lektion. Tryck på den för att börja.",
+                   textEN: "This is your next lesson. Tap it to start.")]
     }
 
-    static func newLesson(textSeconds: TimeInterval) -> WalkthroughCard {
+    /// Nobody has written this lesson yet.
+    static func newLesson(textSeconds: TimeInterval) -> [CoachMark] {
         let seconds = roundedSeconds(textSeconds)
-        return WalkthroughCard(
-            step: .newLesson,
-            title: "Ny lektion",
-            body: "Ingen har gjort den här lektionen än, så den skrivs nu bara för dig. Tryck på Skapa lektion. Texten tar ungefär \(seconds) sekunder, sedan spelas ljudet in.\n\nVill du hoppa över ljudet och bara prata? Välj Bara tal.",
-            titleEN: "A new lesson",
-            bodyEN: "Nobody has done this lesson yet, so it is written now, just for you. Tap Skapa lektion. The text takes about \(seconds) seconds, then the audio is recorded.\n\nWant to skip the audio and just talk? Choose Bara tal."
-        )
+        return [
+            CoachMark(step: .newLesson, anchor: .createLesson,
+                      text: "Den här lektionen är ny. Tryck här så skrivs den åt dig på ca \(seconds) sekunder.",
+                      textEN: "This lesson is new. Tap here and it is written for you in about \(seconds) seconds."),
+            CoachMark(step: .speechOnly, anchor: .speechOnly,
+                      text: "Vill du bara prata? Då hoppar du över ljudet här.",
+                      textEN: "Just want to talk? Then skip the audio here."),
+        ]
     }
 
-    enum LessonAudio {
-        case ready
-        /// Being recorded now, about this many seconds.
-        case recording(TimeInterval)
-        /// Nobody has recorded it yet: the learner taps SKAPA LJUD.
-        case missing(TimeInterval)
+    /// The text is there but nobody has recorded the audio yet.
+    static func audioMissing(audioSeconds: TimeInterval) -> [CoachMark] {
+        let seconds = roundedSeconds(audioSeconds)
+        return [CoachMark(step: .audioMissing, anchor: .tapeDeck,
+                          text: "Tryck på SKAPA LJUD här, det tar ca \(seconds) sekunder.",
+                          textEN: "Tap SKAPA LJUD here. It takes about \(seconds) seconds.")]
     }
 
-    static func lessonSteps(audio: LessonAudio) -> WalkthroughCard {
-        var body = "1. Lyssna på dialogen. Under DIALOG finns texten.\n2. Svara på lärarens frågor i chatten, på svenska. Korta svar räcker, och misstag är okej.\n3. Översätt några meningar.\n4. Tryck på TALA och prata med läraren.\n\nMarkera ett ord för att översätta det."
-        var bodyEN = "1. Listen to the dialogue. DIALOG has the text.\n2. Answer the teacher's questions in the chat, in Swedish. Short answers are fine, and mistakes are okay.\n3. Translate a few sentences.\n4. Tap TALA and talk with the teacher.\n\nSelect a word to translate it."
-        switch audio {
-        case .ready:
-            break
-        case .recording(let wait):
-            let seconds = roundedSeconds(wait)
-            body += "\n\nLjudet spelas in just nu, det tar ungefär \(seconds) sekunder."
-            bodyEN += "\n\nThe audio is being recorded right now. It takes about \(seconds) seconds."
-        case .missing(let wait):
-            let seconds = roundedSeconds(wait)
-            body += "\n\nDen här dialogen har inget ljud än. Tryck på SKAPA LJUD, det tar ungefär \(seconds) sekunder."
-            bodyEN += "\n\nThis dialogue has no audio yet. Tap SKAPA LJUD. It takes about \(seconds) seconds."
-        }
-        return WalkthroughCard(
-            step: .lessonSteps,
-            title: "Så går en lektion till",
-            body: body,
-            titleEN: "How a lesson works",
-            bodyEN: bodyEN
-        )
+    /// The lesson is ready on the lesson screen: how a lesson is done, in order.
+    static func lessonReady() -> [CoachMark] {
+        [
+            CoachMark(step: .listen, anchor: .tapeDeck,
+                      text: "Börja med att lyssna på dialogen.",
+                      textEN: "Start by listening to the dialogue."),
+            CoachMark(step: .readDialogue, anchor: .dialogueKey,
+                      text: "Här kan du läsa dialogen.",
+                      textEN: "Here you can read the dialogue."),
+            CoachMark(step: .answer, anchor: .chatInput,
+                      text: "Svara på lärarens frågor här, på svenska.",
+                      textEN: "Answer the teacher's questions here, in Swedish."),
+            CoachMark(step: .selectWord, anchor: .chat,
+                      text: "Markera ett ord för att översätta det.",
+                      textEN: "Select a word to translate it."),
+            CoachMark(step: .speak, anchor: .speakKey,
+                      text: "Till sist pratar du med läraren här.",
+                      textEN: "Finally, you talk with the teacher here."),
+        ]
     }
 
-    static func translation() -> WalkthroughCard {
-        WalkthroughCard(
-            step: .translation,
-            title: "Översätt",
-            body: "Nu får du fem meningar på engelska. Skriv dem på svenska, en i taget. Läraren rättar och förklarar.",
-            titleEN: "Translate",
-            bodyEN: "Now you get five sentences in English. Write them in Swedish, one at a time. The teacher corrects and explains."
-        )
+    static func translation() -> [CoachMark] {
+        [CoachMark(step: .translation, anchor: .chatInput,
+                   text: "Skriv de engelska meningarna på svenska, en i taget.",
+                   textEN: "Write the English sentences in Swedish, one at a time.")]
     }
 
-    static func speaking(planReady: Bool) -> WalkthroughCard {
-        var body = "Tryck på Starta. Telefonen frågar om mikrofonen, svara Tillåt.\n\nTryck på luren för att svara, och tryck igen när du är klar. Visa lärarens ord visar texten, och Hjälp mig svara ger ett förslag. Övningen är ungefär tio svar."
-        var bodyEN = "Tap Starta. Your phone asks about the microphone: choose Allow.\n\nTap the handset to answer, and tap again when you are done. Visa lärarens ord shows the text, and Hjälp mig svara suggests a reply. The practice is about ten replies."
+    /// Before Starta. Without a stored plan the first opening takes up to a minute.
+    static func speakingIdle(planReady: Bool) -> [CoachMark] {
+        var marks = [
+            CoachMark(step: .speakingStart, anchor: .startKey,
+                      text: "Tryck på Starta och svara Tillåt för mikrofonen.",
+                      textEN: "Tap Starta and allow the microphone."),
+        ]
         if !planReady {
-            body += "\n\nFörsta gången förbereder läraren samtalet. Det kan ta upp till en minut efter Starta."
-            bodyEN += "\n\nThe first time, the teacher prepares the conversation. It can take up to a minute after Starta."
+            marks.append(CoachMark(step: .speakingFirstTime, anchor: .startKey,
+                                   text: "Första gången tar det upp till en minut innan läraren börjar.",
+                                   textEN: "The first time, it takes up to a minute before the teacher starts."))
         }
-        return WalkthroughCard(
-            step: .speaking,
-            title: "Prata med läraren",
-            body: body,
-            titleEN: "Talk with the teacher",
-            bodyEN: bodyEN
-        )
+        return marks
+    }
+
+    /// The learner's first turn in a call.
+    static func speakingTurn() -> [CoachMark] {
+        [
+            CoachMark(step: .speakingTalk, anchor: .talkKey,
+                      text: "Tryck här för att svara, och igen när du är klar.",
+                      textEN: "Tap here to answer, and again when you are done."),
+            CoachMark(step: .speakingReveal, anchor: .revealKey,
+                      text: "Här ser du vad läraren sa.",
+                      textEN: "Here you see what the teacher said."),
+            CoachMark(step: .speakingHint, anchor: .hintKey,
+                      text: "Här får du ett förslag på svar.",
+                      textEN: "Here you get a suggested reply."),
+        ]
     }
 
     private static func roundedSeconds(_ seconds: TimeInterval) -> Int {
@@ -142,108 +173,166 @@ enum Walkthrough {
     }
 }
 
-/// Paper card over a dimmed screen, with the EN key from Speaking and one Okej key.
-private struct WalkthroughCardOverlay: View {
-    let card: WalkthroughCard
-    let onDismiss: () -> Void
-    @State private var showsEnglish = false
+// MARK: - Anchors and overlay
 
-    var body: some View {
-        ZStack {
-            Color.black.opacity(0.55)
-                .ignoresSafeArea()
-                .contentShape(Rectangle())
-                .onTapGesture {}
+private struct CoachAnchorKey: PreferenceKey {
+    static var defaultValue: [CoachAnchor: Anchor<CGRect>] = [:]
 
-            PaperSheet {
-                VStack(alignment: .leading, spacing: 12) {
-                    HStack(alignment: .top, spacing: 10) {
-                        Text(card.title)
-                            .font(RetroFont.label(17, weight: .semibold))
-                            .foregroundStyle(Retro.ink)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        Button {
-                            withAnimation(.snappy(duration: 0.2)) { showsEnglish.toggle() }
-                        } label: {
-                            RetroKeyLabel(title: "EN", titleSize: 11)
-                        }
-                        .buttonStyle(RetroKeyStyle(tint: .bone, isLatched: showsEnglish))
-                        .frame(width: 40, height: 30)
-                        .accessibilityLabel(showsEnglish ? "Hide the English translation" : "Translate to English")
-                    }
-
-                    ScrollViewReader { proxy in
-                    ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
-                            Text(card.body)
-                                .font(RetroFont.reading())
-                                .foregroundStyle(Retro.ink)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            if showsEnglish {
-                                Rectangle()
-                                    .fill(Retro.ink.opacity(0.15))
-                                    .frame(height: 1)
-                                Text(card.titleEN)
-                                    .font(RetroFont.label(13, weight: .semibold))
-                                    .foregroundStyle(Retro.ink.opacity(0.7))
-                                    .id("english")
-                                Text(card.bodyEN)
-                                    .font(RetroFont.reading())
-                                    .foregroundStyle(Retro.ink.opacity(0.7))
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                    .id("englishEnd")
-                            }
-                        }
-                    }
-                    .scrollBounceBehavior(.basedOnSize)
-                    .scrollIndicators(.visible)
-                    .scrollIndicatorsFlash(onAppear: true)
-                    .frame(maxHeight: 460)
-                    .fixedSize(horizontal: false, vertical: true)
-                    // EN shows the English under the Swedish; bring it into view,
-                    // since a long card scrolls.
-                    .onChange(of: showsEnglish) { _, shows in
-                        guard shows else { return }
-                        // Wait one layout pass: the English is inserted in this same update.
-                        Task { @MainActor in
-                            try? await Task.sleep(for: .milliseconds(80))
-                            withAnimation(.snappy(duration: 0.3)) { proxy.scrollTo("englishEnd", anchor: .bottom) }
-                        }
-                    }
-                    }
-
-                    Button(action: onDismiss) {
-                        RetroKeyLabel(title: "Okej", titleSize: 15)
-                    }
-                    .buttonStyle(RetroKeyStyle(tint: .accent))
-                    .frame(height: 50)
-                }
-            }
-            .padding(.horizontal, 24)
-        }
-        .transition(.opacity)
+    static func reduce(value: inout [CoachAnchor: Anchor<CGRect>], nextValue: () -> [CoachAnchor: Anchor<CGRect>]) {
+        value.merge(nextValue()) { _, new in new }
     }
 }
 
 extension View {
-    /// Lays the card over this view while `card` is set; Okej marks it seen and clears it.
-    func walkthroughCard(_ card: Binding<WalkthroughCard?>) -> some View {
-        overlay {
-            if let current = card.wrappedValue {
-                WalkthroughCardOverlay(card: current) {
-                    Walkthrough.markSeen(current.step)
-                    withAnimation(.easeOut(duration: 0.2)) { card.wrappedValue = nil }
+    /// Marks this view as the control a tip can point at.
+    func coachAnchor(_ anchor: CoachAnchor) -> some View {
+        anchorPreference(key: CoachAnchorKey.self, value: .bounds) { [anchor: $0] }
+    }
+
+    /// Marks this view as the anchor only while `isOn` (e.g. the lit lesson tile).
+    func coachAnchor(_ anchor: CoachAnchor, when isOn: Bool) -> some View {
+        anchorPreference(key: CoachAnchorKey.self, value: .bounds) { isOn ? [anchor: $0] : [:] }
+    }
+
+    /// Shows the first tip of `queue` over this view, pointing at its anchor
+    /// (or centred when the anchor is not on screen). Nästa/Okej marks it seen
+    /// and moves on.
+    func coachMarks(_ queue: Binding<[CoachMark]>) -> some View {
+        overlayPreferenceValue(CoachAnchorKey.self) { anchors in
+            GeometryReader { proxy in
+                if let mark = queue.wrappedValue.first {
+                    CoachMarkOverlay(
+                        mark: mark,
+                        target: mark.anchor.flatMap { anchors[$0] }.map { proxy[$0] },
+                        size: proxy.size,
+                        isLast: queue.wrappedValue.count == 1
+                    ) {
+                        Walkthrough.markSeen(mark.step)
+                        withAnimation(.easeOut(duration: 0.2)) {
+                            if !queue.wrappedValue.isEmpty { queue.wrappedValue.removeFirst() }
+                        }
+                    }
+                    .id(mark.id)
+                    .transition(.opacity)
                 }
-                .id(current.id)
             }
+            .ignoresSafeArea()
         }
     }
 }
 
-extension Binding where Value == WalkthroughCard? {
-    /// Sets the card if the learner has not seen this step yet and no card is up.
-    func presentIfPending(_ step: WalkthroughStep, _ make: () -> WalkthroughCard) {
-        guard wrappedValue == nil, Walkthrough.isPending(step) else { return }
-        withAnimation(.easeIn(duration: 0.2)) { wrappedValue = make() }
+extension Binding where Value == [CoachMark] {
+    /// Queues the tips this learner has not seen yet, unless a sequence is already showing.
+    func presentPending(_ marks: [CoachMark]) {
+        guard wrappedValue.isEmpty else { return }
+        let pending = marks.filter { Walkthrough.isPending($0.step) }
+        guard !pending.isEmpty else { return }
+        withAnimation(.easeIn(duration: 0.2)) { wrappedValue = pending }
+    }
+}
+
+/// Dimmed screen with a lit cut-out around the control, and a small paper
+/// bubble with one sentence, the EN key from Speaking, and Nästa/Okej.
+private struct CoachMarkOverlay: View {
+    let mark: CoachMark
+    let target: CGRect?
+    let size: CGSize
+    let isLast: Bool
+    let onNext: () -> Void
+    @State private var showsEnglish = false
+
+    private var hole: CGRect? {
+        // Off screen (e.g. scrolled away): show the tip centred instead.
+        guard let target, target.width > 0, target.height > 0,
+              CGRect(origin: .zero, size: size).contains(CGPoint(x: target.midX, y: target.midY)) else { return nil }
+        return target.insetBy(dx: -6, dy: -6)
+    }
+
+    var body: some View {
+        ZStack {
+            Path { path in
+                path.addRect(CGRect(origin: .zero, size: size))
+                if let hole {
+                    path.addRoundedRect(in: hole, cornerSize: CGSize(width: 10, height: 10))
+                }
+            }
+            .fill(Color.black.opacity(0.6), style: FillStyle(eoFill: true))
+            .contentShape(Rectangle())
+            .onTapGesture {}
+
+            if let hole {
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(Retro.amber, lineWidth: 2)
+                    .shadow(color: Retro.amber.opacity(0.7), radius: 6)
+                    .frame(width: hole.width, height: hole.height)
+                    .position(x: hole.midX, y: hole.midY)
+                    .allowsHitTesting(false)
+            }
+
+            bubble
+                .frame(maxWidth: 360)
+                .padding(.horizontal, 20)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: bubbleAlignment)
+                .padding(.top, bubbleTopPadding)
+                .padding(.bottom, bubbleBottomPadding)
+        }
+    }
+
+    /// Below the control when it sits in the top half, above it otherwise.
+    private var placesBelow: Bool {
+        guard let hole else { return false }
+        return hole.midY < size.height / 2
+    }
+
+    private var bubbleAlignment: Alignment {
+        guard hole != nil else { return .center }
+        return placesBelow ? .top : .bottom
+    }
+
+    private var bubbleTopPadding: CGFloat {
+        guard let hole, placesBelow else { return 0 }
+        return hole.maxY + 14
+    }
+
+    private var bubbleBottomPadding: CGFloat {
+        guard let hole, !placesBelow else { return 0 }
+        return max(0, size.height - hole.minY) + 14
+    }
+
+    private var bubble: some View {
+        PaperSheet {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .top, spacing: 10) {
+                    Text(mark.text)
+                        .font(RetroFont.reading())
+                        .foregroundStyle(Retro.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Button {
+                        withAnimation(.snappy(duration: 0.2)) { showsEnglish.toggle() }
+                    } label: {
+                        RetroKeyLabel(title: "EN", titleSize: 11)
+                    }
+                    .buttonStyle(RetroKeyStyle(tint: .bone, isLatched: showsEnglish))
+                    .frame(width: 40, height: 30)
+                    .accessibilityLabel(showsEnglish ? "Hide the English translation" : "Translate to English")
+                }
+                if showsEnglish {
+                    Text(mark.textEN)
+                        .font(RetroFont.reading())
+                        .foregroundStyle(Retro.ink.opacity(0.7))
+                        .fixedSize(horizontal: false, vertical: true)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                HStack {
+                    Spacer()
+                    Button(action: onNext) {
+                        RetroKeyLabel(title: isLast ? "Okej" : "Nästa", titleSize: 13)
+                    }
+                    .buttonStyle(RetroKeyStyle(tint: .accent))
+                    .frame(width: 110, height: 42)
+                }
+            }
+        }
     }
 }

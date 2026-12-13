@@ -9,7 +9,7 @@ struct SpeakingPracticeView: View {
     @StateObject private var viewModel: SpeakingPracticeViewModel
     // Taps here keep the tutor's text and the suggested reply open: the talk key,
     // the replay key, the translate key, and the reveal and hint keys (which close their own text).
-    @State private var walkthroughCard: WalkthroughCard?
+    @State private var coachQueue: [CoachMark] = []
     @State private var talkKeyFrame: CGRect = .zero
     @State private var revealKeyFrame: CGRect = .zero
     @State private var replayKeyFrame: CGRect = .zero
@@ -101,13 +101,18 @@ struct SpeakingPracticeView: View {
             guard phase == .background else { return }
             endAndDismiss()
         }
-        .walkthroughCard($walkthroughCard)
+        .coachMarks($coachQueue)
         .task {
             await viewModel.loadPlanStatus()
             // Onboarding walkthrough, second branch: a stored plan starts in
             // seconds, a new one makes the first Starta wait up to a minute.
-            let planReady = viewModel.hasSpeakingPlan
-            $walkthroughCard.presentIfPending(.speaking) { Walkthrough.speaking(planReady: planReady) }
+            guard viewModel.connectionState == .idle else { return }
+            $coachQueue.presentPending(Walkthrough.speakingIdle(planReady: viewModel.hasSpeakingPlan))
+        }
+        .onChange(of: viewModel.connectionState == .active && viewModel.phase == .learnerTurn) { _, isLearnerTurn in
+            // The learner's first turn: how to answer, read and get help.
+            guard isLearnerTurn else { return }
+            $coachQueue.presentPending(Walkthrough.speakingTurn())
         }
         .onDisappear {
             Task { await viewModel.end() }
@@ -180,6 +185,7 @@ struct SpeakingPracticeView: View {
         .buttonStyle(RetroKeyStyle(tint: talkKeyTint, cornerRadius: size / 2, edge: 6))
         .frame(width: size, height: size)
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { talkKeyFrame = $0 }
+        .coachAnchor(.talkKey)
         // The key sits in a lit collar: state colours switch instantly; only
         // the recording ring moves.
         .background {
@@ -224,6 +230,7 @@ struct SpeakingPracticeView: View {
             startKey("Starta", tint: .accent) {
                 Task { await viewModel.start() }
             }
+            .coachAnchor(.startKey)
         } else if viewModel.microphoneDenied {
             startKey("Öppna inställningar", tint: .graphite) {
                 guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
@@ -249,6 +256,7 @@ struct SpeakingPracticeView: View {
                     .buttonStyle(RetroKeyStyle(tint: .bone, isLatched: viewModel.isTutorTextRevealed))
                     .frame(width: 200, height: 44)
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { revealKeyFrame = $0 }
+                    .coachAnchor(.revealKey)
 
                     Button {
                         viewModel.replayTutorTapped()
@@ -276,6 +284,7 @@ struct SpeakingPracticeView: View {
                 .buttonStyle(RetroKeyStyle(tint: .bone, isLatched: viewModel.isReplyHintRevealed))
                 .frame(width: 268, height: 44)
                 .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { hintKeyFrame = $0 }
+                .coachAnchor(.hintKey)
                 .disabled(!viewModel.isReplyHintKeyEnabled)
             }
         }

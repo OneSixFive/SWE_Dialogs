@@ -1,10 +1,11 @@
 package se.jaha.android.ui.lessons
 
+import se.jaha.android.ui.onboarding.presentPending
+import se.jaha.android.ui.onboarding.coachAnchor
+import se.jaha.android.ui.onboarding.CoachAnchor
+import se.jaha.android.ui.onboarding.CoachMarkHost
+import se.jaha.android.ui.onboarding.CoachMark
 import se.jaha.android.ui.onboarding.Walkthrough
-import se.jaha.android.ui.onboarding.WalkthroughCard
-import se.jaha.android.ui.onboarding.WalkthroughCardHost
-import se.jaha.android.ui.onboarding.WalkthroughStep
-import se.jaha.android.ui.onboarding.presentIfPending
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -171,11 +172,14 @@ fun LessonsScreen(container: AppContainer, onOpenLesson: (String) -> Unit) {
     }
 
     // Onboarding walkthrough: explain the path once the current lesson is lit.
-    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
-    LaunchedEffect(active?.id) {
-        if (active != null) walkthroughCard.presentIfPending(WalkthroughStep.Path) { Walkthrough.path() }
+    val coachQueue = remember { mutableStateOf<List<CoachMark>>(emptyList()) }
+    LaunchedEffect(active?.id, Walkthrough.replays) {
+        if (active == null) return@LaunchedEffect
+        // After the scroll to the lit lesson has settled, so the tip points at it.
+        kotlinx.coroutines.delay(600)
+        coachQueue.presentPending(Walkthrough.path())
     }
-    WalkthroughCardHost(walkthroughCard)
+    CoachMarkHost(coachQueue)
 
     Box(Modifier.fillMaxSize()) {
         when {
@@ -395,7 +399,7 @@ private fun WeekModule(
                         onOpen = { onOpen(lesson.id) },
                         onMarkLesson = { onMarkLesson(lesson) },
                         onMarkWeek = { onMarkWeek(week) },
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).coachAnchor(CoachAnchor.ActiveLesson, enabled = lesson.id == activeId),
                     )
                 }
                 repeat((STEPS_PER_ROW - week.lessons.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }

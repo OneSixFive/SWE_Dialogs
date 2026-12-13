@@ -1,10 +1,11 @@
 package se.jaha.android.ui.speaking
 
+import se.jaha.android.ui.onboarding.presentPending
+import se.jaha.android.ui.onboarding.coachAnchor
+import se.jaha.android.ui.onboarding.CoachAnchor
+import se.jaha.android.ui.onboarding.CoachMarkHost
+import se.jaha.android.ui.onboarding.CoachMark
 import se.jaha.android.ui.onboarding.Walkthrough
-import se.jaha.android.ui.onboarding.WalkthroughCard
-import se.jaha.android.ui.onboarding.WalkthroughCardHost
-import se.jaha.android.ui.onboarding.WalkthroughStep
-import se.jaha.android.ui.onboarding.presentIfPending
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import android.Manifest
@@ -102,11 +103,16 @@ fun SpeakingScreen(container: AppContainer, lessonId: String, onClose: () -> Uni
     val vm: SpeakingViewModel = viewModel(key = "speaking-$lessonId") { SpeakingViewModel(container, lessonId) }
     // Onboarding walkthrough, second branch: a stored plan starts in seconds,
     // a new one makes the first Starta wait up to a minute.
-    val walkthroughCard = remember { mutableStateOf<WalkthroughCard?>(null) }
+    val coachQueue = remember { mutableStateOf<List<CoachMark>>(emptyList()) }
     LaunchedEffect(vm.planChecked) {
-        if (vm.planChecked) walkthroughCard.presentIfPending(WalkthroughStep.Speaking) { Walkthrough.speaking(planReady = vm.hasPlan) }
+        if (vm.planChecked && vm.connection == Connection.Idle) coachQueue.presentPending(Walkthrough.speakingIdle(planReady = vm.hasPlan))
     }
-    WalkthroughCardHost(walkthroughCard)
+    // The learner's first turn: how to answer, read and get help.
+    val learnerTurn = vm.connection == Connection.Active && vm.phase == TurnPhase.LearnerTurn
+    LaunchedEffect(learnerTurn) {
+        if (learnerTurn) coachQueue.presentPending(Walkthrough.speakingTurn())
+    }
+    CoachMarkHost(coachQueue)
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val view = LocalView.current
@@ -259,7 +265,7 @@ private fun TalkKey(vm: SpeakingViewModel) {
     }
     val breath = rememberInfiniteTransition(label = "breath")
     val scale by breath.animateFloat(1f, 1.06f, infiniteRepeatable(tween(1600), RepeatMode.Reverse), label = "scale")
-    Box(Modifier.size(130.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(130.dp).coachAnchor(CoachAnchor.TalkKey), contentAlignment = Alignment.Center) {
         Box(Modifier.size(130.dp).blur(14.dp).background(ring.copy(alpha = if (lit) 0.45f else 0.1f), CircleShape))
         Box(Modifier.size(112.dp).background(Retro.inset, CircleShape))
         Canvas(Modifier.size(112.dp)) {
@@ -313,7 +319,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
     val hasText = vm.tutorText != null && (vm.connection == Connection.Active || vm.connection == Connection.Completed)
     when {
         vm.connection == Connection.Idle ->
-            RetroKey("Starta", onStart, Modifier.fillMaxWidth().padding(horizontal = 30.dp), RetroKeyTint.Accent, height = 60.dp, titleSize = 15.sp)
+            RetroKey("Starta", onStart, Modifier.fillMaxWidth().padding(horizontal = 30.dp).coachAnchor(CoachAnchor.StartKey), RetroKeyTint.Accent, height = 60.dp, titleSize = 15.sp)
         vm.microphoneDenied ->
             RetroKey("Öppna inställningar", onSettings, Modifier.fillMaxWidth().padding(horizontal = 30.dp), RetroKeyTint.Graphite, height = 60.dp, titleSize = 15.sp)
         vm.canRetry ->
@@ -324,7 +330,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
                 RetroKey(
                     if (vm.tutorTextRevealed) "Dölj texten" else "Visa lärarens ord",
                     vm::tutorTextTapped,
-                    Modifier.width(200.dp),
+                    Modifier.width(200.dp).coachAnchor(CoachAnchor.RevealKey),
                     RetroKeyTint.Bone,
                     latched = vm.tutorTextRevealed,
                     height = 44.dp,
@@ -335,7 +341,7 @@ private fun ControlSlot(vm: SpeakingViewModel, onStart: () -> Unit, onRetry: () 
             RetroKey(
                 if (vm.loadingReplyHint) "…" else if (vm.replyHintRevealed) "Dölj förslaget" else "Hjälp mig svara",
                 vm::replyHintTapped,
-                Modifier.width(268.dp),
+                Modifier.width(268.dp).coachAnchor(CoachAnchor.HintKey),
                 RetroKeyTint.Bone,
                 latched = vm.replyHintRevealed,
                 enabled = vm.replyHintKeyEnabled,
