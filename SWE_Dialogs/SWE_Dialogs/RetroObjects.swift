@@ -191,19 +191,24 @@ struct CassetteHubShape: Shape {
         var path = Path()
         let length = outer * 2 * Self.toothLengthRatio
         let half = outer * Self.toothWidthRatio
+        let rootX: CGFloat = inner + outer * 0.02
+        let tipX: CGFloat = inner - length
+        let local: [CGPoint] = [
+            CGPoint(x: rootX, y: -half),
+            CGPoint(x: rootX, y: half),
+            CGPoint(x: tipX, y: half),
+            CGPoint(x: tipX, y: -half),
+        ]
         for index in 0..<6 {
-            let angle = Double(index) * .pi / 3
+            let angle = CGFloat(index) * .pi / 3
+            let c: CGFloat = cos(angle)
+            let s: CGFloat = sin(angle)
             // Tooth from just inside the ring to `length` towards the centre.
-            let corners = [
-                CGPoint(x: inner + outer * 0.02, y: -half),
-                CGPoint(x: inner + outer * 0.02, y: half),
-                CGPoint(x: inner - length, y: half),
-                CGPoint(x: inner - length, y: -half),
-            ].map { point in
-                CGPoint(
-                    x: centre.x + point.x * cos(angle) - point.y * sin(angle),
-                    y: centre.y + point.x * sin(angle) + point.y * cos(angle)
-                )
+            var corners: [CGPoint] = []
+            for point in local {
+                let x: CGFloat = centre.x + point.x * c - point.y * s
+                let y: CGFloat = centre.y + point.x * s + point.y * c
+                corners.append(CGPoint(x: x, y: y))
             }
             path.addLines(corners)
             path.closeSubpath()
