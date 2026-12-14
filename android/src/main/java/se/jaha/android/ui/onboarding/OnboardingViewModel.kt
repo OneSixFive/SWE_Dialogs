@@ -25,7 +25,10 @@ import se.jaha.android.data.SessionState
  * backend's Level assessor) that places the learner at a level and stage.
  * Everything runs on a guest account; signing in lives in Mer.
  */
-class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
+class OnboardingViewModel(
+    private val container: AppContainer,
+    val recommendationOnly: Boolean = false,
+) : ViewModel() {
     sealed interface Step {
         data object Welcome : Step
         data object SignIn : Step
@@ -45,6 +48,10 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     private var finished = false
     private val backend get() = container.backend
     private val session get() = container.sessionStore
+
+    init {
+        if (recommendationOnly) startTest()
+    }
 
     fun showSignIn() {
         error = null
@@ -66,8 +73,9 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun startTest() = launchStep {
-        ensureGuestSession()
-        val response = postEmpty("/me/placement", PlacementResponse.serializer())
+        if (!recommendationOnly) ensureGuestSession()
+        val query = if (recommendationOnly) mapOf("recommendation_only" to "true") else emptyMap()
+        val response = postEmpty("/me/placement", PlacementResponse.serializer(), query)
         assessmentId = response.assessmentId
         show(response)
     }
@@ -87,6 +95,7 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun applyPlacement() {
+        if (recommendationOnly) return
         val id = assessmentId ?: return
         launchStep {
             postEmpty("/me/placement/$id/apply", PlacementApplyResponse.serializer())
@@ -97,6 +106,7 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     fun startFromBeginning() = launchStep {
+        if (recommendationOnly) return@launchStep
         ensureGuestSession()
         finish()
     }
@@ -106,8 +116,8 @@ class OnboardingViewModel(private val container: AppContainer) : ViewModel() {
         session.completeOnboarding()
     }
 
-    private suspend fun <T> postEmpty(path: String, serializer: KSerializer<T>): T {
-        val response = backend.send("POST", path, body = "{}".toRequestBody(BackendClient.JSON))
+    private suspend fun <T> postEmpty(path: String, serializer: KSerializer<T>, query: Map<String, String> = emptyMap()): T {
+        val response = backend.send("POST", path, query = query, body = "{}".toRequestBody(BackendClient.JSON))
         return backend.decode(serializer, response.body)
     }
 

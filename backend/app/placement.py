@@ -212,6 +212,7 @@ def _response(assessment_id: str, status: str, state: dict[str, Any]) -> Placeme
 def start_placement(
     current_user: CurrentUser = Depends(require_user),
     database: Database = Depends(get_database),
+    recommendation_only: bool = False,
 ) -> PlacementResponse:
     since = (datetime.now(UTC) - timedelta(days=1)).isoformat(timespec="microseconds").replace("+00:00", "Z")
     if database.count_placement_assessments_since(user_id=current_user.user_id, since=since) >= MAX_TESTS_PER_DAY:
@@ -220,7 +221,12 @@ def start_placement(
     # The most informative first sentence under the flat prior; ties broken at random
     # so learners do not all see the same opening sentence.
     first = random.choice(_ranked_candidates(_posterior([]), set(), None)[:FIRST_SENTENCE_CHOICES])[0]
-    state = {"items": [], "current_sentence_id": first, "result": None}
+    state = {
+        "items": [],
+        "current_sentence_id": first,
+        "result": None,
+        "recommendation_only": recommendation_only,
+    }
     database.create_placement_assessment(assessment_id=assessment_id, user_id=current_user.user_id, state=state)
     return _response(assessment_id, "asking", state)
 
@@ -313,6 +319,8 @@ def apply_placement(
     if found is None:
         raise HTTPException(status_code=404, detail="Placement test not found.")
     status, state = found
+    if state.get("recommendation_only"):
+        raise HTTPException(status_code=409, detail="This placement test only provides a recommendation.")
     if status not in {"placed", "applied"} or not state.get("result"):
         raise HTTPException(status_code=409, detail="Placement test is not finished.")
     lesson_id = state["result"]["lesson_id"]

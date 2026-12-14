@@ -39,6 +39,7 @@ private struct MoreView: View {
     @EnvironmentObject private var sessionStore: AppSessionStore
     @State private var showSignOutConfirmation = false
     @State private var isSignOutGuardOpen = false
+    @State private var showPlacementRetake = false
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @Environment(\.retroTabSelection) private var tabSelection
 
@@ -54,6 +55,14 @@ private struct MoreView: View {
                     linkedAccounts
 
                     replayIntroduction
+
+                    Button {
+                        showPlacementRetake = true
+                    } label: {
+                        RetroKeyLabel(title: "Gör nivåtestet igen", titleSize: 14)
+                    }
+                    .buttonStyle(RetroKeyStyle(tint: .bone))
+                    .frame(height: 52)
 
                     // A guest has no other way back to its progress, so it cannot sign out.
                     if !sessionStore.isGuest {
@@ -72,6 +81,9 @@ private struct MoreView: View {
             .retroScreenBackground()
             .toolbar(.hidden, for: .navigationBar)
             .retroTabBar()
+            .fullScreenCover(isPresented: $showPlacementRetake) {
+                OnboardingView(recommendationOnly: true)
+            }
             .confirmationDialog("Logga ut?", isPresented: $showSignOutConfirmation, titleVisibility: .visible) {
                 Button("Logga ut", role: .destructive) {
                     sessionStore.signOut()

@@ -72,8 +72,13 @@ final class BackendClient {
         try await sendJSON(path: "/auth/guest", body: GuestAuthRequest(deviceSecret: deviceSecret), requiresAuth: false)
     }
 
-    func startPlacement() async throws -> PlacementResponse {
-        try await sendJSON(path: "/me/placement", method: "POST", requiresAuth: true)
+    func startPlacement(recommendationOnly: Bool) async throws -> PlacementResponse {
+        try await sendJSON(
+            path: "/me/placement",
+            method: "POST",
+            queryItems: recommendationOnly ? [URLQueryItem(name: "recommendation_only", value: "true")] : [],
+            requiresAuth: true
+        )
     }
 
     func answerPlacement(assessmentID: String, questionNumber: Int, answer: String, skipped: Bool) async throws -> PlacementResponse {
@@ -579,12 +584,13 @@ final class BackendClient {
     private func sendJSON<Response: Decodable>(
         path: String,
         method: String,
+        queryItems: [URLQueryItem] = [],
         requiresAuth: Bool
     ) async throws -> Response {
         let data = try await sendData(
             path: path,
             method: method,
-            queryItems: [],
+            queryItems: queryItems,
             bodyData: nil,
             requiresAuth: requiresAuth
         )

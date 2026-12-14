@@ -62,7 +62,7 @@ import se.jaha.android.ui.theme.retroRecess
 
 /** Mer tab (iOS `MoreView`, without the legacy custom-TTS and history screens). */
 @Composable
-fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () -> Unit = {}) {
+fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () -> Unit, onRetakePlacement: () -> Unit) {
     val activity = LocalContext.current as Activity
     var guardOpen by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
@@ -76,6 +76,14 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () 
         AccountPlate(user)
         LinkedAccounts(user, auth, activity)
         ReplayIntroduction(onReplayIntroduction)
+        RetroKey(
+            "Gör nivåtestet igen",
+            onClick = onRetakePlacement,
+            modifier = Modifier.fillMaxWidth(),
+            tint = RetroKeyTint.Bone,
+            height = 52.dp,
+            titleSize = 14.sp,
+        )
         // A guest has no other way back to its progress, so it cannot sign out.
         if (!user.isGuest) {
             SignOutSwitch(

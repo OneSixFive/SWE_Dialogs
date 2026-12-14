@@ -6,6 +6,8 @@ import SwiftUI
 /// guest account; signing in lives in Mer. Returning users can still sign in here.
 struct OnboardingView: View {
     @EnvironmentObject private var sessionStore: AppSessionStore
+    @Environment(\.dismiss) private var dismiss
+    var recommendationOnly = false
     /// Set once the learner leaves onboarding; ContentView then shows the tabs.
     @AppStorage(OnboardingKeys.completed) private var onboardingCompleted = false
     /// The placed lesson the Lektioner path should scroll to once progress has synced.
@@ -33,7 +35,13 @@ struct OnboardingView: View {
 
                 switch step {
                 case .welcome:
-                    welcome
+                    if recommendationOnly {
+                        if errorMessage != nil {
+                            startTestButton("Försök igen")
+                        }
+                    } else {
+                        welcome
+                    }
                 case let .question(sentence, number, max):
                     question(sentence, number: number, max: max)
                 case let .result(result):
@@ -52,6 +60,16 @@ struct OnboardingView: View {
                         .background(Retro.accent.opacity(0.85))
                         .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                 }
+
+                if recommendationOnly {
+                    Button {
+                        dismiss()
+                    } label: {
+                        RetroKeyLabel(title: "Tillbaka till Mer", titleSize: 12)
+                    }
+                    .buttonStyle(RetroKeyStyle(tint: .bone))
+                    .frame(height: 48)
+                }
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 32)
@@ -59,6 +77,11 @@ struct OnboardingView: View {
         .scrollDismissesKeyboard(.interactively)
         .retroScreenBackground()
         .preferredColorScheme(.dark)
+        .task {
+            if recommendationOnly, assessmentID == nil, errorMessage == nil {
+                await startTest()
+            }
+        }
         .sheet(isPresented: $showSignIn) {
             SignInView()
                 .environmentObject(sessionStore)
@@ -72,14 +95,7 @@ struct OnboardingView: View {
             SchoolComputerView(width: 320, pages: Self.welcomePages)
                 .padding(.vertical, 8)
 
-            Button {
-                Task { await startTest() }
-            } label: {
-                RetroKeyLabel(title: "Gör nivåtestet", titleSize: 14)
-            }
-            .buttonStyle(RetroKeyStyle(tint: .accent))
-            .frame(height: 58)
-            .disabled(isBusy)
+            startTestButton("Gör nivåtestet")
 
             Button {
                 Task { await startFromBeginning() }
@@ -105,6 +121,17 @@ struct OnboardingView: View {
                 .disabled(isBusy)
             }
         }
+    }
+
+    private func startTestButton(_ title: String) -> some View {
+        Button {
+            Task { await startTest() }
+        } label: {
+            RetroKeyLabel(title: title, titleSize: 14)
+        }
+        .buttonStyle(RetroKeyStyle(tint: .accent))
+        .frame(height: 58)
+        .disabled(isBusy)
     }
 
     private func question(_ sentence: PlacementSentence, number: Int, max: Int) -> some View {
@@ -170,39 +197,45 @@ struct OnboardingView: View {
         VStack(spacing: 18) {
             PaperSheet {
                 VStack(alignment: .leading, spacing: 10) {
-                    PaperCaption(text: "Resultat")
-                    Text("Du börjar på nivå \(result.level), lektion \(Self.lessonNumber(for: result)).")
+                    PaperCaption(text: recommendationOnly ? "Rekommendation" : "Resultat")
+                    Text(recommendationOnly
+                         ? "Vi rekommenderar nivå \(result.level), lektion \(Self.lessonNumber(for: result))."
+                         : "Du börjar på nivå \(result.level), lektion \(Self.lessonNumber(for: result)).")
                         .font(RetroFont.reading(.title3, weight: .semibold))
                         .foregroundStyle(Retro.ink)
-                    Text(result.message)
-                        .font(RetroFont.reading())
-                        .foregroundStyle(Retro.ink)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if result.level != "B1" || Self.lessonNumber(for: result) > 1 {
-                        Text("Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.")
-                            .font(RetroFont.reading(.footnote))
-                            .foregroundStyle(Retro.inkSoft)
+                    if !recommendationOnly {
+                        Text(result.message)
+                            .font(RetroFont.reading())
+                            .foregroundStyle(Retro.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                        if result.level != "B1" || Self.lessonNumber(for: result) > 1 {
+                            Text("Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.")
+                                .font(RetroFont.reading(.footnote))
+                                .foregroundStyle(Retro.inkSoft)
+                        }
                     }
                 }
             }
 
-            Button {
-                Task { await applyPlacement(result) }
-            } label: {
-                RetroKeyLabel(title: "Börja här", titleSize: 14)
-            }
-            .buttonStyle(RetroKeyStyle(tint: .accent))
-            .frame(height: 58)
-            .disabled(isBusy)
+            if !recommendationOnly {
+                Button {
+                    Task { await applyPlacement() }
+                } label: {
+                    RetroKeyLabel(title: "Börja här", titleSize: 14)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .accent))
+                .frame(height: 58)
+                .disabled(isBusy)
 
-            Button {
-                Task { await startFromBeginning() }
-            } label: {
-                RetroKeyLabel(title: "Börja från början istället", titleSize: 12)
+                Button {
+                    Task { await startFromBeginning() }
+                } label: {
+                    RetroKeyLabel(title: "Börja från början istället", titleSize: 12)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .bone))
+                .frame(height: 48)
+                .disabled(isBusy)
             }
-            .buttonStyle(RetroKeyStyle(tint: .bone))
-            .frame(height: 48)
-            .disabled(isBusy)
         }
     }
 
@@ -210,8 +243,8 @@ struct OnboardingView: View {
 
     private func startTest() async {
         await run {
-            try await ensureGuestSession()
-            let response = try await BackendClient.shared.startPlacement()
+            if !recommendationOnly { try await ensureGuestSession() }
+            let response = try await BackendClient.shared.startPlacement(recommendationOnly: recommendationOnly)
             assessmentID = response.assessmentID
             show(response)
         }
@@ -232,8 +265,8 @@ struct OnboardingView: View {
         }
     }
 
-    private func applyPlacement(_ result: PlacementResult) async {
-        guard let assessmentID else { return }
+    private func applyPlacement() async {
+        guard !recommendationOnly, let assessmentID else { return }
         await run {
             let response = try await BackendClient.shared.applyPlacement(assessmentID: assessmentID)
             pendingLessonID = response.lessonID
@@ -243,6 +276,7 @@ struct OnboardingView: View {
     }
 
     private func startFromBeginning() async {
+        guard !recommendationOnly else { return }
         await run {
             try await ensureGuestSession()
             pendingLessonID = ""

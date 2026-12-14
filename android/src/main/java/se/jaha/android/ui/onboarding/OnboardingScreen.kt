@@ -44,7 +44,7 @@ import se.jaha.android.ui.theme.Wordmark
 
 /** No login wall: welcome, optional placement test, then the tabs (iOS `OnboardingView`). */
 @Composable
-fun OnboardingScreen(vm: OnboardingViewModel, auth: AuthViewModel) {
+fun OnboardingScreen(vm: OnboardingViewModel, auth: AuthViewModel, onClose: (() -> Unit)? = null) {
     when (val step = vm.step) {
         OnboardingViewModel.Step.SignIn -> {
             BackHandler { vm.backToWelcome() }
@@ -74,7 +74,11 @@ fun OnboardingScreen(vm: OnboardingViewModel, auth: AuthViewModel) {
             when (step) {
                 is OnboardingViewModel.Step.Question -> Question(vm, step)
                 is OnboardingViewModel.Step.Result -> Result(vm, step.result)
-                else -> Welcome(vm)
+                else -> if (vm.recommendationOnly) {
+                    if (vm.error != null) StartTestKey("Försök igen", vm)
+                } else {
+                    Welcome(vm)
+                }
             }
             val status = when {
                 vm.busy && vm.step is OnboardingViewModel.Step.Question -> "Kontrollerar …"
@@ -86,6 +90,15 @@ fun OnboardingScreen(vm: OnboardingViewModel, auth: AuthViewModel) {
                 style = RetroFont.label(12.sp, color = Retro.amber).copy(textAlign = TextAlign.Center),
                 modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
             )
+            if (onClose != null) {
+                RetroKey(
+                    "Tillbaka till Mer",
+                    onClick = onClose,
+                    modifier = Modifier.fillMaxWidth(),
+                    tint = RetroKeyTint.Bone,
+                    height = 48.dp,
+                )
+            }
         }
     }
 }
@@ -106,15 +119,7 @@ private fun Caption(text: String) {
 @Composable
 private fun Welcome(vm: OnboardingViewModel) {
     SchoolComputer(300.dp, Modifier.padding(vertical = 8.dp), pages = WELCOME_PAGES)
-    RetroKey(
-        "Gör nivåtestet",
-        onClick = vm::startTest,
-        modifier = Modifier.fillMaxWidth(),
-        tint = RetroKeyTint.Accent,
-        enabled = !vm.busy,
-        height = 56.dp,
-        titleSize = 14.sp,
-    )
+    StartTestKey("Gör nivåtestet", vm)
     RetroKey(
         "Börja från början",
         onClick = vm::startFromBeginning,
@@ -139,6 +144,19 @@ private fun Welcome(vm: OnboardingViewModel) {
             titleSize = 12.sp,
         )
     }
+}
+
+@Composable
+private fun StartTestKey(title: String, vm: OnboardingViewModel) {
+    RetroKey(
+        title,
+        onClick = vm::startTest,
+        modifier = Modifier.fillMaxWidth(),
+        tint = RetroKeyTint.Accent,
+        enabled = !vm.busy,
+        height = 56.dp,
+        titleSize = 14.sp,
+    )
 }
 
 @Composable
@@ -190,20 +208,24 @@ private fun Question(vm: OnboardingViewModel, step: OnboardingViewModel.Step.Que
 
 @Composable
 private fun Result(vm: OnboardingViewModel, result: PlacementResult) {
+    val lesson = "nivå ${result.level}, lektion ${result.lessonNumber}"
     Paper {
-        Caption("Resultat")
+        Caption(if (vm.recommendationOnly) "Rekommendation" else "Resultat")
         BasicText(
-            "Du börjar på nivå ${result.level}, lektion ${result.lessonNumber}.",
+            if (vm.recommendationOnly) "Vi rekommenderar $lesson." else "Du börjar på $lesson.",
             style = RetroFont.reading(18.sp).copy(fontWeight = FontWeight.SemiBold),
         )
-        BasicText(result.message, style = RetroFont.reading(16.sp))
-        if (result.level != "B1" || result.lessonNumber > 1) {
-            BasicText(
-                "Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.",
-                style = RetroFont.reading(13.sp, color = Retro.inkSoft),
-            )
+        if (!vm.recommendationOnly) {
+            BasicText(result.message, style = RetroFont.reading(16.sp))
+            if (result.level != "B1" || result.lessonNumber > 1) {
+                BasicText(
+                    "Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.",
+                    style = RetroFont.reading(13.sp, color = Retro.inkSoft),
+                )
+            }
         }
     }
+    if (vm.recommendationOnly) return
     RetroKey(
         "Börja här",
         onClick = vm::applyPlacement,

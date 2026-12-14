@@ -104,3 +104,5 @@
 {"id":"int-78ea1c8a","kind":"field_change","created_at":"2026-12-11T15:54:50.456245Z","actor":"Dima","issue_id":"svenska-i09","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
 {"id":"int-2b62cd26","kind":"field_change","created_at":"2026-12-11T15:55:48.888354Z","actor":"Dima","issue_id":"svenska-i09","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
 {"id":"int-bf5c3cb2","kind":"field_change","created_at":"2026-12-13T15:08:27.997246Z","actor":"Dima","issue_id":"svenska-55u","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
+{"id":"int-1a5d910c","kind":"field_change","created_at":"2026-12-14T12:11:34.089482Z","actor":"Dima","issue_id":"svenska-ryy","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
+{"id":"int-9e96bcdd","kind":"field_change","created_at":"2026-12-14T12:14:24.395439Z","actor":"Dima","issue_id":"svenska-ryy","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
