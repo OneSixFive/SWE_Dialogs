@@ -2,7 +2,7 @@
 
 Goal: bring the Jaha iOS app (`SWE_Dialogs/`) to Android (`android/`, package `se.jaha.android`) with the same learner experience, against the same backend.
 
-Status as of 2026-12-09: steps 1 (Foundation, d48faa7) and 2 (Lektioner path, 9556516) done and verified on the emulator. Step 3 (Lesson screen, bf4318c + fixes 39e8498, 965bdd4) done: one full paid lesson verified on the emulator for $0.056. Step 4 (Ord, 46b0a95 + fixes b3733fc) done: one full paid practice verified for $0.029. Step 5 (Speaking, 6bd5950 + 9f1575e) done: paid tests on lesson 37 passed, including real spoken turns on a Xiaomi 12 (Android 15) on 2026-12-09. Step 6 (Mer, 3d87c75) done and verified on the emulator. Step 7 (Release) to do.
+Status as of 2026-12-09: steps 1 (Foundation, d48faa7) and 2 (Lektioner path, 9556516) done and verified on the emulator. Step 3 (Lesson screen, bf4318c + fixes 39e8498, 965bdd4) done: one full paid lesson verified on the emulator for $0.056. Step 4 (Ord, 46b0a95 + fixes b3733fc) done: one full paid practice verified for $0.029. Step 5 (Speaking, 6bd5950 + 9f1575e) done: paid tests on lesson 37 passed, including real spoken turns on a Xiaomi 12 (Android 15) on 2026-12-09. Step 6 (Mer, 3d87c75) done and verified on the emulator. Step 7 (Release) in progress: Play Console internal testing live since 2026-12-14 with release 1 (0.1), release signing (d99c70d) and the Play signing SHA-1 registered for Google sign-in; see [Google Play Internal Testing](../RUNBOOK.md#google-play-internal-testing). Still open: R8, Apple sign-in finish, app icon.
 
 ## Decisions so far
 

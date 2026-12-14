@@ -1,6 +1,6 @@
 # Jaha Android
 
-Kotlin + Jetpack Compose port of the iOS app. Plan and status: [docs/android/ROADMAP.md](../docs/android/ROADMAP.md).
+Kotlin + Jetpack Compose port of the iOS app. Plan and status: [docs/android/ROADMAP.md](../docs/android/ROADMAP.md). Testers, adding a friend and shipping a build: [Google Play Internal Testing](../docs/RUNBOOK.md#google-play-internal-testing).
 
 Current state: Compose shell with the retro key bar (`LEKTIONER`, `ORD`, `MER`), Google/Apple sign-in, session restore, curriculum fetched from `GET /curriculum` and cached, minimal `MER` with sign-out.
 

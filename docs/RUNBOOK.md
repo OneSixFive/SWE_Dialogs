@@ -181,3 +181,42 @@ With an active Xcode sign-in, `xcodebuild -exportArchive` also supports uploadin
 Commit and push the build-number change after a successful upload, then pull it to the VM with `scripts/vm-sync.sh`. An iOS-only release needs no backend restart.
 
 If simulator test launch fails with `NSMachErrorDomain Code=-308`, `FBSOpenApplicationErrorDomain Code=6`, `Busy`, or "Application failed preflight checks", recover with `xcrun simctl shutdown all`, boot the target simulator, wait for `bootstatus -b`, then rerun tests with `-parallel-testing-enabled NO` if needed.
+
+## Google Play Internal Testing
+
+Android's equivalent of TestFlight. Testers install from the Play Store through an opt-in link, and updates arrive automatically.
+
+- Open [Jaha → Internal testing in Play Console](https://play.google.com/console/u/1/developers/6176251415373910773/app/4974060369297285314/tracks/internal-testing). The developer account "Jaha App" (personal, ID `6176251415373910773`) is owned by `jaha.support@gmail.com`. The package is `se.jaha.android` and the Play app ID is `4974060369297285314`. The `u/1` index depends on the browser's signed-in accounts; switch to jaha.support if the page says no access. Claude's built-in browser on the Mac is already signed in to every account this section needs.
+- Tester opt-in link: https://play.google.com/apps/internaltest/4700796440441253017. Only emails on the **Friends** tester list can join.
+- Google sign-in uses the Google Auth Platform project `gen-lang-client-0624175150` (number `188787889453`, shown as "SWE-dialogs"), owned by dima's personal Google account. Its consent screen is in **Testing**, so only listed test users can sign in with Google (cap 100 over the project's lifetime). Apple sign-in doesn't depend on either list.
+- The Android OAuth client "Jaha Android Play" holds the Play app signing key SHA-1 `E4:3B:B6:86:D8:ED:BA:C8:65:C5:13:F4:67:A7:9A:EB:C9:9B:37:F3`; "Jaha Android Debug" holds the debug key. If Play's app signing key changes, register the new SHA-1 the same way.
+
+### Add a friend
+
+The friend needs a Google account and an Android phone. Do both lists: the first lets them install, the second lets them sign in with Google.
+
+1. Play Console → Jaha → Test and release → Testing → Internal testing → **Testers** tab → open the **Friends** email list → add the email → Save changes. Keep the Friends list ticked, and click **Save** on the Testers tab if it lights up.
+2. [Google Auth Platform → Audience](https://console.cloud.google.com/auth/audience?project=gen-lang-client-0624175150) (dima's account) → Test users → **Add users**. Type one email and press Enter for each address; a pasted comma-separated list becomes one invalid chip. Click **Save**.
+3. Send the friend the opt-in link. They open it on the phone with the same Google account, tap **Become a tester**, and install Jaha from the Play Store link on that page. It can take up to an hour after they are added. Until the store listing is reviewed, the app is named "se.jaha.android (unreviewed)".
+
+### Upload a new build
+
+The upload key is `~/.android-keys/jaha-upload.jks` on the Mac (alias `upload`, SHA-1 `FD:D1:88:3E:A4:CA:07:4C:DA:A7:5E:B5:AC:F0:32:D5:88:EF:8A:27`). Its passwords are only in `~/.gradle/gradle.properties` as `jahaUpload*`. Keep both out of Git and command output. Play re-signs installs with its own app signing key.
+
+- Increment `versionCode` (and `versionName`) in `android/build.gradle.kts` before each upload; Play rejects a versionCode it has already seen.
+- Build the signed bundle on the Mac:
+
+```bash
+cd android
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)"
+export ANDROID_HOME="$HOME/Library/Android/sdk"
+./gradlew bundleRelease
+# -> android/build/outputs/bundle/release/Jaha-release.aab
+```
+
+- Internal testing → **Create new release** → Upload the `.aab` → release notes inside `<en-US>…</en-US>` → Next → **Save and publish**. The built-in browser can't open the Mac's file picker for an agent, so ask dima to click Upload, press Cmd+Shift+G in the dialog and paste the path.
+- The "no deobfuscation file" and "no native debug symbols" warnings are expected while R8 is off.
+
+Commit and push the version bump after a successful upload. An Android-only release needs no backend restart.
+
+The account is declared a non-trader (2026-12-12). Switch to trader before charging for subscriptions; Google then shows the address and phone publicly. A public release from a personal account first needs a closed test with at least 12 testers for 14 days, and the Google sign-in consent screen published (complete its Branding page first).
