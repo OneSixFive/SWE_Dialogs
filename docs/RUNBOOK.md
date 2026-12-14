@@ -137,27 +137,47 @@ curl -fsS https://svenska-api.dima-ib.xyz:8443/health
 
 ## TestFlight Release
 
+- Open [Jaha → TestFlight in App Store Connect](https://appstoreconnect.apple.com/apps/6772139426/testflight/ios). Jaha's bundle ID is `dima.SWE-Dialogs` and its Apple app ID is `6772139426`.
 - Increment the app target's `CURRENT_PROJECT_VERSION` before each upload. Keep `CODE_SIGN_STYLE = Automatic`; do not add `CODE_SIGN_IDENTITY = Apple Distribution` to the project or pass it to the archive command. With automatic signing, the archive may show `Apple Development`—that is expected; the App Store Connect export re-signs it for distribution.
 - Run the iOS tests, then archive with automatic provisioning:
 
 ```bash
+release_dir=$(mktemp -d /tmp/jaha-testflight.XXXXXX)
 xcodebuild -project SWE_Dialogs/SWE_Dialogs.xcodeproj \
   -scheme SWE_Dialogs -configuration Release \
   -destination 'generic/platform=iOS' \
-  -archivePath /tmp/SWE_Dialogs.xcarchive \
+  -archivePath "$release_dir/Jaha.xcarchive" \
   -allowProvisioningUpdates archive
 ```
 
-- Export and upload with a temporary export-options plist containing `destination=upload`, `method=app-store-connect`, `signingStyle=automatic`, `teamID=77FQ75SS6P`, and `manageAppVersionAndBuildNumber=false`:
+### Upload with the App Store Connect API key
+
+The Mac credential directory is `~/.appstoreconnect/jaha/`. It holds `KeyID`, `IssuerID`, and `AuthKey_<KeyID>.p8` with file mode `600`. The AWS Zurich backup is `/home/dima/secure-secrets/app-store-connect-jaha/`, owned by `dima` with directory mode `700`. If the Mac copy is missing, restore the three files over SSH using `ibtrading-zurich` after the owner authorizes that access. Keep the key and any generated tokens out of Git and command output.
+
+Export the signed IPA with a temporary plist at `$release_dir/ExportOptions.plist` containing `destination=export`, `method=app-store-connect`, `signingStyle=automatic`, `teamID=77FQ75SS6P`, and `manageAppVersionAndBuildNumber=false`. Upload it with the key. This flow was verified for build 26 when the Xcode account token was unavailable.
 
 ```bash
 xcodebuild -exportArchive \
-  -archivePath /tmp/SWE_Dialogs.xcarchive \
-  -exportPath /tmp/SWE_Dialogs-upload \
-  -exportOptionsPlist /tmp/ExportOptions-SWE_Dialogs.plist \
+  -archivePath "$release_dir/Jaha.xcarchive" \
+  -exportPath "$release_dir/export" \
+  -exportOptionsPlist "$release_dir/ExportOptions.plist" \
   -allowProvisioningUpdates
+
+asc_dir="$HOME/.appstoreconnect/jaha"
+asc_key_id=$(cat "$asc_dir/KeyID")
+asc_auth=(
+  --api-key "$asc_key_id"
+  --api-issuer "$(cat "$asc_dir/IssuerID")"
+  --p8-file-path "$asc_dir/AuthKey_$asc_key_id.p8"
+)
+xcrun altool --upload-app -f "$release_dir/export/SWE_Dialogs.ipa" -t ios \
+  "${asc_auth[@]}" --output-format json
 ```
 
-Confirm `Upload succeeded`, then wait for App Store Connect processing before expecting the build in TestFlight. Commit and push the build-number change, pull it to the VM with `scripts/vm-sync.sh`, and do not restart the backend for an iOS-only release.
+Confirm `UPLOAD SUCCEEDED` and check the returned Delivery UUID with `xcrun altool --build-status --delivery-id "<Delivery UUID>" "${asc_auth[@]}" --output-format normal`. The normal format worked for build 26. The JSON status command crashed in altool 26.10.1. Once the build appears, use its entry in App Store Connect for the tester-facing status and the build link. Apple can validate a build while TestFlight still shows `Missing Compliance` for the export compliance questionnaire.
+
+With an active Xcode sign-in, `xcodebuild -exportArchive` also supports uploading directly by setting `destination=upload` in the same plist.
+
+Commit and push the build-number change after a successful upload, then pull it to the VM with `scripts/vm-sync.sh`. An iOS-only release needs no backend restart.
 
 If simulator test launch fails with `NSMachErrorDomain Code=-308`, `FBSOpenApplicationErrorDomain Code=6`, `Busy`, or "Application failed preflight checks", recover with `xcrun simctl shutdown all`, boot the target simulator, wait for `bootstatus -b`, then rerun tests with `-parallel-testing-enabled NO` if needed.
