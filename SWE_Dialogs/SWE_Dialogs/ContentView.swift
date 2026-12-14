@@ -223,7 +223,7 @@ private struct MoreView: View {
     private var signOutSwitch: some View {
         HStack(spacing: 14) {
             Button {
-                withAnimation(.snappy(duration: 0.2)) {
+                withAnimation(.easeInOut(duration: 0.2)) {
                     isSignOutGuardOpen.toggle()
                 }
             } label: {
@@ -237,9 +237,10 @@ private struct MoreView: View {
                         )
                         .opacity(0.85)
                         .frame(width: 34, height: 40)
-                        .rotation3DEffect(.degrees(isSignOutGuardOpen ? 70 : 0), axis: (x: 1, y: 0, z: 0), anchor: .top)
+                        .scaleEffect(y: isSignOutGuardOpen ? 0.34 : 1, anchor: .top)
                 }
                 .frame(width: 44, height: 44)
+                .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel(isSignOutGuardOpen ? "Stäng skyddet" : "Öppna skyddet för utloggning")
