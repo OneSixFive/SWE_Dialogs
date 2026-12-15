@@ -65,7 +65,6 @@ def speaking_plan_schema() -> dict[str, Any]:
                     "items": _object(
                         {
                             "focus": _string("What the topic is about, in one short plain sentence."),
-                            "uses_target_form": {"type": "boolean"},
                         }
                     ),
                 },

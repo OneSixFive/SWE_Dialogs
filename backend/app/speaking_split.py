@@ -200,10 +200,8 @@ async def _check(
     requested_sentence: str | None,
     usage_recorder: UsageRecorder | None,
 ) -> dict[str, Any]:
-    context = planned_lesson_context(lesson)
     payload = {
-        "learner_level": context["level"],
-        "lesson_target_form": context["target_form"],
+        "learner_level": planned_lesson_context(lesson)["level"],
         "misheard_retry_mode": settings.speaker_misheard_retry_mode,
         "recent_messages": recent_messages,
         "requested_sentence": requested_sentence,
