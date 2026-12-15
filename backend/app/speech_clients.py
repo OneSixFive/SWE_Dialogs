@@ -218,6 +218,7 @@ async def _transcribe_elevenlabs(
             data={
                 "model_id": model,
                 "language_code": "sv",
+                **({"secondary_language_codes": ["ru", "en"]} if model == "scribe_v3" else {}),
                 "tag_audio_events": "false",
                 **({"keyterms": keyterms} if keyterms else {}),
             },
@@ -247,6 +248,11 @@ async def _transcribe_elevenlabs(
 async def _transcribe_openai(settings: Settings, model: str, *, wav: bytes, context: str) -> Transcription:
     audio_seconds = wav_duration_seconds(wav)
     prompt = f"{context}\nTranskribera ordagrant och behåll elevens grammatiska fel."
+    if model == "gpt-transcribe":
+        prompt += (
+            " Eleven talar svenska men kan blanda in ryska och engelska ord eller fraser."
+            " Behåll dem på originalspråket med originalets skriftsystem."
+        )
     started = time.perf_counter()
     async with httpx.AsyncClient(timeout=settings.speaker_provider_timeout_seconds) as client:
         response = await client.post(
@@ -255,7 +261,7 @@ async def _transcribe_openai(settings: Settings, model: str, *, wav: bytes, cont
             files={"file": ("turn.wav", wav, "audio/wav")},
             data={
                 "model": model,
-                "language": "sv",
+                **({"languages[]": ["sv", "ru", "en"]} if model == "gpt-transcribe" else {"language": "sv"}),
                 "prompt": prompt,
                 "response_format": "json",
             },

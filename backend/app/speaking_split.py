@@ -2,7 +2,7 @@
 
 Both run in parallel, each on its own model (`speaker_conversation_model`, `speaker_check_model`); a
 `claude-*` name goes to Anthropic, anything else to the OpenAI Responses API. A correction is a fixed template built from the checker's sentence; the
-conversationalist never sees corrections, only the sentences finally accepted, so its history reads
+conversationalist never sees corrections, only accepted sentences and clarification exchanges, so its history reads
 like a plain conversation. Reply counting and the end of the practice stay in SpeakerConversation.
 """
 
@@ -48,12 +48,13 @@ CHECK_PROMPT_CACHE_KEY = "svenska_speaker_check_v1"
 CHECK_SCHEMA: dict[str, Any] = {
     "type": "object",
     "additionalProperties": False,
-    "required": ["kind", "needs_correction", "corrected_sentence", "misheard"],
+    "required": ["kind", "needs_correction", "corrected_sentence", "misheard", "clarification"],
     "properties": {
         "kind": {"type": "string", "enum": ["answer", "help", "unclear"]},
         "needs_correction": {"type": "boolean"},
         "corrected_sentence": {"type": "string"},
         "misheard": {"type": "boolean"},
+        "clarification": {"type": "string"},
     },
 }
 
@@ -194,7 +195,7 @@ async def _check(
     *,
     user_id: int,
     lesson: CatalogLesson,
-    tutor_said: str,
+    recent_messages: list[dict[str, str]],
     learner_reply: str,
     requested_sentence: str | None,
     usage_recorder: UsageRecorder | None,
@@ -204,9 +205,9 @@ async def _check(
         "learner_level": context["level"],
         "lesson_target_form": context["target_form"],
         "misheard_retry_mode": settings.speaker_misheard_retry_mode,
-        "tutor_said": tutor_said,
-        "learner_reply": learner_reply,
+        "recent_messages": recent_messages,
         "requested_sentence": requested_sentence,
+        "learner_reply": learner_reply,
     }
     instructions = _read_prompt(CHECK_PROMPT_PATH)
     model = settings.speaker_check_model
@@ -289,10 +290,6 @@ async def send_split_turn(
 
     repeating = conversation.correction_pending
     reply_number = conversation.counted_replies + (0 if repeating else 1)
-    tutor_said = next(
-        (message["content"] for message in reversed(conversation.messages) if message["role"] == "assistant"),
-        "",
-    )
     # The reply is drafted while the sentence is checked; it is dropped if the turn becomes a correction.
     conversing = asyncio.create_task(
         _converse(
@@ -311,7 +308,7 @@ async def send_split_turn(
             settings,
             user_id=user_id,
             lesson=lesson,
-            tutor_said=tutor_said,
+            recent_messages=conversation.messages[-6:],
             learner_reply=transcript,
             requested_sentence=conversation.pending_sentence if repeating else None,
             usage_recorder=usage_recorder,
@@ -323,6 +320,20 @@ async def send_split_turn(
     kind = verdict.get("kind")
     answer_turn = "correction_repeat" if repeating else "substantive"
     corrected = str(verdict.get("corrected_sentence") or "").strip()
+    question = str(verdict.get("clarification") or "").strip()
+    if question and kind == "answer" and conversation.misheard_requests < MAX_REPEAT_REQUESTS:
+        conversing.cancel()
+        # A short answer like "ja" needs the question in the conversationalist's history.
+        return {
+            "say": question,
+            "learner_turn": "unclear",
+            "correcting": False,
+            "misheard": True,
+            "provider_messages": [
+                {"role": "user", "content": transcript},
+                {"role": "assistant", "content": question},
+            ],
+        }
     if (
         settings.speaker_misheard_retry_mode != "off"
         and kind == "answer"

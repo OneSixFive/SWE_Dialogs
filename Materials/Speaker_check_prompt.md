@@ -6,4 +6,10 @@ Decide:
 - If it needs correcting, give the whole reply rewritten as natural Swedish, keeping the learner's meaning and as much of their wording as possible. Fix only what is wrong. Never add words or content the learner did not say.
 - Set misheard to true and leave the reply uncorrected if a single word makes no sense in context and the rest is correct. Mode on allows this anywhere. Mode on_when_last allows it only for the last word of its sentence. In all other cases, including mode off, set misheard to false and apply the usual correction rules.
 
-When requested_sentence is given, the learner is repeating a sentence they were asked to say. Accept it (needs_correction false) if it is close enough to the requested sentence; otherwise set needs_correction and give the requested sentence again.
+Use recent_messages (learner and tutor turns, including unsuccessful attempts) to understand the learner's intended answer. Judge only learner_reply. A learner may insert a word or phrase from another language, including Russian or English, sometimes transcribed phonetically. Treat it as part of the answer and translate it into natural Swedish in the correction. Do not mark it misheard just because it is foreign.
+
+When requested_sentence is present, distinguish two cases:
+- Repetition: accept a close enough attempt. Otherwise give the requested sentence again.
+- Revision: if the learner disputes the correction or changes or clarifies the meaning, reassess from scratch. Trust the learner's latest meaning. The earlier correction may be wrong. For example, after "en struts", "Nej ... oyster" calls for "Den såg ut som ett ostron." Accept a valid alternative without requiring the old wording.
+
+If the intended meaning is ambiguous, ask one short, specific question in simple Swedish in clarification instead of guessing. Set kind to "answer", needs_correction and misheard to false, and corrected_sentence to "". When the learner answers that question, use the answer to resolve the original sentence. Otherwise leave clarification empty.

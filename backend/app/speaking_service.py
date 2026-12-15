@@ -236,7 +236,8 @@ class SpeakerConversation:
             return
         if learner_turn == "substantive":
             self.counted_replies += 1
-        self.correction_pending = correcting
+        # A clarification during a repeat still belongs to the already counted reply.
+        self.correction_pending = correcting or (misheard and self.correction_pending)
         if correcting:
             self.correction_requests += 1
             self.pending_sentence = requested_sentence
@@ -245,6 +246,7 @@ class SpeakerConversation:
             self.pending_sentence = None
             self.misheard_requests = 0
         if misheard:
+            self.pending_sentence = None  # Do not bias the clarification toward a disputed phrase.
             self.misheard_requests += 1
         self.completed = (
             closing_allowed
