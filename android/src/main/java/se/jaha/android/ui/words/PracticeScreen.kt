@@ -335,11 +335,12 @@ private fun InputLedge(
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                RetroKey("Nästa", onNext, Modifier.width(92.dp), RetroKeyTint.Accent, enabled = canAdvance, height = 40.dp, titleSize = 11.sp)
+                val canTapNext = canAdvance && draft.isBlank()
+                RetroKey("Nästa", onNext, Modifier.width(92.dp), RetroKeyTint.Accent, enabled = canTapNext, height = 40.dp, titleSize = 11.sp)
                 RetroKey("Skicka ↵", onSend, Modifier.width(92.dp), RetroKeyTint.Bone, enabled = canSend, height = 40.dp, titleSize = 11.sp)
             }
         }
-        if (canAdvance) {
+        if (canAdvance && draft.isBlank()) {
             BasicText(nextLabel, style = RetroFont.label(10.sp, color = Retro.labelOnDarkSoft), modifier = Modifier.padding(start = 14.dp, bottom = 8.dp))
         }
     }

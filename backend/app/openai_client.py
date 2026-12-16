@@ -183,6 +183,9 @@ def contains_discussion_stage_invitation(text: str) -> bool:
 
 
 def active_translation_sentence_object(state: dict[str, Any]) -> dict[str, Any] | None:
+    if state.get("phase") != "translation":
+        return None
+
     quiz = state.get("translation_quiz")
     if not isinstance(quiz, dict):
         return None
@@ -228,6 +231,11 @@ def interactor_lesson_state_object(state: dict[str, Any]) -> dict[str, Any]:
         visible_quiz["sentences_en"] = [active_translation_sentence["sentence_en"]]
         visible_state["translation_quiz"] = visible_quiz
         visible_state["current_translation_index"] = 0
+    elif state.get("phase") not in {"translation", "completed"}:
+        if "translation_quiz" in visible_state:
+            visible_state["translation_quiz"] = None
+        if "current_translation_index" in visible_state:
+            visible_state["current_translation_index"] = None
 
     return visible_state
 

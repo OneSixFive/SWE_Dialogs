@@ -153,8 +153,10 @@ fun RetroKey(
     height: Dp = 46.dp,
     titleSize: TextUnit = 13.sp,
     cornerRadius: Dp = 6.dp,
+    visuallyEnabled: Boolean = enabled,
+    onLongClick: (() -> Unit)? = null,
 ) {
-    RetroKeyFrame(onClick, modifier, tint, latched, enabled, height, cornerRadius) {
+    RetroKeyFrame(onClick, modifier, tint, latched, enabled, height, cornerRadius, onLongClick = onLongClick, visuallyEnabled = visuallyEnabled) {
         BasicText(
             text = title.uppercase(),
             style = RetroFont.label(titleSize, color = tint.label).copy(textAlign = TextAlign.Center),
@@ -175,6 +177,7 @@ fun RetroKeyFrame(
     cornerRadius: Dp = 6.dp,
     edge: Dp = 4.dp,
     onLongClick: (() -> Unit)? = null,
+    visuallyEnabled: Boolean = enabled,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -185,7 +188,7 @@ fun RetroKeyFrame(
     Box(
         modifier
             .height(height)
-            .alpha(if (enabled) 1f else 0.5f)
+            .alpha(if (visuallyEnabled) 1f else 0.5f)
             .semantics { if (latched) selected = true }
             .combinedClickable(
                 interactionSource = interaction,

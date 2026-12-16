@@ -382,6 +382,22 @@ final class LessonSessionStore: ObservableObject {
         save(record, lessonID: message.lessonID)
     }
 
+    @discardableResult
+    func removeLastMessage(
+        lessonID: String,
+        if predicate: (LessonChatMessage) -> Bool
+    ) -> Bool {
+        guard var record = records[lessonID],
+              let last = record.messages.last,
+              predicate(last) else {
+            return false
+        }
+        record.messages.removeLast()
+        record.state.updatedAt = Date()
+        save(record, lessonID: lessonID)
+        return true
+    }
+
     func apply(response: InteractorResponse, generatedLesson: GeneratedLesson) throws {
         var record = ensuredRecord(for: generatedLesson.lessonID)
         var state = record.state

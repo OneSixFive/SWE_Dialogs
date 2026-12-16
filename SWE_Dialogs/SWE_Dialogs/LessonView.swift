@@ -1396,12 +1396,18 @@ struct LessonDetailView: View {
                 isEnabled: isLessonAudioReady,
                 canAdvanceLessonStep: canAdvanceLessonStep,
                 nextStepAccessibilityLabel: nextStepAccessibilityLabel,
+                canGoBackLessonStep: canStepBackLessonStep,
+                previousStepAccessibilityLabel: previousStepAccessibilityLabel,
                 isFocused: $isChatFocused,
                 onNextQuestion: {
                     collapseExpandedPanel()
                     Task {
                         await advanceLessonStep()
                     }
+                },
+                onPreviousStep: {
+                    collapseExpandedPanel()
+                    stepBackLessonStep()
                 },
                 onSend: {
                     collapseExpandedPanel()
@@ -1659,13 +1665,39 @@ struct LessonDetailView: View {
         guard let generatedLesson else { return false }
         guard isLessonAudioReady else { return false }
         guard !isLessonFlowFinished else { return false }
-        if lessonState.translationQuiz != nil {
+        if lessonState.phase == .translation, lessonState.translationQuiz != nil {
             return hasResponseForActiveTranslationSentence
         }
         if lessonState.phase == .discussion {
             return true
         }
         return hasResponseForActiveComprehensionQuestion(in: generatedLesson)
+    }
+
+    private var canStepBackLessonStep: Bool {
+        guard let generatedLesson else { return false }
+        guard isLessonAudioReady else { return false }
+        guard !isLessonFlowFinished, lessonState.phase != .completed else { return false }
+        if lessonState.phase == .translation, lessonState.translationQuiz != nil {
+            return true
+        }
+        if lessonState.phase == .discussion {
+            return !generatedLesson.comprehensionQuestions.isEmpty
+        }
+        guard let currentIndex = currentQuestionIndex(in: generatedLesson) else { return false }
+        return currentIndex > 0
+    }
+
+    private var previousStepAccessibilityLabel: String {
+        if let activeTranslationSentence {
+            return activeTranslationSentence.index == 0
+                ? "Tillbaka till diskussionen"
+                : "Föregående mening"
+        }
+        if lessonState.phase == .discussion {
+            return "Tillbaka till sista frågan"
+        }
+        return "Föregående fråga"
     }
 
     private var nextStepAccessibilityLabel: String {
@@ -1685,7 +1717,9 @@ struct LessonDetailView: View {
     }
 
     private var activeTranslationSentence: (index: Int, count: Int, sentence: String)? {
-        guard let quiz = lessonState.translationQuiz, !quiz.sentencesEN.isEmpty else { return nil }
+        guard lessonState.phase == .translation,
+              let quiz = lessonState.translationQuiz,
+              !quiz.sentencesEN.isEmpty else { return nil }
         let index = min(max(lessonState.currentTranslationIndex ?? 0, 0), quiz.sentencesEN.count - 1)
         return (index, quiz.sentencesEN.count, quiz.sentencesEN[index])
     }
@@ -1713,18 +1747,30 @@ struct LessonDetailView: View {
         }
     }
 
+    private func isStepPromptMessage(_ message: LessonChatMessage) -> Bool {
+        message.role == .assistant && LessonChatStage(tutorMessage: message.content) != nil
+    }
+
     private func hasUserMessageAfterPrompt(
         matchingPrompt: (LessonChatMessage) -> Bool
     ) -> Bool {
-        guard let promptIndex = messages.lastIndex(where: { message in
-            message.role == .assistant && matchingPrompt(message)
-        }) else {
-            return false
+        for index in messages.indices {
+            let message = messages[index]
+            guard message.role == .assistant, matchingPrompt(message) else { continue }
+            var cursor = messages.index(after: index)
+            while cursor < messages.endIndex {
+                let candidate = messages[cursor]
+                if candidate.role == .user,
+                   !candidate.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    return true
+                }
+                if isStepPromptMessage(candidate) {
+                    break
+                }
+                cursor = messages.index(after: cursor)
+            }
         }
-        return messages[messages.index(after: promptIndex)...].contains { message in
-            message.role == .user &&
-                !message.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-        }
+        return false
     }
 
     private func currentQuestionIndex(in generatedLesson: GeneratedLesson) -> Int? {
@@ -1752,14 +1798,30 @@ struct LessonDetailView: View {
         }
         guard canAdvanceLessonStep else { return }
 
-        if lessonState.translationQuiz != nil {
+        if lessonState.phase == .translation, lessonState.translationQuiz != nil {
             advanceTranslationStep()
             return
         }
 
         if lessonState.phase == .discussion {
             shouldFlashDialogButton = false
-            await requestTranslationQuizIfNeeded()
+            if let quiz = lessonState.translationQuiz,
+               let firstSentence = quiz.sentencesEN.first {
+                sessionStore.setCurrentTranslationIndex(0, lessonID: payload.id)
+                sessionStore.appendMessage(
+                    LessonChatMessage(
+                        lessonID: payload.id,
+                        role: .assistant,
+                        content: translationPromptText(
+                            index: 0,
+                            count: quiz.sentencesEN.count,
+                            sentence: firstSentence
+                        )
+                    )
+                )
+            } else {
+                await requestTranslationQuizIfNeeded()
+            }
             return
         }
 
@@ -1782,6 +1844,93 @@ struct LessonDetailView: View {
                     lessonID: payload.id,
                     role: .assistant,
                     content: dialogueDiscussionPromptText
+                )
+            )
+        }
+    }
+
+    private func stepBackLessonStep() {
+        guard !isSending, !isRequestingTranslationQuiz else { return }
+        guard let generatedLesson else { return }
+        guard canStepBackLessonStep else { return }
+
+        if let activeTranslationSentence, let quiz = lessonState.translationQuiz {
+            if activeTranslationSentence.index > 0 {
+                let previousIndex = activeTranslationSentence.index - 1
+                let currentPrompt = translationPromptText(
+                    index: activeTranslationSentence.index,
+                    count: activeTranslationSentence.count,
+                    sentence: activeTranslationSentence.sentence
+                )
+                let undidPrompt = sessionStore.removeLastMessage(lessonID: payload.id) { message in
+                    message.role == .assistant && message.content == currentPrompt
+                }
+                sessionStore.setCurrentTranslationIndex(previousIndex, lessonID: payload.id)
+                if !undidPrompt {
+                    sessionStore.appendMessage(
+                        LessonChatMessage(
+                            lessonID: payload.id,
+                            role: .assistant,
+                            content: translationPromptText(
+                                index: previousIndex,
+                                count: activeTranslationSentence.count,
+                                sentence: quiz.sentencesEN[previousIndex]
+                            )
+                        )
+                    )
+                }
+            } else {
+                // Keep translationQuiz intact and messages append-only (the quiz start
+                // turn is already cached by the Interactor).
+                sessionStore.startDiscussion(lessonID: payload.id)
+                shouldFlashDialogButton = false
+                sessionStore.appendMessage(
+                    LessonChatMessage(
+                        lessonID: payload.id,
+                        role: .assistant,
+                        content: dialogueDiscussionPromptText
+                    )
+                )
+            }
+            return
+        }
+
+        if lessonState.phase == .discussion {
+            guard let lastQuestion = generatedLesson.comprehensionQuestions.last else { return }
+            let undidPrompt = sessionStore.removeLastMessage(lessonID: payload.id) { message in
+                message.role == .assistant && message.content == dialogueDiscussionPromptText
+            }
+            shouldFlashDialogButton = false
+            sessionStore.setCurrentQuestion(lastQuestion.id, lessonID: payload.id)
+            if !undidPrompt {
+                sessionStore.appendMessage(
+                    LessonChatMessage(
+                        lessonID: payload.id,
+                        role: .assistant,
+                        content: questionPromptText(for: lastQuestion, in: generatedLesson)
+                    )
+                )
+            }
+            return
+        }
+
+        guard let currentIndex = currentQuestionIndex(in: generatedLesson),
+              currentIndex > 0 else {
+            return
+        }
+        let currentQuestion = generatedLesson.comprehensionQuestions[currentIndex]
+        let previousQuestion = generatedLesson.comprehensionQuestions[currentIndex - 1]
+        let currentPrompt = questionPromptText(for: currentQuestion, in: generatedLesson)
+        let undidPrompt = sessionStore.removeLastMessage(lessonID: payload.id) { message in
+            message.role == .assistant && message.content == currentPrompt
+        }
+        sessionStore.setCurrentQuestion(previousQuestion.id, lessonID: payload.id)
+        if !undidPrompt {
+            sessionStore.appendMessage(
+                LessonChatMessage(
+                    lessonID: payload.id,
+                    role: .assistant,
+                    content: questionPromptText(for: previousQuestion, in: generatedLesson)
                 )
             )
         }
@@ -1874,7 +2023,7 @@ struct LessonDetailView: View {
 
     private func requestStateForTutorMessage(generatedLesson: GeneratedLesson) -> LessonState {
         var state = lessonState
-        guard state.translationQuiz == nil, !isLessonFlowFinished else { return state }
+        guard !isLessonFlowFinished else { return state }
 
         switch state.phase {
         case .notStarted, .generated, .listening, .comprehension:
@@ -2426,8 +2575,10 @@ private struct LessonExpandedPanel: View {
     }
 
     private var practiceContent: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if let quiz = lessonState.translationQuiz {
+        let showTranslation = (lessonState.phase == .translation || lessonState.phase == .completed)
+            && lessonState.translationQuiz != nil
+        return VStack(alignment: .leading, spacing: 16) {
+            if showTranslation, let quiz = lessonState.translationQuiz {
                 VStack(alignment: .leading, spacing: 8) {
                     PaperCaption(text: "Översätt")
                     TranslatableTextView(
@@ -2447,7 +2598,7 @@ private struct LessonExpandedPanel: View {
                 }
             }
 
-            if lessonState.translationQuiz == nil {
+            if !showTranslation {
                 VStack(alignment: .leading, spacing: 8) {
                     PaperCaption(text: "Frågor")
                     TranslatableTextView(
@@ -2810,16 +2961,30 @@ struct LessonChatInputBar: View {
     let isEnabled: Bool
     let canAdvanceLessonStep: Bool
     let nextStepAccessibilityLabel: String
+    var canGoBackLessonStep: Bool = false
+    var previousStepAccessibilityLabel: String = "Föregående steg"
     var isFocused: FocusState<Bool>.Binding
     let onNextQuestion: () -> Void
+    var onPreviousStep: (() -> Void)? = nil
     let onSend: () -> Void
 
+    @State private var isNextPressed = false
+    @State private var isBackPopupPresented = false
+
+    private var hasDraftText: Bool {
+        !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
     private var canSend: Bool {
-        isEnabled && !isSending && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        isEnabled && !isSending && hasDraftText
     }
 
     private var canTapNextQuestion: Bool {
-        isEnabled && !isSending && canAdvanceLessonStep
+        isEnabled && !isSending && canAdvanceLessonStep && !hasDraftText
+    }
+
+    private var canTriggerBackMenu: Bool {
+        isEnabled && !isSending && canGoBackLessonStep && onPreviousStep != nil
     }
 
     var body: some View {
@@ -2860,6 +3025,74 @@ struct LessonChatInputBar: View {
             .disabled(!canSend)
             .accessibilityLabel("Skicka")
 
+            nextStepKey
+        }
+        .onChange(of: canTriggerBackMenu) { _, canTrigger in
+            if !canTrigger {
+                isBackPopupPresented = false
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var nextStepKey: some View {
+        if let onPreviousStep {
+            RetroKeyBody(
+                tint: .olive,
+                isDown: isNextPressed,
+                isVisuallyEnabled: canTapNextQuestion,
+                label: RetroKeyLabel(title: "Nästa", titleSize: 11)
+            )
+            .frame(width: 66, height: 54)
+            .contentShape(Rectangle())
+            .onTapGesture {
+                if isBackPopupPresented {
+                    isBackPopupPresented = false
+                    return
+                }
+                guard canTapNextQuestion else { return }
+                onNextQuestion()
+            }
+            .onLongPressGesture(
+                minimumDuration: 0.4,
+                pressing: { pressing in
+                    isNextPressed = pressing && (canTapNextQuestion || canTriggerBackMenu)
+                },
+                perform: {
+                    guard canTriggerBackMenu else { return }
+                    isNextPressed = false
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    isBackPopupPresented = true
+                }
+            )
+            .popover(
+                isPresented: $isBackPopupPresented,
+                attachmentAnchor: .rect(.bounds),
+                arrowEdge: .bottom
+            ) {
+                Button {
+                    isBackPopupPresented = false
+                    onPreviousStep()
+                } label: {
+                    RetroKeyLabel(title: "Tillbaka", systemImage: "arrow.uturn.backward", titleSize: 11, imageSize: 12)
+                        .padding(.horizontal, 12)
+                }
+                .buttonStyle(RetroKeyStyle(tint: .graphite, cornerRadius: 7, edge: 3))
+                .frame(height: 44)
+                .fixedSize(horizontal: true, vertical: false)
+                .padding(8)
+                .accessibilityLabel(previousStepAccessibilityLabel)
+                .presentationCompactAdaptation(.popover)
+                .presentationBackground(Retro.faceplate)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel(nextStepAccessibilityLabel)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction(named: Text(previousStepAccessibilityLabel)) {
+                guard canTriggerBackMenu else { return }
+                onPreviousStep()
+            }
+        } else {
             Button(action: onNextQuestion) {
                 RetroKeyLabel(title: "Nästa", titleSize: 11)
             }

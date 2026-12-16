@@ -335,11 +335,12 @@ struct RetroKeyStyle: ButtonStyle {
     }
 }
 
-private struct RetroKeyBody<Label: View>: View {
+struct RetroKeyBody<Label: View>: View {
     let tint: RetroKeyTint
     let isDown: Bool
-    let cornerRadius: CGFloat
-    let edge: CGFloat
+    var cornerRadius: CGFloat = 10
+    var edge: CGFloat = 4
+    var isVisuallyEnabled: Bool = true
     let label: Label
 
     @Environment(\.isEnabled) private var isEnabled
@@ -347,6 +348,7 @@ private struct RetroKeyBody<Label: View>: View {
     var body: some View {
         let sink = isDown ? edge - 1 : 0
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+        let effectiveEnabled = isEnabled && isVisuallyEnabled
         label
             .foregroundStyle(tint.label)
             .shadow(color: .black.opacity(tint == .bone ? 0 : 0.3), radius: 0, y: 1)
@@ -391,8 +393,8 @@ private struct RetroKeyBody<Label: View>: View {
                     .padding(.bottom, -0.5)
             )
             .shadow(color: .black.opacity(isDown ? 0.25 : 0.5), radius: isDown ? 1 : 4, x: isDown ? 0 : 1, y: isDown ? 1 : 4)
-            .opacity(isEnabled ? 1 : 0.5)
-            .saturation(isEnabled ? 1 : 0.5)
+            .opacity(effectiveEnabled ? 1 : 0.5)
+            .saturation(effectiveEnabled ? 1 : 0.5)
             .contentShape(Rectangle())
             // A mechanical key moves as one piece and snaps: no eased press
             // or release, so the cap and its printed glyph never drift apart.

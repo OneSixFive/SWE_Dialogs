@@ -283,6 +283,7 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     val activeSentence: ActiveSentence?
         get() {
+            if (state.phase != Phase.TRANSLATION) return null
             val quiz = state.translationQuiz ?: return null
             if (quiz.sentencesEn.isEmpty()) return null
             val index = (state.currentTranslationIndex ?: 0).coerceIn(0, quiz.sentencesEn.lastIndex)
@@ -291,10 +292,25 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     private fun translationPrompt(s: ActiveSentence) = "Översätt ${s.index + 1}/${s.count}: **${s.sentence}**"
 
+    private fun isStepPrompt(message: ChatMessage): Boolean {
+        if (message.isUser) return false
+        val c = message.content
+        return c == DISCUSSION_PROMPT ||
+            STEP_QUESTION_REGEX.containsMatchIn(c) ||
+            STEP_TRANSLATION_REGEX.containsMatchIn(c)
+    }
+
     private fun hasUserReplyAfter(match: (ChatMessage) -> Boolean): Boolean {
-        val promptIndex = messages.indexOfLast { !it.isUser && match(it) }
-        if (promptIndex < 0) return false
-        return messages.drop(promptIndex + 1).any { it.isUser && it.content.isNotBlank() }
+        for (i in messages.indices) {
+            val message = messages[i]
+            if (message.isUser || !match(message)) continue
+            for (j in (i + 1) until messages.size) {
+                val candidate = messages[j]
+                if (candidate.isUser && candidate.content.isNotBlank()) return true
+                if (isStepPrompt(candidate)) break
+            }
+        }
+        return false
     }
 
     val canAdvance: Boolean
@@ -305,6 +321,16 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             val index = currentQuestionIndex() ?: return false
             val prompt = questionPrompt(index)
             return hasUserReplyAfter { it.content.endsWith(prompt) }
+        }
+
+    val canGoBack: Boolean
+        get() {
+            val lesson = generated ?: return false
+            if (!audioReady || isFlowFinished || state.phase == Phase.COMPLETED) return false
+            if (activeSentence != null) return true
+            if (state.phase == Phase.DISCUSSION) return lesson.questions.isNotEmpty()
+            val index = currentQuestionIndex() ?: return false
+            return index > 0
         }
 
     val nextLabel: String
@@ -331,7 +357,16 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         }
         if (state.phase == Phase.DISCUSSION) {
             flashDialogue = false
-            requestTranslationQuiz()
+            val existingQuiz = state.translationQuiz
+            if (existingQuiz != null && existingQuiz.sentencesEn.isNotEmpty()) {
+                val first = ActiveSentence(0, existingQuiz.sentencesEn.size, existingQuiz.sentencesEn[0])
+                save(
+                    state.copy(phase = Phase.TRANSLATION, currentTranslationIndex = 0),
+                    messages + tutor(translationPrompt(first)),
+                )
+            } else {
+                requestTranslationQuiz()
+            }
             return
         }
         appendOpeningIfNeeded()
@@ -347,12 +382,52 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         }
     }
 
+    fun stepBack() {
+        if (sending || requestingQuiz || !canGoBack) return
+        val lesson = generated ?: return
+        val sentence = activeSentence
+        if (sentence != null) {
+            if (sentence.index > 0) {
+                val prevIndex = sentence.index - 1
+                val currentPrompt = translationPrompt(sentence)
+                val last = messages.lastOrNull()
+                val undid = last != null && !last.isUser && last.content == currentPrompt
+                val prevSentence = sentence.copy(index = prevIndex, sentence = state.translationQuiz!!.sentencesEn[prevIndex])
+                val updatedMessages = if (undid) messages.dropLast(1) else messages + tutor(translationPrompt(prevSentence))
+                save(state.copy(phase = Phase.TRANSLATION, currentTranslationIndex = prevIndex), updatedMessages)
+            } else {
+                // Keep translationQuiz intact and messages append-only (the quiz start
+                // turn is already cached by the Interactor).
+                flashDialogue = false
+                save(state.copy(phase = Phase.DISCUSSION, currentQuestionId = null), messages + tutor(DISCUSSION_PROMPT))
+            }
+            return
+        }
+        if (state.phase == Phase.DISCUSSION) {
+            val lastIndex = lesson.questions.lastIndex
+            if (lastIndex < 0) return
+            val last = messages.lastOrNull()
+            val undid = last != null && !last.isUser && last.content == DISCUSSION_PROMPT
+            val updatedMessages = if (undid) messages.dropLast(1) else messages + tutor(questionPrompt(lastIndex))
+            flashDialogue = false
+            save(state.copy(phase = Phase.COMPREHENSION, currentQuestionId = lesson.questions[lastIndex].id), updatedMessages)
+            return
+        }
+        val index = currentQuestionIndex() ?: return
+        if (index <= 0) return
+        val currentPrompt = questionPrompt(index)
+        val last = messages.lastOrNull()
+        val undid = last != null && !last.isUser && last.content == currentPrompt
+        val updatedMessages = if (undid) messages.dropLast(1) else messages + tutor(questionPrompt(index - 1))
+        save(state.copy(phase = Phase.COMPREHENSION, currentQuestionId = lesson.questions[index - 1].id), updatedMessages)
+    }
+
     fun send(text: String = draft, lookup: TranslationLookup? = null) {
         val trimmed = text.trim()
         val lesson = generated ?: return
         if (trimmed.isEmpty() || !audioReady || sending || requestingQuiz) return
         // Early phases: the chat answers the current question.
-        if (state.translationQuiz == null && !isFlowFinished &&
+        if (!isFlowFinished &&
             state.phase in setOf(Phase.NOT_STARTED, Phase.GENERATED, Phase.LISTENING, Phase.COMPREHENSION)
         ) {
             val questionId = state.currentQuestionId ?: lesson.questions.firstOrNull()?.id
@@ -470,5 +545,7 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     companion object {
         const val DISCUSSION_PROMPT = "Läs dialogen en gång till. Fråga om ord, uttryck eller något som är oklart."
+        private val STEP_QUESTION_REGEX = Regex("""Fråga \d+:""")
+        private val STEP_TRANSLATION_REGEX = Regex("""Översätt \d+/\d+:""")
     }
 }

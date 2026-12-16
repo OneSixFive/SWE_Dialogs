@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
+import androidx.compose.ui.window.PopupProperties
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -389,7 +390,15 @@ private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
 
 @Composable
 private fun PracticePanel(vm: LessonViewModel) {
-    val sentence = vm.activeSentence
+    val sentence = vm.activeSentence ?: run {
+        val quiz = vm.state.translationQuiz
+        if (vm.state.phase == se.jaha.android.data.Phase.COMPLETED && quiz != null && quiz.sentencesEn.isNotEmpty()) {
+            val index = (vm.state.currentTranslationIndex ?: quiz.sentencesEn.lastIndex).coerceIn(0, quiz.sentencesEn.lastIndex)
+            LessonViewModel.ActiveSentence(index, quiz.sentencesEn.size, quiz.sentencesEn[index])
+        } else {
+            null
+        }
+    }
     val scroll = rememberScrollState()
     TranslatableSelection(
         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
@@ -498,6 +507,12 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
 @Composable
 private fun InputLedge(vm: LessonViewModel) {
     val enabled = vm.audioReady && !vm.isFlowFinished
+    val canTapNext = vm.canAdvance && vm.draft.isBlank() && !vm.sending && !vm.requestingQuiz
+    val canTriggerBack = vm.canGoBack && !vm.sending && !vm.requestingQuiz
+    var backPopup by remember { mutableStateOf(false) }
+    LaunchedEffect(canTriggerBack) {
+        if (!canTriggerBack) backPopup = false
+    }
     Column(Modifier.fillMaxWidth().woodBackground(shade = 0.1f)) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color.Black.copy(alpha = 0.6f)))
         Row(
@@ -532,15 +547,69 @@ private fun InputLedge(vm: LessonViewModel) {
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                RetroKey(
-                    "Nästa",
-                    vm::advance,
-                    Modifier.width(92.dp),
-                    RetroKeyTint.Accent,
-                    enabled = vm.canAdvance && !vm.sending && !vm.requestingQuiz,
-                    height = 40.dp,
-                    titleSize = 11.sp,
-                )
+                Box {
+                    RetroKey(
+                        "Nästa",
+                        {
+                            if (backPopup) {
+                                backPopup = false
+                            } else if (canTapNext) {
+                                vm.advance()
+                            }
+                        },
+                        Modifier.width(92.dp),
+                        RetroKeyTint.Accent,
+                        enabled = canTapNext || canTriggerBack,
+                        visuallyEnabled = canTapNext,
+                        onLongClick = if (canTriggerBack) {
+                            { backPopup = true }
+                        } else {
+                            null
+                        },
+                        height = 40.dp,
+                        titleSize = 11.sp,
+                    )
+                    if (backPopup && canTriggerBack) {
+                        val positionProvider = remember {
+                            object : PopupPositionProvider {
+                                override fun calculatePosition(
+                                    anchorBounds: IntRect,
+                                    windowSize: IntSize,
+                                    layoutDirection: LayoutDirection,
+                                    popupContentSize: IntSize,
+                                ): IntOffset {
+                                    val x = (anchorBounds.right - popupContentSize.width).coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+                                    val y = (anchorBounds.top - popupContentSize.height - 12).coerceAtLeast(0)
+                                    return IntOffset(x, y)
+                                }
+                            }
+                        }
+                        Popup(
+                            popupPositionProvider = positionProvider,
+                            onDismissRequest = { backPopup = false },
+                            properties = PopupProperties(focusable = true),
+                        ) {
+                            Box(
+                                Modifier
+                                    .background(Retro.faceplate, RoundedCornerShape(8.dp))
+                                    .border(1.5.dp, Color.Black.copy(alpha = 0.7f), RoundedCornerShape(8.dp))
+                                    .padding(6.dp),
+                            ) {
+                                RetroKey(
+                                    "← Tillbaka",
+                                    {
+                                        backPopup = false
+                                        vm.stepBack()
+                                    },
+                                    Modifier.width(104.dp),
+                                    RetroKeyTint.Graphite,
+                                    height = 40.dp,
+                                    titleSize = 11.sp,
+                                )
+                            }
+                        }
+                    }
+                }
                 RetroKey(
                     "Skicka ↵",
                     { vm.send() },
@@ -552,7 +621,7 @@ private fun InputLedge(vm: LessonViewModel) {
                 )
             }
         }
-        if (vm.canAdvance) {
+        if (canTapNext) {
             BasicText(
                 vm.nextLabel,
                 style = RetroFont.label(10.sp, color = Retro.labelOnDarkSoft),

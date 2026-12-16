@@ -166,6 +166,19 @@ def test_interactor_lesson_state_trims_translation_quiz_to_active_sentence():
     ]
 
 
+def test_active_translation_sentence_is_hidden_when_stepped_back_to_discussion():
+    state = sample_translation_state(current_translation_index=0)
+    state["phase"] = "discussion"
+
+    assert active_translation_sentence_object(state) is None
+    visible_state = interactor_lesson_state_object(state)
+    assert visible_state["phase"] == "discussion"
+    assert visible_state["translation_quiz"] is None
+    assert visible_state["current_translation_index"] is None
+    # Original state preserves the generated quiz for resuming translation.
+    assert len(state["translation_quiz"]["sentences_en"]) == 5
+
+
 def test_interactor_lesson_state_omits_operational_metadata():
     state = sample_lesson_state()
     state["audio_file_name"] = "lesson.wav"
