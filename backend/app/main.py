@@ -200,6 +200,58 @@ async def health() -> dict[str, str]:
     return {"status": "ok", "service": "svenska-backend"}
 
 
+_PRIVACY_POLICY_HTML = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaha — Privacy Policy</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c1917; background: #faf8f4; }
+    h1, h2 { color: #1c1917; }
+    h1 { margin-bottom: 4px; }
+    .meta { color: #57534e; font-size: 0.95rem; margin-bottom: 28px; }
+    a { color: #2f5d50; }
+  </style>
+</head>
+<body>
+  <h1>Jaha — Privacy Policy</h1>
+  <p class="meta">Last updated: December 16, 2026 &middot; App: Jaha (<code>se.jaha.android</code>)</p>
+
+  <h2>1. Overview</h2>
+  <p>Jaha is a Swedish language learning app developed by Jaha App. This policy explains what data we collect, how we use it, and how you can request deletion of your data.</p>
+
+  <h2>2. Data We Collect</h2>
+  <ul>
+    <li><strong>Account information (optional):</strong> You can use Jaha as a guest without signing in. If you choose to sign in with Google or Apple, we store your name, email address, and provider identifier to sync your progress across devices.</li>
+    <li><strong>Learning progress and text input:</strong> Lesson completions, vocabulary practice, placement answers, and text messages you send to the Swedish tutor are stored on our server to provide the service.</li>
+    <li><strong>Voice audio (Speaking practice):</strong> When you use Speaking practice, audio recorded through your microphone is transmitted over HTTPS to transcribe your speech and generate tutor responses. Audio is used only to deliver the interactive speaking session and is not sold or used for advertising.</li>
+  </ul>
+
+  <h2>3. How We Use and Share Data</h2>
+  <p>We use your data solely to operate and improve Jaha's lessons, speech transcription, and AI tutor features. To generate tutor responses and process speech, text and audio inputs are sent securely to our AI and speech service providers (such as OpenAI, Anthropic, and ElevenLabs) strictly as service processors. We do not sell personal data and we do not show third-party ads.</p>
+
+  <h2>4. Data Security</h2>
+  <p>All communication between the Jaha app and our backend servers is encrypted in transit using HTTPS/TLS.</p>
+
+  <h2>5. Data Deletion</h2>
+  <p>You may request deletion of your account and all associated learning data at any time by emailing <a href="mailto:jaha.support@gmail.com">jaha.support@gmail.com</a> from the email address linked to your account (or including your account email). We will delete your data within 30 days and confirm by email.</p>
+
+  <h2>6. Children's Privacy</h2>
+  <p>Jaha is intended for general audiences aged 13 and older and is not directed at children under 13.</p>
+
+  <h2>7. Contact</h2>
+  <p>If you have any questions about this privacy policy, contact us at <a href="mailto:jaha.support@gmail.com">jaha.support@gmail.com</a>.</p>
+</body>
+</html>
+"""
+
+
+@app.get("/privacy", response_class=HTMLResponse)
+async def privacy_policy() -> HTMLResponse:
+    return HTMLResponse(_PRIVACY_POLICY_HTML)
+
+
 def require_usage_dashboard_token(
     token: str | None = Query(default=None),
     x_dashboard_token: str | None = Header(default=None, alias="X-Dashboard-Token"),
