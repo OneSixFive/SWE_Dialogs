@@ -110,3 +110,5 @@
 {"id":"int-522df88f","kind":"field_change","created_at":"2026-12-15T19:35:04.465780742Z","actor":"Dima_VM","issue_id":"svenska-ev0","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
 {"id":"int-e46330b3","kind":"field_change","created_at":"2026-12-15T19:53:31.630369113Z","actor":"Dima_VM","issue_id":"svenska-grk","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
 {"id":"int-463548fc","kind":"field_change","created_at":"2026-12-15T19:54:39.067109733Z","actor":"Dima_VM","issue_id":"svenska-grk","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
+{"id":"int-7f2f604e","kind":"field_change","created_at":"2026-12-16T12:23:24.365005Z","actor":"Dima","issue_id":"svenska-hob","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
+{"id":"int-8d2766d6","kind":"field_change","created_at":"2026-12-16T12:29:23.630173Z","actor":"Dima","issue_id":"svenska-hob","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
