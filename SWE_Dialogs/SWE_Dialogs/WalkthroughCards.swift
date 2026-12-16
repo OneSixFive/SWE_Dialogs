@@ -128,9 +128,6 @@ enum Walkthrough {
             CoachMark(step: .answer, anchor: .chatInput,
                       text: "Svara på lärarens frågor här, på svenska.",
                       textEN: "Answer the teacher's questions here, in Swedish."),
-            CoachMark(step: .nextStep, anchor: .nextKey,
-                      text: "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
-                      textEN: "Tap Nästa to move on. Press and hold it if you want to go back."),
             CoachMark(step: .selectWord, anchor: .chat,
                       text: "Markera ett ord för att översätta det.",
                       textEN: "Select a word to translate it."),
@@ -138,6 +135,12 @@ enum Walkthrough {
                       text: "Till sist pratar du med läraren här.",
                       textEN: "Finally, you talk with the teacher here."),
         ]
+    }
+
+    static func nextStep() -> [CoachMark] {
+        [CoachMark(step: .nextStep, anchor: .nextKey,
+                   text: "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
+                   textEN: "Tap Nästa to move on. Press and hold it if you want to go back.")]
     }
 
     static func translation() -> [CoachMark] {

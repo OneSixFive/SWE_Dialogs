@@ -1196,6 +1196,10 @@ struct LessonDetailView: View {
             guard hasQuiz, !isLessonFlowFinished else { return }
             $coachQueue.presentPending(Walkthrough.translation())
         }
+        .onChange(of: isNextStepReadyForWalkthrough) { _, isReady in
+            guard isReady else { return }
+            $coachQueue.presentPending(Walkthrough.nextStep())
+        }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .background:
@@ -1777,6 +1781,13 @@ struct LessonDetailView: View {
             return true
         }
         return hasResponseForActiveComprehensionQuestion(in: generatedLesson)
+    }
+
+    private var isNextStepReadyForWalkthrough: Bool {
+        canAdvanceLessonStep &&
+            !isSending &&
+            !isRequestingTranslationQuiz &&
+            messages.last?.role == .assistant
     }
 
     private var canStepBackLessonStep: Bool {

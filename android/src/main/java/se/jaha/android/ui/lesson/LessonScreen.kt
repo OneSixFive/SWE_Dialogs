@@ -123,6 +123,10 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     LaunchedEffect(hasTranslationQuiz) {
         if (hasTranslationQuiz && !vm.isFlowFinished) coachQueue.presentPending(Walkthrough.translation())
     }
+    val nextStepReady = vm.canAdvance && !vm.sending && !vm.requestingQuiz && vm.messages.lastOrNull()?.isUser == false
+    LaunchedEffect(nextStepReady) {
+        if (nextStepReady) coachQueue.presentPending(Walkthrough.nextStep())
+    }
     CoachMarkHost(coachQueue)
 
     val ready = vm.audio as? AudioAvailability.Ready

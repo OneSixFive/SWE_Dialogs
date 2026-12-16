@@ -168,13 +168,16 @@ object Walkthrough {
             "Här kan du läsa dialogen.", "Here you can read the dialogue."),
         CoachMark(WalkthroughStep.Answer, CoachAnchor.ChatInput,
             "Svara på lärarens frågor här, på svenska.", "Answer the teacher's questions here, in Swedish."),
-        CoachMark(WalkthroughStep.NextStep, CoachAnchor.NextKey,
-            "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
-            "Tap Nästa to move on. Press and hold it if you want to go back."),
         CoachMark(WalkthroughStep.SelectWord, CoachAnchor.Chat,
             "Markera ett ord för att översätta det.", "Select a word to translate it."),
         CoachMark(WalkthroughStep.Speak, CoachAnchor.SpeakKey,
             "Till sist pratar du med läraren här.", "Finally, you talk with the teacher here."),
+    )
+
+    fun nextStep() = listOf(
+        CoachMark(WalkthroughStep.NextStep, CoachAnchor.NextKey,
+            "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
+            "Tap Nästa to move on. Press and hold it if you want to go back."),
     )
 
     fun translation() = listOf(
