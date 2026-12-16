@@ -72,6 +72,7 @@ enum class WalkthroughStep(val key: String) {
     Listen("listen"),
     ReadDialogue("readDialogue"),
     Answer("answer"),
+    NextStep("nextStep"),
     SelectWord("selectWord"),
     Speak("speak"),
     Translation("translation"),
@@ -85,7 +86,7 @@ enum class WalkthroughStep(val key: String) {
 }
 
 /** Controls a tip can point at. Mark one with [Modifier.coachAnchor]. */
-enum class CoachAnchor { ActiveLesson, CreateLesson, SpeechOnly, TapeDeck, DialogueKey, Chat, ChatInput, SpeakKey, StartKey, TalkKey, RevealKey, ReplayKey, HintKey }
+enum class CoachAnchor { ActiveLesson, CreateLesson, SpeechOnly, TapeDeck, DialogueKey, Chat, ChatInput, NextKey, SpeakKey, StartKey, TalkKey, RevealKey, ReplayKey, HintKey }
 
 data class CoachMark(val step: WalkthroughStep, val anchor: CoachAnchor?, val text: String, val textEn: String)
 
@@ -167,6 +168,9 @@ object Walkthrough {
             "Här kan du läsa dialogen.", "Here you can read the dialogue."),
         CoachMark(WalkthroughStep.Answer, CoachAnchor.ChatInput,
             "Svara på lärarens frågor här, på svenska.", "Answer the teacher's questions here, in Swedish."),
+        CoachMark(WalkthroughStep.NextStep, CoachAnchor.NextKey,
+            "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
+            "Tap Nästa to move on. Press and hold it if you want to go back."),
         CoachMark(WalkthroughStep.SelectWord, CoachAnchor.Chat,
             "Markera ett ord för att översätta det.", "Select a word to translate it."),
         CoachMark(WalkthroughStep.Speak, CoachAnchor.SpeakKey,

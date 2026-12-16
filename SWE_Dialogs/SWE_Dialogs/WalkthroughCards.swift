@@ -12,6 +12,7 @@ enum WalkthroughStep: String, CaseIterable {
     case listen
     case readDialogue
     case answer
+    case nextStep
     case selectWord
     case speak
     case translation
@@ -33,6 +34,7 @@ enum CoachAnchor: Hashable {
     case dialogueKey
     case chat
     case chatInput
+    case nextKey
     case speakKey
     case startKey
     case talkKey
@@ -126,6 +128,9 @@ enum Walkthrough {
             CoachMark(step: .answer, anchor: .chatInput,
                       text: "Svara på lärarens frågor här, på svenska.",
                       textEN: "Answer the teacher's questions here, in Swedish."),
+            CoachMark(step: .nextStep, anchor: .nextKey,
+                      text: "Tryck på Nästa för att gå vidare. Håll in den om du vill gå tillbaka.",
+                      textEN: "Tap Nästa to move on. Press and hold it if you want to go back."),
             CoachMark(step: .selectWord, anchor: .chat,
                       text: "Markera ett ord för att översätta det.",
                       textEN: "Select a word to translate it."),
@@ -195,12 +200,16 @@ private struct CoachAnchorKey: PreferenceKey {
 extension View {
     /// Marks this view as the control a tip can point at.
     func coachAnchor(_ anchor: CoachAnchor) -> some View {
-        anchorPreference(key: CoachAnchorKey.self, value: .bounds) { [anchor: $0] }
+        transformAnchorPreference(key: CoachAnchorKey.self, value: .bounds) { value, bounds in
+            value[anchor] = bounds
+        }
     }
 
     /// Marks this view as the anchor only while `isOn` (e.g. the lit lesson tile).
     func coachAnchor(_ anchor: CoachAnchor, when isOn: Bool) -> some View {
-        anchorPreference(key: CoachAnchorKey.self, value: .bounds) { isOn ? [anchor: $0] : [:] }
+        transformAnchorPreference(key: CoachAnchorKey.self, value: .bounds) { value, bounds in
+            if isOn { value[anchor] = bounds }
+        }
     }
 
     /// Shows the first tip of `queue` over this view, pointing at its anchor

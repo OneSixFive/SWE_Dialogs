@@ -557,7 +557,7 @@ private fun InputLedge(vm: LessonViewModel) {
                                 vm.advance()
                             }
                         },
-                        Modifier.width(92.dp),
+                        Modifier.width(92.dp).coachAnchor(CoachAnchor.NextKey),
                         RetroKeyTint.Accent,
                         enabled = canTapNext || canTriggerBack,
                         visuallyEnabled = canTapNext,

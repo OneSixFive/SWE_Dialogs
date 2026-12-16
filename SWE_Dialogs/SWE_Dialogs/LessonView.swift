@@ -3161,6 +3161,7 @@ struct LessonChatInputBar: View {
             .accessibilityLabel("Skicka")
 
             nextStepKey
+                .coachAnchor(.nextKey, when: onPreviousStep != nil)
         }
         .onChange(of: canTriggerBackMenu) { _, canTrigger in
             if !canTrigger {
