@@ -3,9 +3,11 @@ package se.jaha.android.ui.onboarding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.serialization.KSerializer
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -27,6 +29,7 @@ import se.jaha.android.data.SessionState
  */
 class OnboardingViewModel(
     private val container: AppContainer,
+    private val savedState: SavedStateHandle,
     val recommendationOnly: Boolean = false,
 ) : ViewModel() {
     sealed interface Step {
@@ -38,19 +41,47 @@ class OnboardingViewModel(
 
     var step by mutableStateOf<Step>(Step.Welcome)
         private set
-    var answer by mutableStateOf("")
+    private var _answer by mutableStateOf(savedState.get<String>(KEY_ANSWER).orEmpty())
+    var answer: String
+        get() = _answer
+        set(value) {
+            _answer = value
+            savedState[KEY_ANSWER] = value
+        }
     var busy by mutableStateOf(false)
         private set
     var error by mutableStateOf<String?>(null)
         private set
 
-    private var assessmentId: String? = null
+    private var assessmentId: String?
+        get() = savedState.get<String>(KEY_ASSESSMENT_ID)
+        set(value) {
+            if (value == null) savedState.remove<String>(KEY_ASSESSMENT_ID) else savedState[KEY_ASSESSMENT_ID] = value
+        }
     private var finished = false
+    private var wasBackgrounded = false
     private val backend get() = container.backend
     private val session get() = container.sessionStore
 
     init {
-        if (recommendationOnly) startTest()
+        val savedId = assessmentId
+        if (savedId != null) {
+            reconcileStatus(allowSilentResetOnNotFound = true)
+        } else if (recommendationOnly) {
+            startTest()
+        }
+    }
+
+    fun onBackground() {
+        wasBackgrounded = true
+    }
+
+    fun onForeground() {
+        if (!wasBackgrounded) return
+        wasBackgrounded = false
+        if (!busy && assessmentId != null) {
+            reconcileStatus(allowSilentResetOnNotFound = false)
+        }
     }
 
     fun showSignIn() {
@@ -77,6 +108,7 @@ class OnboardingViewModel(
         val query = if (recommendationOnly) mapOf("recommendation_only" to "true") else emptyMap()
         val response = postEmpty("/me/placement", PlacementResponse.serializer(), query)
         assessmentId = response.assessmentId
+        answer = ""
         show(response)
     }
 
@@ -85,11 +117,18 @@ class OnboardingViewModel(
         val id = assessmentId ?: return
         val text = if (skipped) "" else answer.trim()
         launchStep {
-            val response: PlacementResponse = backend.post(
-                "/me/placement/$id/answers",
-                PlacementAnswerRequest(question.number, text, skipped),
-            )
-            answer = ""
+            val response: PlacementResponse = try {
+                backend.post(
+                    "/me/placement/$id/answers",
+                    PlacementAnswerRequest(question.number, text, skipped),
+                )
+            } catch (conflict: BackendError.Api) {
+                if (conflict.status != 409) throw conflict
+                pollUntilAdvanced(id, question.number)
+            }
+            if (response.status != "asking" || response.questionNumber > question.number) {
+                answer = ""
+            }
             show(response)
         }
     }
@@ -111,8 +150,56 @@ class OnboardingViewModel(
         finish()
     }
 
+    private fun reconcileStatus(allowSilentResetOnNotFound: Boolean) {
+        val id = assessmentId ?: return
+        if (busy) return
+        val previousQuestion = (step as? Step.Question)?.number
+        busy = true
+        viewModelScope.launch {
+            try {
+                if (!recommendationOnly) ensureGuestSession()
+                val response: PlacementResponse = backend.get("/me/placement/$id")
+                error = null
+                if (previousQuestion != null && (response.status != "asking" || response.questionNumber > previousQuestion)) {
+                    answer = ""
+                }
+                show(response)
+            } catch (cancel: CancellationException) {
+                throw cancel
+            } catch (api: BackendError.Api) {
+                if (api.status == 404) {
+                    assessmentId = null
+                    if (allowSilentResetOnNotFound) {
+                        step = Step.Welcome
+                        if (recommendationOnly) {
+                            busy = false
+                            startTest()
+                            return@launch
+                        }
+                    }
+                }
+            } catch (_: Exception) {
+                // Keep existing state and typed draft for manual retry.
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    private suspend fun pollUntilAdvanced(id: String, previousQuestion: Int): PlacementResponse {
+        var latest: PlacementResponse = backend.get("/me/placement/$id")
+        repeat(15) {
+            if (latest.status != "asking" || latest.questionNumber > previousQuestion) return latest
+            delay(1000)
+            latest = backend.get("/me/placement/$id")
+        }
+        return latest
+    }
+
     private fun finish() {
         finished = true
+        assessmentId = null
+        answer = ""
         session.completeOnboarding()
     }
 
@@ -132,6 +219,7 @@ class OnboardingViewModel(
         if (response.status == "asking" && sentence != null) {
             step = Step.Question(sentence, response.questionNumber, response.maxQuestions)
         } else if (result != null) {
+            if (recommendationOnly) assessmentId = null
             step = Step.Result(result)
         }
     }
@@ -158,5 +246,7 @@ class OnboardingViewModel(
 
     private companion object {
         const val GENERIC_ERROR = "Något gick fel. Kontrollera anslutningen och försök igen."
+        const val KEY_ASSESSMENT_ID = "placement_assessment_id"
+        const val KEY_ANSWER = "placement_answer"
     }
 }

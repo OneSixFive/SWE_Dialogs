@@ -63,8 +63,10 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupPositionProvider
 import androidx.compose.ui.window.PopupProperties
-import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import se.jaha.android.AppContainer
@@ -95,7 +97,7 @@ fun LessonRoute(container: AppContainer, lessonId: String, onBack: () -> Unit, o
         LessonPlaceholderScreen(container, lessonId, onBack)
         return
     }
-    val vm: LessonViewModel = viewModel(key = lessonId) { LessonViewModel(container, lesson) }
+    val vm: LessonViewModel = viewModel(key = lessonId) { LessonViewModel(container, lesson, createSavedStateHandle()) }
     LessonScreen(vm, lesson, onBack, onSpeak)
 }
 
@@ -104,7 +106,7 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     BackHandler(onBack = onBack)
     val toolbar = remember { TranslateTextToolbar() }
     val clipboard = LocalClipboardManager.current
-    val player = remember { TapePlayer() }
+    val player = vm.player
 
     // Onboarding walkthrough, first branch: a lesson nobody has written yet gets
     // tips on Skapa lektion / Bara tal; the tips for how a lesson is done wait
@@ -137,8 +139,8 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
             delay(200)
         }
     }
-    LifecycleResumeEffect(Unit) { onPauseOrDispose { player.pause() } }
-    androidx.compose.runtime.DisposableEffect(Unit) { onDispose { player.release() } }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.onBackground() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.onForeground() }
 
     CompositionLocalProvider(LocalTextToolbar provides toolbar) {
         Column(

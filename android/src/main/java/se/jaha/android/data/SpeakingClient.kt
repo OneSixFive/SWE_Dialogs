@@ -1,13 +1,14 @@
 package se.jaha.android.data
 
 import android.annotation.SuppressLint
+import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.AudioTrack
 import android.media.MediaRecorder
 import android.util.Base64
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
@@ -21,6 +22,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.RequestBody.Companion.toRequestBody
+import okhttp3.Response
+import se.jaha.android.service.AudioFocusHelper
 import java.io.ByteArrayOutputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -31,6 +34,18 @@ data class SpeakingStart(
     @SerialName("session_id") val sessionId: String,
     @SerialName("timeout_seconds") val timeoutSeconds: Int = 600,
     @SerialName("expected_wait_seconds") val expectedWaitSeconds: Int? = null,
+)
+
+@Serializable
+data class SpeakingSessionStatus(
+    @SerialName("session_id") val sessionId: String,
+    val status: String,
+    @SerialName("turn_number") val turnNumber: Int = 0,
+    @SerialName("latest_client_turn_id") val latestClientTurnId: String? = null,
+    @SerialName("latest_tutor_text") val latestTutorText: String? = null,
+    @SerialName("has_latest_audio") val hasLatestAudio: Boolean = false,
+    @SerialName("practice_complete") val practiceComplete: Boolean = false,
+    @SerialName("remaining_seconds") val remainingSeconds: Int = 0,
 )
 
 @Serializable
@@ -45,10 +60,17 @@ private data class SpeakingHint(val reply: String)
 @Serializable
 private data class SpeakingEvent(
     val type: String,
+    @SerialName("turn_number") val turnNumber: Int? = null,
     val say: String? = null,
     @SerialName("practice_complete") val practiceComplete: Boolean? = null,
     val pcm: String? = null,
     val detail: String? = null,
+)
+
+data class SpeakingTurnResult(
+    val turnNumber: Int?,
+    val tutorText: String,
+    val practiceComplete: Boolean,
 )
 
 class SpeakingInterrupted(message: String) : Exception(message)
@@ -60,7 +82,10 @@ class SpeakingRecording(val wav: ByteArray, val seconds: Double)
  * records the learner as 16 kHz WAV, and plays the tutor's streamed
  * 24 kHz PCM through an AudioTrack.
  */
-class SpeakingClient(private val backend: BackendClient) {
+class SpeakingClient(
+    private val backend: BackendClient,
+    context: Context,
+) {
     private var lessonId: String? = null
     private var sessionId: String? = null
     private var recorder: AudioRecord? = null
@@ -69,6 +94,21 @@ class SpeakingClient(private val backend: BackendClient) {
     private var recordBuffer = ByteArrayOutputStream()
     private var track: AudioTrack? = null
     private var lastTutorAudio: List<ByteArray> = emptyList()
+
+    private val audioFocus = AudioFocusHelper(
+        context = context,
+        focusGain = AudioManager.AUDIOFOCUS_GAIN_TRANSIENT,
+        onLoss = {
+            if (recording) {
+                cancelRecording()
+                onRecordingInterrupted?.invoke()
+            }
+        },
+    )
+
+    var onRecordingInterrupted: (() -> Unit)? = null
+
+    val currentSessionId: String? get() = sessionId
 
     private val base get() = "/me/lesson-sessions/$lessonId/speaking/sessions/$sessionId"
 
@@ -82,8 +122,14 @@ class SpeakingClient(private val backend: BackendClient) {
         return start
     }
 
+    fun resumeSession(lessonId: String, sessionId: String) {
+        this.lessonId = lessonId
+        this.sessionId = sessionId
+    }
+
     @SuppressLint("MissingPermission") // The screen asks for RECORD_AUDIO before Starta.
     fun startRecording() {
+        audioFocus.request()
         val minBuffer = AudioRecord.getMinBufferSize(RECORD_RATE, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT)
         val record = AudioRecord(
             MediaRecorder.AudioSource.VOICE_RECOGNITION,
@@ -121,19 +167,76 @@ class SpeakingClient(private val backend: BackendClient) {
         return SpeakingRecording(wav(pcm), pcm.size / (RECORD_RATE * 2.0))
     }
 
+    /** Safely discards an in-progress recording without closing the Speaking session. */
+    fun cancelRecording() {
+        val record = recorder ?: return
+        recording = false
+        recordThread?.join(500)
+        recordThread = null
+        runCatching { record.stop() }
+        record.release()
+        recorder = null
+        synchronized(recordBuffer) { recordBuffer.reset() }
+        audioFocus.abandon()
+    }
+
+    suspend fun sessionStatus(): SpeakingSessionStatus {
+        check(sessionId != null) { "Speaking practice has not started." }
+        return backend.get(base)
+    }
+
     /**
      * Sends one recording (null for the tutor's opening) and returns once the
-     * reply has finished playing, with whether the practice is complete.
-     * [beforeSpeech] runs when the first audio arrives and holds playback until it returns.
+     * reply has finished playing, with turn metadata and whether practice is complete.
      */
     suspend fun performTurn(
         audio: ByteArray?,
+        clientTurnId: String? = null,
         beforeSpeech: (suspend () -> Unit)?,
+        onTurnCommitted: ((Int?, String) -> Unit)? = null,
         onTutorSpeechStarted: (String) -> Unit,
-    ): Boolean = coroutineScope {
+    ): SpeakingTurnResult {
         check(sessionId != null) { "Speaking practice has not started." }
         val body = audio?.toRequestBody("audio/wav".toMediaType()) ?: ByteArray(0).toRequestBody()
-        val response = backend.openStream("POST", "$base/turns", body, timeoutSeconds = if (audio == null) 90 else 60)
+        val headers = if (!clientTurnId.isNullOrBlank()) mapOf("X-Speaking-Turn-Id" to clientTurnId) else emptyMap()
+        val response = backend.openStream(
+            method = "POST",
+            path = "$base/turns",
+            body = body,
+            headers = headers,
+            timeoutSeconds = if (audio == null) 90 else 60,
+        )
+        return consumeTurnResponse(response, beforeSpeech, onTurnCommitted, onTutorSpeechStarted)
+            ?: throw SpeakingInterrupted("Empty speaking turn response.")
+    }
+
+    /** Attaches to an in-flight turn or replays the latest committed turn (`null` on 204). */
+    suspend fun recoverLatestTurn(
+        beforeSpeech: (suspend () -> Unit)?,
+        onTurnCommitted: ((Int?, String) -> Unit)? = null,
+        onTutorSpeechStarted: (String) -> Unit,
+    ): SpeakingTurnResult? {
+        check(sessionId != null) { "Speaking practice has not started." }
+        val response = backend.openStream(
+            method = "GET",
+            path = "$base/turns/latest",
+            timeoutSeconds = 90,
+            passStatuses = setOf(204),
+        )
+        if (response.code == 204) {
+            response.close()
+            return null
+        }
+        return consumeTurnResponse(response, beforeSpeech, onTurnCommitted, onTutorSpeechStarted)
+    }
+
+    private suspend fun consumeTurnResponse(
+        response: Response,
+        beforeSpeech: (suspend () -> Unit)?,
+        onTurnCommitted: ((Int?, String) -> Unit)?,
+        onTutorSpeechStarted: (String) -> Unit,
+    ): SpeakingTurnResult? = coroutineScope {
+        audioFocus.request()
         val player = newTrack()
         track = player
         val pcmQueue = Channel<ByteArray>(Channel.UNLIMITED)
@@ -142,6 +245,8 @@ class SpeakingClient(private val backend: BackendClient) {
             for (pcm in pcmQueue) player.write(pcm, 0, pcm.size)
         }
         val received = mutableListOf<ByteArray>()
+        var sawEvent = false
+        var turnNumber: Int? = null
         var text = ""
         var complete = false
         var started = false
@@ -162,11 +267,14 @@ class SpeakingClient(private val backend: BackendClient) {
                 while (true) {
                     val line = withContext(Dispatchers.IO) { source.readUtf8Line() } ?: break
                     if (line.isBlank()) continue
+                    sawEvent = true
                     val event = backend.json.decodeFromString(SpeakingEvent.serializer(), line)
                     when (event.type) {
                         "turn" -> {
+                            turnNumber = event.turnNumber
                             text = event.say.orEmpty()
                             complete = event.practiceComplete == true
+                            onTurnCommitted?.invoke(turnNumber, text)
                         }
                         "audio" -> {
                             val pcm = Base64.decode(event.pcm ?: continue, Base64.DEFAULT)
@@ -194,20 +302,25 @@ class SpeakingClient(private val backend: BackendClient) {
                     }
                 }
             }
+            if (!sawEvent) return@coroutineScope null
             ensureActive()
             startSpeech()
             lastTutorAudio = received
             pcmQueue.close()
             writer.join()
             if (started) awaitDrain(player, totalFrames)
-            complete
+            SpeakingTurnResult(turnNumber = turnNumber, tutorText = text, practiceComplete = complete)
         } catch (e: Throwable) {
+            if (received.isNotEmpty()) lastTutorAudio = received
             startupTimer?.cancel()
             pcmQueue.close()
             writer.cancel()
             throw e
         } finally {
-            withContext(NonCancellable) { releaseTrack(player) }
+            withContext(NonCancellable) {
+                releaseTrack(player)
+                audioFocus.abandon()
+            }
         }
     }
 
@@ -215,6 +328,7 @@ class SpeakingClient(private val backend: BackendClient) {
     suspend fun replayLastTutorSpeech() = coroutineScope {
         val audio = lastTutorAudio
         if (audio.isEmpty()) return@coroutineScope
+        audioFocus.request()
         val player = newTrack()
         track = player
         try {
@@ -222,7 +336,10 @@ class SpeakingClient(private val backend: BackendClient) {
             withContext(Dispatchers.IO) { audio.forEach { player.write(it, 0, it.size) } }
             awaitDrain(player, audio.sumOf { it.size / 2L })
         } finally {
-            withContext(NonCancellable) { releaseTrack(player) }
+            withContext(NonCancellable) {
+                releaseTrack(player)
+                audioFocus.abandon()
+            }
         }
     }
 
@@ -231,17 +348,16 @@ class SpeakingClient(private val backend: BackendClient) {
 
     suspend fun translateTutorLine(): SpeakingTranslation = backend.get("$base/translation")
 
-    suspend fun stop() {
-        recording = false
-        recorder?.let { runCatching { it.stop() }; it.release() }
-        recorder = null
+    suspend fun stop(notifyServer: Boolean = true) {
+        cancelRecording()
         track?.let { releaseTrack(it) }
+        audioFocus.abandon()
         lastTutorAudio = emptyList()
         val lesson = lessonId
         val session = sessionId
         lessonId = null
         sessionId = null
-        if (lesson != null && session != null) {
+        if (notifyServer && lesson != null && session != null) {
             // Best effort; the server also expires the session at its hard timeout.
             runCatching { backend.send("DELETE", "/me/lesson-sessions/$lesson/speaking/sessions/$session") }
         }
@@ -288,10 +404,10 @@ class SpeakingClient(private val backend: BackendClient) {
     }
 
     companion object {
-        const val RECORD_RATE = 16_000
-        const val PLAY_RATE = 24_000
+        private const val RECORD_RATE = 16_000
+        private const val PLAY_RATE = 24_000
         private const val STARTUP_MS = 250L
-        private const val STARTUP_BYTES = PLAY_RATE * 2 / 4
+        private const val STARTUP_BYTES = (PLAY_RATE * STARTUP_MS / 1000 * 2).toInt()
 
         suspend fun planStatus(backend: BackendClient, lessonId: String): SpeakingPlanStatus =
             backend.get("/me/lesson-sessions/$lessonId/speaking/plan")
@@ -300,15 +416,22 @@ class SpeakingClient(private val backend: BackendClient) {
             backend.send("POST", "/me/lesson-sessions/$lessonId/speaking/plan/regenerate", body = ByteArray(0).toRequestBody())
         }
 
-        /** 16-bit mono PCM wrapped in a RIFF/WAVE header. */
-        fun wav(pcm: ByteArray, rate: Int = RECORD_RATE): ByteArray {
+        private fun wav(pcm: ByteArray): ByteArray {
             val header = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN).apply {
-                put("RIFF".toByteArray()); putInt(36 + pcm.size); put("WAVE".toByteArray())
-                put("fmt ".toByteArray()); putInt(16); putShort(1); putShort(1)
-                putInt(rate); putInt(rate * 2); putShort(2); putShort(16)
-                put("data".toByteArray()); putInt(pcm.size)
-            }
-            return header.array() + pcm
+                put("RIFF".toByteArray())
+                putInt(36 + pcm.size)
+                put("WAVEfmt ".toByteArray())
+                putInt(16)
+                putShort(1) // PCM
+                putShort(1) // mono
+                putInt(RECORD_RATE)
+                putInt(RECORD_RATE * 2)
+                putShort(2)
+                putShort(16)
+                put("data".toByteArray())
+                putInt(pcm.size)
+            }.array()
+            return header + pcm
         }
     }
 }

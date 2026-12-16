@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.NavHost
@@ -115,7 +116,7 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                     }
                     composable("more/placement") {
                         val placement: OnboardingViewModel = viewModel {
-                            OnboardingViewModel(container, recommendationOnly = true)
+                            OnboardingViewModel(container, createSavedStateHandle(), recommendationOnly = true)
                         }
                         OnboardingScreen(placement, auth, onClose = { nav.popBackStack() })
                     }

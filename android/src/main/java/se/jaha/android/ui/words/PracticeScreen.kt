@@ -51,6 +51,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -86,6 +88,7 @@ fun PracticeScreen(container: AppContainer, practiceId: String, onBack: () -> Un
     var panel by remember { mutableStateOf<PracticePanel?>(null) }
     var confirmEnd by remember { mutableStateOf(false) }
     var draft by rememberSaveable { mutableStateOf("") }
+    var wasBackgrounded by remember { mutableStateOf(false) }
 
     LaunchedEffect(practiceId) {
         try {
@@ -96,8 +99,21 @@ fun PracticeScreen(container: AppContainer, practiceId: String, onBack: () -> Un
             if (repo.sessions.value[practiceId] == null) error = "Kunde inte hämta övningen."
         }
     }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
+        wasBackgrounded = true
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        if (wasBackgrounded) {
+            wasBackgrounded = false
+            if (!busy) {
+                scope.launch {
+                    runCatching { repo.load(practiceId) }.onSuccess { error = null }
+                }
+            }
+        }
+    }
 
-    fun run(failure: String, action: suspend () -> Unit) {
+    fun run(failure: String, onFailure: (() -> Unit)? = null, action: suspend () -> Unit) {
         if (busy) return
         busy = true
         error = null
@@ -107,6 +123,7 @@ fun PracticeScreen(container: AppContainer, practiceId: String, onBack: () -> Un
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
+                onFailure?.invoke()
                 error = failure
             } finally {
                 busy = false
@@ -117,8 +134,14 @@ fun PracticeScreen(container: AppContainer, practiceId: String, onBack: () -> Un
     fun send(text: String, lookup: TranslationLookup? = null) {
         val trimmed = text.trim()
         if (trimmed.isEmpty() || practice?.isActive != true || busy) return
-        if (trimmed == draft.trim()) draft = ""
-        run("Svaret kom inte fram. Försök igen.") { repo.send(practiceId, trimmed, lookup) }
+        val clearedDraft = trimmed == draft.trim()
+        if (clearedDraft) draft = ""
+        run(
+            failure = "Svaret kom inte fram. Försök igen.",
+            onFailure = { if (clearedDraft && draft.isEmpty()) draft = trimmed },
+        ) {
+            repo.send(practiceId, trimmed, lookup)
+        }
     }
 
     Column(

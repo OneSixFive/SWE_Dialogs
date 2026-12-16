@@ -68,8 +68,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -79,6 +83,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -93,6 +98,9 @@ import se.jaha.android.ui.theme.RetroKeyFrame
 import se.jaha.android.ui.theme.RetroKeyTint
 import se.jaha.android.ui.theme.digitsStyle
 import se.jaha.android.ui.theme.faceplateBackground
+import kotlin.math.PI
+import kotlin.math.atan2
+import kotlin.math.hypot
 import kotlin.math.sin
 
 enum class OperatorPose { Resting, Working, Listening, Talking }
@@ -100,7 +108,9 @@ enum class OperatorPose { Resting, Working, Listening, Talking }
 /** Speaking practice (iOS `SpeakingPracticeView`): a push-to-talk call with the operator. */
 @Composable
 fun SpeakingScreen(container: AppContainer, lessonId: String, onClose: () -> Unit) {
-    val vm: SpeakingViewModel = viewModel(key = "speaking-$lessonId") { SpeakingViewModel(container, lessonId) }
+    val vm: SpeakingViewModel = viewModel(key = "speaking-$lessonId") {
+        SpeakingViewModel(container, lessonId, createSavedStateHandle())
+    }
     // Onboarding walkthrough, second branch: a stored plan starts in seconds,
     // a new one makes the first Starta wait up to a minute.
     val coachQueue = remember { mutableStateOf<List<CoachMark>>(emptyList()) }
@@ -125,9 +135,12 @@ fun SpeakingScreen(container: AppContainer, lessonId: String, onClose: () -> Uni
     }
 
     BackHandler { endAndClose() }
-    // Like iOS on `.background`: leaving the app ends the call.
+    // Non-destructive backgrounding: keep the session alive and let tutor speech finish in the background.
     LifecycleEventEffect(Lifecycle.Event.ON_STOP) {
-        if (vm.connection != Connection.Idle && vm.connection != Connection.Completed) endAndClose()
+        vm.onBackground()
+    }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+        vm.onForeground()
     }
     DisposableEffect(Unit) {
         view.keepScreenOn = true
@@ -428,28 +441,148 @@ private fun RevealedText(vm: SpeakingViewModel, modifier: Modifier) {
 
 private const val SRC_W = 932f
 private const val SRC_H = 1456f
+private const val CORD_EXIT_X = 415f
 
-/** The operator artwork with the talk key in the foreground, joined by a cord. */
+/** The operator artwork with the talk key in the foreground, joined by a coiled cord (1:1 port of iOS `OperatorStage`). */
 @Composable
 fun OperatorStage(pose: OperatorPose, modifier: Modifier = Modifier, key: @Composable () -> Unit) {
-    Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
-        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-            val sceneHeight = minOf(maxHeight, maxWidth * (SRC_H / SRC_W))
-            Box(Modifier.height(sceneHeight).aspectRatio(SRC_W / SRC_H)) {
-                OperatorScene(pose, Modifier.fillMaxSize())
-            }
+    var stageOrigin by remember { mutableStateOf(Offset.Zero) }
+    var cordTo by remember { mutableStateOf<Offset?>(null) }
+    var cordFrom by remember { mutableStateOf<Offset?>(null) }
+
+    Box(
+        modifier.onGloballyPositioned { coords ->
+            stageOrigin = coords.positionInRoot()
+        },
+    ) {
+        val from = cordFrom
+        val to = cordTo
+        if (from != null && to != null) {
+            CoiledCord(
+                from = from - stageOrigin,
+                to = to - stageOrigin,
+                modifier = Modifier.fillMaxSize(),
+            )
         }
-        Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.Center) {
-            Canvas(Modifier.size(width = 130.dp, height = 40.dp).offset(y = (-30).dp)) {
-                val path = Path().apply {
-                    moveTo(size.width / 2, size.height)
-                    cubicTo(size.width * 0.1f, size.height * 0.8f, size.width * 0.3f, 0f, size.width * 0.45f, 0f)
+
+        Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
+            BoxWithConstraints(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .padding(bottom = 30.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                val sceneHeight = minOf(maxHeight, maxWidth * (SRC_H / SRC_W))
+                Box(
+                    Modifier
+                        .height(sceneHeight)
+                        .aspectRatio(SRC_W / SRC_H)
+                        .onGloballyPositioned { coords ->
+                            val origin = coords.positionInRoot()
+                            val w = coords.size.width.toFloat()
+                            val h = coords.size.height.toFloat()
+                            val scale = w / SRC_W
+                            cordTo = Offset(origin.x + CORD_EXIT_X * scale, origin.y + h - 2f * scale)
+                        },
+                ) {
+                    OperatorScene(pose, Modifier.fillMaxSize())
                 }
-                drawPath(path, Color(0.04f, 0.04f, 0.04f), style = Stroke(6.dp.toPx(), cap = StrokeCap.Round))
             }
-            key()
+            Box(
+                Modifier.onGloballyPositioned { coords ->
+                    val origin = coords.positionInRoot()
+                    cordFrom = Offset(
+                        origin.x + coords.size.width / 2f,
+                        origin.y + coords.size.height / 2f,
+                    )
+                },
+                contentAlignment = Alignment.Center,
+            ) {
+                key()
+            }
         }
     }
+}
+
+/** Coiled telephone cord running from behind the talk key up into the operator's machine (port of iOS `CoiledCord`). */
+@Composable
+private fun CoiledCord(from: Offset, to: Offset, modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val nearWidth = 12.dp.toPx()
+        val farWidth = 6.dp.toPx()
+        val c1 = Offset(from.x - 70.dp.toPx(), from.y - 30.dp.toPx())
+        val c2 = Offset(to.x + 32.dp.toPx(), to.y + 130.dp.toPx())
+        val samples = 90
+        val points = Array(samples + 1) { index ->
+            val t = index.toFloat() / samples
+            Offset(
+                x = cubicBezier(t, from.x, c1.x, c2.x, to.x),
+                y = cubicBezier(t, from.y, c1.y, c2.y, to.y),
+            )
+        }
+        fun widthAt(index: Int): Float = nearWidth + (farWidth - nearWidth) * index.toFloat() / samples
+
+        val shadowShift = Offset(2.dp.toPx(), 4.dp.toPx())
+        val shadowColor = Color.Black.copy(alpha = 0.28f)
+        val bodyColor = Color(0.04f, 0.04f, 0.04f)
+        val loopFill = Color(0.07f, 0.05f, 0.05f)
+        val loopStroke = Color.Black.copy(alpha = 0.7f)
+        val glintColor = Color(0.75f, 0.6f, 0.55f).copy(alpha = 0.38f)
+
+        // Soft shadow on the faceplate.
+        for (i in 1..samples) {
+            drawLine(
+                color = shadowColor,
+                start = points[i - 1] + shadowShift,
+                end = points[i] + shadowShift,
+                strokeWidth = widthAt(i) + 2.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+        }
+        // Rubber core.
+        for (i in 1..samples) {
+            drawLine(
+                color = bodyColor,
+                start = points[i - 1],
+                end = points[i],
+                strokeWidth = widthAt(i) * 0.7f,
+                cap = StrokeCap.Round,
+            )
+        }
+        // Glossy overlapping coil turns with upper-left specular glint.
+        var travelled = 0f
+        var nextTurn = 0f
+        val strokeWidth = 0.6.dp.toPx()
+        for (i in 1..samples) {
+            val a = points[i - 1]
+            val b = points[i]
+            val len = hypot((b.x - a.x).toDouble(), (b.y - a.y).toDouble()).toFloat()
+            travelled += len
+            if (travelled < nextTurn || len <= 0f) continue
+            val w = widthAt(i)
+            val angleDeg = (atan2((b.y - a.y).toDouble(), (b.x - a.x).toDouble()) * 180.0 / PI).toFloat()
+            translate(left = b.x, top = b.y) {
+                rotate(degrees = angleDeg, pivot = Offset.Zero) {
+                    val loopTopLeft = Offset(-w * 0.32f, -w / 2f)
+                    val loopSize = Size(w * 0.64f, w)
+                    drawOval(color = loopFill, topLeft = loopTopLeft, size = loopSize)
+                    drawOval(color = loopStroke, topLeft = loopTopLeft, size = loopSize, style = Stroke(strokeWidth))
+                }
+                drawOval(
+                    color = glintColor,
+                    topLeft = Offset(-w * 0.24f, -w * 0.34f),
+                    size = Size(w * 0.26f, w * 0.30f),
+                )
+            }
+            nextTurn = travelled + w * 0.4f
+        }
+    }
+}
+
+private fun cubicBezier(t: Float, p0: Float, p1: Float, p2: Float, p3: Float): Float {
+    val u = 1f - t
+    return u * u * u * p0 + 3f * u * u * t * p1 + 3f * u * t * t * p2 + t * t * t * p3
 }
 
 @Composable

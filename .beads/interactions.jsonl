@@ -113,3 +113,4 @@
 {"id":"int-7f2f604e","kind":"field_change","created_at":"2026-12-16T12:23:24.365005Z","actor":"Dima","issue_id":"svenska-hob","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
 {"id":"int-8d2766d6","kind":"field_change","created_at":"2026-12-16T12:29:23.630173Z","actor":"Dima","issue_id":"svenska-hob","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}
 {"id":"int-4859b115","kind":"field_change","created_at":"2026-12-16T15:26:18.266534Z","actor":"Dima","issue_id":"svenska-7pw","extra":{"field":"status","new_value":"in_progress","old_value":"open"}}
+{"id":"int-a6b3acb5","kind":"field_change","created_at":"2026-12-16T21:35:14.413035Z","actor":"Dima","issue_id":"svenska-7pw","extra":{"field":"status","new_value":"closed","old_value":"in_progress","reason":"Closed"}}

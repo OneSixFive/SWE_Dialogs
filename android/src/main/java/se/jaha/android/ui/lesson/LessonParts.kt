@@ -1,6 +1,11 @@
 package se.jaha.android.ui.lesson
 
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
+import se.jaha.android.service.AudioFocusHelper
+import se.jaha.android.service.MediaPlaybackService
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -86,8 +91,11 @@ fun formatClock(millis: Int): String {
     return "%d:%02d".format(seconds / 60, seconds % 60)
 }
 
-/** Wraps a MediaPlayer on the cached lesson WAV. */
-class TapePlayer {
+/** Wraps a MediaPlayer on the cached lesson WAV with AudioFocus and background MediaPlaybackService. */
+class TapePlayer(
+    private val context: Context,
+    private val lessonNumber: Int?,
+) {
     private var player: MediaPlayer? = null
     private var loadedPath: String? = null
     var playing by mutableStateOf(false)
@@ -97,17 +105,33 @@ class TapePlayer {
     var duration by mutableIntStateOf(0)
         private set
 
+    private val audioFocus = AudioFocusHelper(
+        context = context,
+        focusGain = AudioManager.AUDIOFOCUS_GAIN,
+        onLoss = { pause() },
+    )
+
     fun load(file: File) {
-        if (loadedPath == file.path) return
+        if (loadedPath == file.path && player != null) return
         release()
         val next = runCatching {
             MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build(),
+                )
                 setDataSource(file.path)
                 prepare()
                 setOnCompletionListener {
                     this@TapePlayer.playing = false
                     seekTo(0)
                     this@TapePlayer.position = 0
+                    audioFocus.abandon()
+                    if (!MediaPlaybackService.isSpeakingActive()) {
+                        MediaPlaybackService.stop(context)
+                    }
                 }
             }
         }.getOrNull() ?: return
@@ -119,8 +143,25 @@ class TapePlayer {
 
     fun toggle() {
         val p = player ?: return
-        if (p.isPlaying) p.pause() else p.start()
-        playing = p.isPlaying
+        if (p.isPlaying) {
+            pause()
+        } else {
+            if (MediaPlaybackService.isSpeakingActive()) return
+            audioFocus.request()
+            MediaPlaybackService.registerLessonPauseCallback { pause() }
+            MediaPlaybackService.onToggleLessonPlayback = { toggle() }
+            p.start()
+            playing = p.isPlaying
+            if (playing) {
+                MediaPlaybackService.startOrUpdate(
+                    context = context,
+                    title = MediaPlaybackService.lessonDialogueTitle(lessonNumber),
+                    subtitle = "Jaha",
+                    isPlaying = true,
+                    showToggle = true,
+                )
+            }
+        }
     }
 
     fun back5() = seekTo((player?.currentPosition ?: 0) - 5000)
@@ -134,6 +175,10 @@ class TapePlayer {
     fun pause() {
         player?.takeIf { it.isPlaying }?.pause()
         playing = false
+        audioFocus.abandon()
+        if (!MediaPlaybackService.isSpeakingActive()) {
+            MediaPlaybackService.stop(context)
+        }
     }
 
     fun tick() {
@@ -147,6 +192,10 @@ class TapePlayer {
         playing = false
         position = 0
         duration = 0
+        audioFocus.abandon()
+        if (!MediaPlaybackService.isSpeakingActive()) {
+            MediaPlaybackService.stop(context)
+        }
     }
 }
 

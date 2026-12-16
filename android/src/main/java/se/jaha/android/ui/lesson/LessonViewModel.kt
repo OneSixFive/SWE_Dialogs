@@ -3,6 +3,7 @@ package se.jaha.android.ui.lesson
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
@@ -47,9 +48,14 @@ enum class LessonPanel(val title: String, val lookupSurface: String) {
  * One lesson: the client-owned step machine (port of iOS `LessonSessionStore`
  * + `LessonDetailView`), synced to the server after every change.
  */
-class LessonViewModel(private val container: AppContainer, val lesson: CurriculumLesson) : ViewModel() {
+class LessonViewModel(
+    private val container: AppContainer,
+    val lesson: CurriculumLesson,
+    private val savedState: SavedStateHandle,
+) : ViewModel() {
     private val repo = container.lessons
     private val lessonId = lesson.id
+    val player = TapePlayer(container.appContext, lesson.number)
 
     var loading by mutableStateOf(true)
         private set
@@ -74,18 +80,38 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         private set
     var panel by mutableStateOf<LessonPanel?>(null)
     var flashDialogue by mutableStateOf(false)
-    var draft by mutableStateOf("")
+    private var _draft by mutableStateOf(savedState.get<String>(KEY_DRAFT).orEmpty())
+    var draft: String
+        get() = _draft
+        set(value) {
+            _draft = value
+            savedState[KEY_DRAFT] = value
+        }
 
     private var serverUpdatedAt: String? = null
     private var resetGeneration = false
-    private var regenerationKey: String? = null
+    private var regenerationKey: String?
+        get() = savedState.get<String>(KEY_REGEN_KEY)
+        set(value) {
+            if (value == null) savedState.remove<String>(KEY_REGEN_KEY) else savedState[KEY_REGEN_KEY] = value
+        }
+    private var pendingSharedGenAudio: Boolean?
+        get() = savedState.get<Boolean>(KEY_PENDING_GEN_AUDIO)
+        set(value) {
+            if (value == null) savedState.remove<Boolean>(KEY_PENDING_GEN_AUDIO) else savedState[KEY_PENDING_GEN_AUDIO] = value
+        }
     private val syncMutex = Mutex()
     private var syncPending = false
+    private var syncVersion = 0L
     private var audioJob: Job? = null
+    private var inBackground = false
+    private var pendingRetryMessage: Pair<String, TranslationLookup?>? = null
+    private var pendingQuizRetry = false
 
     val isGenerating get() = generatingStartedAt != null
     val audioReady get() = audio is AudioAvailability.Ready || audioOptional
     val isFlowFinished get() = state.isCompleted && state.translationQuiz != null
+    val canRetryLastMessage get() = pendingRetryMessage != null && !sending && !requestingQuiz
 
     init {
         viewModelScope.launch { estimates = repo.loadingEstimates() }
@@ -102,7 +128,44 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             error = "Kunde inte hämta lektionen."
         }
         loading = false
-        if (generated != null) reconcileAudio(requestIfMissing = !audioOptional)
+        if (generated != null) {
+            pendingSharedGenAudio = null
+            reconcileAudio(requestIfMissing = !audioOptional)
+        } else {
+            val savedGenAudio = pendingSharedGenAudio
+            if (savedGenAudio != null) createLesson(requestAudio = savedGenAudio)
+        }
+    }
+
+    fun onBackground() {
+        inBackground = true
+    }
+
+    fun onForeground() {
+        val cameFromBackground = inBackground
+        inBackground = false
+        if (syncPending) scheduleSync()
+        if (!cameFromBackground || loading) return
+
+        if (!isGenerating) {
+            when {
+                regenerationKey != null -> regenerate()
+                generated == null && pendingSharedGenAudio != null -> createLesson(requestAudio = pendingSharedGenAudio ?: true)
+                generated == null && error != null -> viewModelScope.launch { load() }
+            }
+        }
+        if (generated != null && audio !is AudioAvailability.Ready) {
+            reconcileAudio(requestIfMissing = !audioOptional, restartIfRunning = true)
+        }
+        if (generated != null && !sending && !requestingQuiz) {
+            val retry = pendingRetryMessage
+            if (retry != null && error == null) {
+                send(text = retry.first, lookup = retry.second, isRetry = true)
+            } else if (pendingQuizRetry) {
+                pendingQuizRetry = false
+                requestTranslationQuiz()
+            }
+        }
     }
 
     /**
@@ -136,26 +199,29 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     private fun scheduleSync() {
         syncPending = true
+        syncVersion += 1
         viewModelScope.launch {
             syncMutex.withLock {
                 var conflicts = 0
                 while (syncPending) {
-                    syncPending = false
+                    val attemptedVersion = syncVersion
                     try {
                         val wasCompleted = container.progress.progress.value[lessonId]?.isCompleted == true
                         val response = repo.upsert(state, generated, messages, serverUpdatedAt, resetGeneration)
                         serverUpdatedAt = response.serverUpdatedAt
                         resetGeneration = false
+                        if (syncVersion == attemptedVersion) syncPending = false
                         if (response.isCompleted != wasCompleted) runCatching { container.progress.refresh() }
                     } catch (conflict: SessionConflict) {
                         conflicts += 1
                         adopt(conflict.current)
+                        syncPending = false
                         error = "Lektionen ändrades på en annan enhet."
                         if (conflicts >= 3) break
                     } catch (e: CancellationException) {
                         throw e
                     } catch (_: Exception) {
-                        // Next change retries; the server keeps the last good copy.
+                        // Keep `syncPending = true` so foreground return or next edit retries without data loss.
                         break
                     }
                 }
@@ -175,10 +241,12 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             return
         }
         generatingStartedAt = System.currentTimeMillis()
+        pendingSharedGenAudio = requestAudio
         error = null
         viewModelScope.launch {
             try {
                 val lesson = repo.resolveArtifact(lessonId, requestAudio)
+                pendingSharedGenAudio = null
                 generated = lesson
                 audioOptional = !requestAudio
                 val next = if (state.phase == Phase.NOT_STARTED) state.copy(phase = Phase.GENERATED) else state
@@ -187,7 +255,10 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                error = "Något gick fel. Försök igen."
+                if (!inBackground) {
+                    pendingSharedGenAudio = null
+                    error = "Något gick fel. Försök igen."
+                }
             } finally {
                 generatingStartedAt = null
             }
@@ -211,7 +282,7 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                error = "Något gick fel. Försök igen."
+                if (!inBackground) error = "Något gick fel. Försök igen."
             } finally {
                 generatingStartedAt = null
             }
@@ -220,8 +291,12 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
 
     fun requestAudioNow() = reconcileAudio(requestIfMissing = true, force = true)
 
-    fun reconcileAudio(requestIfMissing: Boolean, force: Boolean = false) {
+    fun reconcileAudio(requestIfMissing: Boolean, force: Boolean = false, restartIfRunning: Boolean = false) {
         if (generated == null) return
+        if (restartIfRunning && audioJob?.isActive == true && audio !is AudioAvailability.Ready) {
+            audioJob?.cancel()
+            audioJob = null
+        }
         if (audioJob?.isActive == true) return
         audioJob = viewModelScope.launch {
             try {
@@ -250,7 +325,7 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                if (audio !is AudioAvailability.Ready) audio = AudioAvailability.Failed
+                if (!inBackground && audio !is AudioAvailability.Ready) audio = AudioAvailability.Failed
             }
         }
     }
@@ -422,7 +497,12 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         save(state.copy(phase = Phase.COMPREHENSION, currentQuestionId = lesson.questions[index - 1].id), updatedMessages)
     }
 
-    fun send(text: String = draft, lookup: TranslationLookup? = null) {
+    fun retryLastMessage() {
+        val retry = pendingRetryMessage ?: return
+        send(text = retry.first, lookup = retry.second, isRetry = true)
+    }
+
+    fun send(text: String = draft, lookup: TranslationLookup? = null, isRetry: Boolean = false) {
         val trimmed = text.trim()
         val lesson = generated ?: return
         if (trimmed.isEmpty() || !audioReady || sending || requestingQuiz) return
@@ -435,10 +515,13 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         }
         val requestState = state
         val attemptIndex = if (requestState.phase == Phase.TRANSLATION) activeSentence?.index else null
-        if (trimmed == draft.trim()) draft = ""
+        if (!isRetry && trimmed == draft.trim()) draft = ""
         error = null
+        pendingRetryMessage = null
         appendOpeningIfNeeded()
-        save(newMessages = messages + ChatMessage(lessonId = lessonId, role = "user", content = trimmed))
+        if (!isRetry) {
+            save(newMessages = messages + ChatMessage(lessonId = lessonId, role = "user", content = trimmed))
+        }
         sending = true
         viewModelScope.launch {
             try {
@@ -456,11 +539,13 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
                 if (attemptIndex != null && next.translationQuiz?.sentencesEn?.indices?.contains(attemptIndex) == true) {
                     next = next.copy(translationAttempts = (next.translationAttempts + TranslationAttempt(sentenceIndex = attemptIndex, answer = trimmed)).takeLast(50))
                 }
+                pendingRetryMessage = null
                 save(next, messages + tutor(response.assistantText))
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                error = "Svaret kom inte fram. Försök igen."
+                pendingRetryMessage = trimmed to lookup
+                if (!inBackground || isRetry) error = "Svaret kom inte fram. Försök igen."
             } finally {
                 sending = false
             }
@@ -507,7 +592,11 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                error = "Översättningen kunde inte förberedas. Försök igen."
+                if (inBackground) {
+                    pendingQuizRetry = true
+                } else {
+                    error = "Översättningen kunde inte förberedas. Försök igen."
+                }
             } finally {
                 requestingQuiz = false
             }
@@ -536,9 +625,15 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         if (sending || isGenerating) return
         val phase = if (audio is AudioAvailability.Ready) Phase.LISTENING else Phase.GENERATED
         save(LessonState(lessonId, phase = phase), emptyList())
+        pendingRetryMessage = null
+        pendingQuizRetry = false
         draft = ""
         error = null
         appendOpeningIfNeeded()
+    }
+
+    override fun onCleared() {
+        player.release()
     }
 
     // endregion
@@ -547,5 +642,8 @@ class LessonViewModel(private val container: AppContainer, val lesson: Curriculu
         const val DISCUSSION_PROMPT = "Läs dialogen en gång till. Fråga om ord, uttryck eller något som är oklart."
         private val STEP_QUESTION_REGEX = Regex("""Fråga \d+:""")
         private val STEP_TRANSLATION_REGEX = Regex("""Översätt \d+/\d+:""")
+        private const val KEY_DRAFT = "lesson_draft"
+        private const val KEY_REGEN_KEY = "lesson_regen_key"
+        private const val KEY_PENDING_GEN_AUDIO = "lesson_pending_gen_audio"
     }
 }

@@ -32,6 +32,8 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import se.jaha.android.auth.AuthViewModel
 import se.jaha.android.data.PlacementResult
 import se.jaha.android.ui.shell.SignInScreen
@@ -45,6 +47,8 @@ import se.jaha.android.ui.theme.Wordmark
 /** No login wall: welcome, optional placement test, then the tabs (iOS `OnboardingView`). */
 @Composable
 fun OnboardingScreen(vm: OnboardingViewModel, auth: AuthViewModel, onClose: (() -> Unit)? = null) {
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.onBackground() }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { vm.onForeground() }
     when (val step = vm.step) {
         OnboardingViewModel.Step.SignIn -> {
             BackHandler { vm.backToWelcome() }

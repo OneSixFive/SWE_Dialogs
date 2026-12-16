@@ -7,6 +7,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import se.jaha.android.AppContainer
 import se.jaha.android.auth.AuthViewModel
@@ -23,7 +24,9 @@ import se.jaha.android.ui.theme.faceplateBackground
 fun JahaRoot(container: AppContainer, auth: AuthViewModel) {
     val session by container.sessionStore.state.collectAsStateWithLifecycle()
     val onboardingCompleted by container.sessionStore.onboardingCompleted.collectAsStateWithLifecycle()
-    val onboarding: OnboardingViewModel = viewModel(key = "onboarding") { OnboardingViewModel(container) }
+    val onboarding: OnboardingViewModel = viewModel(key = "onboarding") {
+        OnboardingViewModel(container, createSavedStateHandle())
+    }
     Box(Modifier.fillMaxSize().faceplateBackground()) {
         val state = session
         when {

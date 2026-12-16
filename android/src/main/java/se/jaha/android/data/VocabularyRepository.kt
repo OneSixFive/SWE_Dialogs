@@ -1,5 +1,7 @@
 package se.jaha.android.data
 
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -94,7 +96,10 @@ private data class VocabularyMessageRequest(
 )
 
 /** Port of iOS `VocabularyPracticeStore`: list + sessions, server-first. */
-class VocabularyRepository(private val backend: BackendClient) {
+class VocabularyRepository(
+    private val backend: BackendClient,
+    private val appScope: CoroutineScope,
+) {
     private val _practices = MutableStateFlow<List<VocabularySummary>>(emptyList())
     val practices: StateFlow<List<VocabularySummary>> = _practices.asStateFlow()
     private val _sessions = MutableStateFlow<Map<String, VocabularyPractice>>(emptyMap())
@@ -105,29 +110,41 @@ class VocabularyRepository(private val backend: BackendClient) {
         _practices.value = list.practices.sortedByDescending { it.createdAt }
     }
 
-    suspend fun create(): VocabularyPractice = update(postEmpty("/me/vocabulary-practices"))
+    suspend fun create(): VocabularyPractice =
+        appScope.async { update(postEmpty("/me/vocabulary-practices")) }.await()
 
     suspend fun load(id: String): VocabularyPractice =
         update(backend.get("/me/vocabulary-practices/$id"))
 
-    suspend fun send(id: String, text: String, lookup: TranslationLookup? = null): VocabularyPractice {
-        // Optimistic user line; the server's answer replaces the whole practice.
-        _sessions.update { map ->
-            val practice = map[id] ?: return@update map
-            map + (id to practice.copy(messages = practice.messages + VocabularyMessage(java.util.UUID.randomUUID().toString(), "user", text)))
-        }
-        return try {
-            update(backend.post("/me/vocabulary-practices/$id/messages", VocabularyMessageRequest(text, lookup)))
-        } catch (e: Exception) {
-            // Drop the optimistic line so a retry doesn't leave a duplicate.
-            runCatching { load(id) }
-            throw e
-        }
-    }
+    suspend fun send(id: String, text: String, lookup: TranslationLookup? = null): VocabularyPractice =
+        appScope.async {
+            val previous = _sessions.value[id]
+            val previousCount = previous?.messages?.size ?: 0
+            // Optimistic user line; the server's answer replaces the whole practice.
+            _sessions.update { map ->
+                val practice = map[id] ?: return@update map
+                map + (id to practice.copy(messages = practice.messages + VocabularyMessage(java.util.UUID.randomUUID().toString(), "user", text)))
+            }
+            try {
+                update(backend.post("/me/vocabulary-practices/$id/messages", VocabularyMessageRequest(text, lookup)))
+            } catch (e: Exception) {
+                // Server may have committed the reply before the socket dropped; reconcile first.
+                val refreshed = runCatching { load(id) }.getOrNull()
+                if (refreshed != null && refreshed.messages.size > previousCount) {
+                    return@async refreshed
+                }
+                if (refreshed == null && previous != null) {
+                    _sessions.update { it + (id to previous) }
+                }
+                throw e
+            }
+        }.await()
 
-    suspend fun advance(id: String): VocabularyPractice = update(postEmpty("/me/vocabulary-practices/$id/next"))
+    suspend fun advance(id: String): VocabularyPractice =
+        appScope.async { update(postEmpty("/me/vocabulary-practices/$id/next")) }.await()
 
-    suspend fun abandon(id: String): VocabularyPractice = update(postEmpty("/me/vocabulary-practices/$id/abandon"))
+    suspend fun abandon(id: String): VocabularyPractice =
+        appScope.async { update(postEmpty("/me/vocabulary-practices/$id/abandon")) }.await()
 
     fun clear() {
         _practices.value = emptyList()

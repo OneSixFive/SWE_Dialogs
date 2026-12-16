@@ -45,7 +45,7 @@ class BackendClient(
     private val http: OkHttpClient,
     val json: Json,
     private val tokenProvider: () -> String?,
-    private val onUnauthorized: () -> Unit,
+    private val onUnauthorized: suspend () -> Boolean,
 ) {
     private val baseUrl = baseUrl.trimEnd('/')
 
@@ -77,6 +77,19 @@ class BackendClient(
         auth: Boolean = true,
         passStatuses: Set<Int> = emptySet(),
     ): BackendResponse {
+        return sendOnce(method, path, query, body, headers, auth, passStatuses, allowRetryAfterRenew = auth)
+    }
+
+    private suspend fun sendOnce(
+        method: String,
+        path: String,
+        query: Map<String, String>,
+        body: RequestBody?,
+        headers: Map<String, String>,
+        auth: Boolean,
+        passStatuses: Set<Int>,
+        allowRetryAfterRenew: Boolean,
+    ): BackendResponse {
         val url = (baseUrl + path).toHttpUrl().newBuilder().apply {
             query.forEach { (name, value) -> addQueryParameter(name, value) }
         }.build()
@@ -94,22 +107,39 @@ class BackendClient(
         }
         val result = response.use { BackendResponse(it.code, it.headers, it.body?.bytes() ?: ByteArray(0)) }
         if (result.status in 200..299 || result.status in passStatuses) return result
-        if (auth && result.status == 401) onUnauthorized()
+        if (auth && result.status == 401 && allowRetryAfterRenew && onUnauthorized()) {
+            return sendOnce(method, path, query, body, headers, auth, passStatuses, allowRetryAfterRenew = false)
+        }
         throw BackendError.Api(result.status, errorDetail(result.body), result.body.toString(Charsets.UTF_8))
     }
 
     /**
      * Opens a streamed answer (e.g. NDJSON); the caller reads and closes it.
-     * Non-2xx answers throw [BackendError.Api] like [send].
+     * Non-2xx answers (except [passStatuses]) throw [BackendError.Api] like [send].
      */
     suspend fun openStream(
         method: String,
         path: String,
         body: RequestBody? = null,
+        headers: Map<String, String> = emptyMap(),
         timeoutSeconds: Long = 60,
+        passStatuses: Set<Int> = emptySet(),
+    ): Response {
+        return openStreamOnce(method, path, body, headers, timeoutSeconds, passStatuses, allowRetryAfterRenew = true)
+    }
+
+    private suspend fun openStreamOnce(
+        method: String,
+        path: String,
+        body: RequestBody?,
+        headers: Map<String, String>,
+        timeoutSeconds: Long,
+        passStatuses: Set<Int>,
+        allowRetryAfterRenew: Boolean,
     ): Response {
         val builder = Request.Builder().url((baseUrl + path).toHttpUrl()).method(method, body)
             .header("Accept", "application/x-ndjson, application/json")
+        headers.forEach { (name, value) -> builder.header(name, value) }
         val token = tokenProvider() ?: throw BackendError.MissingSession()
         builder.header("Authorization", "Bearer $token")
         val call = http.newCall(builder.build())
@@ -119,10 +149,13 @@ class BackendClient(
         } catch (error: IOException) {
             throw BackendError.Network(error)
         }
-        if (response.isSuccessful) return response
+        if (response.isSuccessful || response.code in passStatuses) return response
+        val code = response.code
         val bytes = response.use { it.body?.bytes() ?: ByteArray(0) }
-        if (response.code == 401) onUnauthorized()
-        throw BackendError.Api(response.code, errorDetail(bytes), bytes.toString(Charsets.UTF_8))
+        if (code == 401 && allowRetryAfterRenew && onUnauthorized()) {
+            return openStreamOnce(method, path, body, headers, timeoutSeconds, passStatuses, allowRetryAfterRenew = false)
+        }
+        throw BackendError.Api(code, errorDetail(bytes), bytes.toString(Charsets.UTF_8))
     }
 
     private fun errorDetail(body: ByteArray): String {

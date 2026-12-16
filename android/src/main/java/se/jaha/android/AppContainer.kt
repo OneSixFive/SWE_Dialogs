@@ -5,6 +5,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.Json
 import okhttp3.OkHttpClient
 import se.jaha.android.data.BackendClient
@@ -19,7 +21,9 @@ import java.util.concurrent.TimeUnit
 
 /** Manual dependency container: one instance per process, owned by [JahaApp]. */
 class AppContainer(context: Context) {
+    val appContext: Context = context.applicationContext
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private val guestRenewMutex = Mutex()
 
     val json = Json {
         ignoreUnknownKeys = true
@@ -42,12 +46,14 @@ class AppContainer(context: Context) {
         http = http,
         json = json,
         tokenProvider = sessionStore::token,
-        // A guest's expired session is renewed with its device secret instead of signing out.
+        // A guest's expired session is renewed with its device secret instead of signing out;
+        // returning true lets BackendClient retry the triggering request once seamlessly.
         onUnauthorized = {
             if (sessionStore.isGuest()) {
                 renewGuestSession()
             } else {
                 sessionStore.signOut()
+                false
             }
         },
     )
@@ -58,10 +64,12 @@ class AppContainer(context: Context) {
 
     val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
 
-    val vocabulary = VocabularyRepository(backend)
+    val vocabulary = VocabularyRepository(backend, appScope)
 
-    private fun renewGuestSession() {
-        appScope.launch { runCatching { sessionStore.authenticateGuest(backend) } }
+    private suspend fun renewGuestSession(): Boolean = guestRenewMutex.withLock {
+        val before = sessionStore.token()
+        val ok = runCatching { sessionStore.authenticateGuest(backend) }.isSuccess
+        ok && sessionStore.token() != null && (sessionStore.token() != before || before != null)
     }
 
     init {
