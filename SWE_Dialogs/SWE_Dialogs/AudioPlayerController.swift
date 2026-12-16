@@ -9,6 +9,7 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
     @Published private(set) var currentTime: TimeInterval = 0
     @Published private(set) var duration: TimeInterval = 0
     @Published private(set) var currentURL: URL?
+    @Published private(set) var metadata: NowPlayingMetadata = .lessonDialogue(lessonNumber: nil)
 
     private static weak var activeController: AudioPlayerController?
     private static var didConfigureRemoteCommands = false
@@ -26,21 +27,42 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
             name: AVAudioSession.interruptionNotification,
             object: AVAudioSession.sharedInstance()
         )
+        NotificationCenter.default.addObserver(
+            self,
+            selector: #selector(handleAudioSessionRouteChange),
+            name: AVAudioSession.routeChangeNotification,
+            object: AVAudioSession.sharedInstance()
+        )
     }
 
     deinit {
         NotificationCenter.default.removeObserver(self)
     }
 
-    func load(url: URL) {
+    func load(url: URL, metadata: NowPlayingMetadata? = nil) {
+        let resolvedMetadata = metadata ?? .lessonDialogue(lessonNumber: nil)
+        self.metadata = resolvedMetadata
+        AudioSessionCoordinator.shared.registerLessonPlayer(self)
+
+        // Reloading the exact same file (for example after foreground audio reconciliation)
+        // must not reset playback position or pause active background playback.
+        if currentURL == url, player != nil {
+            updateNowPlayingInfo()
+            return
+        }
+
         do {
-            let audioSession = AVAudioSession.sharedInstance()
-            try audioSession.setCategory(.playback, mode: .default)
-            try audioSession.setActive(true)
+            if !AudioSessionCoordinator.shared.isSpeakingActive {
+                let audioSession = AVAudioSession.sharedInstance()
+                try audioSession.setCategory(.playback, mode: .default)
+                try audioSession.setActive(true)
+            }
 
             player = try AVAudioPlayer(contentsOf: url)
             player?.delegate = self
-            player?.prepareToPlay()
+            if !AudioSessionCoordinator.shared.isSpeakingActive {
+                player?.prepareToPlay()
+            }
 
             currentURL = url
             currentTime = 0
@@ -59,7 +81,9 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
             isScrubbing = false
             shouldResumeAfterScrub = false
             stopTimer()
-            MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            if !AudioSessionCoordinator.shared.isSpeakingActive {
+                MPNowPlayingInfoCenter.default().nowPlayingInfo = nil
+            }
         }
     }
 
@@ -72,6 +96,7 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
             stopTimer()
             updateNowPlayingInfo()
         } else {
+            guard AudioSessionCoordinator.shared.acquireLessonPlayer(self) else { return }
             Self.activeController = self
             activateAudioSessionIfNeeded()
             player.play()
@@ -118,7 +143,7 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
 
         isScrubbing = false
 
-        if shouldResumeAfterScrub {
+        if shouldResumeAfterScrub, AudioSessionCoordinator.shared.acquireLessonPlayer(self) {
             Self.activeController = self
             activateAudioSessionIfNeeded()
             player.play()
@@ -130,16 +155,21 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
         updateNowPlayingInfo()
     }
 
-    func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        guard Thread.isMainThread else {
+    func refreshNowPlayingIfPermitted() {
+        updateNowPlayingInfo()
+    }
+
+    nonisolated func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
+        if Thread.isMainThread {
+            MainActor.assumeIsolated {
+                finishPlayback(player)
+            }
+        } else {
             DispatchQueue.main.async { [weak self, weak player] in
                 guard let player else { return }
                 self?.finishPlayback(player)
             }
-            return
         }
-
-        finishPlayback(player)
     }
 
     private func finishPlayback(_ player: AVAudioPlayer) {
@@ -152,10 +182,12 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
     private func startTimer() {
         stopTimer()
         timer = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
-            guard let self, let player = self.player else { return }
-            self.currentTime = player.currentTime
-            self.duration = player.duration
-            self.updateNowPlayingInfo()
+            MainActor.assumeIsolated {
+                guard let self, let player = self.player else { return }
+                self.currentTime = player.currentTime
+                self.duration = player.duration
+                self.updateNowPlayingInfo()
+            }
         }
     }
 
@@ -166,6 +198,7 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
 
     private func play() {
         guard let player else { return }
+        guard AudioSessionCoordinator.shared.acquireLessonPlayer(self) else { return }
         Self.activeController = self
         if !player.isPlaying {
             activateAudioSessionIfNeeded()
@@ -198,7 +231,8 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
         commandCenter.changePlaybackPositionCommand.isEnabled = true
 
         commandCenter.playCommand.addTarget { _ in
-            guard Self.activeController != nil else { return .commandFailed }
+            guard !AudioSessionCoordinator.shared.isSpeakingActive,
+                  Self.activeController != nil else { return .commandFailed }
             DispatchQueue.main.async {
                 Self.activeController?.play()
             }
@@ -206,7 +240,8 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
         }
 
         commandCenter.pauseCommand.addTarget { _ in
-            guard Self.activeController != nil else { return .commandFailed }
+            guard !AudioSessionCoordinator.shared.isSpeakingActive,
+                  Self.activeController != nil else { return .commandFailed }
             DispatchQueue.main.async {
                 Self.activeController?.pause()
             }
@@ -214,7 +249,8 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
         }
 
         commandCenter.togglePlayPauseCommand.addTarget { _ in
-            guard Self.activeController != nil else { return .commandFailed }
+            guard !AudioSessionCoordinator.shared.isSpeakingActive,
+                  Self.activeController != nil else { return .commandFailed }
             DispatchQueue.main.async {
                 Self.activeController?.togglePlayback()
             }
@@ -222,9 +258,9 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
         }
 
         commandCenter.changePlaybackPositionCommand.addTarget { event in
-            guard
-                Self.activeController != nil,
-                let positionEvent = event as? MPChangePlaybackPositionCommandEvent
+            guard !AudioSessionCoordinator.shared.isSpeakingActive,
+                  Self.activeController != nil,
+                  let positionEvent = event as? MPChangePlaybackPositionCommandEvent
             else {
                 return .commandFailed
             }
@@ -236,24 +272,17 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
     }
 
     private func updateNowPlayingInfo() {
-        guard let currentURL else { return }
-
-        var info: [String: Any] = [
-            MPMediaItemPropertyTitle: currentURL.deletingPathExtension().lastPathComponent,
-            MPMediaItemPropertyArtist: "SWE Dialogs",
-            MPMediaItemPropertyPlaybackDuration: duration,
-            MPNowPlayingInfoPropertyElapsedPlaybackTime: currentTime,
-            MPNowPlayingInfoPropertyPlaybackRate: isPlaying ? 1.0 : 0.0
-        ]
-
-        if #available(iOS 16.0, *) {
-            info[MPNowPlayingInfoPropertyMediaType] = MPNowPlayingInfoMediaType.audio.rawValue
-        }
-
-        MPNowPlayingInfoCenter.default().nowPlayingInfo = info
+        guard currentURL != nil, !AudioSessionCoordinator.shared.isSpeakingActive else { return }
+        MPNowPlayingInfoCenter.default().nowPlayingInfo = AudioSessionCoordinator.shared.buildNowPlayingInfo(
+            metadata: metadata,
+            duration: duration,
+            currentTime: currentTime,
+            isPlaying: isPlaying
+        )
     }
 
     private func activateAudioSessionIfNeeded() {
+        guard !AudioSessionCoordinator.shared.isSpeakingActive else { return }
         do {
             let audioSession = AVAudioSession.sharedInstance()
             try audioSession.setCategory(.playback, mode: .default)
@@ -265,13 +294,7 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
 
     @objc
     private func handleAudioSessionInterruption(_ notification: Notification) {
-        guard Thread.isMainThread else {
-            DispatchQueue.main.async { [weak self] in
-                self?.handleAudioSessionInterruption(notification)
-            }
-            return
-        }
-
+        guard !AudioSessionCoordinator.shared.isSpeakingActive else { return }
         guard
             let userInfo = notification.userInfo,
             let typeValue = userInfo[AVAudioSessionInterruptionTypeKey] as? UInt,
@@ -293,6 +316,24 @@ final class AudioPlayerController: NSObject, ObservableObject, AVAudioPlayerDele
             }
         @unknown default:
             break
+        }
+    }
+
+    @objc
+    private func handleAudioSessionRouteChange(_ notification: Notification) {
+        guard !AudioSessionCoordinator.shared.isSpeakingActive else { return }
+        guard
+            let userInfo = notification.userInfo,
+            let reasonValue = userInfo[AVAudioSessionRouteChangeReasonKey] as? UInt,
+            let reason = AVAudioSession.RouteChangeReason(rawValue: reasonValue)
+        else {
+            return
+        }
+        if reason == .oldDeviceUnavailable, let player, !player.isPlaying, isPlaying {
+            isPlaying = false
+            stopTimer()
+            currentTime = player.currentTime
+            updateNowPlayingInfo()
         }
     }
 }

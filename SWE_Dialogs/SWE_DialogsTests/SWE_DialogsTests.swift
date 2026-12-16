@@ -1,3 +1,4 @@
+import MediaPlayer
 import XCTest
 @testable import SWE_Dialogs
 
@@ -195,6 +196,205 @@ final class SWE_DialogsTests: XCTestCase {
         }
     }
 
+    func testNowPlayingMetadataUsesCleanSwedishLabelsWithoutFilenames() {
+        let dialogue = NowPlayingMetadata.lessonDialogue(lessonNumber: 12)
+        XCTAssertEqual(dialogue.title, "Lektion 12 · Dialog")
+        XCTAssertEqual(dialogue.artist, "Jaha")
+
+        let speaking = NowPlayingMetadata.speakingPractice(lessonNumber: 7)
+        XCTAssertEqual(speaking.title, "Lektion 7 · Talövning")
+        XCTAssertEqual(speaking.artist, "Jaha")
+
+        XCTAssertEqual(NowPlayingMetadata.lessonDialogue(lessonNumber: nil).title, "Dialog")
+        XCTAssertEqual(NowPlayingMetadata.speakingPractice(lessonNumber: nil).title, "Talövning")
+    }
+
+    @MainActor
+    func testAudioSessionCoordinatorLocksOutLessonPlayerWhileSpeakingIsActive() {
+        let coordinator = AudioSessionCoordinator.shared
+        defer { coordinator.releaseSpeaking() }
+
+        let player = AudioPlayerController()
+        XCTAssertTrue(coordinator.acquireLessonPlayer(player))
+        XCTAssertEqual(coordinator.owner, .lessonPlayer)
+
+        coordinator.acquireSpeaking()
+        XCTAssertTrue(coordinator.isSpeakingActive)
+        XCTAssertFalse(coordinator.acquireLessonPlayer(player))
+        XCTAssertFalse(MPRemoteCommandCenter.shared().playCommand.isEnabled)
+
+        coordinator.updateSpeakingNowPlaying(
+            metadata: .speakingPractice(lessonNumber: 3),
+            isPlaying: true
+        )
+        let nowPlayingTitle = MPNowPlayingInfoCenter.default().nowPlayingInfo?[MPMediaItemPropertyTitle] as? String
+        let nowPlayingArtist = MPNowPlayingInfoCenter.default().nowPlayingInfo?[MPMediaItemPropertyArtist] as? String
+        XCTAssertEqual(nowPlayingTitle, "Lektion 3 · Talövning")
+        XCTAssertEqual(nowPlayingArtist, "Jaha")
+
+        coordinator.releaseSpeaking()
+        XCTAssertFalse(coordinator.isSpeakingActive)
+        XCTAssertTrue(MPRemoteCommandCenter.shared().playCommand.isEnabled)
+    }
+
+    @MainActor
+    func testSpeakingViewModelPreservesSessionAndPausesIdleEngineInBackground() async {
+        let synchronizer = FakeLessonSynchronizer()
+        let transport = FakeSpeakingTurnTransport()
+        transport.turnHandler = { _, _, _, onCommitted, onSpeechStarted in
+            onCommitted?(1, "Hej! Hur mår du?")
+            onSpeechStarted("Hej! Hur mår du?")
+            return SpeakingTurnResult(turnNumber: 1, tutorText: "Hej! Hur mår du?", practiceComplete: false)
+        }
+        let viewModel = SpeakingPracticeViewModel(
+            lessonID: Self.sampleGeneratedLesson().lessonID,
+            lessonNumber: 4,
+            generatedLesson: Self.sampleGeneratedLesson(),
+            lessonSynchronizer: synchronizer,
+            transportFactory: { transport },
+            microphonePermissionProvider: { true },
+            planStatusProvider: { _ in SpeakingPlanStatus(exists: true, generating: false) }
+        )
+
+        await viewModel.start()
+        try? await Task.sleep(for: .milliseconds(50))
+        XCTAssertEqual(viewModel.connectionState, .active)
+        XCTAssertEqual(viewModel.phase, .learnerTurn)
+
+        // Backgrounding on learnerTurn pauses idle engine without ending session.
+        viewModel.didEnterBackground()
+        XCTAssertEqual(viewModel.connectionState, .active)
+        XCTAssertEqual(transport.stopCallCount, 0)
+        XCTAssertEqual(transport.suspendCount, 1)
+
+        viewModel.didBecomeActive()
+        XCTAssertEqual(transport.resumeCount, 1)
+
+        // Backgrounding while recording cancels only the recording and keeps the session alive.
+        viewModel.talkButtonTapped()
+        XCTAssertEqual(viewModel.phase, .recording)
+        viewModel.didEnterBackground()
+        XCTAssertEqual(viewModel.connectionState, .active)
+        XCTAssertEqual(viewModel.phase, .learnerTurn)
+        XCTAssertEqual(transport.cancelRecordingCount, 1)
+        XCTAssertEqual(transport.stopCallCount, 0)
+        XCTAssertEqual(transport.suspendCount, 2)
+
+        await viewModel.end()
+        XCTAssertEqual(transport.stopCallCount, 1)
+    }
+
+    @MainActor
+    func testSpeakingViewModelFinishesTutorSpeechInBackgroundThenSuspendsEngine() async {
+        let synchronizer = FakeLessonSynchronizer()
+        let transport = FakeSpeakingTurnTransport()
+        var finishSpeechContinuation: CheckedContinuation<Void, Never>?
+        transport.turnHandler = { _, _, _, onCommitted, onSpeechStarted in
+            onCommitted?(1, "Läraren pratar klart i bakgrunden.")
+            onSpeechStarted("Läraren pratar klart i bakgrunden.")
+            await withCheckedContinuation { continuation in
+                finishSpeechContinuation = continuation
+            }
+            return SpeakingTurnResult(
+                turnNumber: 1,
+                tutorText: "Läraren pratar klart i bakgrunden.",
+                practiceComplete: false
+            )
+        }
+        let viewModel = SpeakingPracticeViewModel(
+            lessonID: Self.sampleGeneratedLesson().lessonID,
+            generatedLesson: Self.sampleGeneratedLesson(),
+            lessonSynchronizer: synchronizer,
+            transportFactory: { transport },
+            microphonePermissionProvider: { true },
+            planStatusProvider: { _ in SpeakingPlanStatus(exists: true, generating: false) }
+        )
+
+        await viewModel.start()
+        try? await Task.sleep(for: .milliseconds(40))
+        XCTAssertEqual(viewModel.phase, .tutorSpeaking)
+
+        // User backgrounds while tutor is speaking: engine stays active!
+        viewModel.didEnterBackground()
+        XCTAssertEqual(transport.suspendCount, 0)
+        XCTAssertEqual(transport.stopCallCount, 0)
+
+        // Tutor finishes speaking while still in background -> transitions to learnerTurn & suspends idle engine!
+        finishSpeechContinuation?.resume()
+        try? await Task.sleep(for: .milliseconds(40))
+        XCTAssertEqual(viewModel.phase, .learnerTurn)
+        XCTAssertEqual(transport.suspendCount, 1)
+
+        await viewModel.end()
+    }
+
+    @MainActor
+    func testSpeakingViewModelReconcilesDroppedBackgroundTurnOnForegroundReturn() async {
+        let synchronizer = FakeLessonSynchronizer()
+        let transport = FakeSpeakingTurnTransport()
+        var attempt = 0
+        transport.turnHandler = { _, _, _, onCommitted, onSpeechStarted in
+            attempt += 1
+            if attempt == 1 {
+                onCommitted?(1, "Hej!")
+                onSpeechStarted("Hej!")
+                return SpeakingTurnResult(turnNumber: 1, tutorText: "Hej!", practiceComplete: false)
+            }
+            throw URLError(.networkConnectionLost)
+        }
+        transport.statusHandler = {
+            SpeakingSessionStatus(
+                sessionID: "session-test-1",
+                status: "awaiting_learner",
+                turnNumber: 2,
+                latestClientTurnID: "turn-2",
+                latestTutorText: "Svaret som kom i bakgrunden.",
+                hasLatestAudio: true,
+                practiceComplete: false,
+                remainingSeconds: 540
+            )
+        }
+        transport.recoverHandler = { _, onCommitted, onSpeechStarted in
+            onCommitted?(2, "Svaret som kom i bakgrunden.")
+            onSpeechStarted("Svaret som kom i bakgrunden.")
+            return SpeakingTurnResult(
+                turnNumber: 2,
+                tutorText: "Svaret som kom i bakgrunden.",
+                practiceComplete: false
+            )
+        }
+        transport.nextRecording = SpeakingRecording(wavData: Data([0, 1, 2, 3]), duration: 1.2)
+
+        let viewModel = SpeakingPracticeViewModel(
+            lessonID: Self.sampleGeneratedLesson().lessonID,
+            generatedLesson: Self.sampleGeneratedLesson(),
+            lessonSynchronizer: synchronizer,
+            transportFactory: { transport },
+            microphonePermissionProvider: { true },
+            planStatusProvider: { _ in SpeakingPlanStatus(exists: true, generating: false) }
+        )
+
+        await viewModel.start()
+        try? await Task.sleep(for: .milliseconds(40))
+        XCTAssertEqual(viewModel.phase, .learnerTurn)
+
+        // Learner records & sends, then backgrounds right before network connection drops.
+        viewModel.talkButtonTapped()
+        viewModel.talkButtonTapped()
+        viewModel.didEnterBackground()
+        try? await Task.sleep(for: .milliseconds(40))
+
+        // Foreground return triggers server reconciliation and plays the recovered turn 2!
+        viewModel.didBecomeActive()
+        try? await Task.sleep(for: .milliseconds(60))
+        XCTAssertEqual(transport.recoverCount, 1)
+        XCTAssertEqual(viewModel.latestTutorText, "Svaret som kom i bakgrunden.")
+        XCTAssertEqual(viewModel.phase, .learnerTurn)
+        XCTAssertEqual(viewModel.connectionState, .active)
+
+        await viewModel.end()
+    }
+
     private static func sampleGeneratedLesson() -> GeneratedLesson {
         GeneratedLesson(
             lessonID: "b1_stage_1_week_1_day_1",
@@ -259,24 +459,79 @@ private final class FakeLessonSynchronizer: LessonSynchronizing {
 private final class FakeSpeakingTurnTransport: SpeakingTurnTransport {
     private(set) var startCallCount = 0
     private(set) var stopCallCount = 0
+    private(set) var cancelRecordingCount = 0
+    private(set) var suspendCount = 0
+    private(set) var resumeCount = 0
+    private(set) var recoverCount = 0
+    var currentSessionID: String? = "session-test-1"
+    var onRecordingInterrupted: (() -> Void)?
+    var nextRecording: SpeakingRecording?
+    var turnHandler: ((Data?, String?, (() async -> Void)?, ((Int?, String) -> Void)?, @escaping (String) -> Void) async throws -> SpeakingTurnResult)?
+    var statusHandler: (() async throws -> SpeakingSessionStatus)?
+    var recoverHandler: (((() async -> Void)?, ((Int?, String) -> Void)?, @escaping (String) -> Void) async throws -> SpeakingTurnResult?)?
 
     func start(lessonID: String) async throws -> SpeakingStartInfo {
         startCallCount += 1
-        return SpeakingStartInfo(timeLimit: 600, expectedWait: nil)
+        return SpeakingStartInfo(sessionID: currentSessionID, timeLimit: 600, expectedWait: nil)
     }
 
     func startRecording() throws {}
 
     func finishRecording() -> SpeakingRecording? {
-        nil
+        nextRecording
+    }
+
+    func cancelRecording() {
+        cancelRecordingCount += 1
+    }
+
+    func suspendForBackgroundIdle() {
+        suspendCount += 1
+    }
+
+    func resumeFromBackgroundIdle() throws {
+        resumeCount += 1
     }
 
     func performTurn(
         audio: Data?,
+        clientTurnID: String?,
         beforeSpeech: (() async -> Void)?,
+        onTurnCommitted: ((Int?, String) -> Void)?,
         onTutorSpeechStarted: @escaping (String) -> Void
     ) async throws -> SpeakingTurnResult {
-        SpeakingTurnResult(practiceComplete: false)
+        if let turnHandler {
+            return try await turnHandler(audio, clientTurnID, beforeSpeech, onTurnCommitted, onTutorSpeechStarted)
+        }
+        return SpeakingTurnResult(practiceComplete: false)
+    }
+
+    func sessionStatus() async throws -> SpeakingSessionStatus {
+        if let statusHandler {
+            return try await statusHandler()
+        }
+        return SpeakingSessionStatus(
+            sessionID: currentSessionID ?? "session-test-1",
+            status: "awaiting_learner",
+            turnNumber: 1,
+            latestClientTurnID: nil,
+            latestTutorText: "Hej!",
+            hasLatestAudio: true,
+            practiceComplete: false,
+            remainingSeconds: 590
+        )
+    }
+
+    func recoverLatestTurn(
+        beforeSpeech: (() async -> Void)?,
+        onTurnCommitted: ((Int?, String) -> Void)?,
+        onTutorSpeechStarted: @escaping (String) -> Void
+    ) async throws -> SpeakingTurnResult? {
+        recoverCount += 1
+        if let recoverHandler {
+            return try await recoverHandler(beforeSpeech, onTurnCommitted, onTutorSpeechStarted)
+        }
+        return nil
     }
 
     func replayLastTutorSpeech() async {}
@@ -289,7 +544,7 @@ private final class FakeSpeakingTurnTransport: SpeakingTurnTransport {
         SpeakingTutorTranslation(text: "", translation: "")
     }
 
-    func stop() async {
+    func stop(notifyServer: Bool) async {
         stopCallCount += 1
     }
 }

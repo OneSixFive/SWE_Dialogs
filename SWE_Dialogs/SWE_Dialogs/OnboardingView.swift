@@ -7,6 +7,7 @@ import SwiftUI
 struct OnboardingView: View {
     @EnvironmentObject private var sessionStore: AppSessionStore
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     var recommendationOnly = false
     /// Set once the learner leaves onboarding; ContentView then shows the tabs.
     @AppStorage(OnboardingKeys.completed) private var onboardingCompleted = false
@@ -25,6 +26,7 @@ struct OnboardingView: View {
     @State private var isBusy = false
     @State private var errorMessage: String?
     @State private var showSignIn = false
+    @State private var wasBackgrounded = false
     @FocusState private var isAnswerFocused: Bool
 
     var body: some View {
@@ -63,6 +65,7 @@ struct OnboardingView: View {
 
                 if recommendationOnly {
                     Button {
+                        clearPersistedAssessment()
                         dismiss()
                     } label: {
                         RetroKeyLabel(title: "Tillbaka till Mer", titleSize: 12)
@@ -78,8 +81,33 @@ struct OnboardingView: View {
         .retroScreenBackground()
         .preferredColorScheme(.dark)
         .task {
+            if assessmentID == nil, let restoredID = loadPersistedAssessmentID() {
+                assessmentID = restoredID
+                answer = loadPersistedDraft()
+                await reconcilePlacementStatus(allowSilentResetOnNotFound: true)
+            }
             if recommendationOnly, assessmentID == nil, errorMessage == nil {
                 await startTest()
+            }
+        }
+        .onChange(of: answer) { _, newValue in
+            savePersistedDraft(newValue)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background:
+                wasBackgrounded = true
+            case .active:
+                guard wasBackgrounded else { return }
+                wasBackgrounded = false
+                guard !isBusy, assessmentID != nil else { return }
+                Task {
+                    await reconcilePlacementStatus(allowSilentResetOnNotFound: false)
+                }
+            case .inactive:
+                break
+            @unknown default:
+                break
             }
         }
         .sheet(isPresented: $showSignIn) {
@@ -246,6 +274,9 @@ struct OnboardingView: View {
             if !recommendationOnly { try await ensureGuestSession() }
             let response = try await BackendClient.shared.startPlacement(recommendationOnly: recommendationOnly)
             assessmentID = response.assessmentID
+            savePersistedAssessmentID(response.assessmentID)
+            savePersistedDraft("")
+            answer = ""
             show(response)
         }
     }
@@ -254,14 +285,25 @@ struct OnboardingView: View {
         guard case let .question(_, number, _) = step, let assessmentID else { return }
         let text = skipped ? "" : answer.trimmingCharacters(in: .whitespacesAndNewlines)
         await run {
-            let response = try await BackendClient.shared.answerPlacement(
-                assessmentID: assessmentID,
-                questionNumber: number,
-                answer: text,
-                skipped: skipped
-            )
-            answer = ""
-            show(response)
+            do {
+                let response = try await BackendClient.shared.answerPlacement(
+                    assessmentID: assessmentID,
+                    questionNumber: number,
+                    answer: text,
+                    skipped: skipped
+                )
+                answer = ""
+                savePersistedDraft("")
+                show(response)
+            } catch BackendError.apiError(let status, _) where status == 409 {
+                // Server is still grading the previous submission or already moved on: poll GET to resync.
+                let synced = try await pollPlacementUntilAdvanced(assessmentID: assessmentID, previousQuestion: number)
+                if synced.questionNumber > number || synced.status != "asking" {
+                    answer = ""
+                    savePersistedDraft("")
+                }
+                show(synced)
+            }
         }
     }
 
@@ -269,6 +311,7 @@ struct OnboardingView: View {
         guard !recommendationOnly, let assessmentID else { return }
         await run {
             let response = try await BackendClient.shared.applyPlacement(assessmentID: assessmentID)
+            clearPersistedAssessment()
             pendingLessonID = response.lessonID
             Walkthrough.start()
             onboardingCompleted = true
@@ -279,10 +322,56 @@ struct OnboardingView: View {
         guard !recommendationOnly else { return }
         await run {
             try await ensureGuestSession()
+            clearPersistedAssessment()
             pendingLessonID = ""
             Walkthrough.start()
             onboardingCompleted = true
         }
+    }
+
+    private func reconcilePlacementStatus(allowSilentResetOnNotFound: Bool) async {
+        guard let currentID = assessmentID, !isBusy else { return }
+        let previousNumber: Int? = {
+            if case let .question(_, number, _) = step { return number }
+            return nil
+        }()
+        isBusy = true
+        defer { isBusy = false }
+        let bgToken = BackgroundTaskGuard.begin(named: "ReconcilePlacement")
+        defer { bgToken.end() }
+        do {
+            if !recommendationOnly { try await ensureGuestSession() }
+            let response = try await BackendClient.shared.placementStatus(assessmentID: currentID)
+            errorMessage = nil
+            if let previousNumber, (response.questionNumber > previousNumber || response.status != "asking") {
+                answer = ""
+                savePersistedDraft("")
+            }
+            show(response)
+        } catch BackendError.apiError(let status, _) where status == 404 {
+            clearPersistedAssessment()
+            assessmentID = nil
+            if allowSilentResetOnNotFound {
+                step = .welcome
+            }
+        } catch {
+            // Keep current screen and draft intact for manual retry if still offline.
+        }
+    }
+
+    private func pollPlacementUntilAdvanced(
+        assessmentID: String,
+        previousQuestion: Int
+    ) async throws -> PlacementResponse {
+        var latest = try await BackendClient.shared.placementStatus(assessmentID: assessmentID)
+        for _ in 0..<15 {
+            if latest.status != "asking" || latest.questionNumber > previousQuestion {
+                return latest
+            }
+            try await Task.sleep(for: .seconds(1))
+            latest = try await BackendClient.shared.placementStatus(assessmentID: assessmentID)
+        }
+        return latest
     }
 
     private func ensureGuestSession() async throws {
@@ -295,6 +384,9 @@ struct OnboardingView: View {
             step = .question(sentence, number: response.questionNumber, max: response.maxQuestions)
         } else if let result = response.result {
             isAnswerFocused = false
+            if recommendationOnly {
+                clearPersistedAssessment()
+            }
             step = .result(result)
         }
     }
@@ -303,10 +395,23 @@ struct OnboardingView: View {
         guard !isBusy else { return }
         isBusy = true
         errorMessage = nil
-        defer { isBusy = false }
+        let bgToken = BackgroundTaskGuard.begin(named: "PlacementAction")
+        defer {
+            bgToken.end()
+            isBusy = false
+        }
         do {
             try await action()
         } catch {
+            let suspended = scenePhase != .active || BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            )
+            if suspended {
+                // Reconcile automatically when returning to `.active`.
+                return
+            }
             if case BackendError.apiError(let status, let detail) = error, status == 429 {
                 errorMessage = detail
             } else {
@@ -318,6 +423,39 @@ struct OnboardingView: View {
     /// Lesson numbers restart at 1 for each level; each stage has 4 weeks of 7 lessons.
     private static func lessonNumber(for result: PlacementResult) -> Int {
         (result.stage - 1) * 28 + (result.week - 1) * 7 + 1
+    }
+
+    // MARK: Persistence across process eviction
+
+    private var assessmentStorageKey: String {
+        recommendationOnly ? OnboardingKeys.activeRetakeAssessmentID : OnboardingKeys.activeOnboardingAssessmentID
+    }
+
+    private var draftStorageKey: String {
+        recommendationOnly ? OnboardingKeys.activeRetakeDraft : OnboardingKeys.activeOnboardingDraft
+    }
+
+    private func savePersistedAssessmentID(_ id: String) {
+        UserDefaults.standard.set(id, forKey: assessmentStorageKey)
+    }
+
+    private func loadPersistedAssessmentID() -> String? {
+        let value = UserDefaults.standard.string(forKey: assessmentStorageKey)
+        return (value?.isEmpty == false) ? value : nil
+    }
+
+    private func savePersistedDraft(_ text: String) {
+        guard assessmentID != nil else { return }
+        UserDefaults.standard.set(text, forKey: draftStorageKey)
+    }
+
+    private func loadPersistedDraft() -> String {
+        UserDefaults.standard.string(forKey: draftStorageKey) ?? ""
+    }
+
+    private func clearPersistedAssessment() {
+        UserDefaults.standard.removeObject(forKey: assessmentStorageKey)
+        UserDefaults.standard.removeObject(forKey: draftStorageKey)
     }
 }
 
@@ -332,4 +470,8 @@ extension OnboardingView {
 enum OnboardingKeys {
     static let completed = "onboarding_completed"
     static let pendingLessonID = "onboarding_pending_lesson_id"
+    static let activeOnboardingAssessmentID = "onboarding_active_assessment_id"
+    static let activeOnboardingDraft = "onboarding_active_draft"
+    static let activeRetakeAssessmentID = "onboarding_retake_assessment_id"
+    static let activeRetakeDraft = "onboarding_retake_draft"
 }

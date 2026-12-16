@@ -139,6 +139,36 @@ def build_speaker_instructions(
 
 
 @dataclass
+class TurnAudioBuffer:
+    """In-memory PCM stream buffer for the latest committed tutor turn so a client that
+    disconnects mid-stream can reconnect or replay without re-running STT/LLM/TTS."""
+
+    turn_number: int
+    client_turn_id: str | None
+    transcript: str | None
+    say: str
+    practice_complete: bool
+    sample_rate: int
+    pcm_chunks: list[bytes] = field(default_factory=list)
+    finished: bool = False
+    error_detail: str | None = None
+    condition: asyncio.Condition = field(default_factory=asyncio.Condition)
+    drain_task: asyncio.Task[None] | None = None
+
+
+@dataclass
+class InFlightSpeakingTurn:
+    """Tracks a claimed turn before first audio commits so a reconnecting client can wait on it."""
+
+    client_turn_id: str | None
+    is_opening: bool
+    ready: asyncio.Event = field(default_factory=asyncio.Event)
+    stream_buffer: TurnAudioBuffer | None = None
+    error_status: int | None = None
+    error_detail: str | None = None
+
+
+@dataclass
 class SpeakerConversation:
     """Server-owned turn state; the backend, not the model or client, decides when practice ends."""
 
@@ -160,6 +190,9 @@ class SpeakerConversation:
     misheard_requests: int = 0
     completed: bool = False
     turn_in_progress: bool = False
+    turn_number: int = 0
+    in_flight_turn: InFlightSpeakingTurn | None = None
+    latest_turn_stream: TurnAudioBuffer | None = None
     # Replier (speaking_replier.py): its system prompt and the conversation as numbered "Tutor:"/"Learner:"
     # lines, appended on every committed turn so a hint request only adds the closing ask.
     replier_instructions: str = ""
@@ -232,6 +265,7 @@ class SpeakerConversation:
             self._add_replier_line("Learner", transcript)
         self.messages.append({"role": "assistant", "content": say})
         self._add_replier_line("Tutor", say)
+        self.turn_number += 1
         if transcript is None:
             return
         if learner_turn == "substantive":
@@ -301,17 +335,21 @@ class SpeakingSessionRegistry:
         cooldown_seconds: int,
         window_seconds: int,
         max_starts_per_window: int,
+        replace_active: bool = False,
     ) -> SpeakingLease:
         now = self._clock()
         with self._lock:
             self._expire_locked(now)
             active = self._active.get(user_id)
             if active is not None:
-                raise SpeakingSessionLimitError(
-                    "A Speaking practice is already active.",
-                    status_code=409,
-                    retry_after_seconds=int(active.expires_at_monotonic - now) + 1,
-                )
+                if replace_active:
+                    self._remove_locked(active)
+                else:
+                    raise SpeakingSessionLimitError(
+                        "A Speaking practice is already active.",
+                        status_code=409,
+                        retry_after_seconds=int(active.expires_at_monotonic - now) + 1,
+                    )
 
             starts = self._starts.setdefault(user_id, deque())
             cutoff = now - window_seconds
@@ -362,18 +400,49 @@ class SpeakingSessionRegistry:
                 conversation.pending_plan = plan
 
     def claim_turn(self, user_id: int, lesson_id: str, session_id: str) -> SpeakerConversation:
+        _, conversation, _, _ = self.claim_or_attach_turn(user_id, lesson_id, session_id)
+        return conversation
+
+    def claim_or_attach_turn(
+        self,
+        user_id: int,
+        lesson_id: str,
+        session_id: str,
+        *,
+        client_turn_id: str | None = None,
+        is_opening_request: bool = False,
+    ) -> tuple[str, SpeakerConversation, InFlightSpeakingTurn | None, TurnAudioBuffer | None]:
+        """Claim a new turn, or reattach/replay when the client retries an in-flight or already committed turn."""
         with self._lock:
             self._expire_locked(self._clock())
             lease = self._leases.get(session_id)
             if lease is None or lease.user_id != user_id or lease.lesson_id != lesson_id:
                 raise SpeakingTurnError("This Speaking practice has ended.", status_code=404)
             conversation = self._conversations[session_id]
-            if conversation.completed:
-                raise SpeakingTurnError("This Speaking practice is complete.", status_code=409)
+            latest = conversation.latest_turn_stream
+            if client_turn_id and latest is not None and latest.client_turn_id == client_turn_id:
+                return ("replay", conversation, None, latest)
             if conversation.turn_in_progress:
+                in_flight = conversation.in_flight_turn
+                if in_flight is not None and (
+                    (client_turn_id and in_flight.client_turn_id == client_turn_id)
+                    or (is_opening_request and in_flight.is_opening)
+                ):
+                    return ("attach", conversation, in_flight, None)
                 raise SpeakingTurnError("A Speaking turn is already in progress.", status_code=409)
+            if conversation.completed:
+                if is_opening_request and latest is not None and conversation.turn_number == 1:
+                    return ("replay", conversation, None, latest)
+                raise SpeakingTurnError("This Speaking practice is complete.", status_code=409)
+            if is_opening_request and not conversation.is_opening and latest is not None and conversation.turn_number == 1:
+                return ("replay", conversation, None, latest)
+            in_flight = InFlightSpeakingTurn(
+                client_turn_id=client_turn_id,
+                is_opening=conversation.is_opening,
+            )
             conversation.turn_in_progress = True
-            return conversation
+            conversation.in_flight_turn = in_flight
+            return ("claimed", conversation, in_flight, None)
 
     def claim_reply_hint(self, user_id: int, lesson_id: str, session_id: str) -> SpeakerConversation:
         """The conversation for a Replier request: only on the learner's turn, one request at a time."""
@@ -401,6 +470,33 @@ class SpeakingSessionRegistry:
                 raise SpeakingTurnError("This Speaking practice has ended.", status_code=404)
             return self._conversations[session_id]
 
+    def snapshot(self, user_id: int, lesson_id: str, session_id: str) -> tuple[SpeakingLease, SpeakerConversation, int]:
+        """Read-only snapshot of lease, conversation, and remaining TTL seconds."""
+        now = self._clock()
+        with self._lock:
+            self._expire_locked(now)
+            lease = self._leases.get(session_id)
+            if lease is None or lease.user_id != user_id or lease.lesson_id != lesson_id:
+                raise SpeakingTurnError("This Speaking practice has ended.", status_code=404)
+            remaining = max(0, int(lease.expires_at_monotonic - now))
+            return lease, self._conversations[session_id], remaining
+
+    def latest_turn_state(
+        self,
+        user_id: int,
+        lesson_id: str,
+        session_id: str,
+    ) -> tuple[InFlightSpeakingTurn | None, TurnAudioBuffer | None]:
+        """Return any currently running turn or the latest committed turn buffer."""
+        with self._lock:
+            self._expire_locked(self._clock())
+            lease = self._leases.get(session_id)
+            if lease is None or lease.user_id != user_id or lease.lesson_id != lesson_id:
+                raise SpeakingTurnError("This Speaking practice has ended.", status_code=404)
+            conversation = self._conversations[session_id]
+            in_flight = conversation.in_flight_turn if conversation.turn_in_progress else None
+            return in_flight, conversation.latest_turn_stream
+
     def release_reply_hint(self, session_id: str) -> None:
         with self._lock:
             conversation = self._conversations.get(session_id)
@@ -412,6 +508,18 @@ class SpeakingSessionRegistry:
             conversation = self._conversations.get(session_id)
             if conversation is not None:
                 conversation.turn_in_progress = False
+                conversation.in_flight_turn = None
+
+    def detach_active_on_completion(self, user_id: int, lesson_id: str, session_id: str) -> None:
+        """Allow the learner to start a new session immediately while keeping the completed session
+        readable for final audio playback and translation recovery until DELETE or lease expiry."""
+        with self._lock:
+            lease = self._leases.get(session_id)
+            if lease is None or lease.user_id != user_id or lease.lesson_id != lesson_id:
+                return
+            active = self._active.get(user_id)
+            if active is not None and active.session_id == session_id:
+                self._active.pop(user_id, None)
 
     def get(self, user_id: int, lesson_id: str, session_id: str) -> SpeakingLease | None:
         with self._lock:
@@ -453,8 +561,15 @@ class SpeakingSessionRegistry:
     def _remove_locked(self, lease: SpeakingLease) -> None:
         self._leases.pop(lease.session_id, None)
         conversation = self._conversations.pop(lease.session_id, None)
-        if conversation is not None and conversation.tutor_translation is not None:
-            conversation.tutor_translation[1].cancel()
+        if conversation is not None:
+            if conversation.tutor_translation is not None:
+                conversation.tutor_translation[1].cancel()
+            if (
+                conversation.latest_turn_stream is not None
+                and conversation.latest_turn_stream.drain_task is not None
+                and not conversation.latest_turn_stream.drain_task.done()
+            ):
+                conversation.latest_turn_stream.drain_task.cancel()
         active = self._active.get(lease.user_id)
         if active is not None and active.session_id == lease.session_id:
             self._active.pop(lease.user_id, None)

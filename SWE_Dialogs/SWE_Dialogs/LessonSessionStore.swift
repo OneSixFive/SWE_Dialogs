@@ -1,6 +1,7 @@
 import Combine
 import CryptoKit
 import Foundation
+import UIKit
 
 enum LessonAudioAvailability: Equatable {
     case missing
@@ -27,6 +28,9 @@ struct LessonSessionRecord: Codable, Hashable {
     var audioContentHash: String?
     var regenerationOperationKey: String? = nil
     var regenerationBaseServerUpdatedAt: String? = nil
+    var pendingSharedGeneration: Bool? = nil
+    var pendingSharedGenerationRequestAudio: Bool? = nil
+    var draftText: String? = nil
 
     enum CodingKeys: String, CodingKey {
         case state
@@ -36,6 +40,9 @@ struct LessonSessionRecord: Codable, Hashable {
         case audioContentHash = "audio_content_hash"
         case regenerationOperationKey = "regeneration_operation_key"
         case regenerationBaseServerUpdatedAt = "regeneration_base_server_updated_at"
+        case pendingSharedGeneration = "pending_shared_generation"
+        case pendingSharedGenerationRequestAudio = "pending_shared_generation_request_audio"
+        case draftText = "draft_text"
     }
 }
 
@@ -162,6 +169,46 @@ final class LessonSessionStore: ObservableObject {
         records[lessonID]?.messages ?? []
     }
 
+    func draft(for lessonID: String) -> String {
+        records[lessonID]?.draftText ?? ""
+    }
+
+    func setDraft(_ draft: String, for lessonID: String) {
+        let normalized = draft.isEmpty ? nil : draft
+        if records[lessonID]?.draftText == normalized { return }
+        if normalized == nil && records[lessonID] == nil { return }
+        var record = ensuredRecord(for: lessonID)
+        record.draftText = normalized
+        records[lessonID] = record
+        persist()
+    }
+
+    func hasPendingRegeneration(for lessonID: String) -> Bool {
+        guard let record = records[lessonID] else { return false }
+        return record.regenerationOperationKey != nil && record.regenerationBaseServerUpdatedAt != nil
+    }
+
+    func pendingSharedGenerationRequestAudio(for lessonID: String) -> Bool? {
+        guard let record = records[lessonID], record.pendingSharedGeneration == true else { return nil }
+        return record.pendingSharedGenerationRequestAudio ?? true
+    }
+
+    func markPendingSharedGeneration(lessonID: String, requestAudio: Bool) {
+        var record = ensuredRecord(for: lessonID)
+        record.pendingSharedGeneration = true
+        record.pendingSharedGenerationRequestAudio = requestAudio
+        records[lessonID] = record
+        persist()
+    }
+
+    func clearPendingSharedGeneration(lessonID: String) {
+        guard var record = records[lessonID], record.pendingSharedGeneration != nil else { return }
+        record.pendingSharedGeneration = nil
+        record.pendingSharedGenerationRequestAudio = nil
+        records[lessonID] = record
+        persist()
+    }
+
     func beginRegeneration(lessonID: String) throws -> LessonRegenerationContext {
         guard var record = records[lessonID],
               let serverUpdatedAt = record.serverUpdatedAt else {
@@ -216,7 +263,14 @@ final class LessonSessionStore: ObservableObject {
         return .ready(url, contentHash: contentHash)
     }
 
-    func reconcileLessonAudio(lessonID: String, requestIfMissing: Bool = true) async {
+    func reconcileLessonAudio(
+        lessonID: String,
+        requestIfMissing: Bool = true,
+        restartIfRunning: Bool = false
+    ) async {
+        if restartIfRunning, audioReconciliationTasks[lessonID] != nil, !audioAvailability(for: lessonID).isReady {
+            cancelLessonAudioReconciliation(lessonID: lessonID)
+        }
         if let existing = audioReconciliationTasks[lessonID] {
             await existing.value
             return
@@ -238,12 +292,21 @@ final class LessonSessionStore: ObservableObject {
     func requestLessonAudio(lessonID: String) async {
         cancelLessonAudioReconciliation(lessonID: lessonID)
         audioAvailabilityByLessonID[lessonID] = .queued
+        let bgToken = BackgroundTaskGuard.begin(named: "RequestLessonAudio")
+        defer { bgToken.end() }
         do {
             let status = try await BackendClient.shared.requestLessonAudio(lessonID: lessonID)
             applyAudioStatus(status, lessonID: lessonID)
             await reconcileLessonAudio(lessonID: lessonID, requestIfMissing: false)
         } catch {
-            audioAvailabilityByLessonID[lessonID] = .failed(retryable: true, errorCode: nil)
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                audioAvailabilityByLessonID[lessonID] = .failed(retryable: true, errorCode: nil)
+            }
         }
     }
 
@@ -349,6 +412,8 @@ final class LessonSessionStore: ObservableObject {
 
     func markGenerated(lessonID: String) {
         var record = ensuredRecord(for: lessonID)
+        record.pendingSharedGeneration = nil
+        record.pendingSharedGenerationRequestAudio = nil
         if record.state.phase == .notStarted {
             record.state.phase = .generated
         }
@@ -517,6 +582,9 @@ final class LessonSessionStore: ObservableObject {
     }
 
     private func drainSyncQueue(lessonID: String, userID: Int?) async {
+        let bgToken = BackgroundTaskGuard.begin(named: "SyncLessonSession")
+        defer { bgToken.end() }
+
         var conflictAttempts = 0
         var shouldReschedule = false
 
@@ -617,6 +685,9 @@ final class LessonSessionStore: ObservableObject {
             return
         }
 
+        let bgToken = BackgroundTaskGuard.begin(named: "ReconcileLessonAudio")
+        defer { bgToken.end() }
+
         do {
             var status = try await BackendClient.shared.lessonAudioStatus(lessonID: lessonID)
             let autoGenerateAllowed = audioAutoGenerateByLessonID[lessonID] ?? true
@@ -655,7 +726,13 @@ final class LessonSessionStore: ObservableObject {
         } catch is CancellationError {
             return
         } catch {
-            if !audioAvailability(for: lessonID).isReady {
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !audioAvailability(for: lessonID).isReady,
+               !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                   error,
+                   token: bgToken,
+                   wasBackgrounded: wasBackgrounded
+               ) {
                 audioAvailabilityByLessonID[lessonID] = .failed(retryable: true, errorCode: nil)
             }
         }

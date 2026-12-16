@@ -55,7 +55,9 @@ enum GoogleSignInFlow {
             ("redirect_uri", redirectURI),
             ("grant_type", "authorization_code"),
         ])
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await BackgroundTaskGuard.run(named: "GoogleOAuthTokenExchange") {
+            try await URLSession.shared.data(for: request)
+        }
         guard (response as? HTTPURLResponse)?.statusCode == 200,
               let token = try? JSONDecoder().decode(GoogleTokenResponse.self, from: data)
         else {

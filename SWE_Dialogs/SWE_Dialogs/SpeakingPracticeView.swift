@@ -20,6 +20,7 @@ struct SpeakingPracticeView: View {
 
     init(
         payload: LessonPayload,
+        lessonNumber: Int? = nil,
         generatedLesson: GeneratedLesson,
         sessionStore: LessonSessionStore
     ) {
@@ -27,6 +28,7 @@ struct SpeakingPracticeView: View {
         _viewModel = StateObject(
             wrappedValue: SpeakingPracticeViewModel(
                 lessonID: payload.id,
+                lessonNumber: lessonNumber,
                 generatedLesson: generatedLesson,
                 lessonSynchronizer: sessionStore
             )
@@ -98,11 +100,20 @@ struct SpeakingPracticeView: View {
         )
         .retroScreenBackground()
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .background else { return }
-            endAndDismiss()
+            switch phase {
+            case .background:
+                viewModel.didEnterBackground()
+            case .active:
+                viewModel.didBecomeActive()
+            case .inactive:
+                break
+            @unknown default:
+                break
+            }
         }
         .coachMarks($coachQueue)
         .task {
+            await viewModel.resumePersistedSessionIfAvailable()
             await viewModel.loadPlanStatus()
             // Onboarding walkthrough, second branch: a stored plan starts in
             // seconds, a new one makes the first Starta wait up to a minute.

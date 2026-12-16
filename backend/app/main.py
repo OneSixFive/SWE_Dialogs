@@ -76,10 +76,12 @@ from .openai_client import (
 )
 from .speaking_service import (
     SPEAKER_LEARNER_TURNS,
+    InFlightSpeakingTurn,
     SpeakingContextError,
     SpeakingSessionLimitError,
     SpeakingSessionRegistry,
     SpeakingTurnError,
+    TurnAudioBuffer,
     build_speaker_instructions,
     project_reference_dialogue,
     project_speaking_lesson_context,
@@ -432,6 +434,7 @@ async def start_speaking_session(
             cooldown_seconds=settings.speaking_start_cooldown_seconds,
             window_seconds=settings.speaking_start_window_seconds,
             max_starts_per_window=settings.speaking_max_starts_per_window,
+            replace_active=True,
         )
     except SpeakingSessionLimitError as error:
         raise HTTPException(
@@ -623,21 +626,218 @@ async def _await_speaking_plan(pending_plan: asyncio.Task[dict[str, Any]], lesso
     return plan
 
 
+def _normalize_speaking_turn_id(raw: str | None) -> str | None:
+    if raw is None:
+        return None
+    cleaned = raw.strip()
+    if not cleaned:
+        return None
+    if len(cleaned) > 128:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="X-Speaking-Turn-Id must be at most 128 characters.",
+        )
+    return cleaned
+
+
+async def _stream_turn_buffer(turn_buffer: TurnAudioBuffer):
+    yield _ndjson_line(
+        {
+            "type": "turn",
+            "turn_number": turn_buffer.turn_number,
+            "transcript": turn_buffer.transcript,
+            "say": turn_buffer.say,
+            "practice_complete": turn_buffer.practice_complete,
+            "sample_rate": turn_buffer.sample_rate,
+        }
+    )
+    index = 0
+    while True:
+        async with turn_buffer.condition:
+            while index >= len(turn_buffer.pcm_chunks) and not turn_buffer.finished:
+                await turn_buffer.condition.wait()
+            pending = turn_buffer.pcm_chunks[index:]
+            index += len(pending)
+            finished = turn_buffer.finished
+            error_detail = turn_buffer.error_detail
+        for chunk in pending:
+            yield _ndjson_line({"type": "audio", "pcm": base64.b64encode(chunk).decode("ascii")})
+        if finished:
+            if error_detail is not None:
+                yield _ndjson_line({"type": "error", "detail": error_detail})
+            else:
+                yield _ndjson_line({"type": "done"})
+            break
+
+
+def _speaking_turn_streaming_response(turn_buffer: TurnAudioBuffer) -> StreamingResponse:
+    return StreamingResponse(
+        _stream_turn_buffer(turn_buffer),
+        media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+async def _await_in_flight_turn_stream(in_flight: InFlightSpeakingTurn) -> StreamingResponse:
+    await in_flight.ready.wait()
+    if in_flight.stream_buffer is not None:
+        return _speaking_turn_streaming_response(in_flight.stream_buffer)
+    raise HTTPException(
+        status_code=in_flight.error_status or status.HTTP_502_BAD_GATEWAY,
+        detail=in_flight.error_detail or "The speaking turn failed.",
+    )
+
+
+async def _drain_tts_stream(
+    *,
+    stream: Any,
+    turn_buffer: TurnAudioBuffer,
+    settings: Settings,
+    database: Database,
+    user_id: int,
+    lesson_id: str,
+    session_id: str,
+    say: str,
+    completed: bool,
+) -> None:
+    started_streaming = monotonic_time.perf_counter()
+    error_detail: str | None = None
+    try:
+        async for chunk in stream.pcm_chunks():
+            if not chunk:
+                continue
+            async with turn_buffer.condition:
+                turn_buffer.pcm_chunks.append(chunk)
+                turn_buffer.condition.notify_all()
+    except asyncio.CancelledError:
+        error_detail = "The tutor audio was interrupted."
+        raise
+    except Exception as error:
+        logger.warning(
+            "speaking_turn_stream_failed user_id=%s lesson_id=%s session_id=%s error_type=%s",
+            user_id,
+            lesson_id,
+            session_id,
+            type(error).__name__,
+        )
+        error_detail = "The tutor audio was interrupted."
+    finally:
+        try:
+            await stream.aclose()
+        finally:
+            database.record_openai_usage(
+                speech_usage_event(
+                    settings,
+                    user_id=user_id,
+                    lesson_id=lesson_id,
+                    request_name="speaker_tts",
+                    model=settings.speaker_tts_model,
+                    elapsed_ms=stream.first_audio_ms
+                    + int((monotonic_time.perf_counter() - started_streaming) * 1000),
+                    characters=len(say),
+                )
+            )
+            speaking_sessions.release_turn(session_id)
+            if completed and error_detail is None:
+                speaking_sessions.detach_active_on_completion(user_id, lesson_id, session_id)
+            async with turn_buffer.condition:
+                turn_buffer.error_detail = error_detail
+                turn_buffer.finished = True
+                turn_buffer.condition.notify_all()
+
+
+@app.get("/me/lesson-sessions/{lesson_id}/speaking/sessions/{session_id}")
+def get_speaking_session_status(
+    lesson_id: str,
+    session_id: str,
+    current_user: CurrentUser = Depends(require_user),
+) -> JSONResponse:
+    """Snapshot of a live or recently completed Speaking session for foreground recovery."""
+    try:
+        lease, conversation, remaining_seconds = speaking_sessions.snapshot(
+            current_user.user_id, lesson_id, session_id
+        )
+    except SpeakingTurnError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error)) from error
+
+    if conversation.completed:
+        session_status = "completed"
+    elif conversation.turn_in_progress:
+        session_status = "turn_in_progress"
+    elif conversation.pending_plan is not None and not conversation.pending_plan.done():
+        session_status = "preparing_plan"
+    else:
+        session_status = "awaiting_learner"
+
+    latest = conversation.latest_turn_stream
+    tutor_lines = [m["content"] for m in conversation.messages if m["role"] == "assistant"]
+    latest_tutor_text = latest.say if latest is not None else (tutor_lines[-1] if tutor_lines else None)
+    has_latest_audio = bool(latest is not None and (latest.pcm_chunks or not latest.finished))
+    return JSONResponse(
+        content={
+            "session_id": lease.session_id,
+            "status": session_status,
+            "turn_number": conversation.turn_number,
+            "latest_client_turn_id": latest.client_turn_id if latest is not None else None,
+            "latest_tutor_text": latest_tutor_text,
+            "has_latest_audio": has_latest_audio,
+            "practice_complete": conversation.completed,
+            "remaining_seconds": remaining_seconds,
+        },
+        headers={"Cache-Control": "no-store"},
+    )
+
+
+@app.get("/me/lesson-sessions/{lesson_id}/speaking/sessions/{session_id}/turns/latest")
+async def get_latest_speaking_turn(
+    lesson_id: str,
+    session_id: str,
+    current_user: CurrentUser = Depends(require_user),
+) -> Response:
+    """Attach to an in-flight turn or replay the latest committed tutor turn as NDJSON."""
+    try:
+        in_flight, latest = speaking_sessions.latest_turn_state(
+            current_user.user_id, lesson_id, session_id
+        )
+    except SpeakingTurnError as error:
+        raise HTTPException(status_code=error.status_code, detail=str(error)) from error
+
+    if in_flight is not None:
+        return await _await_in_flight_turn_stream(in_flight)
+    if latest is not None:
+        return _speaking_turn_streaming_response(latest)
+    return Response(status_code=status.HTTP_204_NO_CONTENT, headers={"Cache-Control": "no-store"})
+
+
 @app.post("/me/lesson-sessions/{lesson_id}/speaking/sessions/{session_id}/turns")
 async def create_speaking_turn(
     lesson_id: str,
     session_id: str,
     audio: bytes = Body(default=b"", media_type="audio/wav"),
     content_type: str | None = Header(default=None, alias="Content-Type"),
+    speaking_turn_id: str | None = Header(default=None, alias="X-Speaking-Turn-Id"),
     current_user: CurrentUser = Depends(require_user),
     database: Database = Depends(get_database),
     settings: Settings = Depends(get_settings),
 ) -> StreamingResponse:
     """Run one Speaker turn: transcribe the learner, ask the Speaker, then stream its speech as NDJSON."""
+    client_turn_id = _normalize_speaking_turn_id(speaking_turn_id)
     try:
-        conversation = speaking_sessions.claim_turn(current_user.user_id, lesson_id, session_id)
+        action, conversation, in_flight, replay_buffer = speaking_sessions.claim_or_attach_turn(
+            current_user.user_id,
+            lesson_id,
+            session_id,
+            client_turn_id=client_turn_id,
+            is_opening_request=not audio,
+        )
     except SpeakingTurnError as error:
         raise HTTPException(status_code=error.status_code, detail=str(error)) from error
+
+    if action == "replay" and replay_buffer is not None:
+        return _speaking_turn_streaming_response(replay_buffer)
+    if action == "attach" and in_flight is not None:
+        return await _await_in_flight_turn_stream(in_flight)
+    assert in_flight is not None
 
     timings: dict[str, int] = {}
     translation: asyncio.Task[str] | None = None
@@ -760,14 +960,28 @@ async def create_speaking_turn(
     except SpeechProviderError as error:
         if translation is not None:
             translation.cancel()
+        in_flight.error_status = status.HTTP_502_BAD_GATEWAY
+        in_flight.error_detail = "The speech service failed. Please try again."
+        in_flight.ready.set()
         speaking_sessions.release_turn(session_id)
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
             detail="The speech service failed. Please try again.",
         ) from error
+    except HTTPException as error:
+        if translation is not None:
+            translation.cancel()
+        in_flight.error_status = error.status_code
+        in_flight.error_detail = str(error.detail)
+        in_flight.ready.set()
+        speaking_sessions.release_turn(session_id)
+        raise
     except BaseException:
         if translation is not None:
             translation.cancel()
+        in_flight.error_status = status.HTTP_500_INTERNAL_SERVER_ERROR
+        in_flight.error_detail = "The speaking turn failed."
+        in_flight.ready.set()
         speaking_sessions.release_turn(session_id)
         raise
 
@@ -814,53 +1028,35 @@ async def create_speaking_turn(
         timings.get("tts_first_audio_ms"),
     )
 
-    async def ndjson_turn():
-        started_streaming = monotonic_time.perf_counter()
-        try:
-            yield _ndjson_line(
-                {
-                    "type": "turn",
-                    "transcript": transcript,
-                    "say": say,
-                    "practice_complete": completed,
-                    "sample_rate": SPEAKER_PCM_SAMPLE_RATE,
-                }
-            )
-            async for chunk in stream.pcm_chunks():
-                yield _ndjson_line({"type": "audio", "pcm": base64.b64encode(chunk).decode("ascii")})
-            yield _ndjson_line({"type": "done"})
-        except Exception as error:
-            logger.warning(
-                "speaking_turn_stream_failed user_id=%s lesson_id=%s session_id=%s error_type=%s",
-                current_user.user_id,
-                lesson_id,
-                session_id,
-                type(error).__name__,
-            )
-            yield _ndjson_line({"type": "error", "detail": "The tutor audio was interrupted."})
-        finally:
-            await stream.aclose()
-            database.record_openai_usage(
-                speech_usage_event(
-                    settings,
-                    user_id=current_user.user_id,
-                    lesson_id=lesson_id,
-                    request_name="speaker_tts",
-                    model=settings.speaker_tts_model,
-                    elapsed_ms=stream.first_audio_ms
-                    + int((monotonic_time.perf_counter() - started_streaming) * 1000),
-                    characters=len(say),
-                )
-            )
-            speaking_sessions.release_turn(session_id)
-            if completed:
-                speaking_sessions.finish(current_user.user_id, lesson_id, session_id)
+    previous_stream = conversation.latest_turn_stream
+    if previous_stream is not None and previous_stream.drain_task is not None and not previous_stream.drain_task.done():
+        previous_stream.drain_task.cancel()
 
-    return StreamingResponse(
-        ndjson_turn(),
-        media_type="application/x-ndjson",
-        headers={"Cache-Control": "no-store"},
+    turn_buffer = TurnAudioBuffer(
+        turn_number=conversation.turn_number,
+        client_turn_id=client_turn_id,
+        transcript=transcript,
+        say=say,
+        practice_complete=completed,
+        sample_rate=SPEAKER_PCM_SAMPLE_RATE,
     )
+    conversation.latest_turn_stream = turn_buffer
+    in_flight.stream_buffer = turn_buffer
+    in_flight.ready.set()
+    turn_buffer.drain_task = asyncio.create_task(
+        _drain_tts_stream(
+            stream=stream,
+            turn_buffer=turn_buffer,
+            settings=settings,
+            database=database,
+            user_id=current_user.user_id,
+            lesson_id=lesson_id,
+            session_id=session_id,
+            say=say,
+            completed=completed,
+        )
+    )
+    return _speaking_turn_streaming_response(turn_buffer)
 
 
 @app.post("/me/lesson-sessions/{lesson_id}/speaking/sessions/{session_id}/reply-hint")
@@ -1674,7 +1870,7 @@ async def regenerate_lesson_session(
                 "current": _lesson_session_response(error.current).model_dump(by_alias=True),
             },
         ) from error
-    except Exception as error:
+    except (Exception, asyncio.CancelledError) as error:
         database.fail_lesson_generation(
             job_id=job.id,
             attempt_count=job.attempt_count,
@@ -1781,7 +1977,7 @@ async def resolve_lesson_artifact(
             provider_request_id=metadata.get("provider_request_id"),
             audio_auto_generate=request.request_audio,
         )
-    except Exception as error:
+    except (Exception, asyncio.CancelledError) as error:
         database.fail_lesson_generation(
             job_id=job.id,
             attempt_count=job.attempt_count,

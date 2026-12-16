@@ -2,6 +2,7 @@ import SwiftUI
 
 struct VocabularyHomeView: View {
     @EnvironmentObject private var appSessionStore: AppSessionStore
+    @Environment(\.scenePhase) private var scenePhase
     @StateObject private var store = VocabularyPracticeStore()
     @State private var path: [String] = []
 
@@ -87,6 +88,10 @@ struct VocabularyHomeView: View {
             }
             .onChange(of: appSessionStore.user?.id) { _, userID in
                 store.configure(userID: userID)
+            }
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task { await store.refresh() }
             }
         }
     }
@@ -185,11 +190,13 @@ private struct VocabularyPracticeDetailView: View {
     @ObservedObject var store: VocabularyPracticeStore
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
     @State private var isSending = false
     @State private var selectedPanel: VocabularyPracticePanel?
     @State private var chatVisibleHeight: CGFloat = 0
     @State private var showEndConfirmation = false
+    @State private var wasBackgrounded = false
     @FocusState private var isChatFocused: Bool
 
     private var practice: VocabularyPractice? {
@@ -211,6 +218,23 @@ private struct VocabularyPracticeDetailView: View {
         .toolbar(.hidden, for: .tabBar)
         .task {
             _ = await store.load(id: practiceID)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .background:
+                wasBackgrounded = true
+            case .active:
+                guard wasBackgrounded else { return }
+                wasBackgrounded = false
+                guard !isSending else { return }
+                Task {
+                    _ = await store.load(id: practiceID, forceRefresh: true)
+                }
+            case .inactive:
+                break
+            @unknown default:
+                break
+            }
         }
         .confirmationDialog("Avsluta övningen?", isPresented: $showEndConfirmation) {
             Button("Avsluta övningen", role: .destructive) {
@@ -439,16 +463,21 @@ private struct VocabularyPracticeDetailView: View {
     ) async {
         let message = rawMessage.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !message.isEmpty, !isSending else { return }
-        if message == draft.trimmingCharacters(in: .whitespacesAndNewlines) {
+        let clearedDraft = message == draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        if clearedDraft {
             draft = ""
         }
         isChatFocused = false
         isSending = true
-        _ = await store.send(
+        let updated = await store.send(
             id: practiceID,
             message: message,
             translationLookup: translationLookup
         )
+        if updated == nil, clearedDraft, draft.isEmpty {
+            // Server did not confirm the message: restore the learner's typed text so nothing is lost.
+            draft = message
+        }
         isSending = false
     }
 

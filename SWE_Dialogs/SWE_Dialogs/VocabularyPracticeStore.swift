@@ -1,5 +1,6 @@
 import Combine
 import Foundation
+import UIKit
 
 @MainActor
 final class VocabularyPracticeStore: ObservableObject {
@@ -25,11 +26,20 @@ final class VocabularyPracticeStore: ObservableObject {
         guard configuredUserID != nil, !isLoading else { return }
         isLoading = true
         defer { isLoading = false }
+        let bgToken = BackgroundTaskGuard.begin(named: "RefreshVocabularyPractices")
+        defer { bgToken.end() }
         do {
             practices = try await BackendClient.shared.vocabularyPractices()
             errorMessage = nil
         } catch {
-            errorMessage = error.localizedDescription
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 
@@ -38,25 +48,44 @@ final class VocabularyPracticeStore: ObservableObject {
         isGenerating = true
         errorMessage = nil
         defer { isGenerating = false }
+        let bgToken = BackgroundTaskGuard.begin(named: "GenerateVocabularyPractice")
+        defer { bgToken.end() }
         do {
             let practice = try await BackendClient.shared.createVocabularyPractice()
             update(practice)
             return practice
         } catch {
-            errorMessage = error.localizedDescription
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                errorMessage = error.localizedDescription
+            }
             return nil
         }
     }
 
-    func load(id: String) async -> VocabularyPractice? {
-        if let session = sessions[id] { return session }
+    func load(id: String, forceRefresh: Bool = false) async -> VocabularyPractice? {
+        if !forceRefresh, let session = sessions[id] { return session }
+        let bgToken = BackgroundTaskGuard.begin(named: "LoadVocabularyPractice")
+        defer { bgToken.end() }
         do {
             let practice = try await BackendClient.shared.vocabularyPractice(id: id)
             update(practice)
+            errorMessage = nil
             return practice
         } catch {
-            errorMessage = error.localizedDescription
-            return nil
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                errorMessage = error.localizedDescription
+            }
+            return sessions[id]
         }
     }
 
@@ -65,7 +94,11 @@ final class VocabularyPracticeStore: ObservableObject {
         message: String,
         translationLookup: TranslationLookupMetadata? = nil
     ) async -> VocabularyPractice? {
+        let previousSession = sessions[id]
+        let previousCount = previousSession?.messages.count ?? 0
         appendOptimisticUserMessage(practiceID: id, message: message)
+        let bgToken = BackgroundTaskGuard.begin(named: "SendVocabularyPracticeMessage")
+        defer { bgToken.end() }
         do {
             let practice = try await BackendClient.shared.sendVocabularyPracticeMessage(
                 id: id,
@@ -76,24 +109,55 @@ final class VocabularyPracticeStore: ObservableObject {
             errorMessage = nil
             return practice
         } catch {
-            errorMessage = error.localizedDescription
+            // In ASGI 2.3 the server may already have committed the reply even if the socket dropped.
+            if let refreshed = try? await BackendClient.shared.vocabularyPractice(id: id) {
+                update(refreshed)
+                if refreshed.messages.count > previousCount {
+                    errorMessage = nil
+                    return refreshed
+                }
+            } else if let previousSession {
+                sessions[id] = previousSession
+            }
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                errorMessage = error.localizedDescription
+            }
             return nil
         }
     }
 
     func advance(id: String) async -> VocabularyPractice? {
+        let bgToken = BackgroundTaskGuard.begin(named: "AdvanceVocabularyPractice")
+        defer { bgToken.end() }
         do {
             let practice = try await BackendClient.shared.advanceVocabularyPractice(id: id)
             update(practice)
             errorMessage = nil
             return practice
         } catch {
-            errorMessage = error.localizedDescription
+            if let refreshed = try? await BackendClient.shared.vocabularyPractice(id: id) {
+                update(refreshed)
+            }
+            let wasBackgrounded = UIApplication.shared.applicationState != .active
+            if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            ) {
+                errorMessage = error.localizedDescription
+            }
             return nil
         }
     }
 
     func abandon(id: String) async -> VocabularyPractice? {
+        let bgToken = BackgroundTaskGuard.begin(named: "AbandonVocabularyPractice")
+        defer { bgToken.end() }
         do {
             let practice = try await BackendClient.shared.abandonVocabularyPractice(id: id)
             update(practice)

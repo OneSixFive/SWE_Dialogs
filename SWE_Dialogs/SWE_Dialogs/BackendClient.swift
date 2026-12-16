@@ -81,6 +81,14 @@ final class BackendClient {
         )
     }
 
+    func placementStatus(assessmentID: String) async throws -> PlacementResponse {
+        try await sendJSON(
+            path: "/me/placement/\(assessmentID)",
+            queryItems: [],
+            requiresAuth: true
+        )
+    }
+
     func answerPlacement(assessmentID: String, questionNumber: Int, answer: String, skipped: Bool) async throws -> PlacementResponse {
         try await sendJSON(
             path: "/me/placement/\(assessmentID)/answers",
@@ -294,7 +302,8 @@ final class BackendClient {
     func speakingTurnEvents(
         lessonID: String,
         sessionID: String,
-        audio: Data?
+        audio: Data?,
+        clientTurnID: String? = nil
     ) -> AsyncThrowingStream<SpeakingTurnEvent, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
@@ -310,11 +319,67 @@ final class BackendClient {
                         request.httpBody = audio
                         request.setValue("audio/wav", forHTTPHeaderField: "Content-Type")
                     }
+                    if let clientTurnID, !clientTurnID.isEmpty {
+                        request.setValue(clientTurnID, forHTTPHeaderField: "X-Speaking-Turn-Id")
+                    }
                     try applyAuthentication(to: &request)
 
                     let (bytes, response) = try await session.bytes(for: request)
                     guard let http = response as? HTTPURLResponse else {
                         throw BackendError.invalidResponse
+                    }
+                    guard (200...299).contains(http.statusCode) else {
+                        var body = Data()
+                        for try await byte in bytes {
+                            body.append(byte)
+                            if body.count > 16_384 { break }
+                        }
+                        throw BackendError.apiError(status: http.statusCode, message: errorMessage(from: body))
+                    }
+                    for try await line in bytes.lines where !line.isEmpty {
+                        continuation.yield(try SpeakingTurnEvent(line: line))
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    /// Snapshot of a live or recently completed Speaking session for foreground recovery.
+    func speakingSessionStatus(lessonID: String, sessionID: String) async throws -> SpeakingSessionStatus {
+        try await sendJSON(
+            path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)",
+            queryItems: [],
+            requiresAuth: true
+        )
+    }
+
+    /// Attaches to an in-flight turn or replays the latest committed tutor turn (empty stream on 204).
+    func speakingLatestTurnEvents(
+        lessonID: String,
+        sessionID: String
+    ) -> AsyncThrowingStream<SpeakingTurnEvent, Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    let url = baseURL.appending(
+                        path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)/turns/latest"
+                    )
+                    var request = URLRequest(url: url)
+                    request.httpMethod = "GET"
+                    request.timeoutInterval = 90
+                    try applyAuthentication(to: &request)
+
+                    let (bytes, response) = try await session.bytes(for: request)
+                    guard let http = response as? HTTPURLResponse else {
+                        throw BackendError.invalidResponse
+                    }
+                    if http.statusCode == 204 {
+                        continuation.finish()
+                        return
                     }
                     guard (200...299).contains(http.statusCode) else {
                         var body = Data()
@@ -369,15 +434,17 @@ final class BackendClient {
     }
 
     func endSpeakingSession(lessonID: String, sessionID: String) async {
-        let url = baseURL.appending(path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)")
-        var request = URLRequest(url: url)
-        request.httpMethod = "DELETE"
-        request.timeoutInterval = 10
-        do {
-            try applyAuthentication(to: &request)
-            _ = try await session.data(for: request)
-        } catch {
-            // The server session also expires at the hard practice timeout.
+        await BackgroundTaskGuard.run(named: "EndSpeakingSession") {
+            let url = baseURL.appending(path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)")
+            var request = URLRequest(url: url)
+            request.httpMethod = "DELETE"
+            request.timeoutInterval = 10
+            do {
+                try applyAuthentication(to: &request)
+                _ = try await session.data(for: request)
+            } catch {
+                // The server session also expires at the hard practice timeout.
+            }
         }
     }
 
@@ -941,8 +1008,30 @@ struct SpeakingPlanStatus: Decodable {
     let generating: Bool
 }
 
+struct SpeakingSessionStatus: Decodable, Equatable {
+    let sessionID: String
+    let status: String
+    let turnNumber: Int
+    let latestClientTurnID: String?
+    let latestTutorText: String?
+    let hasLatestAudio: Bool
+    let practiceComplete: Bool
+    let remainingSeconds: Int
+
+    enum CodingKeys: String, CodingKey {
+        case sessionID = "session_id"
+        case status
+        case turnNumber = "turn_number"
+        case latestClientTurnID = "latest_client_turn_id"
+        case latestTutorText = "latest_tutor_text"
+        case hasLatestAudio = "has_latest_audio"
+        case practiceComplete = "practice_complete"
+        case remainingSeconds = "remaining_seconds"
+    }
+}
+
 enum SpeakingTurnEvent: Equatable {
-    case turn(say: String, practiceComplete: Bool)
+    case turn(turnNumber: Int?, say: String, practiceComplete: Bool)
     case audio(Data)
     case done
     case interrupted(String)
@@ -950,6 +1039,7 @@ enum SpeakingTurnEvent: Equatable {
     init(line: String) throws {
         struct Payload: Decodable {
             let type: String
+            let turnNumber: Int?
             let say: String?
             let practiceComplete: Bool?
             let pcm: String?
@@ -957,6 +1047,7 @@ enum SpeakingTurnEvent: Equatable {
 
             enum CodingKeys: String, CodingKey {
                 case type
+                case turnNumber = "turn_number"
                 case say
                 case practiceComplete = "practice_complete"
                 case pcm
@@ -966,7 +1057,11 @@ enum SpeakingTurnEvent: Equatable {
         let payload = try JSONDecoder().decode(Payload.self, from: Data(line.utf8))
         switch payload.type {
         case "turn":
-            self = .turn(say: payload.say ?? "", practiceComplete: payload.practiceComplete ?? false)
+            self = .turn(
+                turnNumber: payload.turnNumber,
+                say: payload.say ?? "",
+                practiceComplete: payload.practiceComplete ?? false
+            )
         case "audio":
             guard let pcm = payload.pcm, let data = Data(base64Encoded: pcm) else {
                 throw BackendError.invalidResponse

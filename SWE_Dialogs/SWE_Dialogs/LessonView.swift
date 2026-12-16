@@ -3,6 +3,7 @@ import UIKit
 
 struct LessonsHomeView: View {
     @EnvironmentObject private var appSessionStore: AppSessionStore
+    @Environment(\.scenePhase) private var scenePhase
 
     @StateObject private var curriculumStore = CurriculumStore()
     @StateObject private var generationStore = LessonGenerationStore()
@@ -200,6 +201,12 @@ struct LessonsHomeView: View {
             .toolbar(.hidden, for: .navigationBar)
             .retroTabBar()
             .coachMarks($coachQueue)
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active else { return }
+                Task {
+                    await sessionStore.uploadDirtySessions()
+                }
+            }
             .navigationDestination(for: String.self) { lessonID in
                 if let lesson = curriculumStore.lesson(id: lessonID) {
                     LessonDetailView(
@@ -1065,6 +1072,10 @@ struct LessonDetailView: View {
     @State private var audioWaitStartedAt: Date?
     @State private var loadingEstimates = LoadingEstimates.fallback
     @State private var coachQueue: [CoachMark] = []
+    @State private var wasBackgrounded = false
+    @State private var didCompleteSharedLessonCheck = false
+    @State private var pendingRetryMessage: (text: String, lookup: TranslationLookupMetadata?)?
+    @State private var pendingTranslationQuizRetry = false
     @FocusState private var isChatFocused: Bool
 
     private var generatedLesson: GeneratedLesson? {
@@ -1126,10 +1137,18 @@ struct LessonDetailView: View {
         .toolbar(.hidden, for: .navigationBar)
         .coachMarks($coachQueue)
         .onAppear {
+            draft = sessionStore.draft(for: payload.id)
             loadExistingAudio()
             Task {
-                if generatedLesson == nil {
-                    await openSharedLessonIfCached()
+                if !isGeneratingLesson {
+                    if sessionStore.hasPendingRegeneration(for: payload.id) {
+                        await generateLesson(replacingExisting: true)
+                    } else if let requestAudio = sessionStore.pendingSharedGenerationRequestAudio(for: payload.id),
+                              generatedLesson == nil {
+                        await generateLesson(replacingExisting: false, requestAudio: requestAudio)
+                    } else if generatedLesson == nil {
+                        await openSharedLessonIfCached()
+                    }
                 }
                 if generatedLesson != nil, Walkthrough.isPending(.listen) || Walkthrough.isPending(.audioMissing) {
                     // Know whether the audio exists before the card says what to do.
@@ -1148,6 +1167,9 @@ struct LessonDetailView: View {
                     loadingEstimates = estimates
                 }
             }
+        }
+        .onChange(of: draft) { _, newDraft in
+            sessionStore.setDraft(newDraft, for: payload.id)
         }
         .onDisappear {
             sessionStore.cancelLessonAudioReconciliation(lessonID: payload.id)
@@ -1175,9 +1197,43 @@ struct LessonDetailView: View {
             $coachQueue.presentPending(Walkthrough.translation())
         }
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active, generatedLesson != nil else { return }
-            Task {
-                await sessionStore.reconcileLessonAudio(lessonID: payload.id)
+            switch phase {
+            case .background:
+                wasBackgrounded = true
+            case .active:
+                let cameFromBackground = wasBackgrounded
+                wasBackgrounded = false
+                Task {
+                    await sessionStore.uploadDirtySessions()
+                    if !isGeneratingLesson {
+                        if sessionStore.hasPendingRegeneration(for: payload.id) {
+                            await generateLesson(replacingExisting: true)
+                        } else if let requestAudio = sessionStore.pendingSharedGenerationRequestAudio(for: payload.id),
+                                  generatedLesson == nil {
+                            await generateLesson(replacingExisting: false, requestAudio: requestAudio)
+                        } else if generatedLesson == nil, !didCompleteSharedLessonCheck {
+                            await openSharedLessonIfCached()
+                        }
+                    }
+                    if generatedLesson != nil {
+                        await sessionStore.reconcileLessonAudio(
+                            lessonID: payload.id,
+                            restartIfRunning: cameFromBackground && !audioAvailability.isReady
+                        )
+                    }
+                    if cameFromBackground, generatedLesson != nil, !isSending, !isRequestingTranslationQuiz {
+                        if let retry = pendingRetryMessage, errorMessage == nil {
+                            await sendTutorMessage(retry.text, translationLookup: retry.lookup, isRetry: true)
+                        } else if pendingTranslationQuizRetry {
+                            pendingTranslationQuizRetry = false
+                            await requestTranslationQuizIfNeeded()
+                        }
+                    }
+                }
+            case .inactive:
+                break
+            @unknown default:
+                break
             }
         }
         .confirmationDialog(
@@ -1198,12 +1254,16 @@ struct LessonDetailView: View {
             if let generatedLesson {
                 SpeakingPracticeView(
                     payload: payload,
+                    lessonNumber: lessonNumber,
                     generatedLesson: generatedLesson,
                     sessionStore: sessionStore
                 )
             }
         }
         .onChange(of: isSpeakingPracticePresented) { wasPresented, isPresented in
+            if isPresented {
+                audioPlayer.stopPlayback()
+            }
             guard wasPresented, !isPresented else { return }
             Task {
                 await sessionStore.syncFromBackend(generationStore: generationStore)
@@ -1324,10 +1384,25 @@ struct LessonDetailView: View {
                     ScrollView {
                         LazyVStack(alignment: .leading, spacing: 18) {
                             if let errorMessage {
-                                Text(errorMessage)
-                                    .font(.footnote)
-                                    .foregroundStyle(Retro.pencilRed)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                    Text(errorMessage)
+                                        .font(.footnote)
+                                        .foregroundStyle(Retro.pencilRed)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    if let retry = pendingRetryMessage, !isSending {
+                                        Button("Försök igen") {
+                                            Task {
+                                                await sendTutorMessage(
+                                                    retry.text,
+                                                    translationLookup: retry.lookup,
+                                                    isRetry: true
+                                                )
+                                            }
+                                        }
+                                        .font(RetroFont.label(11, weight: .semibold))
+                                        .foregroundStyle(Retro.inkAccent)
+                                    }
+                                }
                             }
 
                             if messages.isEmpty && isLessonAudioReady {
@@ -1550,25 +1625,35 @@ struct LessonDetailView: View {
         guard generatedLesson == nil, !isGeneratingLesson, !isOpeningSharedLesson else { return }
         isOpeningSharedLesson = true
         defer { isOpeningSharedLesson = false }
-        // A server session (e.g. this learner's own Ny dialog variant) wins over the shared copy.
-        if (try? await BackendClient.shared.lessonSession(lessonID: payload.id)) != nil {
-            await sessionStore.syncFromBackend(generationStore: generationStore)
-            return
-        }
-        guard generatedLesson == nil, !isGeneratingLesson,
-              let cached = try? await BackendClient.shared.cachedSharedLesson(payload: payload) else { return }
-        generationStore.save(cached.lesson)
-        sessionStore.markGenerated(lessonID: payload.id)
-        dialogueScrollOffsetY = 0
-        if cached.audioReady {
-            await generateAudio(for: cached.lesson)
-        } else {
-            appendInitialQuestionMessageIfNeeded(for: cached.lesson)
+        let bgToken = BackgroundTaskGuard.begin(named: "OpenSharedLesson")
+        defer { bgToken.end() }
+        do {
+            // A server session (e.g. this learner's own Ny dialog variant) wins over the shared copy.
+            if (try? await BackendClient.shared.lessonSession(lessonID: payload.id)) != nil {
+                await sessionStore.syncFromBackend(generationStore: generationStore)
+                didCompleteSharedLessonCheck = true
+                return
+            }
+            guard generatedLesson == nil, !isGeneratingLesson else { return }
+            let cached = try await BackendClient.shared.cachedSharedLesson(payload: payload)
+            didCompleteSharedLessonCheck = true
+            guard let cached else { return }
+            generationStore.save(cached.lesson)
+            sessionStore.markGenerated(lessonID: payload.id)
+            dialogueScrollOffsetY = 0
+            if cached.audioReady {
+                await generateAudio(for: cached.lesson)
+            } else {
+                appendInitialQuestionMessageIfNeeded(for: cached.lesson)
+            }
+        } catch {
+            // Leave `didCompleteSharedLessonCheck == false` on background drop so foreground return retries quietly.
         }
     }
 
     private func generateLesson(replacingExisting: Bool, requestAudio: Bool = true) async {
         if !replacingExisting, let generatedLesson, currentAudioURL == nil {
+            sessionStore.clearPendingSharedGeneration(lessonID: payload.id)
             await generateAudio(for: generatedLesson)
             return
         }
@@ -1579,7 +1664,12 @@ struct LessonDetailView: View {
         isGeneratingLesson = true
         lessonTextWaitStartedAt = Date()
         errorMessage = nil
+        if !replacingExisting {
+            sessionStore.markPendingSharedGeneration(lessonID: payload.id, requestAudio: requestAudio)
+        }
+        let bgToken = BackgroundTaskGuard.begin(named: replacingExisting ? "RegenerateLesson" : "GenerateLesson")
         defer {
+            bgToken.end()
             isGeneratingLesson = false
             lessonTextWaitStartedAt = nil
         }
@@ -1602,7 +1692,7 @@ struct LessonDetailView: View {
                 )
                 if case .ready(let fileURL, _) = sessionStore.audioAvailability(for: result.lesson.lessonID) {
                     appendInitialQuestionMessageIfNeeded(for: result.lesson)
-                    audioPlayer.load(url: fileURL)
+                    audioPlayer.load(url: fileURL, metadata: .lessonDialogue(lessonNumber: lessonNumber))
                 }
                 return
             }
@@ -1624,13 +1714,24 @@ struct LessonDetailView: View {
                 appendInitialQuestionMessageIfNeeded(for: lesson)
             }
         } catch BackendError.lessonSessionConflict(let current) {
+            sessionStore.clearPendingSharedGeneration(lessonID: payload.id)
             if let currentLesson = current.generatedLesson {
                 generationStore.save(currentLesson)
             }
             sessionStore.adoptSessionAfterRegenerationConflict(current)
             errorMessage = "The lesson changed on another device. Please try again."
         } catch {
-            errorMessage = "Something went wrong. Please try again."
+            let suspended = scenePhase != .active || BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            )
+            if !suspended {
+                if !replacingExisting {
+                    sessionStore.clearPendingSharedGeneration(lessonID: payload.id)
+                }
+                errorMessage = "Something went wrong. Please try again."
+            }
         }
     }
 
@@ -1648,12 +1749,16 @@ struct LessonDetailView: View {
         await sessionStore.requestLessonAudio(lessonID: lesson.lessonID)
         if case .ready(let fileURL, _) = sessionStore.audioAvailability(for: lesson.lessonID) {
             appendInitialQuestionMessageIfNeeded(for: lesson)
-            audioPlayer.load(url: fileURL)
+            audioPlayer.load(url: fileURL, metadata: .lessonDialogue(lessonNumber: lessonNumber))
         }
     }
 
     private func resetChatAndProgress() {
         sessionStore.resetChatAndProgressForGeneratedLesson(lessonID: payload.id)
+        sessionStore.setDraft("", for: payload.id)
+        pendingRetryMessage = nil
+        pendingTranslationQuizRetry = false
+        errorMessage = nil
         if let generatedLesson {
             appendInitialQuestionMessageIfNeeded(for: generatedLesson)
         }
@@ -2041,7 +2146,8 @@ struct LessonDetailView: View {
 
     private func sendTutorMessage(
         _ message: String,
-        translationLookup: TranslationLookupMetadata? = nil
+        translationLookup: TranslationLookupMetadata? = nil,
+        isRetry: Bool = false
     ) async {
         let trimmedMessage = message.trimmingCharacters(in: .whitespacesAndNewlines)
         let model = OpenAIModelDefaults.lessonInteractor.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -2062,16 +2168,23 @@ struct LessonDetailView: View {
         let requestState = requestStateForTutorMessage(generatedLesson: generatedLesson)
         let translationAttemptIndex = requestState.phase == .translation ? activeTranslationSentence?.index : nil
 
-        if trimmedMessage == draft.trimmingCharacters(in: .whitespacesAndNewlines) {
+        if !isRetry, trimmedMessage == draft.trimmingCharacters(in: .whitespacesAndNewlines) {
             draft = ""
+            sessionStore.setDraft("", for: payload.id)
         }
         errorMessage = nil
+        pendingRetryMessage = nil
         isSending = true
         appendInitialQuestionMessageIfNeeded(for: generatedLesson)
-        sessionStore.appendMessage(
-            LessonChatMessage(lessonID: payload.id, role: .user, content: trimmedMessage)
-        )
+        if !isRetry {
+            sessionStore.appendMessage(
+                LessonChatMessage(lessonID: payload.id, role: .user, content: trimmedMessage)
+            )
+        }
         let chatHistory = sessionStore.messages(for: payload.id)
+
+        let bgToken = BackgroundTaskGuard.begin(named: "SendLessonMessage")
+        defer { bgToken.end() }
 
         do {
             let response = try await OpenAITutorService.sendLessonMessage(
@@ -2095,8 +2208,17 @@ struct LessonDetailView: View {
             sessionStore.appendMessage(
                 LessonChatMessage(lessonID: payload.id, role: .assistant, content: response.assistantText)
             )
+            pendingRetryMessage = nil
         } catch {
-            errorMessage = error.localizedDescription
+            pendingRetryMessage = (text: trimmedMessage, lookup: translationLookup)
+            let suspended = scenePhase != .active || BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            )
+            if !suspended || isRetry {
+                errorMessage = error.localizedDescription
+            }
         }
         isSending = false
     }
@@ -2134,7 +2256,10 @@ struct LessonDetailView: View {
 
         isRequestingTranslationQuiz = true
         isSending = true
+        errorMessage = nil
+        let bgToken = BackgroundTaskGuard.begin(named: "RequestTranslationQuiz")
         defer {
+            bgToken.end()
             isRequestingTranslationQuiz = false
             isSending = false
         }
@@ -2149,6 +2274,7 @@ struct LessonDetailView: View {
                 model: model,
                 reasoningEffort: reasoningEffort
             )
+            pendingTranslationQuizRetry = false
             try sessionStore.apply(response: response, generatedLesson: generatedLesson)
             sessionStore.appendMessage(
                 LessonChatMessage(lessonID: payload.id, role: .assistant, content: response.assistantText)
@@ -2168,13 +2294,22 @@ struct LessonDetailView: View {
                 )
             }
         } catch {
-            errorMessage = error.localizedDescription
+            let suspended = scenePhase != .active || BackgroundTaskGuard.isTransientSuspensionNetworkError(
+                error,
+                token: bgToken,
+                wasBackgrounded: wasBackgrounded
+            )
+            if suspended {
+                pendingTranslationQuizRetry = true
+            } else {
+                errorMessage = error.localizedDescription
+            }
         }
     }
 
     private func loadExistingAudio() {
         guard let audioURL = currentAudioURL else { return }
-        audioPlayer.load(url: audioURL)
+        audioPlayer.load(url: audioURL, metadata: .lessonDialogue(lessonNumber: lessonNumber))
     }
 }
 
