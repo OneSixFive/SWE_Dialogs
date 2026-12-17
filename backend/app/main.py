@@ -247,6 +247,34 @@ _PRIVACY_POLICY_HTML = """<!doctype html>
 """
 
 
+_HOME_PAGE_HTML = """<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaha — Swedish Language Learning</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1c1917; background: #faf8f4; }
+    h1 { margin-bottom: 6px; }
+    .meta { color: #57534e; font-size: 0.95rem; margin-bottom: 24px; }
+    a { color: #2f5d50; }
+  </style>
+</head>
+<body>
+  <h1>Jaha</h1>
+  <p class="meta">Swedish language learning with structured B1&ndash;B2 dialogues, audio lessons, and AI speaking practice.</p>
+  <p>Jaha helps intermediate learners build real fluency in Swedish through daily lessons, natural spoken dialogues, vocabulary practice, and interactive speaking sessions on iOS and Android.</p>
+  <p><a href="/privacy">Privacy Policy</a> &middot; Contact: <a href="mailto:jaha.support@gmail.com">jaha.support@gmail.com</a></p>
+</body>
+</html>
+"""
+
+
+@app.get("/", response_class=HTMLResponse)
+async def home_page() -> HTMLResponse:
+    return HTMLResponse(_HOME_PAGE_HTML)
+
+
 @app.get("/privacy", response_class=HTMLResponse)
 async def privacy_policy() -> HTMLResponse:
     return HTMLResponse(_PRIVACY_POLICY_HTML)
