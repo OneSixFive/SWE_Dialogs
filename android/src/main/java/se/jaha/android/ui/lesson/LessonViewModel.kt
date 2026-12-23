@@ -80,6 +80,12 @@ class LessonViewModel(
         private set
     var panel by mutableStateOf<LessonPanel?>(null)
     var flashDialogue by mutableStateOf(false)
+    var dialogueTranslations by mutableStateOf<List<String>?>(null)
+        private set
+    var loadingDialogueTranslations by mutableStateOf(false)
+        private set
+    private var dialogueTranslationsKey: String? = null
+    private var dialogueTranslationJob: Job? = null
     private var _draft by mutableStateOf(savedState.get<String>(KEY_DRAFT).orEmpty())
     var draft: String
         get() = _draft
@@ -176,6 +182,7 @@ class LessonViewModel(
     private suspend fun openSharedIfCached() {
         val (lesson, audioReady) = repo.cachedSharedLesson(lessonId) ?: return
         generated = lesson
+        prefetchDialogueTranslations()
         audioOptional = !audioReady
         save(state.copy(phase = Phase.GENERATED))
         if (!audioReady) appendOpeningIfNeeded()
@@ -183,10 +190,49 @@ class LessonViewModel(
 
     private fun adopt(session: ServerSession) {
         generated = session.generatedLesson
+        prefetchDialogueTranslations()
         state = session.state
         messages = session.messages
         serverUpdatedAt = session.serverUpdatedAt
         audioOptional = !session.audioAutoGenerate
+    }
+
+    fun prefetchDialogueTranslations(force: Boolean = false) {
+        val current = generated
+        if (current == null || current.dialogue.isEmpty()) {
+            dialogueTranslationJob?.cancel()
+            dialogueTranslations = null
+            dialogueTranslationsKey = null
+            loadingDialogueTranslations = false
+            return
+        }
+        val key = "${current.lessonId}|${current.artifactId.orEmpty()}|${current.dialogue.size}|${current.dialogue.firstOrNull()?.text.orEmpty()}"
+        if (dialogueTranslationsKey != key) {
+            dialogueTranslationJob?.cancel()
+            dialogueTranslations = null
+            dialogueTranslationsKey = null
+            loadingDialogueTranslations = false
+        }
+        if (!force && dialogueTranslationsKey == key && dialogueTranslations?.size == current.dialogue.size) {
+            return
+        }
+        if (loadingDialogueTranslations) return
+        loadingDialogueTranslations = true
+        dialogueTranslationJob = viewModelScope.launch {
+            try {
+                val response = repo.dialogueTranslation(current.lessonId, current.artifactId)
+                if (generated?.dialogue?.size == response.translations.size) {
+                    dialogueTranslations = response.translations
+                    dialogueTranslationsKey = key
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // Silently ignore prefetch failures; touching an EN button retries on demand.
+            } finally {
+                loadingDialogueTranslations = false
+            }
+        }
     }
 
     // region Sync
@@ -248,6 +294,7 @@ class LessonViewModel(
                 val lesson = repo.resolveArtifact(lessonId, requestAudio)
                 pendingSharedGenAudio = null
                 generated = lesson
+                prefetchDialogueTranslations()
                 audioOptional = !requestAudio
                 val next = if (state.phase == Phase.NOT_STARTED) state.copy(phase = Phase.GENERATED) else state
                 save(next)
@@ -277,6 +324,7 @@ class LessonViewModel(
                 regenerationKey = null
                 adopt(session)
                 generated = lesson
+                prefetchDialogueTranslations(force = true)
                 audio = AudioAvailability.Unknown
                 reconcileAudio(requestIfMissing = false)
             } catch (e: CancellationException) {

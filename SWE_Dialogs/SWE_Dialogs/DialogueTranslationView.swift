@@ -10,9 +10,10 @@ private struct DialogueTurnFramesKey: PreferenceKey {
     }
 }
 
-/// Tactile paper dialogue view with a recessed right-edge hardware EN touch-strip
-/// replacing the system scrollbar. Touch and slide along the strip to live-translate
-/// the turn beside your finger; quick-tap next to a turn to latch/unlatch it.
+/// Tactile paper dialogue view with a persistent top-right `EN` header and a stealthy
+/// 3D tactile keycap button to the right of each replica (replacing the system scrollbar).
+/// Tap a button to latch/unlatch English for that replica, or press & slide down the
+/// button column to live-peek across replicas.
 struct DialoguePaperView: View {
     let lines: [DialogueLine]
     let translations: [String]?
@@ -25,29 +26,36 @@ struct DialoguePaperView: View {
 
     @State private var turnFrames: [Int: CGRect] = [:]
     @State private var scrubbedTurnIndex: Int?
-    @State private var scrubY: CGFloat?
     @State private var latchedTurns: Set<Int> = []
     @State private var touchStartPoint: CGPoint?
     @State private var touchStartTime: Date?
     @State private var scrollPosition = ScrollPosition(edge: .top)
     @State private var didRestoreScrollOffset = false
 
-    private let stripWidth: CGFloat = 26
-    private let stripVerticalInset: CGFloat = 8
-    private let stripTrailingInset: CGFloat = 6
+    private let buttonColumnWidth: CGFloat = 26
+    private let trailingMargin: CGFloat = 8
+    private let headerHeight: CGFloat = 28
 
     private var hasReadyTranslations: Bool {
         guard let translations else { return false }
         return translations.count == lines.count && !lines.isEmpty
     }
 
+    private var hasAnyActive: Bool {
+        scrubbedTurnIndex != nil || !latchedTurns.isEmpty
+    }
+
     var body: some View {
-        HStack(spacing: 0) {
+        ZStack(alignment: .topTrailing) {
             dialogueScrollView
-            touchStrip
-                .padding(.vertical, stripVerticalInset)
-                .padding(.trailing, stripTrailingInset)
-                .padding(.leading, 4)
+
+            // Invisible touch lane over the right button column so both quick taps
+            // and hold-and-slide scrubbing across buttons work smoothly without
+            // interfering with scrolling on the dialogue text to the left.
+            rightColumnGestureRail
+
+            // Persistent "EN" label pinned at the top-right above the button column.
+            persistentENHeader
         }
         .coordinateSpace(name: "dialoguePaper")
         .background(Retro.paper)
@@ -57,9 +65,8 @@ struct DialoguePaperView: View {
             turnFrames = frames
             if let previewIndex = previewScrubTurnIndex,
                scrubbedTurnIndex == nil,
-               let frame = frames[previewIndex] {
+               frames[previewIndex] != nil {
                 scrubbedTurnIndex = previewIndex
-                scrubY = frame.midY
             }
             if !previewLatchedTurns.isEmpty && latchedTurns.isEmpty {
                 latchedTurns = previewLatchedTurns
@@ -68,7 +75,6 @@ struct DialoguePaperView: View {
         .onChange(of: lines) { _, _ in
             latchedTurns.removeAll()
             scrubbedTurnIndex = nil
-            scrubY = nil
         }
     }
 
@@ -91,6 +97,9 @@ struct DialoguePaperView: View {
                         isScrubbed: isScrubbed,
                         isLatched: isLatched,
                         isPendingTranslation: (isScrubbed || isLatched) && translatedText == nil && isLoadingTranslations,
+                        buttonColumnWidth: buttonColumnWidth,
+                        isButtonDown: isScrubbed || isLatched,
+                        isTranslationReady: hasReadyTranslations,
                         onTranslateSelection: onTranslateSelection
                     )
                     .background(
@@ -104,8 +113,8 @@ struct DialoguePaperView: View {
                 }
             }
             .padding(.leading, 18)
-            .padding(.trailing, 8)
-            .padding(.top, 16)
+            .padding(.trailing, trailingMargin)
+            .padding(.top, 26)
             .padding(.bottom, 22)
         }
         .scrollPosition($scrollPosition)
@@ -131,126 +140,61 @@ struct DialoguePaperView: View {
         return translations[index]
     }
 
-    // MARK: - Recessed Hardware EN Touch-Strip
+    // MARK: - Persistent Top-Right EN Header
 
-    private var touchStrip: some View {
-        GeometryReader { stripGeo in
-            let stripOriginY = stripGeo.frame(in: .named("dialoguePaper")).minY
-            let stripHeight = stripGeo.size.height
-            let headerHeight: CGFloat = 28
-            let trackTop: CGFloat = headerHeight + 2
-            let trackBottom: CGFloat = max(trackTop + 10, stripHeight - 8)
-            let isEngaged = scrubY != nil
-            let hasActive = isEngaged || !latchedTurns.isEmpty
-
-            ZStack(alignment: .top) {
-                // Machined recessed graphite housing.
-                let shape = RoundedRectangle(cornerRadius: 7, style: .continuous)
-                shape
-                    .fill(
-                        Retro.inset
-                            .shadow(.inner(color: .black.opacity(0.92), radius: 4, y: 2))
-                    )
-                    .overlay(shape.stroke(Color.black.opacity(0.65), lineWidth: 1))
-                    .background(
-                        shape
-                            .stroke(Color.white.opacity(0.32), lineWidth: 0.75)
-                            .offset(x: 0.5, y: 0.75)
-                    )
-
-                // Subtle vertical capacitive rail + knurl ticks.
-                Canvas { context, size in
-                    let centerX = size.width / 2
-                    let railRect = CGRect(
-                        x: centerX - 1.25,
-                        y: trackTop,
-                        width: 2.5,
-                        height: max(0, trackBottom - trackTop)
-                    )
-                    context.fill(
-                        Path(roundedRect: railRect, cornerRadius: 1.25),
-                        with: .color(Color.black.opacity(0.75))
-                    )
-                    let highlightRect = CGRect(
-                        x: centerX + 1.0,
-                        y: trackTop,
-                        width: 0.6,
-                        height: max(0, trackBottom - trackTop)
-                    )
-                    context.fill(
-                        Path(highlightRect),
-                        with: .color(Color.white.opacity(0.08))
-                    )
-
-                    // Fine precision ruler lines along the rail.
-                    var y = trackTop + 8
-                    while y < trackBottom - 6 {
-                        let line = CGRect(x: centerX - 5, y: y, width: 10, height: 0.6)
-                        context.fill(Path(line), with: .color(Color.white.opacity(0.06)))
-                        y += 12
-                    }
-
-                    // Per-turn index ticks aligned to visible dialogue turns.
-                    for (index, frame) in turnFrames {
-                        let localMidY = frame.midY - stripOriginY
-                        guard localMidY >= trackTop + 4, localMidY <= trackBottom - 4 else { continue }
-                        let isLatched = latchedTurns.contains(index)
-                        let isScrubbed = scrubbedTurnIndex == index
-                        if isLatched && !isScrubbed {
-                            let tickRect = CGRect(x: centerX - 6, y: localMidY - 1.5, width: 12, height: 3)
-                            context.fill(
-                                Path(roundedRect: tickRect, cornerRadius: 1.5),
-                                with: .color(Retro.amber)
-                            )
-                        } else if !isScrubbed {
-                            let tickRect = CGRect(x: centerX - 3.5, y: localMidY - 0.75, width: 7, height: 1.5)
-                            context.fill(
-                                Path(roundedRect: tickRect, cornerRadius: 0.75),
-                                with: .color(Retro.brass.opacity(hasReadyTranslations ? 0.45 : 0.22))
-                            )
-                        }
-                    }
+    private var persistentENHeader: some View {
+        VStack(spacing: 3) {
+            Text("EN")
+                .font(RetroFont.label(8.5))
+                .tracking(0.8)
+                .foregroundStyle(
+                    hasAnyActive
+                        ? Retro.accent
+                        : (hasReadyTranslations ? Retro.ink.opacity(0.65) : Retro.inkSoft.opacity(0.6))
+                )
+            ENStatusLED(
+                isActive: hasAnyActive,
+                isLoading: isLoadingTranslations && !hasReadyTranslations,
+                isReady: hasReadyTranslations
+            )
+        }
+        .frame(width: buttonColumnWidth, height: headerHeight)
+        .padding(.top, 4)
+        .padding(.trailing, trailingMargin)
+        .padding(.leading, 4)
+        .background(
+            LinearGradient(
+                stops: [
+                    .init(color: Retro.paper, location: 0.0),
+                    .init(color: Retro.paper, location: 0.72),
+                    .init(color: Retro.paper.opacity(0.0), location: 1.0),
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+        )
+        .contentShape(Rectangle())
+        .onTapGesture {
+            if !latchedTurns.isEmpty {
+                DialogueHaptics.latch()
+                withAnimation(.easeOut(duration: 0.16)) {
+                    latchedTurns.removeAll()
                 }
-                .allowsHitTesting(false)
-
-                // Top silkscreen "EN" cap + status LED.
-                VStack(spacing: 3) {
-                    Text("EN")
-                        .font(RetroFont.label(8))
-                        .tracking(0.8)
-                        .foregroundStyle(
-                            hasActive
-                                ? Retro.amber
-                                : (hasReadyTranslations ? Retro.labelOnDark : Retro.labelOnDarkSoft)
-                        )
-                    StripStatusLED(
-                        isActive: hasActive,
-                        isLoading: isLoadingTranslations && !hasReadyTranslations,
-                        isReady: hasReadyTranslations
-                    )
-                }
-                .frame(width: stripWidth, height: headerHeight)
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    if !latchedTurns.isEmpty {
-                        DialogueHaptics.latch()
-                        withAnimation(.easeOut(duration: 0.16)) {
-                            latchedTurns.removeAll()
-                        }
-                    } else if !hasReadyTranslations {
-                        onRequestTranslations()
-                    }
-                }
-
-                // Active optical slider thumb tracking the learner's finger.
-                if let scrubY {
-                    let localY = min(max(scrubY - stripOriginY, trackTop + 12), trackBottom - 12)
-                    StripSliderThumb(isLoading: isLoadingTranslations && !hasReadyTranslations)
-                        .position(x: stripWidth / 2, y: localY)
-                        .allowsHitTesting(false)
-                }
+            } else if !hasReadyTranslations {
+                onRequestTranslations()
             }
-            .contentShape(Rectangle().inset(by: -6))
+        }
+        .accessibilityLabel("English translation")
+        .accessibilityHint(latchedTurns.isEmpty ? "Tap a button beside any line to translate it." : "Tap to return all lines to Swedish.")
+    }
+
+    // MARK: - Right-Column Tap & Scrub Gesture Lane
+
+    private var rightColumnGestureRail: some View {
+        Color.clear
+            .frame(width: buttonColumnWidth + trailingMargin + 8)
+            .frame(maxHeight: .infinity)
+            .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 0, coordinateSpace: .named("dialoguePaper"))
                     .onChanged { value in
@@ -262,19 +206,17 @@ struct DialoguePaperView: View {
                             }
                         }
 
-                        // Ignore drags that begin directly on the top EN reset cap unless dragged down.
-                        let localY = value.location.y - stripOriginY
-                        if localY < headerHeight && abs(value.translation.height) < 6 {
+                        // Ignore touches starting on the persistent EN header unless dragged down.
+                        if value.location.y < headerHeight + 4 && abs(value.translation.height) < 6 {
                             return
                         }
 
-                        scrubY = value.location.y
                         let hitIndex = turnIndex(nearY: value.location.y)
                         if hitIndex != scrubbedTurnIndex {
                             if hitIndex != nil {
                                 DialogueHaptics.scrubTick()
                             }
-                            withAnimation(.easeOut(duration: 0.15)) {
+                            withAnimation(.easeOut(duration: 0.14)) {
                                 scrubbedTurnIndex = hitIndex
                             }
                         }
@@ -283,12 +225,11 @@ struct DialoguePaperView: View {
                         let startPoint = touchStartPoint ?? value.location
                         let elapsed = Date().timeIntervalSince(touchStartTime ?? Date())
                         let travel = hypot(value.location.x - startPoint.x, value.location.y - startPoint.y)
-                        let localStartY = startPoint.y - stripOriginY
 
                         touchStartPoint = nil
                         touchStartTime = nil
 
-                        if localStartY < headerHeight && travel < 10 && elapsed < 0.3 {
+                        if startPoint.y < headerHeight + 4 && travel < 10 && elapsed < 0.3 {
                             if !latchedTurns.isEmpty {
                                 DialogueHaptics.latch()
                                 withAnimation(.easeOut(duration: 0.16)) {
@@ -300,7 +241,7 @@ struct DialoguePaperView: View {
                         } else if travel < 10 && elapsed < 0.28,
                                   let tappedIndex = turnIndex(nearY: value.location.y) {
                             DialogueHaptics.latch()
-                            withAnimation(.easeOut(duration: 0.16)) {
+                            withAnimation(.easeOut(duration: 0.15)) {
                                 if latchedTurns.contains(tappedIndex) {
                                     latchedTurns.remove(tappedIndex)
                                 } else {
@@ -309,28 +250,20 @@ struct DialoguePaperView: View {
                             }
                         }
 
-                        withAnimation(.easeOut(duration: 0.18)) {
-                            scrubY = nil
+                        withAnimation(.easeOut(duration: 0.16)) {
                             scrubbedTurnIndex = nil
                         }
                     }
             )
-        }
-        .frame(width: stripWidth)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("English translation strip")
-        .accessibilityHint("Touch and slide along the strip to translate dialogue lines, or tap to keep a line translated.")
     }
 
     private func turnIndex(nearY y: CGFloat) -> Int? {
         guard !turnFrames.isEmpty else { return nil }
-        // Direct hit first.
         for (index, frame) in turnFrames {
             if y >= frame.minY && y <= frame.maxY {
                 return index
             }
         }
-        // Otherwise pick the closest turn vertically (handles spacing gaps between turns).
         var closestIndex: Int?
         var closestDistance = CGFloat.greatestFiniteMagnitude
         for (index, frame) in turnFrames {
@@ -344,6 +277,155 @@ struct DialoguePaperView: View {
     }
 }
 
+// MARK: - Stealthy 3D Replica Button
+
+/// Stealthy, unlit matte cream-ivory push-pad modeled with subtle top-left daylight:
+/// flush with the paper when unpressed (delicate hairline seam + monochrome molded grip ribs),
+/// and softly sunk into a recessed cutout when pressed or latched.
+private struct ReplicaTranslateButton: View {
+    let isDown: Bool
+    let isScrubbed: Bool
+    let isReady: Bool
+
+    private let cornerRadius: CGFloat = 6
+
+    // Warm, stealthy matte cream-ivory (gentler top-left to bottom-right contrast).
+    private var faceTop: Color {
+        isDown
+            ? Color(red: 0.87, green: 0.83, blue: 0.73)
+            : Color(red: 0.93, green: 0.90, blue: 0.81)
+    }
+
+    private var faceBottom: Color {
+        isDown
+            ? Color(red: 0.90, green: 0.86, blue: 0.77)
+            : Color(red: 0.90, green: 0.86, blue: 0.76)
+    }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+
+        ZStack {
+            if isDown {
+                // Sunk into the surface: softer top-left occlusion shadow
+                // + gentle bottom-right catchlight along the far rim.
+                shape
+                    .fill(
+                        LinearGradient(
+                            colors: [faceTop, faceBottom],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .overlay(
+                        shape
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.44, green: 0.39, blue: 0.28).opacity(0.18),
+                                        Color(red: 0.44, green: 0.39, blue: 0.28).opacity(0.04),
+                                        Color.clear,
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: UnitPoint(x: 0.62, y: 0.62)
+                                )
+                            )
+                    )
+                    .overlay(
+                        shape
+                            .stroke(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.48, green: 0.43, blue: 0.32).opacity(0.30),
+                                        Color(red: 0.48, green: 0.43, blue: 0.32).opacity(0.08),
+                                        Color.white.opacity(0.38),
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 0.95
+                            )
+                    )
+                    .background(
+                        shape
+                            .stroke(Color.white.opacity(0.45), lineWidth: 0.7)
+                            .offset(x: 0.4, y: 0.5)
+                    )
+            } else {
+                // Flush matte molded pad with softer, calmer daylight contrast.
+                shape
+                    .fill(
+                        LinearGradient(
+                            colors: [faceTop, faceBottom],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .shadow(
+                        color: Color(red: 0.48, green: 0.43, blue: 0.31).opacity(0.11),
+                        radius: 1.2,
+                        x: 0.6,
+                        y: 0.8
+                    )
+                    .overlay(
+                        shape
+                            .stroke(
+                                LinearGradient(
+                                    colors: [
+                                        Color.white.opacity(0.52),
+                                        Color(red: 0.80, green: 0.76, blue: 0.64).opacity(0.28),
+                                        Color(red: 0.68, green: 0.63, blue: 0.50).opacity(0.32),
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 0.75
+                            )
+                    )
+            }
+
+            // Two monochrome molded grip ribs formed purely by highlight & soft shadow.
+            VStack(spacing: 3.5) {
+                moldedGripRib
+                moldedGripRib
+            }
+            .offset(x: isDown ? 0.25 : 0, y: isDown ? 1.0 : 0)
+        }
+        .opacity(isReady ? 1.0 : 0.65)
+        .animation(.spring(response: 0.16, dampingFraction: 0.86), value: isDown)
+    }
+
+    private var moldedGripRib: some View {
+        ZStack {
+            // Soft underside shadow cast by the raised ridge.
+            Capsule()
+                .fill(Color(red: 0.48, green: 0.43, blue: 0.31).opacity(isDown ? 0.16 : 0.19))
+                .frame(width: 11.5, height: 1.8)
+                .offset(x: 0.2, y: 0.85)
+                .blur(radius: 0.35)
+
+            // Raised monochrome cream-ivory ridge catching gentle top-left light.
+            Capsule()
+                .fill(
+                    LinearGradient(
+                        colors: isDown
+                            ? [
+                                Color(red: 0.92, green: 0.89, blue: 0.80),
+                                Color(red: 0.83, green: 0.79, blue: 0.69),
+                            ]
+                            : [
+                                Color(red: 0.96, green: 0.94, blue: 0.87),
+                                Color(red: 0.87, green: 0.83, blue: 0.73),
+                            ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
+                .frame(width: 11.5, height: 1.8)
+        }
+    }
+}
+
 // MARK: - Turn Row
 
 private struct DialogueTurnRow: View {
@@ -354,6 +436,9 @@ private struct DialogueTurnRow: View {
     let isScrubbed: Bool
     let isLatched: Bool
     let isPendingTranslation: Bool
+    let buttonColumnWidth: CGFloat
+    let isButtonDown: Bool
+    let isTranslationReady: Bool
     let onTranslateSelection: (String) -> Void
 
     private var englishInk: Color {
@@ -362,80 +447,72 @@ private struct DialogueTurnRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
-            HStack(spacing: 6) {
-                Text(speaker.uppercased())
-                    .font(RetroFont.label(11))
-                    .tracking(1.0)
-                    .foregroundStyle(Retro.inkAccent)
+            Text(speaker.uppercased())
+                .font(RetroFont.label(11))
+                .tracking(1.0)
+                .foregroundStyle(Retro.inkAccent)
+                .padding(.trailing, buttonColumnWidth + 10)
 
-                if showEnglish {
-                    HStack(spacing: 3) {
-                        Circle()
-                            .fill(isScrubbed ? Retro.amber : Retro.accent)
-                            .frame(width: 4.5, height: 4.5)
-                        Text("EN")
-                            .font(RetroFont.label(9))
-                            .tracking(0.8)
-                            .foregroundStyle(isScrubbed ? Retro.accent : Retro.ochre)
-                    }
-                    .transition(.opacity.combined(with: .scale(scale: 0.85)))
-                } else if isPendingTranslation {
-                    Text("EN …")
-                        .font(RetroFont.label(9))
-                        .tracking(0.8)
-                        .foregroundStyle(Retro.ochre)
+            // Button is vertically centered strictly on the phrase text (excluding ANNA/ERIK label).
+            HStack(alignment: .center, spacing: 10) {
+                Group {
+                    if showEnglish, let englishText {
+                        Text(englishText)
+                            .font(RetroFont.reading())
+                            .foregroundStyle(englishInk)
+                            .lineSpacing(2)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .textSelection(.enabled)
+                            .transition(.opacity)
+                    } else {
+                        TranslatableTextView(
+                            text: swedishText,
+                            textColor: Retro.uiInk,
+                            font: RetroFont.readingUIFont(),
+                            onTranslateSelection: onTranslateSelection
+                        )
                         .transition(.opacity)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, showEnglish ? 4 : 0)
+                .background {
+                    if showEnglish {
+                        // Warm amber decoder wash strictly behind the phrase text (excluding ANNA/ERIK).
+                        RoundedRectangle(cornerRadius: 3, style: .continuous)
+                            .fill(
+                                LinearGradient(
+                                    colors: [
+                                        Retro.amber.opacity(isScrubbed ? 0.09 : 0.06),
+                                        Retro.amber.opacity(isScrubbed ? 0.22 : 0.14),
+                                    ],
+                                    startPoint: .leading,
+                                    endPoint: .trailing
+                                )
+                            )
+                            .overlay(alignment: .trailing) {
+                                Capsule()
+                                    .fill(isScrubbed ? Retro.amber : Retro.accent.opacity(0.75))
+                                    .frame(width: 2.5)
+                                    .padding(.vertical, 3)
+                                    .shadow(
+                                        color: isScrubbed ? Retro.amber.opacity(0.6) : .clear,
+                                        radius: 3
+                                    )
+                            }
+                            .padding(.leading, -8)
+                            .padding(.trailing, -5)
+                            .transition(.opacity)
+                    }
                 }
 
-                Spacer(minLength: 0)
-            }
-
-            if showEnglish, let englishText {
-                Text(englishText)
-                    .font(RetroFont.reading())
-                    .foregroundStyle(englishInk)
-                    .lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .textSelection(.enabled)
-                    .transition(.opacity)
-            } else {
-                TranslatableTextView(
-                    text: swedishText,
-                    textColor: Retro.uiInk,
-                    font: RetroFont.readingUIFont(),
-                    onTranslateSelection: onTranslateSelection
+                ReplicaTranslateButton(
+                    isDown: isButtonDown,
+                    isScrubbed: isScrubbed,
+                    isReady: isTranslationReady
                 )
-                .transition(.opacity)
-            }
-        }
-        .padding(.vertical, showEnglish ? 5 : 0)
-        .background {
-            if showEnglish {
-                // Optical amber decoder wash fading toward the right touch-strip,
-                // extending slightly into the margins so the text's left edge never shifts.
-                RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [
-                                Retro.amber.opacity(isScrubbed ? 0.09 : 0.06),
-                                Retro.amber.opacity(isScrubbed ? 0.22 : 0.14),
-                            ],
-                            startPoint: .leading,
-                            endPoint: .trailing
-                        )
-                    )
-                    .overlay(alignment: .trailing) {
-                        Capsule()
-                            .fill(isScrubbed ? Retro.amber : Retro.accent.opacity(0.8))
-                            .frame(width: 2.5)
-                            .padding(.vertical, 3)
-                            .shadow(
-                                color: isScrubbed ? Retro.amber.opacity(0.6) : .clear,
-                                radius: 3
-                            )
-                    }
-                    .padding(.horizontal, -8)
-                    .transition(.opacity)
+                .frame(width: buttonColumnWidth, height: 38)
+                .allowsHitTesting(false)
             }
         }
         .animation(.easeOut(duration: 0.15), value: showEnglish)
@@ -443,9 +520,9 @@ private struct DialogueTurnRow: View {
     }
 }
 
-// MARK: - Strip Subcomponents
+// MARK: - Top EN Status LED
 
-private struct StripStatusLED: View {
+private struct ENStatusLED: View {
     let isActive: Bool
     let isLoading: Bool
     let isReady: Bool
@@ -456,7 +533,7 @@ private struct StripStatusLED: View {
         Circle()
             .fill(ledColor)
             .frame(width: 4.5, height: 4.5)
-            .shadow(color: glowColor, radius: isActive ? 3 : 1.5)
+            .shadow(color: glowColor, radius: isActive ? 2.5 : 1)
             .opacity(isLoading ? (pulse ? 0.95 : 0.25) : 1)
             .onAppear {
                 if isLoading {
@@ -480,65 +557,16 @@ private struct StripStatusLED: View {
     }
 
     private var ledColor: Color {
-        if isActive { return Retro.amber }
-        if isLoading { return Retro.amber.opacity(0.85) }
-        if isReady { return Retro.amber.opacity(0.45) }
-        return Color(white: 0.26)
+        if isActive { return Retro.accent }
+        if isLoading { return Retro.amber }
+        if isReady { return Retro.ochre.opacity(0.6) }
+        return Retro.inkSoft.opacity(0.3)
     }
 
     private var glowColor: Color {
-        if isActive { return Retro.amber.opacity(0.75) }
+        if isActive { return Retro.amber.opacity(0.6) }
         if isLoading { return Retro.amber.opacity(0.45) }
         return .clear
-    }
-}
-
-/// Precision machined slider carriage that glides under the learner's finger on the touch strip.
-private struct StripSliderThumb: View {
-    let isLoading: Bool
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 4, style: .continuous)
-        ZStack {
-            shape
-                .fill(
-                    LinearGradient(
-                        colors: [Color(white: 0.34), Color(white: 0.16), Color(white: 0.11)],
-                        startPoint: .top,
-                        endPoint: .bottom
-                    )
-                )
-                .overlay(shape.stroke(Color.black.opacity(0.85), lineWidth: 0.8))
-                .overlay(
-                    shape
-                        .stroke(Color.white.opacity(0.18), lineWidth: 0.6)
-                        .padding(0.75)
-                )
-                .shadow(color: .black.opacity(0.65), radius: 3, y: 1.5)
-
-            // Center glowing amber optical indicator bar + flanking grip grooves.
-            VStack(spacing: 3) {
-                Capsule()
-                    .fill(Color.black.opacity(0.6))
-                    .frame(width: 10, height: 1.2)
-                Capsule()
-                    .fill(isLoading ? Retro.amber.opacity(0.55) : Retro.amber)
-                    .frame(width: 12, height: 3)
-                    .shadow(color: Retro.amber.opacity(0.85), radius: 3)
-                Capsule()
-                    .fill(Color.black.opacity(0.6))
-                    .frame(width: 10, height: 1.2)
-            }
-        }
-        .frame(width: 20, height: 26)
-        .overlay(alignment: .leading) {
-            // Subtle pointer notch aiming left toward the translated dialogue line.
-            Capsule()
-                .fill(Retro.amber)
-                .frame(width: 3, height: 8)
-                .offset(x: -2.5)
-                .shadow(color: Retro.amber.opacity(0.7), radius: 2.5)
-        }
     }
 }
 

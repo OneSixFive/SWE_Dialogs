@@ -68,14 +68,14 @@ class LessonRepository(private val backend: BackendClient, private val audioDir:
             ArtifactResolveRequest(lessonId, requestAudio = false, onlyIfCached = true),
         )
         val artifact = response.artifact ?: return null
-        return GeneratedLesson.parse(artifact.generatedLesson) to (response.audio?.status == "ready")
+        return GeneratedLesson.parse(artifact.generatedLesson, artifact.id) to (response.audio?.status == "ready")
     }
 
     suspend fun resolveArtifact(lessonId: String, requestAudio: Boolean): GeneratedLesson {
         var response: ArtifactResolveResponse =
             backend.post("/lessons/artifacts/resolve", ArtifactResolveRequest(lessonId, requestAudio = requestAudio))
         repeat(180) {
-            response.artifact?.let { return GeneratedLesson.parse(it.generatedLesson) }
+            response.artifact?.let { return GeneratedLesson.parse(it.generatedLesson, it.id) }
             val jobId = response.jobId ?: throw BackendError.Api(502, "Lesson generation returned no job.")
             delay((response.retryAfterSeconds ?: 1).coerceAtLeast(1) * 1000L)
             response = backend.get("/lessons/artifacts/jobs/$jobId")
@@ -91,10 +91,12 @@ class LessonRepository(private val backend: BackendClient, private val audioDir:
                 RegenerationRequest(operationKey, baseServerUpdatedAt),
             )
             val status = response["status"]?.jsonPrimitive?.contentOrNull
-            val artifact = (response["artifact"] as? JsonObject)?.get("generated_lesson") as? JsonObject
+            val artifactObj = response["artifact"] as? JsonObject
+            val artifact = artifactObj?.get("generated_lesson") as? JsonObject
+            val artifactId = artifactObj?.get("id")?.jsonPrimitive?.contentOrNull
             val session = response["session"] as? JsonObject
             if (status == "succeeded" && artifact != null && session != null) {
-                return GeneratedLesson.parse(artifact) to parseSession(session)
+                return GeneratedLesson.parse(artifact, artifactId) to parseSession(session)
             }
             if (status != "running") throw BackendError.Api(502, "Lesson regeneration failed.")
             val wait = response["retry_after_seconds"]?.jsonPrimitive?.contentOrNull?.toIntOrNull() ?: 1
@@ -136,18 +138,31 @@ class LessonRepository(private val backend: BackendClient, private val audioDir:
         backend.get<LoadingEstimates>("/me/loading-estimates")
     }.getOrDefault(LoadingEstimates())
 
+    suspend fun dialogueTranslation(lessonId: String, artifactId: String?): DialogueTranslationResponse {
+        val query = if (!artifactId.isNullOrBlank()) mapOf("artifact_id" to artifactId) else emptyMap()
+        val response = backend.send(
+            "GET",
+            "/me/lesson-sessions/$lessonId/dialogue-translation",
+            query = query,
+        )
+        return backend.decode(DialogueTranslationResponse.serializer(), response.body)
+    }
+
     suspend fun sendMessage(request: LessonMessageRequest): InteractorResponse =
         backend.post("/lessons/message", request)
 
-    private fun parseSession(obj: JsonObject): ServerSession = ServerSession(
-        state = json.decodeFromJsonElement(LessonState.serializer(), obj.getValue("state")),
-        messages = (obj["messages"] as? JsonArray)?.let {
-            json.decodeFromJsonElement(ListSerializer(ChatMessage.serializer()), it)
-        } ?: emptyList(),
-        generatedLesson = (obj["generated_lesson"] as? JsonObject)?.let { GeneratedLesson.parse(it) },
-        artifactId = obj["lesson_artifact_id"]?.jsonPrimitive?.contentOrNull,
-        serverUpdatedAt = obj["server_updated_at"]?.jsonPrimitive?.contentOrNull,
-        audioAutoGenerate = obj["audio_auto_generate"]?.jsonPrimitive?.booleanOrNull ?: true,
-        isCompleted = obj["is_completed"]?.jsonPrimitive?.booleanOrNull ?: false,
-    )
+    private fun parseSession(obj: JsonObject): ServerSession {
+        val artifactId = obj["lesson_artifact_id"]?.jsonPrimitive?.contentOrNull
+        return ServerSession(
+            state = json.decodeFromJsonElement(LessonState.serializer(), obj.getValue("state")),
+            messages = (obj["messages"] as? JsonArray)?.let {
+                json.decodeFromJsonElement(ListSerializer(ChatMessage.serializer()), it)
+            } ?: emptyList(),
+            generatedLesson = (obj["generated_lesson"] as? JsonObject)?.let { GeneratedLesson.parse(it, artifactId) },
+            artifactId = artifactId,
+            serverUpdatedAt = obj["server_updated_at"]?.jsonPrimitive?.contentOrNull,
+            audioAutoGenerate = obj["audio_auto_generate"]?.jsonPrimitive?.booleanOrNull ?: true,
+            isCompleted = obj["is_completed"]?.jsonPrimitive?.booleanOrNull ?: false,
+        )
+    }
 }

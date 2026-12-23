@@ -79,10 +79,10 @@ data class GeneratedLesson(
     val questions: List<GeneratedQuestion>,
 ) {
     companion object {
-        fun parse(raw: JsonObject) = GeneratedLesson(
+        fun parse(raw: JsonObject, artifactIdOverride: String? = null) = GeneratedLesson(
             raw = raw,
             lessonId = raw.getValue("lesson_id").jsonPrimitive.content,
-            artifactId = raw["artifact_id"]?.jsonPrimitive?.contentOrNull,
+            artifactId = artifactIdOverride ?: raw["artifact_id"]?.jsonPrimitive?.contentOrNull,
             dialogue = raw.getValue("dialogue").jsonArray.map {
                 val line = it.jsonObject
                 DialogueLine(line.getValue("speaker").jsonPrimitive.content, line.getValue("text").jsonPrimitive.content)
@@ -159,6 +159,12 @@ data class ArtifactResolveResponse(
     @SerialName("job_id") val jobId: Int? = null,
     val status: String? = null,
     @SerialName("retry_after_seconds") val retryAfterSeconds: Int? = null,
+)
+
+@Serializable
+data class DialogueTranslationResponse(
+    @SerialName("artifact_id") val artifactId: String,
+    val translations: List<String>,
 )
 
 @Serializable

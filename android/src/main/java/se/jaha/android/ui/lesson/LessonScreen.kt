@@ -374,24 +374,14 @@ private fun TapeStrip(vm: LessonViewModel, player: TapePlayer) {
 
 @Composable
 private fun DialoguePanel(vm: LessonViewModel, modifier: Modifier) {
-    val lines = vm.generated?.dialogue.orEmpty()
-    val scroll = rememberScrollState()
-    TranslatableSelection(
-        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        onTranslate = { vm.translateSelection(it, LessonPanel.Dialogue.lookupSurface) },
-    ) {
-        Column(
-            Modifier.fillMaxSize().background(Retro.paper, RoundedCornerShape(6.dp)).verticalScroll(scroll).padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            lines.forEach { line ->
-                Column {
-                    BasicText(line.speaker.uppercase(), style = RetroFont.label(11.sp, color = Retro.inkAccent))
-                    BasicText(line.text, style = RetroFont.reading(15.sp))
-                }
-            }
-        }
-    }
+    DialogueTranslationPanel(
+        lines = vm.generated?.dialogue.orEmpty(),
+        translations = vm.dialogueTranslations,
+        isLoadingTranslations = vm.loadingDialogueTranslations,
+        onRequestTranslations = { vm.prefetchDialogueTranslations(force = true) },
+        onTranslateSelection = { vm.translateSelection(it, LessonPanel.Dialogue.lookupSurface) },
+        modifier = modifier,
+    )
 }
 
 @Composable
