@@ -195,6 +195,7 @@ private struct VocabularyPracticeDetailView: View {
     @State private var isSending = false
     @State private var selectedPanel: VocabularyPracticePanel?
     @State private var chatVisibleHeight: CGFloat = 0
+    @State private var pendingKeyboardDismissScroll = false
     @State private var showEndConfirmation = false
     @State private var wasBackgrounded = false
     @FocusState private var isChatFocused: Bool
@@ -301,9 +302,29 @@ private struct VocabularyPracticeDetailView: View {
                     withAnimation { proxy.scrollTo("vocabulary-chat-bottom", anchor: .bottom) }
                 }
                 .onChange(of: isChatFocused) { _, focused in
-                    guard focused else { return }
-                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
-                        withAnimation { proxy.scrollTo("vocabulary-chat-bottom", anchor: .bottom) }
+                    if focused {
+                        pendingKeyboardDismissScroll = false
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                            guard isChatFocused else { return }
+                            withAnimation { proxy.scrollTo("vocabulary-chat-bottom", anchor: .bottom) }
+                        }
+                    } else {
+                        pendingKeyboardDismissScroll = true
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.30) {
+                            guard !isChatFocused else { return }
+                            if pendingKeyboardDismissScroll {
+                                withAnimation(.easeOut(duration: 0.22)) {
+                                    proxy.scrollTo("vocabulary-chat-bottom", anchor: .bottom)
+                                }
+                                pendingKeyboardDismissScroll = false
+                            }
+                        }
+                    }
+                }
+                .onChange(of: chatVisibleHeight) { oldHeight, newHeight in
+                    guard pendingKeyboardDismissScroll, !isChatFocused, newHeight > oldHeight + 1 else { return }
+                    withAnimation(.easeOut(duration: 0.22)) {
+                        proxy.scrollTo("vocabulary-chat-bottom", anchor: .bottom)
                     }
                 }
             }

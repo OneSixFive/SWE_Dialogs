@@ -1058,6 +1058,7 @@ struct LessonDetailView: View {
     /// First visit: checking for a shared copy someone already generated.
     @State private var isOpeningSharedLesson = false
     @State private var chatVisibleHeight: CGFloat = 0
+    @State private var pendingKeyboardDismissScroll = false
     @State private var isSending = false
     @State private var draft = ""
     @State private var errorMessage: String?
@@ -1480,11 +1481,31 @@ struct LessonDetailView: View {
                         }
                     }
                     .onChange(of: isChatFocused) { _, isFocused in
-                        guard isFocused else { return }
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
-                            withAnimation {
-                                proxy.scrollTo("lesson-chat-bottom", anchor: .bottom)
+                        if isFocused {
+                            pendingKeyboardDismissScroll = false
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                                guard isChatFocused else { return }
+                                withAnimation {
+                                    proxy.scrollTo("lesson-chat-bottom", anchor: .bottom)
+                                }
                             }
+                        } else {
+                            pendingKeyboardDismissScroll = true
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.30) {
+                                guard !isChatFocused else { return }
+                                if pendingKeyboardDismissScroll {
+                                    withAnimation(.easeOut(duration: 0.22)) {
+                                        proxy.scrollTo("lesson-chat-bottom", anchor: .bottom)
+                                    }
+                                    pendingKeyboardDismissScroll = false
+                                }
+                            }
+                        }
+                    }
+                    .onChange(of: chatVisibleHeight) { oldHeight, newHeight in
+                        guard pendingKeyboardDismissScroll, !isChatFocused, newHeight > oldHeight + 1 else { return }
+                        withAnimation(.easeOut(duration: 0.22)) {
+                            proxy.scrollTo("lesson-chat-bottom", anchor: .bottom)
                         }
                     }
                 }
