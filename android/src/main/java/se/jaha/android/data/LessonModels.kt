@@ -165,6 +165,7 @@ data class ArtifactResolveResponse(
 data class DialogueTranslationResponse(
     @SerialName("artifact_id") val artifactId: String,
     val translations: List<String>,
+    @SerialName("question_translations") val questionTranslations: List<String> = emptyList(),
 )
 
 @Serializable

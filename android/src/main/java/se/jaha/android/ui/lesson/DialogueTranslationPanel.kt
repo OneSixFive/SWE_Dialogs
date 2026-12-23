@@ -531,3 +531,207 @@ private fun ReplicaTranslateButton(
         }
     }
 }
+
+/**
+ * Compact inline stealthy matte cream-ivory `EN` pad placed on the right end
+ * of a `Fråga N:` header line so zero horizontal text width is lost.
+ */
+@Composable
+fun InlineENPad(
+    isActive: Boolean,
+    isReady: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val haptic = LocalHapticFeedback.current
+    val downProgress by animateFloatAsState(
+        targetValue = if (isActive) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.86f, stiffness = 500f),
+        label = "inlineEnSink",
+    )
+    Box(
+        modifier
+            .width(34.dp)
+            .height(22.dp)
+            .clickable {
+                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                onClick()
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val r = 5.dp.toPx()
+            val cr = CornerRadius(r, r)
+            val alphaScale = if (isReady) 1f else 0.55f
+            val inset = 0.5.dp.toPx()
+            val rectSize = Size(size.width - inset * 2, size.height - inset * 2)
+            val topLeft = Offset(inset, inset)
+
+            if (downProgress > 0.5f) {
+                drawRoundRect(
+                    color = Color.White.copy(alpha = 0.45f * alphaScale),
+                    topLeft = Offset(topLeft.x + 0.4.dp.toPx(), topLeft.y + 0.5.dp.toPx()),
+                    size = rectSize,
+                    cornerRadius = cr,
+                    style = Stroke(0.65.dp.toPx()),
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFFDFD4BA).copy(alpha = alphaScale),
+                            Color(0xFFE6DBC4).copy(alpha = alphaScale),
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.height),
+                    ),
+                    topLeft = topLeft,
+                    size = rectSize,
+                    cornerRadius = cr,
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF706347).copy(alpha = 0.18f * alphaScale),
+                            Color(0xFF706347).copy(alpha = 0.04f * alphaScale),
+                            Color.Transparent,
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width * 0.65f, size.height * 0.65f),
+                    ),
+                    topLeft = topLeft,
+                    size = rectSize,
+                    cornerRadius = cr,
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFF7A6E52).copy(alpha = 0.30f * alphaScale),
+                            Color(0xFF7A6E52).copy(alpha = 0.08f * alphaScale),
+                            Color.White.copy(alpha = 0.38f * alphaScale),
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.height),
+                    ),
+                    topLeft = topLeft,
+                    size = rectSize,
+                    cornerRadius = cr,
+                    style = Stroke(0.9.dp.toPx()),
+                )
+            } else {
+                drawRoundRect(
+                    color = Color(0xFF7A6E4F).copy(alpha = 0.11f * alphaScale),
+                    topLeft = Offset(topLeft.x + 0.5.dp.toPx(), topLeft.y + 0.75.dp.toPx()),
+                    size = rectSize,
+                    cornerRadius = cr,
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color(0xFFEDE6CF).copy(alpha = alphaScale),
+                            Color(0xFFE6DBC2).copy(alpha = alphaScale),
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.height),
+                    ),
+                    topLeft = topLeft,
+                    size = rectSize,
+                    cornerRadius = cr,
+                )
+                drawRoundRect(
+                    brush = Brush.linearGradient(
+                        colors = listOf(
+                            Color.White.copy(alpha = 0.52f * alphaScale),
+                            Color(0xFFCCC2A3).copy(alpha = 0.28f * alphaScale),
+                            Color(0xFFADA180).copy(alpha = 0.32f * alphaScale),
+                        ),
+                        start = Offset.Zero,
+                        end = Offset(size.width, size.height),
+                    ),
+                    topLeft = topLeft,
+                    size = rectSize,
+                    cornerRadius = cr,
+                    style = Stroke(0.75.dp.toPx()),
+                )
+            }
+        }
+        BasicText(
+            "EN",
+            style = RetroFont.label(
+                9.5.sp,
+                color = if (isActive) Retro.accent else Retro.ink.copy(alpha = if (isReady) 0.62f else 0.35f),
+            ),
+            modifier = Modifier.padding(top = if (isActive) 1.dp else 0.dp),
+        )
+    }
+}
+
+/** Warm amber decoder wash strictly behind translated comprehension question text. */
+@Composable
+fun QuestionTranslationHighlightBox(
+    isActive: Boolean,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    val highlightAlpha by animateFloatAsState(
+        targetValue = if (isActive) 1f else 0f,
+        animationSpec = tween(150),
+        label = "qHighlight",
+    )
+    Box(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(3.dp))
+            .background(
+                Brush.horizontalGradient(
+                    listOf(
+                        Retro.amber.copy(alpha = 0.06f * highlightAlpha),
+                        Retro.amber.copy(alpha = 0.16f * highlightAlpha),
+                    ),
+                ),
+            )
+            .padding(vertical = if (isActive) 4.dp else 0.dp),
+    ) {
+        Box(Modifier.fillMaxWidth().padding(end = 6.dp)) {
+            content()
+        }
+        if (highlightAlpha > 0.01f) {
+            Box(
+                Modifier
+                    .align(Alignment.CenterEnd)
+                    .width(2.5.dp)
+                    .fillMaxHeight()
+                    .padding(vertical = 2.dp)
+                    .background(Retro.accent.copy(alpha = 0.75f * highlightAlpha), RoundedCornerShape(2.dp)),
+            )
+        }
+    }
+}
+
+data class SplitComprehensionQuestion(
+    val leadingText: String,
+    val label: String,
+    val questionIndex: Int,
+    val questionText: String,
+    val trailingText: String,
+)
+
+private val QUESTION_LABEL_REGEX = Regex("""(?:\*\*)?(Fråga (\d+):)(?:\*\*)?[ \t\r\n]*""")
+
+fun splitComprehensionQuestionBlock(content: String): SplitComprehensionQuestion? {
+    val match = QUESTION_LABEL_REGEX.find(content) ?: return null
+    val number = match.groupValues[2].toIntOrNull() ?: return null
+    if (number < 1) return null
+    val leading = content.substring(0, match.range.first).trim()
+    val after = content.substring(match.range.last + 1).trim()
+    if (after.isEmpty()) return null
+    val breakIdx = after.indexOf("\n\n")
+    val questionBody = if (breakIdx >= 0) after.substring(0, breakIdx).trim() else after
+    val trailing = if (breakIdx >= 0) after.substring(breakIdx + 2).trim() else ""
+    return SplitComprehensionQuestion(
+        leadingText = leading,
+        label = match.groupValues[1],
+        questionIndex = number - 1,
+        questionText = questionBody,
+        trailingText = trailing,
+    )
+}

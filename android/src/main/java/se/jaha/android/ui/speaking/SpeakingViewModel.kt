@@ -50,6 +50,12 @@ class SpeakingViewModel(
     var replyHintRevealed by mutableStateOf(false)
     var loadingReplyHint by mutableStateOf(false)
         private set
+    var replyHintTranslation by mutableStateOf<String?>(null)
+        private set
+    var replyHintTranslationRevealed by mutableStateOf(false)
+        private set
+    var waitingForReplyHintTranslation by mutableStateOf(false)
+        private set
     var tutorTranslation by mutableStateOf<String?>(null)
         private set
     var translationRevealed by mutableStateOf(false)
@@ -86,6 +92,7 @@ class SpeakingViewModel(
     private var turnJob: Job? = null
     private var reconcileJob: Job? = null
     private var hintJob: Job? = null
+    private var hintTranslationJob: Job? = null
     private var translationJob: Job? = null
     private var timeoutJob: Job? = null
     private var recordLimitJob: Job? = null
@@ -301,7 +308,11 @@ class SpeakingViewModel(
 
     fun replyHintTapped() {
         if (replyHintRevealed) { replyHintRevealed = false; return }
-        if (replyHint != null) { replyHintRevealed = true; return }
+        if (replyHint != null) {
+            replyHintRevealed = true
+            loadReplyHintTranslation()
+            return
+        }
         val speaking = client ?: return
         if (!canRequestReplyHint || loadingReplyHint) return
         loadingReplyHint = true
@@ -311,12 +322,47 @@ class SpeakingViewModel(
                 val text = speaking.suggestReply().trim()
                 replyHint = text.ifEmpty { null }
                 replyHintRevealed = replyHint != null
+                if (replyHint != null) loadReplyHintTranslation()
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 if (!inBackground) notice = message(e)
             } finally {
                 loadingReplyHint = false
+            }
+        }
+    }
+
+    fun replyHintTranslationTapped() {
+        if (replyHintTranslationRevealed) { replyHintTranslationRevealed = false; return }
+        if (replyHintTranslation != null) { replyHintTranslationRevealed = true; return }
+        waitingForReplyHintTranslation = true
+        loadReplyHintTranslation()
+    }
+
+    private fun loadReplyHintTranslation() {
+        if (replyHintTranslation != null || hintTranslationJob != null) return
+        val speaking = client
+        val hint = replyHint
+        if (speaking == null || hint == null) {
+            waitingForReplyHintTranslation = false
+            return
+        }
+        hintTranslationJob = viewModelScope.launch {
+            try {
+                val result = speaking.translateReplyHint()
+                val translation = result.translation.trim()
+                if (result.text.trim() == hint.trim() && translation.isNotEmpty()) {
+                    replyHintTranslation = translation
+                    if (waitingForReplyHintTranslation) replyHintTranslationRevealed = true
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                if (waitingForReplyHintTranslation && !inBackground) notice = message(e)
+            } finally {
+                waitingForReplyHintTranslation = false
+                hintTranslationJob = null
             }
         }
     }
@@ -379,6 +425,11 @@ class SpeakingViewModel(
         replyHint = null
         replyHintRevealed = false
         loadingReplyHint = false
+        hintTranslationJob?.cancel()
+        hintTranslationJob = null
+        replyHintTranslation = null
+        replyHintTranslationRevealed = false
+        waitingForReplyHintTranslation = false
     }
 
     suspend fun end() {

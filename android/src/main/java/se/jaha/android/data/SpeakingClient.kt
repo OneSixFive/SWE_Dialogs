@@ -348,6 +348,8 @@ class SpeakingClient(
 
     suspend fun translateTutorLine(): SpeakingTranslation = backend.get("$base/translation")
 
+    suspend fun translateReplyHint(): SpeakingTranslation = backend.get("$base/reply-hint/translation")
+
     suspend fun stop(notifyServer: Boolean = true) {
         cancelRecording()
         track?.let { releaseTrack(it) }

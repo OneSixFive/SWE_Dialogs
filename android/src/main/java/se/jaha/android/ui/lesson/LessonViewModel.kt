@@ -82,6 +82,8 @@ class LessonViewModel(
     var flashDialogue by mutableStateOf(false)
     var dialogueTranslations by mutableStateOf<List<String>?>(null)
         private set
+    var questionTranslations by mutableStateOf<List<String>?>(null)
+        private set
     var loadingDialogueTranslations by mutableStateOf(false)
         private set
     private var dialogueTranslationsKey: String? = null
@@ -202,6 +204,7 @@ class LessonViewModel(
         if (current == null || current.dialogue.isEmpty()) {
             dialogueTranslationJob?.cancel()
             dialogueTranslations = null
+            questionTranslations = null
             dialogueTranslationsKey = null
             loadingDialogueTranslations = false
             return
@@ -210,10 +213,12 @@ class LessonViewModel(
         if (dialogueTranslationsKey != key) {
             dialogueTranslationJob?.cancel()
             dialogueTranslations = null
+            questionTranslations = null
             dialogueTranslationsKey = null
             loadingDialogueTranslations = false
         }
-        if (!force && dialogueTranslationsKey == key && dialogueTranslations?.size == current.dialogue.size) {
+        val questionsReady = current.questions.isEmpty() || questionTranslations?.size == current.questions.size
+        if (!force && dialogueTranslationsKey == key && dialogueTranslations?.size == current.dialogue.size && questionsReady) {
             return
         }
         if (loadingDialogueTranslations) return
@@ -223,6 +228,9 @@ class LessonViewModel(
                 val response = repo.dialogueTranslation(current.lessonId, current.artifactId)
                 if (generated?.dialogue?.size == response.translations.size) {
                     dialogueTranslations = response.translations
+                    if (response.questionTranslations.size == generated?.questions?.size) {
+                        questionTranslations = response.questionTranslations
+                    }
                     dialogueTranslationsKey = key
                 }
             } catch (e: CancellationException) {

@@ -409,10 +409,35 @@ private fun PracticePanel(vm: LessonViewModel) {
                 BasicText(sentence.sentence, style = RetroFont.reading(16.sp))
             } else {
                 val current = vm.state.currentQuestionId
+                var translatedIndices by remember { mutableStateOf(setOf<Int>()) }
                 vm.generated?.questions.orEmpty().forEachIndexed { i, q ->
                     val active = q.id == current || (current == null && i == 0 && vm.state.phase != "discussion")
-                    BasicText("FRÅGA ${i + 1}", style = RetroFont.label(11.sp, color = if (active) Retro.inkAccent else Retro.inkSoft))
-                    BasicText(q.questionSv, style = RetroFont.reading(15.sp, color = if (active) Retro.ink else Retro.inkSoft))
+                    val en = vm.questionTranslations?.getOrNull(i)
+                    val showingEN = i in translatedIndices && en != null
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        BasicText("FRÅGA ${i + 1}", style = RetroFont.label(11.sp, color = if (active) Retro.inkAccent else Retro.inkSoft))
+                        Spacer(Modifier.weight(1f))
+                        InlineENPad(
+                            isActive = showingEN,
+                            isReady = en != null,
+                            onClick = {
+                                if (en == null) vm.prefetchDialogueTranslations(force = true)
+                                translatedIndices = if (i in translatedIndices) translatedIndices - i else translatedIndices + i
+                            },
+                        )
+                    }
+                    QuestionTranslationHighlightBox(isActive = showingEN) {
+                        BasicText(
+                            if (showingEN && en != null) en else q.questionSv,
+                            style = RetroFont.reading(
+                                15.sp,
+                                color = if (showingEN) Color(0xFF4D2E1A) else if (active) Retro.ink else Retro.inkSoft,
+                            ),
+                        )
+                    }
                 }
             }
         }
@@ -488,7 +513,12 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
                 items(rows) { row ->
                     when (row) {
                         is ChatRow.Heading -> SectionHeading(row.text)
-                        is ChatRow.Line -> ChatLine(row.message.isUser, row.message.content)
+                        is ChatRow.Line -> LessonChatRow(
+                            isUser = row.message.isUser,
+                            content = row.message.content,
+                            questionTranslations = vm.questionTranslations,
+                            onRequestTranslations = { vm.prefetchDialogueTranslations(force = true) },
+                        )
                     }
                 }
                 if (vm.sending || vm.requestingQuiz) item { TypingDots(Modifier.padding(vertical = 10.dp)) }
@@ -496,6 +526,70 @@ private fun ChatPaper(vm: LessonViewModel, modifier: Modifier) {
                     item { BasicText(err, style = RetroFont.reading(14.sp, color = Retro.pencilRed), modifier = Modifier.padding(vertical = 8.dp)) }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun LessonChatRow(
+    isUser: Boolean,
+    content: String,
+    questionTranslations: List<String>?,
+    onRequestTranslations: () -> Unit,
+) {
+    val split = remember(isUser, content) {
+        if (isUser) null else splitComprehensionQuestionBlock(content)
+    }
+    if (split == null) {
+        ChatLine(isUser, content)
+        return
+    }
+    var showEN by remember(content) { mutableStateOf(false) }
+    val en = questionTranslations?.getOrNull(split.questionIndex)
+    val showingEN = showEN && en != null
+
+    Column(
+        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        horizontalAlignment = Alignment.Start,
+    ) {
+        BasicText("LÄRAREN", style = RetroFont.label(10.sp, color = Retro.inkSoft))
+        if (split.leadingText.isNotEmpty()) {
+            BasicText(
+                boldMarkdown(split.leadingText),
+                style = RetroFont.reading(15.sp, color = Retro.ink),
+                modifier = Modifier.padding(top = 2.dp, bottom = 10.dp),
+            )
+        }
+        Row(
+            Modifier.fillMaxWidth().padding(top = if (split.leadingText.isEmpty()) 2.dp else 0.dp, bottom = 3.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            BasicText(
+                boldMarkdown("**${split.label}**"),
+                style = RetroFont.reading(15.sp, color = Retro.ink),
+            )
+            Spacer(Modifier.weight(1f))
+            InlineENPad(
+                isActive = showingEN,
+                isReady = en != null,
+                onClick = {
+                    if (en == null) onRequestTranslations()
+                    showEN = !showEN
+                },
+            )
+        }
+        QuestionTranslationHighlightBox(isActive = showingEN) {
+            BasicText(
+                if (showingEN && en != null) boldMarkdown("**$en**") else boldMarkdown(split.questionText),
+                style = RetroFont.reading(15.sp, color = if (showingEN) Color(0xFF4D2E1A) else Retro.ink),
+            )
+        }
+        if (split.trailingText.isNotEmpty()) {
+            BasicText(
+                boldMarkdown(split.trailingText),
+                style = RetroFont.reading(15.sp, color = Retro.ink),
+                modifier = Modifier.padding(top = 8.dp),
+            )
         }
     }
 }

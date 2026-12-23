@@ -428,10 +428,29 @@ private fun RevealedText(vm: SpeakingViewModel, modifier: Modifier) {
         if (hint != null) {
             Column(
                 Modifier.fillMaxWidth().background(Retro.paper, RoundedCornerShape(6.dp)).padding(14.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                BasicText("Du kan säga:", style = RetroFont.label(11.sp, color = Retro.ink.copy(alpha = 0.6f)))
-                BasicText(hint, style = RetroFont.reading(16.sp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                        BasicText("Du kan säga:", style = RetroFont.label(11.sp, color = Retro.ink.copy(alpha = 0.6f)))
+                        BasicText(hint, style = RetroFont.reading(16.sp))
+                    }
+                    RetroKey(
+                        if (vm.waitingForReplyHintTranslation) "…" else "EN",
+                        vm::replyHintTranslationTapped,
+                        Modifier.width(44.dp),
+                        RetroKeyTint.Bone,
+                        latched = vm.replyHintTranslationRevealed,
+                        enabled = !vm.waitingForReplyHintTranslation,
+                        height = 30.dp,
+                        titleSize = 11.sp,
+                    )
+                }
+                val hintTranslation = vm.replyHintTranslation
+                if (vm.replyHintTranslationRevealed && hintTranslation != null) {
+                    Box(Modifier.fillMaxWidth().height(1.dp).background(Retro.ink.copy(alpha = 0.15f)))
+                    BasicText(hintTranslation, style = RetroFont.reading(16.sp, color = Retro.ink.copy(alpha = 0.7f)))
+                }
             }
         }
     }
