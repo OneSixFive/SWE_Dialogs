@@ -43,6 +43,7 @@ from .learning_service import (
 from .models import (
     AppleAuthRequest,
     AppleAuthResponse,
+    DialogueTranslationResponse,
     LessonGenerateRequest,
     LessonArtifactResolveRequest,
     LessonArtifactResolveResponse,
@@ -95,6 +96,10 @@ from .speaking_plans import (
 )
 from .speaking_replier import build_replier_instructions, suggest_reply
 from .speaking_translation import start_tutor_translation
+from .dialogue_translation import (
+    get_or_translate_artifact_dialogue,
+    start_artifact_dialogue_translation,
+)
 from .speaking_split import build_split_instructions, send_split_turn
 from .speech_clients import (
     MAX_TURN_AUDIO_SECONDS,
@@ -1962,6 +1967,9 @@ async def regenerate_lesson_session(
         "lesson_regeneration_attached user_id=%s lesson_id=%s operation_key=%s artifact_id=%s",
         current_user.user_id, lesson_id, request.operation_key, artifact.id,
     )
+    start_artifact_dialogue_translation(
+        settings, database, artifact=artifact, user_id=current_user.user_id
+    )
     return _lesson_regeneration_response(
         operation_key=request.operation_key,
         artifact=artifact,
@@ -2003,6 +2011,9 @@ async def resolve_lesson_artifact(
             logger.info(
                 "lesson_artifact_cache_hit user_id=%s lesson_id=%s recipe=%s artifact_id=%s",
                 current_user.user_id, request.lesson_id, recipe.fingerprint[:12], existing.id,
+            )
+            start_artifact_dialogue_translation(
+                settings, database, artifact=existing, user_id=current_user.user_id
             )
             return _artifact_resolve_response(
                 resolution="cache_hit", artifact=existing, database=database, settings=settings
@@ -2069,8 +2080,51 @@ async def resolve_lesson_artifact(
         "lesson_artifact_published user_id=%s lesson_id=%s scope=%s recipe=%s artifact_id=%s",
         current_user.user_id, request.lesson_id, request.mode, recipe.fingerprint[:12], artifact.id,
     )
+    start_artifact_dialogue_translation(
+        settings, database, artifact=artifact, user_id=current_user.user_id
+    )
     return _artifact_resolve_response(
         resolution="generated", artifact=artifact, database=database, settings=settings
+    )
+
+
+@app.get(
+    "/me/lesson-sessions/{lesson_id}/dialogue-translation",
+    response_model=DialogueTranslationResponse,
+)
+async def get_lesson_dialogue_translation(
+    lesson_id: str,
+    artifact_id: str | None = None,
+    current_user: CurrentUser = Depends(require_user),
+    database: Database = Depends(get_database),
+    settings: Settings = Depends(get_settings),
+) -> DialogueTranslationResponse:
+    artifact = None
+    if artifact_id:
+        candidate = database.lesson_artifact_for_user(
+            artifact_id=artifact_id, user_id=current_user.user_id
+        )
+        if candidate is not None and candidate.lesson_id == lesson_id:
+            artifact = candidate
+    if artifact is None:
+        session = database.get_lesson_session(
+            user_id=current_user.user_id, lesson_id=lesson_id
+        )
+        if session is not None and session.lesson_artifact_id:
+            artifact = database.lesson_artifact_for_user(
+                artifact_id=session.lesson_artifact_id, user_id=current_user.user_id
+            )
+    if artifact is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Lesson dialogue artifact not found.",
+        )
+    translations = await get_or_translate_artifact_dialogue(
+        settings, database, artifact=artifact, user_id=current_user.user_id
+    )
+    return DialogueTranslationResponse(
+        artifact_id=artifact.id,
+        translations=translations,
     )
 
 

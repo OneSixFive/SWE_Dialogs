@@ -63,6 +63,11 @@ class LessonArtifactResolveResponse(BaseModel):
     retry_after_seconds: int | None = None
 
 
+class DialogueTranslationResponse(BaseModel):
+    artifact_id: str
+    translations: list[str]
+
+
 class TranslationLookupRequest(BaseModel):
     selected_text: str = Field(alias="selected_text", min_length=1, max_length=500)
     source_kind: str = Field(alias="source_kind", min_length=1, max_length=40)

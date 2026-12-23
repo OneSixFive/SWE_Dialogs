@@ -787,6 +787,18 @@ class Database:
                     ON placement_assessments(user_id, created_at);
                 """,
             )
+            self._apply_migration(
+                connection,
+                22,
+                """
+                CREATE TABLE IF NOT EXISTS lesson_artifact_translations (
+                    lesson_artifact_id TEXT PRIMARY KEY REFERENCES lesson_artifacts(id) ON DELETE CASCADE,
+                    translations_json TEXT NOT NULL,
+                    model TEXT NOT NULL,
+                    created_at TEXT NOT NULL
+                );
+                """,
+            )
             connection.execute(
                 """
                 UPDATE vocabulary_practice_sessions
@@ -1800,6 +1812,44 @@ class Database:
         if artifact.scope == "private" and artifact.owner_user_id != user_id:
             return None
         return artifact
+
+    def get_lesson_artifact_translation(self, artifact_id: str) -> list[str] | None:
+        with self._connect() as connection:
+            row = connection.execute(
+                "SELECT translations_json FROM lesson_artifact_translations WHERE lesson_artifact_id = ?",
+                (artifact_id,),
+            ).fetchone()
+        if row is None:
+            return None
+        decoded = json.loads(str(row["translations_json"]))
+        if not isinstance(decoded, list):
+            return None
+        return [str(item) for item in decoded]
+
+    def save_lesson_artifact_translation(
+        self,
+        *,
+        artifact_id: str,
+        translations: list[str],
+        model: str,
+    ) -> None:
+        now = _now_iso()
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute(
+                """
+                INSERT INTO lesson_artifact_translations (
+                    lesson_artifact_id, translations_json, model, created_at
+                )
+                VALUES (?, ?, ?, ?)
+                ON CONFLICT(lesson_artifact_id) DO UPDATE SET
+                    translations_json = excluded.translations_json,
+                    model = excluded.model,
+                    created_at = excluded.created_at
+                """,
+                (artifact_id, json.dumps(translations, ensure_ascii=False), model, now),
+            )
+            connection.commit()
 
     def invalidate_lesson_artifact(self, *, artifact_id: str, reason: str) -> bool:
         now = _now_iso()

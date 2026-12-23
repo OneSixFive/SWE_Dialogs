@@ -433,6 +433,29 @@ final class BackendClient {
         }
     }
 
+    /// Line-by-line English translation of a lesson's generated dialogue.
+    func lessonDialogueTranslation(
+        lessonID: String,
+        artifactID: String?
+    ) async throws -> LessonDialogueTranslation {
+        var queryItems: [URLQueryItem] = []
+        if let artifactID, !artifactID.isEmpty {
+            queryItems.append(URLQueryItem(name: "artifact_id", value: artifactID))
+        }
+        let data = try await sendData(
+            path: "/me/lesson-sessions/\(lessonID)/dialogue-translation",
+            method: "GET",
+            queryItems: queryItems,
+            bodyData: nil,
+            requiresAuth: true
+        )
+        do {
+            return try decoder.decode(LessonDialogueTranslation.self, from: data)
+        } catch {
+            throw BackendError.decodeFailed(error.localizedDescription)
+        }
+    }
+
     func endSpeakingSession(lessonID: String, sessionID: String) async {
         await BackgroundTaskGuard.run(named: "EndSpeakingSession") {
             let url = baseURL.appending(path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)")
@@ -987,6 +1010,16 @@ struct SpeakingTutorTranslation: Decodable, Equatable {
     /// The tutor line that was translated.
     let text: String
     let translation: String
+}
+
+struct LessonDialogueTranslation: Decodable, Equatable {
+    let artifactID: String
+    let translations: [String]
+
+    enum CodingKeys: String, CodingKey {
+        case artifactID = "artifact_id"
+        case translations
+    }
 }
 
 struct SpeakingSessionStart: Decodable {

@@ -1064,6 +1064,9 @@ struct LessonDetailView: View {
     @State private var showRegenerateConfirmation = false
     @State private var expandedPanel: LessonPanel?
     @State private var dialogueScrollOffsetY: CGFloat = 0
+    @State private var dialogueTranslations: [String]?
+    @State private var dialogueTranslationsKey: String?
+    @State private var isLoadingDialogueTranslations = false
     @State private var shouldFlashDialogButton = false
     @State private var isRequestingTranslationQuiz = false
     @State private var isSpeakingPracticePresented = false
@@ -1080,6 +1083,11 @@ struct LessonDetailView: View {
 
     private var generatedLesson: GeneratedLesson? {
         generationStore.generatedLesson(for: payload.id)
+    }
+
+    private var currentDialogueTranslationKey: String? {
+        guard let lesson = generatedLesson else { return nil }
+        return "\(lesson.lessonID)|\(lesson.artifactID ?? "")|\(lesson.generatedAt.timeIntervalSince1970)"
     }
 
     private var lessonState: LessonState {
@@ -1173,6 +1181,9 @@ struct LessonDetailView: View {
         }
         .onDisappear {
             sessionStore.cancelLessonAudioReconciliation(lessonID: payload.id)
+        }
+        .task(id: currentDialogueTranslationKey) {
+            await prefetchDialogueTranslations(force: false)
         }
         .onChange(of: audioAvailability) { _, availability in
             if availability.isInFlight {
@@ -1525,10 +1536,17 @@ struct LessonDetailView: View {
             generatedLesson: generatedLesson,
             lessonState: lessonState,
             dialogueScrollOffsetY: $dialogueScrollOffsetY,
+            dialogueTranslations: dialogueTranslationsKey == currentDialogueTranslationKey ? dialogueTranslations : nil,
+            isLoadingDialogueTranslations: isLoadingDialogueTranslations,
             isGeneratingLesson: isGeneratingLesson,
             audioAvailability: audioAvailability,
             isSending: isSending || isRequestingTranslationQuiz,
             isRequestingTranslationQuiz: isRequestingTranslationQuiz,
+            onRequestDialogueTranslations: {
+                Task {
+                    await prefetchDialogueTranslations(force: true)
+                }
+            },
             onRegenerate: {
                 showRegenerateConfirmation = true
             },
@@ -1754,6 +1772,43 @@ struct LessonDetailView: View {
         if case .ready(let fileURL, _) = sessionStore.audioAvailability(for: lesson.lessonID) {
             appendInitialQuestionMessageIfNeeded(for: lesson)
             audioPlayer.load(url: fileURL, metadata: .lessonDialogue(lessonNumber: lessonNumber))
+        }
+    }
+
+    private func prefetchDialogueTranslations(force: Bool) async {
+        guard let lesson = generatedLesson,
+              let key = currentDialogueTranslationKey else {
+            dialogueTranslations = nil
+            dialogueTranslationsKey = nil
+            isLoadingDialogueTranslations = false
+            return
+        }
+        if dialogueTranslationsKey != key {
+            dialogueTranslations = nil
+            dialogueTranslationsKey = nil
+        }
+        if !force,
+           dialogueTranslationsKey == key,
+           let existing = dialogueTranslations,
+           existing.count == lesson.dialogue.count {
+            return
+        }
+        if isLoadingDialogueTranslations { return }
+        isLoadingDialogueTranslations = true
+        defer { isLoadingDialogueTranslations = false }
+        do {
+            let response = try await BackendClient.shared.lessonDialogueTranslation(
+                lessonID: lesson.lessonID,
+                artifactID: lesson.artifactID
+            )
+            guard currentDialogueTranslationKey == key,
+                  response.translations.count == lesson.dialogue.count else {
+                return
+            }
+            dialogueTranslations = response.translations
+            dialogueTranslationsKey = key
+        } catch {
+            // Silently ignore background prefetch failures; touching the EN strip retries on demand.
         }
     }
 
@@ -2688,10 +2743,13 @@ private struct LessonExpandedPanel: View {
     let generatedLesson: GeneratedLesson
     let lessonState: LessonState
     @Binding var dialogueScrollOffsetY: CGFloat
+    let dialogueTranslations: [String]?
+    let isLoadingDialogueTranslations: Bool
     let isGeneratingLesson: Bool
     let audioAvailability: LessonAudioAvailability
     let isSending: Bool
     let isRequestingTranslationQuiz: Bool
+    let onRequestDialogueTranslations: () -> Void
     let onRegenerate: () -> Void
     let onRegenerateAudio: () -> Void
     let onResetProgress: () -> Void
@@ -2701,16 +2759,15 @@ private struct LessonExpandedPanel: View {
     var body: some View {
         switch panel {
         case .dialogue:
-            PaperSheet {
-                TranslatableTextView(
-                    attributedText: dialogueAttributedText,
-                    isScrollEnabled: true,
-                    showsVerticalScrollIndicator: true,
-                    contentOffsetY: $dialogueScrollOffsetY,
-                    onTranslateSelection: onTranslateSelection
-                )
-                .frame(maxHeight: .infinity)
-            }
+            DialoguePaperView(
+                lines: generatedLesson.dialogue,
+                translations: dialogueTranslations,
+                isLoadingTranslations: isLoadingDialogueTranslations,
+                scrollOffsetY: $dialogueScrollOffsetY,
+                onRequestTranslations: onRequestDialogueTranslations,
+                onTranslateSelection: onTranslateSelection
+            )
+            .frame(maxHeight: .infinity)
         case .practice:
             PaperSheet {
                 practiceContent
@@ -2756,30 +2813,6 @@ private struct LessonExpandedPanel: View {
                 }
             }
         }
-    }
-
-    private var dialogueAttributedText: NSAttributedString {
-        let readingFont = RetroFont.readingUIFont()
-        let nameFont = RetroFont.labelUIFont(11)
-        let lineStyle = NSMutableParagraphStyle()
-        lineStyle.paragraphSpacing = 14
-        lineStyle.lineSpacing = 2
-        let nameStyle = NSMutableParagraphStyle()
-        nameStyle.paragraphSpacing = 2
-
-        let result = NSMutableAttributedString()
-        for (index, line) in generatedLesson.dialogue.enumerated() {
-            result.append(NSAttributedString(
-                string: line.speaker.rawValue.uppercased() + "\n",
-                attributes: [.font: nameFont, .foregroundColor: Retro.uiInkAccent, .kern: 1.0, .paragraphStyle: nameStyle]
-            ))
-            let isLast = index == generatedLesson.dialogue.count - 1
-            result.append(NSAttributedString(
-                string: line.text + (isLast ? "" : "\n"),
-                attributes: [.font: readingFont, .foregroundColor: Retro.uiInk, .paragraphStyle: lineStyle]
-            ))
-        }
-        return result
     }
 
     private var comprehensionText: String {
