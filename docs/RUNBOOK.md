@@ -215,7 +215,15 @@ export ANDROID_HOME="$HOME/Library/Android/sdk"
 # -> android/build/outputs/bundle/release/Jaha-release.aab
 ```
 
-- Internal testing → **Create new release** → Upload the `.aab` → release notes inside `<en-US>…</en-US>` → Next → **Save and publish**. The built-in browser can't open the Mac's file picker for an agent, so ask dima to click Upload, press Cmd+Shift+G in the dialog and paste the path.
+- Upload and publish straight to Internal testing via the Google Play Developer API (`androidpublisher` v3) using the service account `play-publisher@gen-lang-client-0624175150.iam.gserviceaccount.com` (JSON key at `~/.android-keys/play-publisher.json`, mode `600`, kept out of Git):
+
+```bash
+backend/.venv/bin/python scripts/play-upload.py \
+  android/build/outputs/bundle/release/Jaha-release.aab \
+  --notes "Short release notes for testers."
+```
+
+- Use `--check-only` to verify credentials and inspect the current `internal` track without publishing.
 - The "no deobfuscation file" and "no native debug symbols" warnings are expected while R8 is off.
 
 Commit and push the version bump after a successful upload. An Android-only release needs no backend restart.
