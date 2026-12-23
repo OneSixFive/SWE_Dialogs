@@ -1065,6 +1065,7 @@ struct LessonDetailView: View {
     @State private var expandedPanel: LessonPanel?
     @State private var dialogueScrollOffsetY: CGFloat = 0
     @State private var dialogueTranslations: [String]?
+    @State private var questionTranslations: [String]?
     @State private var dialogueTranslationsKey: String?
     @State private var isLoadingDialogueTranslations = false
     @State private var shouldFlashDialogButton = false
@@ -1088,6 +1089,10 @@ struct LessonDetailView: View {
     private var currentDialogueTranslationKey: String? {
         guard let lesson = generatedLesson else { return nil }
         return "\(lesson.lessonID)|\(lesson.artifactID ?? "")|\(lesson.generatedAt.timeIntervalSince1970)"
+    }
+
+    private var currentQuestionTranslations: [String]? {
+        dialogueTranslationsKey == currentDialogueTranslationKey ? questionTranslations : nil
     }
 
     private var lessonState: LessonState {
@@ -1424,6 +1429,10 @@ struct LessonDetailView: View {
                                 LessonStageHeading(stage: .questions)
                                 LessonAssistantOpening(
                                     firstQuestion: generatedLesson.comprehensionQuestions.first,
+                                    firstQuestionTranslation: currentQuestionTranslations?.first,
+                                    onRequestTranslations: {
+                                        Task { await prefetchDialogueTranslations(force: true) }
+                                    },
                                     onTranslateSelection: sendTranslationRequest
                                 )
                             }
@@ -1434,6 +1443,10 @@ struct LessonDetailView: View {
                                 }
                                 LessonChatMessageRow(
                                     message: row.message,
+                                    questionTranslations: currentQuestionTranslations,
+                                    onRequestTranslations: {
+                                        Task { await prefetchDialogueTranslations(force: true) }
+                                    },
                                     onTranslateSelection: sendTranslationRequest
                                 )
                                     .id(row.message.id)
@@ -1537,6 +1550,7 @@ struct LessonDetailView: View {
             lessonState: lessonState,
             dialogueScrollOffsetY: $dialogueScrollOffsetY,
             dialogueTranslations: dialogueTranslationsKey == currentDialogueTranslationKey ? dialogueTranslations : nil,
+            questionTranslations: currentQuestionTranslations,
             isLoadingDialogueTranslations: isLoadingDialogueTranslations,
             isGeneratingLesson: isGeneratingLesson,
             audioAvailability: audioAvailability,
@@ -1779,18 +1793,21 @@ struct LessonDetailView: View {
         guard let lesson = generatedLesson,
               let key = currentDialogueTranslationKey else {
             dialogueTranslations = nil
+            questionTranslations = nil
             dialogueTranslationsKey = nil
             isLoadingDialogueTranslations = false
             return
         }
         if dialogueTranslationsKey != key {
             dialogueTranslations = nil
+            questionTranslations = nil
             dialogueTranslationsKey = nil
         }
         if !force,
            dialogueTranslationsKey == key,
            let existing = dialogueTranslations,
-           existing.count == lesson.dialogue.count {
+           existing.count == lesson.dialogue.count,
+           (lesson.comprehensionQuestions.isEmpty || questionTranslations?.count == lesson.comprehensionQuestions.count) {
             return
         }
         if isLoadingDialogueTranslations { return }
@@ -1806,9 +1823,12 @@ struct LessonDetailView: View {
                 return
             }
             dialogueTranslations = response.translations
+            if response.questionTranslations.count == lesson.comprehensionQuestions.count {
+                questionTranslations = response.questionTranslations
+            }
             dialogueTranslationsKey = key
         } catch {
-            // Silently ignore background prefetch failures; touching the EN strip retries on demand.
+            // Silently ignore background prefetch failures; touching an EN button retries on demand.
         }
     }
 
@@ -2744,6 +2764,7 @@ private struct LessonExpandedPanel: View {
     let lessonState: LessonState
     @Binding var dialogueScrollOffsetY: CGFloat
     let dialogueTranslations: [String]?
+    let questionTranslations: [String]?
     let isLoadingDialogueTranslations: Bool
     let isGeneratingLesson: Bool
     let audioAvailability: LessonAudioAvailability
@@ -2755,6 +2776,8 @@ private struct LessonExpandedPanel: View {
     let onResetProgress: () -> Void
     let onMarkComplete: () -> Void
     let onTranslateSelection: (String) -> Void
+
+    @State private var showPracticeQuestionsEN = false
 
     var body: some View {
         switch panel {
@@ -2802,14 +2825,38 @@ private struct LessonExpandedPanel: View {
             }
 
             if !showTranslation {
+                let hasQuestionEN = questionTranslations?.count == generatedLesson.comprehensionQuestions.count
+                    && !generatedLesson.comprehensionQuestions.isEmpty
+                let showingEN = showPracticeQuestionsEN && hasQuestionEN
                 VStack(alignment: .leading, spacing: 8) {
-                    PaperCaption(text: "Frågor")
-                    TranslatableTextView(
-                        text: comprehensionText,
-                        textColor: Retro.uiInk,
-                        font: RetroFont.readingUIFont(),
-                        onTranslateSelection: onTranslateSelection
-                    )
+                    HStack(alignment: .center) {
+                        PaperCaption(text: "Frågor")
+                        Spacer(minLength: 0)
+                        InlineENPad(isActive: showingEN, isReady: hasQuestionEN) {
+                            if !hasQuestionEN {
+                                onRequestDialogueTranslations()
+                            }
+                            showPracticeQuestionsEN.toggle()
+                        }
+                    }
+                    Group {
+                        if showingEN, let questionTranslations {
+                            Text(comprehensionTranslationText(questionTranslations))
+                                .font(RetroFont.reading())
+                                .foregroundStyle(Color(red: 0.30, green: 0.18, blue: 0.10))
+                                .lineSpacing(2)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .textSelection(.enabled)
+                        } else {
+                            TranslatableTextView(
+                                text: comprehensionText,
+                                textColor: Retro.uiInk,
+                                font: RetroFont.readingUIFont(),
+                                onTranslateSelection: onTranslateSelection
+                            )
+                        }
+                    }
+                    .modifier(QuestionTranslationHighlight(isActive: showingEN))
                 }
             }
         }
@@ -2819,6 +2866,13 @@ private struct LessonExpandedPanel: View {
         generatedLesson.comprehensionQuestions
             .enumerated()
             .map { index, question in "\(index + 1). \(question.questionSV)" }
+            .joined(separator: "\n")
+    }
+
+    private func comprehensionTranslationText(_ translations: [String]) -> String {
+        translations
+            .enumerated()
+            .map { index, text in "\(index + 1). \(text)" }
             .joined(separator: "\n")
     }
 
@@ -2913,53 +2967,64 @@ extension ScrollView {
 
 private struct LessonAssistantOpening: View {
     let firstQuestion: GeneratedQuestion?
+    let firstQuestionTranslation: String?
+    let onRequestTranslations: () -> Void
     let onTranslateSelection: (String) -> Void
+
+    @State private var showEnglish = false
+
+    private var isShowingEN: Bool {
+        showEnglish && firstQuestionTranslation != nil
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             PaperCaption(text: "Läraren")
             TranslatableTextView(
-                attributedText: openingText,
+                text: "Lyssna på lektionens ljud och svara sedan på förståelsefrågorna här. Du kan också fråga om ord eller grammatik från dialogen.",
+                textColor: Retro.uiInk,
+                font: RetroFont.readingUIFont(),
                 onTranslateSelection: onTranslateSelection
             )
+
+            if let firstQuestion {
+                VStack(alignment: .leading, spacing: 3) {
+                    HStack(alignment: .center) {
+                        Text("Fråga 1:")
+                            .font(RetroFont.reading(weight: .bold))
+                            .foregroundStyle(Retro.ink)
+                        Spacer(minLength: 0)
+                        InlineENPad(isActive: isShowingEN, isReady: firstQuestionTranslation != nil) {
+                            if firstQuestionTranslation == nil {
+                                onRequestTranslations()
+                            }
+                            showEnglish.toggle()
+                        }
+                    }
+
+                    Group {
+                        if isShowingEN, let translation = firstQuestionTranslation {
+                            Text(translation)
+                                .font(RetroFont.reading(weight: .bold))
+                                .foregroundStyle(Color(red: 0.30, green: 0.18, blue: 0.10))
+                                .lineSpacing(2)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .textSelection(.enabled)
+                        } else {
+                            TranslatableTextView(
+                                text: firstQuestion.questionSV,
+                                textColor: Retro.uiInk,
+                                font: RetroFont.readingUIFont(weight: .bold),
+                                onTranslateSelection: onTranslateSelection
+                            )
+                        }
+                    }
+                    .modifier(QuestionTranslationHighlight(isActive: isShowingEN))
+                }
+                .padding(.top, 12)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private var openingText: NSAttributedString {
-        let baseFont = RetroFont.readingUIFont()
-        let boldFont = RetroFont.readingUIFont(weight: .bold)
-        let result = NSMutableAttributedString(
-            string: "Lyssna på lektionens ljud och svara sedan på förståelsefrågorna här. Du kan också fråga om ord eller grammatik från dialogen.",
-            attributes: [
-                .font: baseFont,
-                .foregroundColor: Retro.uiInk
-            ]
-        )
-
-        if let firstQuestion {
-            result.append(NSAttributedString(string: "\n\n"))
-            result.append(
-                NSAttributedString(
-                    string: "Fråga 1:\n",
-                    attributes: [
-                        .font: boldFont,
-                        .foregroundColor: Retro.uiInk
-                    ]
-                )
-            )
-            result.append(
-                NSAttributedString(
-                    string: firstQuestion.questionSV,
-                    attributes: [
-                        .font: boldFont,
-                        .foregroundColor: Retro.uiInk
-                    ]
-                )
-            )
-        }
-
-        return result
     }
 }
 
@@ -3101,7 +3166,11 @@ struct LessonStageHeading: View {
 /// right in orange ink, each with a small caption.
 struct LessonChatMessageRow: View {
     let message: LessonChatMessage
+    var questionTranslations: [String]? = nil
+    var onRequestTranslations: (() -> Void)? = nil
     let onTranslateSelection: ((String) -> Void)?
+
+    @State private var showQuestionEN = false
 
     private var isUser: Bool {
         message.role == .user
@@ -3115,14 +3184,18 @@ struct LessonChatMessageRow: View {
 
             VStack(alignment: isUser ? .trailing : .leading, spacing: 4) {
                 PaperCaption(text: isUser ? "Du" : "Läraren", color: isUser ? Retro.inkAccent.opacity(0.8) : Retro.inkSoft)
-                TranslatableTextView(
-                    attributedText: message.content.lessonChatAttributedString(
-                        color: isUser ? Retro.uiInkAccent : Retro.uiInk,
-                        alignment: isUser ? .right : .natural
-                    ),
-                    fillsAvailableWidth: !isUser,
-                    onTranslateSelection: onTranslateSelection
-                )
+                if !isUser, let split = splitComprehensionQuestionBlock(in: message.content) {
+                    assistantMessageWithQuestion(split)
+                } else {
+                    TranslatableTextView(
+                        attributedText: message.content.lessonChatAttributedString(
+                            color: isUser ? Retro.uiInkAccent : Retro.uiInk,
+                            alignment: isUser ? .right : .natural
+                        ),
+                        fillsAvailableWidth: !isUser,
+                        onTranslateSelection: onTranslateSelection
+                    )
+                }
             }
 
             if !isUser {
@@ -3131,6 +3204,124 @@ struct LessonChatMessageRow: View {
         }
         .frame(maxWidth: .infinity, alignment: isUser ? .trailing : .leading)
     }
+
+    @ViewBuilder
+    private func assistantMessageWithQuestion(_ split: SplitComprehensionQuestion) -> some View {
+        let translated = questionTranslation(at: split.questionIndex)
+        let isShowingEN = showQuestionEN && translated != nil
+
+        VStack(alignment: .leading, spacing: 0) {
+            if !split.leadingText.isEmpty {
+                TranslatableTextView(
+                    attributedText: split.leadingText.lessonChatAttributedString(
+                        color: Retro.uiInk,
+                        alignment: .natural
+                    ),
+                    fillsAvailableWidth: true,
+                    onTranslateSelection: onTranslateSelection
+                )
+                .padding(.bottom, 12)
+            }
+
+            HStack(alignment: .center) {
+                Text(split.label)
+                    .font(RetroFont.reading(weight: .bold))
+                    .foregroundStyle(Retro.ink)
+                Spacer(minLength: 0)
+                InlineENPad(isActive: isShowingEN, isReady: translated != nil) {
+                    if translated == nil {
+                        onRequestTranslations?()
+                    }
+                    showQuestionEN.toggle()
+                }
+            }
+            .padding(.bottom, 3)
+
+            Group {
+                if isShowingEN, let translated {
+                    Text(translated)
+                        .font(RetroFont.reading(weight: .bold))
+                        .foregroundStyle(Color(red: 0.30, green: 0.18, blue: 0.10))
+                        .lineSpacing(2)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .textSelection(.enabled)
+                } else {
+                    TranslatableTextView(
+                        attributedText: split.questionText.lessonChatAttributedString(
+                            color: Retro.uiInk,
+                            alignment: .natural
+                        ),
+                        fillsAvailableWidth: true,
+                        onTranslateSelection: onTranslateSelection
+                    )
+                }
+            }
+            .modifier(QuestionTranslationHighlight(isActive: isShowingEN))
+
+            if !split.trailingText.isEmpty {
+                TranslatableTextView(
+                    attributedText: split.trailingText.lessonChatAttributedString(
+                        color: Retro.uiInk,
+                        alignment: .natural
+                    ),
+                    fillsAvailableWidth: true,
+                    onTranslateSelection: onTranslateSelection
+                )
+                .padding(.top, 10)
+            }
+        }
+    }
+
+    private func questionTranslation(at index: Int) -> String? {
+        guard let questionTranslations, index >= 0, index < questionTranslations.count else { return nil }
+        return questionTranslations[index]
+    }
+}
+
+private struct SplitComprehensionQuestion {
+    let leadingText: String
+    let label: String
+    let questionIndex: Int
+    let questionText: String
+    let trailingText: String
+}
+
+/// Splits an assistant message containing `Fråga N:` so the header line can carry
+/// the inline `EN` pad while the question body toggles SV <-> EN cleanly.
+private func splitComprehensionQuestionBlock(in content: String) -> SplitComprehensionQuestion? {
+    let regex = try! NSRegularExpression(
+        pattern: #"(?:\*\*)?(Fråga (\d+):)(?:\*\*)?[ \t\r\n]*"#
+    )
+    let nsRange = NSRange(content.startIndex..., in: content)
+    guard let match = regex.firstMatch(in: content, range: nsRange),
+          let fullRange = Range(match.range, in: content),
+          let labelRange = Range(match.range(at: 1), in: content),
+          let numberRange = Range(match.range(at: 2), in: content),
+          let number = Int(content[numberRange]),
+          number >= 1 else {
+        return nil
+    }
+    let leading = content[..<fullRange.lowerBound].trimmingCharacters(in: .whitespacesAndNewlines)
+    let afterLabel = content[fullRange.upperBound...].trimmingCharacters(in: .whitespacesAndNewlines)
+    guard !afterLabel.isEmpty else { return nil }
+
+    // If a blank line follows the question, keep anything after it as trailing text.
+    let questionBody: String
+    let trailing: String
+    if let breakRange = afterLabel.range(of: "\n\n") {
+        questionBody = String(afterLabel[..<breakRange.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines)
+        trailing = String(afterLabel[breakRange.upperBound...]).trimmingCharacters(in: .whitespacesAndNewlines)
+    } else {
+        questionBody = afterLabel
+        trailing = ""
+    }
+    return SplitComprehensionQuestion(
+        leadingText: leading,
+        label: String(content[labelRange]),
+        questionIndex: number - 1,
+        questionText: questionBody,
+        trailingText: trailing
+    )
 }
 
 /// Keyboard strip: paper entry slot, orange send key, olive NÄSTA key.

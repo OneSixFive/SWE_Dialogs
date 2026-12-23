@@ -66,6 +66,7 @@ class LessonArtifactResolveResponse(BaseModel):
 class DialogueTranslationResponse(BaseModel):
     artifact_id: str
     translations: list[str]
+    question_translations: list[str] = Field(default_factory=list)
 
 
 class TranslationLookupRequest(BaseModel):

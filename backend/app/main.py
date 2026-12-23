@@ -2119,12 +2119,13 @@ async def get_lesson_dialogue_translation(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Lesson dialogue artifact not found.",
         )
-    translations = await get_or_translate_artifact_dialogue(
+    result = await get_or_translate_artifact_dialogue(
         settings, database, artifact=artifact, user_id=current_user.user_id
     )
     return DialogueTranslationResponse(
         artifact_id=artifact.id,
-        translations=translations,
+        translations=result.translations,
+        question_translations=result.question_translations,
     )
 
 

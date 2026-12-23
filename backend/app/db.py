@@ -799,6 +799,14 @@ class Database:
                 );
                 """,
             )
+            self._apply_migration(
+                connection,
+                23,
+                """
+                ALTER TABLE lesson_artifact_translations
+                    ADD COLUMN question_translations_json TEXT NULL;
+                """,
+            )
             connection.execute(
                 """
                 UPDATE vocabulary_practice_sessions
@@ -1813,10 +1821,14 @@ class Database:
             return None
         return artifact
 
-    def get_lesson_artifact_translation(self, artifact_id: str) -> list[str] | None:
+    def get_lesson_artifact_translation(self, artifact_id: str) -> tuple[list[str], list[str] | None] | None:
         with self._connect() as connection:
             row = connection.execute(
-                "SELECT translations_json FROM lesson_artifact_translations WHERE lesson_artifact_id = ?",
+                """
+                SELECT translations_json, question_translations_json
+                FROM lesson_artifact_translations
+                WHERE lesson_artifact_id = ?
+                """,
                 (artifact_id,),
             ).fetchone()
         if row is None:
@@ -1824,30 +1836,43 @@ class Database:
         decoded = json.loads(str(row["translations_json"]))
         if not isinstance(decoded, list):
             return None
-        return [str(item) for item in decoded]
+        raw_questions = row["question_translations_json"]
+        decoded_questions: list[str] | None = None
+        if raw_questions is not None:
+            parsed_q = json.loads(str(raw_questions))
+            if isinstance(parsed_q, list):
+                decoded_questions = [str(item) for item in parsed_q]
+        return [str(item) for item in decoded], decoded_questions
 
     def save_lesson_artifact_translation(
         self,
         *,
         artifact_id: str,
         translations: list[str],
+        question_translations: list[str] | None = None,
         model: str,
     ) -> None:
         now = _now_iso()
+        questions_json = (
+            json.dumps(question_translations, ensure_ascii=False)
+            if question_translations is not None
+            else None
+        )
         with self._connect() as connection:
             connection.execute("BEGIN IMMEDIATE")
             connection.execute(
                 """
                 INSERT INTO lesson_artifact_translations (
-                    lesson_artifact_id, translations_json, model, created_at
+                    lesson_artifact_id, translations_json, question_translations_json, model, created_at
                 )
-                VALUES (?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?)
                 ON CONFLICT(lesson_artifact_id) DO UPDATE SET
                     translations_json = excluded.translations_json,
+                    question_translations_json = excluded.question_translations_json,
                     model = excluded.model,
                     created_at = excluded.created_at
                 """,
-                (artifact_id, json.dumps(translations, ensure_ascii=False), model, now),
+                (artifact_id, json.dumps(translations, ensure_ascii=False), questions_json, model, now),
             )
             connection.commit()
 

@@ -1015,10 +1015,19 @@ struct SpeakingTutorTranslation: Decodable, Equatable {
 struct LessonDialogueTranslation: Decodable, Equatable {
     let artifactID: String
     let translations: [String]
+    let questionTranslations: [String]
 
     enum CodingKeys: String, CodingKey {
         case artifactID = "artifact_id"
         case translations
+        case questionTranslations = "question_translations"
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        artifactID = try container.decode(String.self, forKey: .artifactID)
+        translations = try container.decode([String].self, forKey: .translations)
+        questionTranslations = try container.decodeIfPresent([String].self, forKey: .questionTranslations) ?? []
     }
 }
 

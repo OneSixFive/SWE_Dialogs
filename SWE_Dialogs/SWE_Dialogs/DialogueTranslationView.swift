@@ -570,6 +570,159 @@ private struct ENStatusLED: View {
     }
 }
 
+// MARK: - Inline Stealthy EN Pad (for Comprehension Questions)
+
+/// Compact inline version of the stealthy matte cream-ivory flush/sunk button,
+/// placed on the right end of a `Fråga N:` or `FRÅGOR` header line so zero
+/// horizontal text width is lost.
+struct InlineENPad: View {
+    let isActive: Bool
+    let isReady: Bool
+    let action: () -> Void
+
+    private let cornerRadius: CGFloat = 5
+
+    private var faceTop: Color {
+        isActive
+            ? Color(red: 0.87, green: 0.83, blue: 0.73)
+            : Color(red: 0.93, green: 0.90, blue: 0.81)
+    }
+
+    private var faceBottom: Color {
+        isActive
+            ? Color(red: 0.90, green: 0.86, blue: 0.77)
+            : Color(red: 0.90, green: 0.86, blue: 0.76)
+    }
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+
+        Button {
+            DialogueHaptics.latch()
+            action()
+        } label: {
+            ZStack {
+                if isActive {
+                    shape
+                        .fill(
+                            LinearGradient(
+                                colors: [faceTop, faceBottom],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .overlay(
+                            shape.fill(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.44, green: 0.39, blue: 0.28).opacity(0.18),
+                                        Color(red: 0.44, green: 0.39, blue: 0.28).opacity(0.04),
+                                        Color.clear,
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: UnitPoint(x: 0.62, y: 0.62)
+                                )
+                            )
+                        )
+                        .overlay(
+                            shape.stroke(
+                                LinearGradient(
+                                    colors: [
+                                        Color(red: 0.48, green: 0.43, blue: 0.32).opacity(0.30),
+                                        Color(red: 0.48, green: 0.43, blue: 0.32).opacity(0.08),
+                                        Color.white.opacity(0.38),
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 0.9
+                            )
+                        )
+                        .background(
+                            shape
+                                .stroke(Color.white.opacity(0.45), lineWidth: 0.65)
+                                .offset(x: 0.4, y: 0.5)
+                        )
+                } else {
+                    shape
+                        .fill(
+                            LinearGradient(
+                                colors: [faceTop, faceBottom],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .shadow(
+                            color: Color(red: 0.48, green: 0.43, blue: 0.31).opacity(0.11),
+                            radius: 1.1,
+                            x: 0.5,
+                            y: 0.75
+                        )
+                        .overlay(
+                            shape.stroke(
+                                LinearGradient(
+                                    colors: [
+                                        Color.white.opacity(0.52),
+                                        Color(red: 0.80, green: 0.76, blue: 0.64).opacity(0.28),
+                                        Color(red: 0.68, green: 0.63, blue: 0.50).opacity(0.32),
+                                    ],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                ),
+                                lineWidth: 0.75
+                            )
+                        )
+                }
+
+                Text("EN")
+                    .font(RetroFont.label(9.5))
+                    .tracking(0.8)
+                    .foregroundStyle(isActive ? Retro.accent : Retro.ink.opacity(0.62))
+                    .offset(y: isActive ? 0.6 : 0)
+            }
+            .frame(width: 34, height: 22)
+        }
+        .buttonStyle(.plain)
+        .opacity(isReady ? 1.0 : 0.55)
+        .animation(.spring(response: 0.16, dampingFraction: 0.86), value: isActive)
+        .accessibilityLabel(isActive ? "Show question in Swedish" : "Translate question to English")
+    }
+}
+
+/// Shared warm amber decoder wash behind translated question text.
+struct QuestionTranslationHighlight: ViewModifier {
+    let isActive: Bool
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.vertical, isActive ? 4 : 0)
+            .background {
+                if isActive {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous)
+                        .fill(
+                            LinearGradient(
+                                colors: [
+                                    Retro.amber.opacity(0.06),
+                                    Retro.amber.opacity(0.16),
+                                ],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
+                        .overlay(alignment: .trailing) {
+                            Capsule()
+                                .fill(Retro.accent.opacity(0.75))
+                                .frame(width: 2.5)
+                                .padding(.vertical, 3)
+                        }
+                        .padding(.horizontal, -8)
+                        .transition(.opacity)
+                }
+            }
+            .animation(.easeOut(duration: 0.15), value: isActive)
+    }
+}
+
 // MARK: - Haptics
 
 private enum DialogueHaptics {

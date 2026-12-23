@@ -68,7 +68,10 @@ def test_dialogue_translation_prefetched_and_cached(tmp_path: Path, monkeypatch)
                 "translations": [
                     "Hi Erik! Shall we take the bus today?",
                     "Yes please, it's raining outside.",
-                ]
+                ],
+                "question_translations": [
+                    "What are they going to take?",
+                ],
             }
 
         monkeypatch.setattr("app.main.generate_lesson", fake_generate)
@@ -95,6 +98,9 @@ def test_dialogue_translation_prefetched_and_cached(tmp_path: Path, monkeypatch)
                 "Hi Erik! Shall we take the bus today?",
                 "Yes please, it's raining outside.",
             ],
+            "question_translations": [
+                "What are they going to take?",
+            ],
         }
 
         # Second user shares the same artifact and hits the SQLite cache without another LLM call.
@@ -119,7 +125,7 @@ def test_dialogue_translation_rejects_mismatched_count(tmp_path: Path, monkeypat
             return _generated_lesson()
 
         async def bad_structured(*_args, **_kwargs):
-            return {"translations": ["Only one line"]}
+            return {"translations": ["Only one line"], "question_translations": ["Q1"]}
 
         monkeypatch.setattr("app.main.generate_lesson", fake_generate)
         monkeypatch.setattr("app.dialogue_translation.send_structured_request", bad_structured)
