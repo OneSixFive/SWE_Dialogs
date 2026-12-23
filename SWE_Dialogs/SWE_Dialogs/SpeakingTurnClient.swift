@@ -90,10 +90,15 @@ protocol SpeakingTurnTransport: AnyObject {
     func suggestReply() async throws -> String
     /// English translation of the tutor's latest line (the server prepares it while the line is spoken).
     func translateTutorLine() async throws -> SpeakingTutorTranslation
+    /// English translation of the Replier's suggested reply.
+    func translateReplyHint() async throws -> SpeakingTutorTranslation
     func stop(notifyServer: Bool) async
 }
 
 extension SpeakingTurnTransport {
+    func translateReplyHint() async throws -> SpeakingTutorTranslation {
+        throw SpeakingTurnClientError.notStarted
+    }
     var currentSessionID: String? { nil }
     var onRecordingInterrupted: (() -> Void)? {
         get { nil }
@@ -365,6 +370,13 @@ final class SpeakingTurnClient: SpeakingTurnTransport {
             throw SpeakingTurnClientError.notStarted
         }
         return try await BackendClient.shared.speakingTutorTranslation(lessonID: lessonID, sessionID: sessionID)
+    }
+
+    func translateReplyHint() async throws -> SpeakingTutorTranslation {
+        guard let lessonID, let sessionID else {
+            throw SpeakingTurnClientError.notStarted
+        }
+        return try await BackendClient.shared.speakingReplyHintTranslation(lessonID: lessonID, sessionID: sessionID)
     }
 
     func stop(notifyServer: Bool = true) async {

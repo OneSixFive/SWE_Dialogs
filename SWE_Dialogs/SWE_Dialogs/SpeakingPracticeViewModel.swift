@@ -40,6 +40,10 @@ final class SpeakingPracticeViewModel: ObservableObject {
     @Published private(set) var replyHint: String?
     @Published var isReplyHintRevealed = false
     @Published private(set) var isLoadingReplyHint = false
+    /// English translation of the suggested reply, shown under it when EN is tapped.
+    @Published private(set) var replyHintTranslation: String?
+    @Published private(set) var isReplyHintTranslationRevealed = false
+    @Published private(set) var isWaitingForReplyHintTranslation = false
     /// English translation of the tutor's latest line, shown under it in the tutor's text.
     @Published private(set) var tutorTranslation: String?
     @Published private(set) var isTutorTranslationRevealed = false
@@ -76,6 +80,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
     private var turnTask: Task<Void, Never>?
     private var reconcileTask: Task<Void, Never>?
     private var replyHintTask: Task<Void, Never>?
+    private var replyHintTranslationTask: Task<Void, Never>?
     private var tutorTranslationTask: Task<Void, Never>?
     private var timeoutWorkItem: DispatchWorkItem?
     private var recordingLimitWorkItem: DispatchWorkItem?
@@ -147,6 +152,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
         turnTask?.cancel()
         reconcileTask?.cancel()
         replyHintTask?.cancel()
+        replyHintTranslationTask?.cancel()
         tutorTranslationTask?.cancel()
     }
 
@@ -435,6 +441,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
         }
         if replyHint != nil {
             isReplyHintRevealed = true
+            loadReplyHintTranslation()
             return
         }
         guard canRequestReplyHint, !isLoadingReplyHint, let transport else { return }
@@ -450,6 +457,9 @@ final class SpeakingPracticeViewModel: ObservableObject {
                 self.isLoadingReplyHint = false
                 self.replyHint = text.isEmpty ? nil : text
                 self.isReplyHintRevealed = self.replyHint != nil
+                if self.replyHint != nil {
+                    self.loadReplyHintTranslation()
+                }
             } catch {
                 guard let self, !Task.isCancelled else { return }
                 self.replyHintTask = nil
@@ -531,12 +541,69 @@ final class SpeakingPracticeViewModel: ObservableObject {
         isWaitingForTutorTranslation = false
     }
 
+    /// Shows the English translation under the suggested reply; a second tap hides it.
+    func replyHintTranslationTapped() {
+        if isReplyHintTranslationRevealed {
+            isReplyHintTranslationRevealed = false
+            return
+        }
+        if replyHintTranslation != nil {
+            isReplyHintTranslationRevealed = true
+            return
+        }
+        isWaitingForReplyHintTranslation = true
+        loadReplyHintTranslation()
+    }
+
+    private func loadReplyHintTranslation() {
+        guard replyHintTranslation == nil, replyHintTranslationTask == nil else { return }
+        guard let transport, let hint = replyHint else {
+            isWaitingForReplyHintTranslation = false
+            return
+        }
+        replyHintTranslationTask = Task { [weak self] in
+            let bgToken = BackgroundTaskGuard.begin(named: "SpeakingReplyHintTranslation")
+            defer { bgToken.end() }
+            do {
+                let result = try await transport.translateReplyHint()
+                guard let self, !Task.isCancelled else { return }
+                self.replyHintTranslationTask = nil
+                let translation = result.translation.trimmingCharacters(in: .whitespacesAndNewlines)
+                guard result.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                        == hint.trimmingCharacters(in: .whitespacesAndNewlines),
+                      !translation.isEmpty else {
+                    self.isWaitingForReplyHintTranslation = false
+                    return
+                }
+                self.replyHintTranslation = translation
+                if self.isWaitingForReplyHintTranslation {
+                    self.isReplyHintTranslationRevealed = true
+                    self.isWaitingForReplyHintTranslation = false
+                }
+            } catch {
+                guard let self, !Task.isCancelled else { return }
+                self.replyHintTranslationTask = nil
+                if self.isWaitingForReplyHintTranslation {
+                    self.isWaitingForReplyHintTranslation = false
+                    if !self.isInBackground {
+                        self.notice = error.localizedDescription
+                    }
+                }
+            }
+        }
+    }
+
     private func clearReplyHint() {
         replyHintTask?.cancel()
         replyHintTask = nil
         replyHint = nil
         isReplyHintRevealed = false
         isLoadingReplyHint = false
+        replyHintTranslationTask?.cancel()
+        replyHintTranslationTask = nil
+        replyHintTranslation = nil
+        isReplyHintTranslationRevealed = false
+        isWaitingForReplyHintTranslation = false
     }
 
     func end() async {

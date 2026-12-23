@@ -433,6 +433,22 @@ final class BackendClient {
         }
     }
 
+    /// English translation of the Replier's suggested reply for the current turn.
+    func speakingReplyHintTranslation(lessonID: String, sessionID: String) async throws -> SpeakingTutorTranslation {
+        let data = try await sendData(
+            path: "/me/lesson-sessions/\(lessonID)/speaking/sessions/\(sessionID)/reply-hint/translation",
+            method: "GET",
+            queryItems: [],
+            bodyData: nil,
+            requiresAuth: true
+        )
+        do {
+            return try decoder.decode(SpeakingTutorTranslation.self, from: data)
+        } catch {
+            throw BackendError.decodeFailed(error.localizedDescription)
+        }
+    }
+
     /// Line-by-line English translation of a lesson's generated dialogue.
     func lessonDialogueTranslation(
         lessonID: String,

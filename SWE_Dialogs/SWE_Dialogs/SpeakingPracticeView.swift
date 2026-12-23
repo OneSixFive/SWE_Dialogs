@@ -15,6 +15,7 @@ struct SpeakingPracticeView: View {
     @State private var replayKeyFrame: CGRect = .zero
     @State private var hintKeyFrame: CGRect = .zero
     @State private var translateKeyFrame: CGRect = .zero
+    @State private var replyHintTranslateKeyFrame: CGRect = .zero
 
     private static let screenSpace = "speakingScreen"
 
@@ -310,7 +311,8 @@ struct SpeakingPracticeView: View {
               !revealKeyFrame.contains(location),
               !replayKeyFrame.contains(location),
               !hintKeyFrame.contains(location),
-              !(viewModel.isTutorTextRevealed && translateKeyFrame.contains(location)) else { return }
+              !(viewModel.isTutorTextRevealed && translateKeyFrame.contains(location)),
+              !(viewModel.isReplyHintRevealed && replyHintTranslateKeyFrame.contains(location)) else { return }
         viewModel.isTutorTextRevealed = false
         viewModel.isReplyHintRevealed = false
     }
@@ -355,14 +357,29 @@ struct SpeakingPracticeView: View {
                         }
                         if let hint {
                             PaperSheet {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    Text("Du kan säga:")
-                                        .font(RetroFont.label(11, weight: .semibold))
-                                        .foregroundStyle(Retro.ink.opacity(0.6))
-                                    Text(hint)
-                                        .font(RetroFont.reading())
-                                        .foregroundStyle(Retro.ink)
-                                        .textSelection(.enabled)
+                                VStack(alignment: .leading, spacing: 10) {
+                                    HStack(alignment: .top, spacing: 10) {
+                                        VStack(alignment: .leading, spacing: 6) {
+                                            Text("Du kan säga:")
+                                                .font(RetroFont.label(11, weight: .semibold))
+                                                .foregroundStyle(Retro.ink.opacity(0.6))
+                                            Text(hint)
+                                                .font(RetroFont.reading())
+                                                .foregroundStyle(Retro.ink)
+                                                .textSelection(.enabled)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        replyHintTranslateKey
+                                    }
+                                    if viewModel.isReplyHintTranslationRevealed, let translation = viewModel.replyHintTranslation {
+                                        Rectangle()
+                                            .fill(Retro.ink.opacity(0.15))
+                                            .frame(height: 1)
+                                        Text(translation)
+                                            .font(RetroFont.reading())
+                                            .foregroundStyle(Retro.ink.opacity(0.7))
+                                            .textSelection(.enabled)
+                                    }
                                 }
                             }
                         }
@@ -393,6 +410,26 @@ struct SpeakingPracticeView: View {
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { translateKeyFrame = $0 }
         .disabled(viewModel.isWaitingForTutorTranslation)
         .accessibilityLabel(viewModel.isTutorTranslationRevealed ? "Hide the English translation" : "Translate to English")
+    }
+
+    /// Small key in the corner of the suggested reply: translates the hint to English.
+    private var replyHintTranslateKey: some View {
+        Button {
+            viewModel.replyHintTranslationTapped()
+        } label: {
+            if viewModel.isWaitingForReplyHintTranslation {
+                ProgressView()
+                    .controlSize(.mini)
+                    .tint(Retro.ink)
+            } else {
+                RetroKeyLabel(title: "EN", titleSize: 11)
+            }
+        }
+        .buttonStyle(RetroKeyStyle(tint: .bone, isLatched: viewModel.isReplyHintTranslationRevealed))
+        .frame(width: 40, height: 30)
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.screenSpace)) } action: { replyHintTranslateKeyFrame = $0 }
+        .disabled(viewModel.isWaitingForReplyHintTranslation)
+        .accessibilityLabel(viewModel.isReplyHintTranslationRevealed ? "Hide the English translation" : "Translate suggested reply to English")
     }
 
     /// Light ring: green when it is the learner's turn, rust while recording.

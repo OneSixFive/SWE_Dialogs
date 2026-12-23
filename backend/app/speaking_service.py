@@ -199,6 +199,7 @@ class SpeakerConversation:
     replier_lines: list[str] = field(default_factory=list)
     # The suggestion for the current tutor line, keyed by line count, so tapping again does not call the model.
     replier_suggestion: tuple[int, str] | None = None
+    replier_translation: tuple[int, asyncio.Task[str]] | None = None
     replier_in_progress: bool = False
     # English translation of the latest tutor line (speaking_translation.py), keyed by the number of
     # tutor lines so far; started as soon as the line exists, so it is usually done before it is asked for.
@@ -564,6 +565,8 @@ class SpeakingSessionRegistry:
         if conversation is not None:
             if conversation.tutor_translation is not None:
                 conversation.tutor_translation[1].cancel()
+            if conversation.replier_translation is not None:
+                conversation.replier_translation[1].cancel()
             if (
                 conversation.latest_turn_stream is not None
                 and conversation.latest_turn_stream.drain_task is not None
