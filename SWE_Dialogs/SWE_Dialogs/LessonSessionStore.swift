@@ -31,6 +31,8 @@ struct LessonSessionRecord: Codable, Hashable {
     var pendingSharedGeneration: Bool? = nil
     var pendingSharedGenerationRequestAudio: Bool? = nil
     var draftText: String? = nil
+    /// Marked done in bulk, but not yet confirmed by the server.
+    var pendingBulkCompletion: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case state
@@ -43,6 +45,7 @@ struct LessonSessionRecord: Codable, Hashable {
         case pendingSharedGeneration = "pending_shared_generation"
         case pendingSharedGenerationRequestAudio = "pending_shared_generation_request_audio"
         case draftText = "draft_text"
+        case pendingBulkCompletion = "pending_bulk_completion"
     }
 }
 
@@ -332,6 +335,7 @@ final class LessonSessionStore: ObservableObject {
 
     func syncFromBackend(generationStore: LessonGenerationStore) async {
         guard configuredUserID != nil else { return }
+        await uploadPendingBulkCompletions()
 
         var audioRestoreCandidates: [BackendLessonSession] = []
         do {
@@ -342,6 +346,10 @@ final class LessonSessionStore: ObservableObject {
             for session in sessions {
                 guard session.state != nil else { continue }
                 updateServerAudioTracking(from: session)
+                if records[session.lessonID]?.pendingBulkCompletion == true {
+                    // The server does not know about the completion yet; do not undo it.
+                    continue
+                }
                 if var local = records[session.lessonID], local.isDirty == true {
                     if shouldAdoptRemote(session, over: local) {
                         if let generatedLesson = session.generatedLesson {
@@ -395,6 +403,28 @@ final class LessonSessionStore: ObservableObject {
         for task in tasks {
             await task.value
         }
+        await uploadPendingBulkCompletions()
+    }
+
+    /// Sends bulk completions the server has not confirmed; failures stay pending for the next sync or foreground.
+    private func uploadPendingBulkCompletions() async {
+        let userID = configuredUserID
+        let lessonIDs = records
+            .filter { $0.value.pendingBulkCompletion == true }
+            .map(\.key)
+            .sorted()
+        guard userID != nil, !lessonIDs.isEmpty else { return }
+
+        do {
+            _ = try await BackendClient.shared.markLessonsCompleted(lessonIDs: lessonIDs)
+        } catch {
+            return
+        }
+        guard configuredUserID == userID else { return }
+        for lessonID in lessonIDs {
+            records[lessonID]?.pendingBulkCompletion = nil
+        }
+        persist()
     }
 
     private func syncCompletedLessonProgress() async {
@@ -535,16 +565,12 @@ final class LessonSessionStore: ObservableObject {
             record.state.phase = .completed
             record.state.isCompleted = true
             record.state.updatedAt = now
+            record.pendingBulkCompletion = true
             records[lessonID] = record
         }
         persist()
         Task {
-            do {
-                _ = try await BackendClient.shared.markLessonsCompleted(lessonIDs: lessonIDs)
-                await syncFromBackend(generationStore: generationStore)
-            } catch {
-                // Keep optimistic local state; next sync will reconcile.
-            }
+            await syncFromBackend(generationStore: generationStore)
         }
     }
 
@@ -558,6 +584,7 @@ final class LessonSessionStore: ObservableObject {
             record.state.phase = hasGeneratedLesson(lessonID) ? .generated : .notStarted
             record.state.updatedAt = now
             record.isDirty = false
+            record.pendingBulkCompletion = nil
             records[lessonID] = record
         }
         persist()
@@ -936,7 +963,8 @@ final class LessonSessionStore: ObservableObject {
             isDirty: false,
             audioContentHash: localContentHash,
             regenerationOperationKey: local?.regenerationOperationKey,
-            regenerationBaseServerUpdatedAt: local?.regenerationBaseServerUpdatedAt
+            regenerationBaseServerUpdatedAt: local?.regenerationBaseServerUpdatedAt,
+            pendingBulkCompletion: local?.pendingBulkCompletion
         )
     }
 
