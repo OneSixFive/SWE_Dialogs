@@ -14,7 +14,7 @@ Rules:
 
 - Learning text (tutor, learner, dialogue, sentences to translate) sits on one plain paper surface. No bubbles, chips, plaques, or stamps inside it. Tutor lines are left-aligned dark-brown ink under `LÄRAREN`; learner lines are right-aligned orange ink under `DU`. A red-pencil underline for corrections is the only extra.
 - Metal, wood, keycaps, counters and amber readouts are for chrome only. The rust accent marks the one thing to press (current lesson, play, active tab, talk) and nothing else.
-- Learners do not see curriculum metadata: no stage text, lesson goals, grammar focus, or scenario. Lessons and weeks are numbered per level (B2 restarts at 1); each sequencer row carries a small level tag (B1/B2) and its week number.
+- Learners do not see curriculum metadata: no stage text, lesson goals, grammar focus, or scenario. Lessons and weeks are numbered per level (B1 and B2 restart at 1); each sequencer row carries a small level tag (A2/B1/B2) and its week number.
 - Interface labels are uppercase Swedish.
 - Fonts are tokens in `RetroFont`. Current placeholders: American Typewriter (labels, wordmark), system monospaced (reading text, digits). Candidates for licensing: Tratex or Bosis (labels) and Berling Nova (reading text).
 

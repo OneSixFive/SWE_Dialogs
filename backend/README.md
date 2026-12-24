@@ -61,6 +61,9 @@ uvicorn app.main:app --host 127.0.0.1 --port 8100
 - `GET /lessons/artifacts/jobs/{job_id}`
 - `POST /lessons/message`
 - `GET|PUT /me/lesson-sessions[...]`
+- `POST /me/lesson-progress/sync`
+- `POST /me/lesson-progress/mark-completed`
+- `POST /me/lesson-progress/reset-completed`
 - `POST /me/lesson-sessions/{id}/regenerate`
 - `POST /me/lesson-sessions/{id}/audio/generate`
 - `GET /me/lesson-sessions/{id}/audio/status`

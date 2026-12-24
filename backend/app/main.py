@@ -269,7 +269,7 @@ _HOME_PAGE_HTML = """<!doctype html>
 <body>
   <h1>Jaha</h1>
   <p class="meta">Swedish language learning with structured A2&ndash;B2 dialogues, audio lessons, and AI speaking practice.</p>
-  <p>Jaha helps intermediate learners build real fluency in Swedish through daily lessons, natural spoken dialogues, vocabulary practice, and interactive speaking sessions on iOS and Android.</p>
+  <p>Jaha helps adult learners from A2 to B2 build real fluency in Swedish through daily lessons, natural spoken dialogues, vocabulary practice, and interactive speaking sessions on iOS and Android.</p>
   <p><a href="/privacy">Privacy Policy</a> &middot; Contact: <a href="mailto:jaha.support@gmail.com">jaha.support@gmail.com</a></p>
 </body>
 </html>
