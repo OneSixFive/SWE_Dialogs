@@ -76,6 +76,7 @@ This repo is an iOS SwiftUI app for Swedish listening and lesson practice, plus 
 - Lesson and vocabulary-practice completion enqueue immutable evaluator snapshots transactionally. Manual text-selection translation requests enqueue bounded `translation_lookup` Evaluator snapshots with `lookup_events_json`. A background worker validates bounded Evaluator results and applies deterministic active/resolved mastery transitions; evaluation never blocks completion.
 - `lookup_requested` is a non-punitive vocabulary signal used for practice priority; it does not count as failed production, increment struggle count, reset success streak, or resolve mastery.
 - On app launch, iOS additively reconciles locally completed curriculum lesson IDs through `/me/lesson-progress/sync`. The backend validates IDs and still derives level/stage itself; this backfills pre-server progress without creating historical Evaluator jobs.
+- Bulk completion (`POST /me/lesson-progress/mark-completed`, used by long-press "Markera alla tidigare som klara" and week completion) marks lessons done atomically without Evaluator jobs; `POST /me/lesson-progress/reset-completed` (in Mer) clears completion flags without erasing generated dialogues, chat history, audio, or speaking turns.
 
 ## Persistence
 
