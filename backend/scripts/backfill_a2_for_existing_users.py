@@ -10,7 +10,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from app.config import load_settings
+from app.config import REPO_ROOT
 from app.db import Database
 from app.learning_catalog import LearningCatalog
 
@@ -18,11 +18,15 @@ from app.learning_catalog import LearningCatalog
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--apply", action="store_true", help="Write changes to the SQLite database.")
-    parser.add_argument("--db-path", type=Path, default=None, help="Optional override for svenska.db path.")
+    parser.add_argument(
+        "--db-path",
+        type=Path,
+        default=REPO_ROOT / "backend" / "data" / "svenska.db",
+        help="Path to svenska.db (defaults to backend/data/svenska.db).",
+    )
     args = parser.parse_args()
 
-    settings = load_settings()
-    db_path = args.db_path or settings.database_path
+    db_path = args.db_path
     database = Database(db_path)
     catalog = LearningCatalog.load()
     a2_lesson_ids = [lesson.lesson_id for lesson in catalog.lessons if lesson.course_level == "A2"]
