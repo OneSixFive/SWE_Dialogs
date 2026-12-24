@@ -1,6 +1,8 @@
 package se.jaha.android.data
 
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
@@ -100,12 +102,14 @@ class BackendClient(
             builder.header("Authorization", "Bearer $token")
         }
 
-        val response = try {
-            http.newCall(builder.build()).await()
+        // Read on OkHttp's thread: the caller is usually on the main thread, and cancelling covers the body too.
+        val result = try {
+            http.newCall(builder.build()).await { response ->
+                response.use { BackendResponse(it.code, it.headers, it.body?.bytes() ?: ByteArray(0)) }
+            }
         } catch (error: IOException) {
             throw BackendError.Network(error)
         }
-        val result = response.use { BackendResponse(it.code, it.headers, it.body?.bytes() ?: ByteArray(0)) }
         if (result.status in 200..299 || result.status in passStatuses) return result
         if (auth && result.status == 401 && allowRetryAfterRenew && onUnauthorized()) {
             return sendOnce(method, path, query, body, headers, auth, passStatuses, allowRetryAfterRenew = false)
@@ -145,13 +149,17 @@ class BackendClient(
         val call = http.newCall(builder.build())
         call.timeout().timeout(timeoutSeconds, java.util.concurrent.TimeUnit.SECONDS)
         val response = try {
-            call.await()
+            call.await { it }
         } catch (error: IOException) {
             throw BackendError.Network(error)
         }
         if (response.isSuccessful || response.code in passStatuses) return response
         val code = response.code
-        val bytes = response.use { it.body?.bytes() ?: ByteArray(0) }
+        val bytes = try {
+            withContext(Dispatchers.IO) { response.use { it.body?.bytes() ?: ByteArray(0) } }
+        } catch (error: IOException) {
+            throw BackendError.Network(error)
+        }
         if (code == 401 && allowRetryAfterRenew && onUnauthorized()) {
             return openStreamOnce(method, path, body, headers, timeoutSeconds, passStatuses, allowRetryAfterRenew = false)
         }
@@ -170,11 +178,18 @@ class BackendClient(
     }
 }
 
-private suspend fun Call.await(): Response = suspendCancellableCoroutine { continuation ->
+/** Runs [read] on OkHttp's thread, where blocking on the body is allowed. */
+private suspend fun <T> Call.await(read: (Response) -> T): T = suspendCancellableCoroutine { continuation ->
     continuation.invokeOnCancellation { cancel() }
     enqueue(object : Callback {
         override fun onResponse(call: Call, response: Response) {
-            continuation.resume(response)
+            val result = try {
+                read(response)
+            } catch (error: IOException) {
+                continuation.resumeWithException(error)
+                return
+            }
+            continuation.resume(result)
         }
 
         override fun onFailure(call: Call, e: IOException) {
