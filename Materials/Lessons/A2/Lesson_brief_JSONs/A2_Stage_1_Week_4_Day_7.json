@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_1_week_4_day_7",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 7,
+    "absolute_day": 28,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing daily life, family, home, and Friday evening traditions with connected main clauses.",
+    "one_sentence_goal": "Consolidate Stage 1 grammar and vocabulary by describing daily life, family, home, and Friday habits using 'och', 'men', 'eller', 'så', and 'för'.",
+    "real_life_context": "Having a warm, everyday conversation with a neighbor about family life, home, and weekend routines in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2 review",
+    "scenario": "Neighbors Erik and Sara chat in their apartment courtyard on Friday afternoon, reviewing Stage 1 themes: daily routines, family, home, and 'fredagsmys' habits using 'och', 'men', 'eller', 'så', and 'för'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Stage 1 capstone review: combining 'och', 'men', 'eller', 'så', and 'för' with stable SVO main-clause word order, main-clause 'inte', en/ett/plural nouns, indefinite and predicate adjectives, and possessive pronouns.",
+      "desired_presence": "Showcase all five coordinating conjunctions alongside Stage 1 nouns, possessives, and adjectives in natural, short main clauses.",
+      "model_examples": [
+        "Min familj bor i en ljus lägenhet och vi har ett litet kök.",
+        "Jag jobbar mycket, så jag vilar hemma på fredagar.",
+        "Vi går inte ut på kvällen, för vi tycker om fredagsmys."
+      ],
+      "name": "Stage 1 review: coordinating conjunctions, nouns, adjectives, and possessives"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "familj",
+      "hem",
+      "lägenhet",
+      "vardag",
+      "fredagsmys",
+      "helg",
+      "vila",
+      "frukt",
+      "film",
+      "tycka om"
+    ],
+    "desired_presence": "Bring together family, home, everyday life, and fredagsmys vocabulary smoothly across the review conversation.",
+    "theme": "Stage 1 capstone: daily life, family, home, and fredagsmys",
+    "useful_chunks": [
+      "Min familj bor i en ljus lägenhet och vi har ett fint hem.",
+      "Vardagen är ofta stressig, men helgen är lugn.",
+      "Jag är trött på fredagar, så vi stannar hemma.",
+      "Vi tittar på film eller vi läser en bok.",
+      "Jag tycker om fredagsmys, för min familj vilar tillsammans."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They wrap up their chat by wishing each other a cozy, restful Friday evening at home.",
+    "middle": "They compare weekday work, family life, apartments, and Friday habits by combining 'och', 'men', 'eller', 'så', and 'för' with Stage 1 possessives and adjectives.",
+    "opening": "Erik and Sara meet in the courtyard of their apartment building on Friday afternoon and talk about their week and home life.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 0,
+      "repetition": "Recycle all five coordinating conjunctions and core Stage 1 vocabulary evenly across the dialogue."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How Erik and Sara describe their families and homes using Stage 1 nouns, possessives, and adjectives",
+      "How their weekday routines contrast with their Friday and weekend habits",
+      "What consequences and reasons they give with 'så' and 'för' about their fredagsmys routines"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Describing family and home with possessives, indefinite en/ett adjectives, and 'och' ('Min familj bor i en ljus lägenhet och vi har ett fint hem.')",
+      "Contrasting a busy weekday with a calm weekend using 'men' and predicate adjectives ('Vardagen är ofta stressig, men helgen är lugn.')",
+      "Expressing a Friday habit as a result of being tired using 'så' in SVO order ('Jag är trött på fredagar, så vi stannar hemma.')",
+      "Giving a choice between two relaxing evening activities with 'eller' ('Vi tittar på film eller vi läser en bok.')",
+      "Explaining why you enjoy fredagsmys using 'tycker om', a possessive, and 'för' ('Jag tycker om fredagsmys, för min familj vilar tillsammans.')"
+    ]
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_3_day_6",
+  "course_position": {
+    "stage": 1,
+    "week": 3,
+    "day": 6,
+    "absolute_day": 20,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving a warm spoken portrait of an important person in your life",
+    "one_sentence_goal": "Talk warmly about an important person by combining their family role, appearance, personality traits, and shared routines.",
+    "real_life_context": "Taking an evening walk with a friend and talking about someone who plays a key role in your life"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Anna and Filip are friends taking an evening walk in a park. Each chooses one important person in their life (such as a grandmother or close relative) and gives a warm, natural description covering who they are, what they look like, their personality traits, and what they enjoy doing together."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "en/ett nouns in singular and plural",
+      "indefinite adjective agreement (en, ett, plural, and predicative)",
+      "possessive pronouns: min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras",
+      "basic s-genitive",
+      "questions and main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses",
+      "reflexive possessives (sin/sitt/sina)",
+      "definite adjective forms",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Combine possessive pronouns, basic s-genitive, and indefinite/predicative adjectives to give a cohesive, warm spoken portrait of an important person in short main clauses.",
+      "desired_presence": "Layer family role, physical appearance, and personality traits together cleanly across both speakers' mini-presentations without introducing subordinate clauses or definite adjectives.",
+      "model_examples": [
+        "Min mormor är en viktig person i mitt liv.",
+        "Hon är kort, har ljust hår och är alltid glad.",
+        "Hon hjälper ofta vår familj, och hon är väldigt omtänksam och snäll."
+      ],
+      "name": "Integrated personal presentation: role, appearance, and traits"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "mormor",
+      "viktig",
+      "utseende",
+      "egenskaper",
+      "snäll",
+      "omtänksam",
+      "hjälpsam",
+      "glad",
+      "rolig",
+      "hjälpa"
+    ],
+    "desired_presence": "Recycle 8-9 active words smoothly to build a rich, affectionate portrait without overloading any single turn.",
+    "theme": "Talking warmly about an important person",
+    "useful_chunks": [
+      "En viktig person i mitt liv är ...",
+      "Hon är alltid glad och omtänksam.",
+      "Han har ett stort hjärta.",
+      "Vi pratar ofta och skrattar mycket.",
+      "Jag tycker mycket om min ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Anna and Filip express appreciation for the important people in their lives and continue their walk home.",
+    "middle": "Anna gives a warm mini-presentation about her grandmother (role, appearance, personality traits, and shared routines), Filip responds with questions, and then Filip presents an important person in his life.",
+    "opening": "Anna and Filip greet each other on an evening walk in the park and begin chatting about someone who means a lot to them.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Combine family role, appearance, and personality traits in short linked main clauses so learners practice smooth multi-sentence personal descriptions."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify each speaker's important person and their relationship to the speaker.",
+      "Recall both appearance details and personality traits mentioned for each person.",
+      "Identify what everyday activities each speaker shares with that important person."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing an important person in your life (En viktig person i mitt liv är min mormor.).",
+      "Combining height and hair color in one short sentence (Hon är kort och har ljust hår.).",
+      "Describing warm personality traits with predicative adjectives (Han är alltid omtänksam och hjälpsam.).",
+      "Expressing affection with tycker om and a possessive (Jag tycker mycket om min mormor.).",
+      "Describing a shared everyday habit in present tense (Vi pratar ofta och skrattar mycket.)."
+    ]
+  }
+}

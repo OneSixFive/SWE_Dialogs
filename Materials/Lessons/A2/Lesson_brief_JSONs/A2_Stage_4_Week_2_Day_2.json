@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_2",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 2,
+    "absolute_day": 93,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Summarizing a plot sequence, identifying a central conflict, and explaining causes and effects in a story.",
+    "one_sentence_goal": "Explain the main plot, central conflict, and key turning event of a story in clear connected turns without spoiling the ending.",
+    "real_life_context": "Everyday workplace lunch conversation about a novel or TV series, building fluency for SFI Kurs C story retelling."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Erik and Sara are chatting during a lunch break at work about a Swedish family drama novel Sara just finished, focusing on the plot, the central conflict, and the main event that changed everything."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling preteritum to narrate plot events connected with när- and eftersom-clauses, including fronted subordinate clauses with V2 inversion.",
+      "desired_presence": "Include 3-4 connected preteritum turns with at least 2 fronted när-clauses or time phrases and accurate subordinate-clause word order (inte before the finite verb).",
+      "model_examples": [
+        "När huvudpersonen fick ett oväntat brev, började hela konflikten i familjen.",
+        "Han ville inte berätta sanningen, eftersom han var rädd för att förlora sitt jobb.",
+        "Efter den händelsen ändrade berättelsen riktning och handlingen blev mycket mer spännande."
+      ],
+      "name": "Recycling preteritum with fronted bisatser to explain plot and conflict"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "berättelse",
+      "handling",
+      "konflikt",
+      "händelse",
+      "problem",
+      "lösning",
+      "spännande",
+      "oväntad",
+      "börja"
+    ],
+    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally while tracing the plot from the opening problem to the main turning event.",
+    "theme": "Story plot, main conflict, and turning events",
+    "useful_chunks": [
+      "Hela konflikten började när...",
+      "En viktig händelse i berättelsen var att...",
+      "När det hände, visste han inte vad han skulle göra.",
+      "Handlingen blev mer spännande efter det.",
+      "Jag tänker inte avslöja slutet!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sara refuses to spoil the ending and promises to lend Erik the book tomorrow so he can read how the conflict ends himself.",
+    "middle": "Sara explains the main conflict and a key turning event in preteritum using när- and eftersom-clauses, while Erik asks clarifying questions about the characters' choices.",
+    "opening": "During a lunch break at work, Erik notices Sara finished her novel and asks what the plot is about and whether the story kept her hooked.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Reuse preteritum storytelling verbs alongside handling, konflikt, and händelse across connected turns so the sequence of events stays clear and natural."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What unexpected event triggers the central conflict (konflikt) in the story.",
+      "Why the main character hesitates or struggles to solve the problem.",
+      "How the plot (handling) changes direction after the turning point without revealing the ending."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Starting a plot turn with a fronted när-clause and V2 inversion in preteritum (När..., började...).",
+      "Explaining the cause of a conflict using eftersom and correct subordinate-clause word order (inte before the finite verb).",
+      "Describing a key turning event (en viktig händelse) in preteritum.",
+      "Expressing past uncertainty with veta in an indirect question (visste inte vad...).",
+      "Stating an intention not to spoil the ending using tänka (Jag tänker inte...)."
+    ]
+  }
+}

@@ -1,13 +1,23 @@
 import Foundation
 
 enum LessonLevel: String, CaseIterable, Codable, Identifiable {
+    case a2 = "A2"
     case b1 = "B1"
     case b2 = "B2"
 
     var id: String { rawValue }
 
+    var sortOrder: Int {
+        switch self {
+        case .a2: return 0
+        case .b1: return 1
+        case .b2: return 2
+        }
+    }
+
     static func fromLessonID(_ id: String) -> LessonLevel? {
         let lowercased = id.lowercased()
+        if lowercased.hasPrefix("a2_") { return .a2 }
         if lowercased.hasPrefix("b1_") { return .b1 }
         if lowercased.hasPrefix("b2_") { return .b2 }
         return nil

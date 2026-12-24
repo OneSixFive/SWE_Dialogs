@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_2_day_7",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 7,
+    "absolute_day": 42,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Synthesizing past-tense narration, descriptive som-clauses, and chronological sequencing in a natural extended conversation.",
+    "one_sentence_goal": "Combine regular and irregular preteritum verbs, som-clauses, and sequence markers to tell complete stories about everyday errands and celebrations.",
+    "real_life_context": "Taking a Sunday walk with a friend and recapping a full week of errands, dining, and social gatherings."
+  },
+  "dialogue_task": {
+    "difficulty": "A2 review",
+    "scenario": "David and Astrid go for a Sunday afternoon walk in a park and recap their eventful week. David tells the story of grocery shopping and hosting a special Saturday dinner party, and Astrid describes going to a restaurant with a friend who lives in Malmö."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum (regular and high-frequency irregular verbs)",
+      "relative clause with som",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Review and integrate all Week 2 grammar without introducing new concepts: regular (-ade, -te, -de) and high-frequency irregular preteritum verbs, relative clauses with som, simple past time expressions, and chronological sequencers (först, sedan, till slut).",
+      "desired_presence": "Natural, even integration of regular and irregular preteritum, som-clauses, and sequence markers across both speakers.",
+      "model_examples": [
+        "I lördags handlade jag mat och lagade middag till en speciell fest.",
+        "Vi bjöd en vän som bor i Malmö, och maten smakade jättegott.",
+        "Först åt vi tillsammans, sedan skrattade vi länge och till slut gick alla hem nöjda."
+      ],
+      "name": "Weekly review: Preteritum storytelling, som-clauses, and sequencing"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "igår",
+      "i lördags",
+      "handla mat",
+      "speciell",
+      "fest",
+      "restaurang",
+      "trevlig",
+      "oförglömlig",
+      "skratta",
+      "smakade"
+    ],
+    "desired_presence": "Broad, natural recycling of Week 2 core vocabulary across both everyday errands and cultural celebrations.",
+    "theme": "Weekly review: past events, errands, dining, and celebrations",
+    "useful_chunks": [
+      "I lördags bjöd vi hem några trevliga gäster.",
+      "Det var en fest som var jättetrevlig.",
+      "Jag åt på restaurang med en vän som bor i Malmö.",
+      "Först handlade vi mat, och sedan lagade vi middag.",
+      "Till slut gick vi hem efter en oförglömlig kväll."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree it was an unforgettable week and decide to stop for a warm fika before heading home.",
+    "middle": "David narrates shopping, cooking, and hosting a special Saturday party in sequence, while Astrid recounts a restaurant evening with a friend who lives in Malmö, both weaving together preteritum verbs and som-clauses.",
+    "opening": "David and Astrid meet at the entrance of a local park for a Sunday afternoon walk and ask how the past week went.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Balanced review and synthesis of all Week 2 preteritum verbs, som-clauses, and sequence markers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How David prepared for and hosted his Saturday gathering in chronological order",
+      "Who Astrid met at the restaurant and what detail she added with a som-clause",
+      "How both friends evaluated the food, company, and atmosphere of their weekend"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Combining regular and irregular preteritum verbs to describe a Saturday errand and dinner",
+      "Describing a gathering with 'en fest som var jättetrevlig'",
+      "Adding detail about a friend using a present-tense som-clause ('en vän som bor i Malmö')",
+      "Sequencing past events clearly with 'först', 'sedan', and 'till slut'",
+      "Evaluating a past meal or evening with 'smakade' and 'oförglömlig'"
+    ]
+  }
+}

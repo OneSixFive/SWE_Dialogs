@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_3_week_2_day_5",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 5,
+    "absolute_day": 68,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Debating a familiar topic by giving balanced arguments for and against a claim.",
+    "one_sentence_goal": "Debate whether Swedish is easy or hard to learn by combining opinion frames with eftersom- and om-clauses and accurate inte placement.",
+    "real_life_context": "Exchanging views on language learning with another adult learner at a Swedish library language café (språkcafé)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Hanna and David are adult Swedish learners chatting at a library språkcafé in Sweden, having a friendly debate about whether Swedish is easy or hard to learn."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "opinion and argumentation frames (Jag anser att, Enligt min mening, Å ena sidan... å andra sidan, Det beror på)",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Combine SFI C opinion frames (Jag anser att, Enligt min mening, Å ena sidan... å andra sidan) with eftersom- and om-clauses, accurately contrasting main-clause inte with subordinate-clause inte.",
+      "desired_presence": "At least four combined opinion-plus-bisats utterances, including clear examples of subordinate inte before the verb.",
+      "model_examples": [
+        "Å ena sidan är svenska ganska lätt eftersom många ord liknar engelska.",
+        "Å andra sidan är uttalet krångligt eftersom man inte alltid hör betoningen direkt.",
+        "Jag anser att man lär sig snabbare om man vågar prata varje dag."
+      ],
+      "name": "Combining opinion frames with eftersom / om clauses and subordinate inte in debate"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "krångligt",
+      "uttal",
+      "betoning",
+      "tålamod",
+      "motivation",
+      "våga",
+      "grammatik",
+      "öva",
+      "misstag"
+    ],
+    "desired_presence": "Use at least seven of the active words naturally across both speakers, centering on uttal, betoning, tålamod, motivation, and våga.",
+    "theme": "Learning Swedish, language challenges, and study mindset",
+    "useful_chunks": [
+      "Enligt min mening behöver man mycket tålamod.",
+      "Det är krångligt med uttal och betoning i början.",
+      "Jag anser att motivation är viktigare än perfekt grammatik.",
+      "Man lär sig inte så mycket om man inte vågar göra misstag.",
+      "Å ena sidan är ordföljden svår, å andra sidan kan man öva varje dag."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree that Swedish becomes easier when you practice with real people and accept mistakes, and they decide to return to the language café next week.",
+    "middle": "They debate both sides with Å ena sidan... å andra sidan, Jag anser att, and Enligt min mening, discussing tricky pronunciation and stress versus familiar vocabulary, and stressing patience, motivation, and daring to make mistakes.",
+    "opening": "At a local library language café, Hanna asks David whether he thinks Swedish is an easy or difficult language to learn.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Combine opinion frames with eftersom- and om-clauses, contrasting main-clause inte and subordinate-clause inte across multiple turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which aspects of Swedish David describes as tricky (krångligt), specifically pronunciation (uttal) and word stress (betoning).",
+      "Why Hanna argues (Jag anser att) that motivation and daring to speak (våga) matter more than perfect grammar.",
+      "What both learners agree helps most over time (tålamod and regular practice) when learning Swedish."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Balancing two views with Å ena sidan... å andra sidan about familiar words versus tricky (krångligt) pronunciation (uttal).",
+      "Giving a reason with eftersom and subordinate inte (word stress betoning is hard because one does not hear it right away).",
+      "Stating a personal view with Enligt min mening + V2 inversion about needing patience (tålamod).",
+      "Using Jag anser att to compare motivation with perfect grammar (grammatik).",
+      "Contrasting main-clause inte and subordinate-clause inte with om and våga (you do not learn much if you do not dare to make mistakes)."
+    ]
+  }
+}

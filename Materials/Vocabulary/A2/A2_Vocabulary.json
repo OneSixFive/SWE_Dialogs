@@ -1,0 +1,4171 @@
+{
+  "curriculum_level": "A2",
+  "stages": [
+    {
+      "number": 1,
+      "name": "Foundations: Everyday Life, Family, and Home",
+      "lessons": [
+        {
+          "lesson_id": "a2_stage_1_week_1_day_1",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 1,
+            "absolute_day": 1,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "First meetings, names, origin, age, residence, and languages",
+            "words": [
+              "heta",
+              "bo",
+              "språk",
+              "modersmål",
+              "tala",
+              "land",
+              "stad",
+              "gammal"
+            ],
+            "expressions": {
+              "active": [
+                "komma från"
+              ],
+              "useful_chunks": [
+                "Hej! Vad heter du?",
+                "Jag heter ... och jag kommer från ...",
+                "Var bor du nu?",
+                "Hur gammal är du?",
+                "Vilka språk talar du?"
+              ]
+            },
+            "usage_guidance": "Use most active words naturally during the self-introductions without turning the conversation into a rigid interview."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_2",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 2,
+            "absolute_day": 2,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Family status, children, and occupations",
+            "words": [
+              "gift",
+              "sambo",
+              "singel",
+              "barn",
+              "yrke",
+              "jobba",
+              "studera",
+              "familj",
+              "lärare"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Är du gift, sambo eller singel?",
+                "Har du barn?",
+                "Vad jobbar du med?",
+                "Vilket yrke har hon?",
+                "Han jobbar på kontor och hon studerar."
+              ]
+            },
+            "usage_guidance": "Weave family-status terms and work or study vocabulary naturally into friendly neighborly small talk."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_3",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 3,
+            "absolute_day": 3,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Clarifying home city, languages, work, and study with yes/no answers",
+            "words": [
+              "inte",
+              "bo",
+              "språk",
+              "modersmål",
+              "jobba",
+              "plugga",
+              "heltid",
+              "deltid",
+              "förstå"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Bor du i Göteborg?",
+                "Nej, jag bor inte där.",
+                "Jobbar du heltid eller deltid?",
+                "Jag jobbar inte heltid, jag pluggar också.",
+                "Jag talar inte franska, men jag förstår engelska."
+              ]
+            },
+            "usage_guidance": "Use the active words naturally when checking assumptions and clarifying details about city, languages, and work."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_4",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 4,
+            "absolute_day": 4,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Calendar dates, ordinal numbers, months, and appointments",
+            "words": [
+              "datum",
+              "månad",
+              "idag",
+              "imorgon",
+              "första",
+              "andra",
+              "tredje",
+              "möte",
+              "börja"
+            ],
+            "expressions": {
+              "active": [
+                "fylla år"
+              ],
+              "useful_chunks": [
+                "Vilket datum är det idag?",
+                "Det är den andra oktober imorgon.",
+                "När börjar kursen?",
+                "Vi har ett möte den tredje maj.",
+                "Jag fyller år den femte april."
+              ]
+            },
+            "usage_guidance": "Use ordinal numbers, months, idag, and imorgon naturally as Hanna and David verify calendar entries."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_5",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 5,
+            "absolute_day": 5,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Morning and daytime daily routines",
+            "words": [
+              "vakna",
+              "morgon",
+              "frukost",
+              "lunch",
+              "plugga",
+              "studera",
+              "jobba",
+              "idag",
+              "klockan"
+            ],
+            "expressions": {
+              "active": [
+                "åka buss"
+              ],
+              "useful_chunks": [
+                "När vaknar du på morgonen?",
+                "Jag vaknar klockan sju och äter frukost.",
+                "Jag åker buss till skolan.",
+                "Vi äter lunch klockan tolv.",
+                "Jag jobbar inte på morgonen, jag studerar."
+              ]
+            },
+            "usage_guidance": "Include routine verbs and meal or commute expressions in natural chronological order from morning to afternoon."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_6",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 6,
+            "absolute_day": 6,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Evening routines, dinner, and relaxing at home",
+            "words": [
+              "kväll",
+              "middag",
+              "imorgon",
+              "vila",
+              "ringa",
+              "hemma",
+              "läsa"
+            ],
+            "expressions": {
+              "active": [
+                "laga mat",
+                "lägga sig"
+              ],
+              "useful_chunks": [
+                "Vad gör du på kvällen?",
+                "Jag lagar mat och äter middag hemma.",
+                "Jag ringer familjen och vilar en stund.",
+                "Jag pluggar inte på kvällen.",
+                "Jag lägger mig klockan tio."
+              ]
+            },
+            "usage_guidance": "Use all core evening routine expressions naturally as Nora and Filip compare how they unwind at home."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_1_day_7",
+          "course_position": {
+            "stage": 1,
+            "week": 1,
+            "day": 7,
+            "absolute_day": 7,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Full personal introduction, key dates, and everyday routine (weekly review)",
+            "words": [
+              "heta",
+              "bo",
+              "jobba",
+              "plugga",
+              "datum",
+              "första",
+              "vakna"
+            ],
+            "expressions": {
+              "active": [
+                "komma från",
+                "laga mat",
+                "lägga sig"
+              ],
+              "useful_chunks": [
+                "Hej! Varifrån kommer du och var bor du?",
+                "Jag är gift och vi bor i Örebro.",
+                "Jag jobbar inte heltid, jag pluggar svenska också.",
+                "Kursen börjar den första mars.",
+                "Jag vaknar klockan sju och lägger mig klockan elva."
+              ]
+            },
+            "usage_guidance": "Recap high-frequency vocabulary from Days 1–6 smoothly inside one natural language-café conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_1",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 1,
+            "absolute_day": 8,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Home types and neighborhoods",
+            "words": [
+              "bostad",
+              "lägenhet",
+              "hus",
+              "villa",
+              "våning",
+              "balkong",
+              "område",
+              "centrum",
+              "nära"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Bor du i hus eller lägenhet?",
+                "Jag bor i en lägenhet på tredje våningen.",
+                "Jag bor i en villa nära centrum.",
+                "Lägenheten har en balkong.",
+                "Det är ett lugnt område nära bussen."
+              ]
+            },
+            "usage_guidance": "Weave at least 7 of the active words naturally across Sara and Erik's turns without turning the exchange into a word list."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_2",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 2,
+            "absolute_day": 9,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Rooms in an apartment",
+            "words": [
+              "rum",
+              "hall",
+              "kök",
+              "vardagsrum",
+              "sovrum",
+              "badrum",
+              "fönster",
+              "granne"
+            ],
+            "expressions": {
+              "active": [
+                "olika rum"
+              ],
+              "useful_chunks": [
+                "Hur många rum har din lägenhet?",
+                "Den har två rum och kök.",
+                "Det finns en hall och ett badrum.",
+                "Har du ett sovrum eller två sovrum?",
+                "Det finns ett fönster i köket också."
+              ]
+            },
+            "usage_guidance": "Use all five core room names plus hall, fönster, and granne naturally as the neighbors describe their layouts."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_3",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 3,
+            "absolute_day": 10,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Showing someone around and placing furniture",
+            "words": [
+              "soffa",
+              "bord",
+              "stol",
+              "säng",
+              "skåp",
+              "fönster",
+              "bredvid",
+              "vardagsrum",
+              "sovrum"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Här är vardagsrummet.",
+                "Soffan står bredvid fönstret.",
+                "Bordet står i köket.",
+                "Sängen står i sovrummet.",
+                "Stolen står inte här, den står i hallen."
+              ]
+            },
+            "usage_guidance": "Use every furniture noun in both indefinite and definite singular forms naturally across the apartment tour."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_4",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 4,
+            "absolute_day": 11,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Kitchen and living room essentials",
+            "words": [
+              "kök",
+              "vardagsrum",
+              "bord",
+              "stol",
+              "soffa",
+              "skåp",
+              "fönster",
+              "lampa",
+              "kylskåp"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Vad finns det i köket?",
+                "Det finns ett bord och fyra stolar.",
+                "Stolarna står bredvid bordet.",
+                "Lamporna står i fönstren.",
+                "Det finns tre skåp bredvid kylskåpet."
+              ]
+            },
+            "usage_guidance": "Use plural forms of stol, lampa, skåp, and fönster naturally alongside singular köket, vardagsrummet, bordet, and kylskåpet."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_5",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 5,
+            "absolute_day": 12,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Bedroom, bathroom, and apartment building basics",
+            "words": [
+              "sovrum",
+              "badrum",
+              "säng",
+              "skåp",
+              "tvättstuga",
+              "hyra",
+              "våning",
+              "granne",
+              "källare"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Var ligger tvättstugan?",
+                "Tvättstugan ligger i källaren.",
+                "Badrummet ligger bredvid sovrummet.",
+                "Vad är hyran i månaden?",
+                "Grannen bor på andra våningen."
+              ]
+            },
+            "usage_guidance": "Include tvättstuga, hyra, sovrum, badrum, and källare naturally in realistic building-orientation turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_6",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 6,
+            "absolute_day": 13,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Comparing two everyday housing options",
+            "words": [
+              "bostad",
+              "lägenhet",
+              "hus",
+              "villa",
+              "hyra",
+              "rum",
+              "balkong",
+              "område",
+              "centrum",
+              "nära"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Lägenheten ligger i centrum, nära affären.",
+                "Hyran i centrum är hög, men lägenheten har en balkong.",
+                "Huset har fyra rum och ett kök.",
+                "Området är lugnt och nära bussen.",
+                "Det är inte nära centrum, men hyran är låg."
+              ]
+            },
+            "usage_guidance": "Use the housing, rent, and location words naturally as Nora and Filip weigh the two listings side by side."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_2_day_7",
+          "course_position": {
+            "stage": 1,
+            "week": 2,
+            "day": 7,
+            "absolute_day": 14,
+            "level": "A1+",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: where and how you live",
+            "words": [
+              "bostad",
+              "lägenhet",
+              "rum",
+              "kök",
+              "sovrum",
+              "vardagsrum",
+              "balkong",
+              "tvättstuga",
+              "nära",
+              "bredvid"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Var bor du och hur bor du?",
+                "Jag bor i en lägenhet. Den har två rum och kök.",
+                "På morgonen äter jag frukost i köket.",
+                "På helgen tvättar jag i tvättstugan.",
+                "Min bostad ligger nära bussen, bredvid en affär."
+              ]
+            },
+            "usage_guidance": "Recycle core Week 2 housing and room vocabulary seamlessly alongside familiar Week 1 routine verbs (äter, dricker, tar bussen, läser, tvättar)."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_1",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 1,
+            "absolute_day": 15,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Family tree and core relatives",
+            "words": [
+              "familj",
+              "familjeträd",
+              "föräldrar",
+              "mamma",
+              "pappa",
+              "syskon",
+              "syster",
+              "bror",
+              "släkting",
+              "mormor"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Här är mitt familjeträd.",
+                "Jag har många släktingar.",
+                "Min syster heter ...",
+                "Mina föräldrar bor i ...",
+                "Har du många syskon?"
+              ]
+            },
+            "usage_guidance": "Weave 7-9 of the active words into the conversation naturally and reuse core family terms across questions and replies."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_2",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 2,
+            "absolute_day": 16,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Appearance and describing homes",
+            "words": [
+              "utseende",
+              "lång",
+              "kort",
+              "hår",
+              "ögon",
+              "glasögon",
+              "farfar",
+              "kusin",
+              "lägenhet",
+              "hus"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Hur ser din kusin ut?",
+                "Han är lång och har brunt hår.",
+                "Hon är inte så lång.",
+                "De har ett stort hus.",
+                "Lägenheten är ljus och fin."
+              ]
+            },
+            "usage_guidance": "Use at least 7-8 active words naturally while pairing nouns with clearly inflected indefinite adjectives."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_3",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 3,
+            "absolute_day": 17,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Personality traits and important people",
+            "words": [
+              "egenskaper",
+              "vän",
+              "viktig",
+              "snäll",
+              "lugn",
+              "glad",
+              "rolig",
+              "hjälpsam",
+              "omtänksam",
+              "trevlig"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Hon är en viktig person i mitt liv.",
+                "Vilka egenskaper har han?",
+                "Han är alltid lugn och hjälpsam.",
+                "Hon är inte bara snäll, hon är också rolig.",
+                "De är väldigt omtänksamma."
+              ]
+            },
+            "usage_guidance": "Use at least 8 of the active words naturally across both speakers' turns, reinforcing singular and plural forms."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_4",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 4,
+            "absolute_day": 18,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Partners, relatives, and family connections",
+            "words": [
+              "sambo",
+              "man",
+              "fru",
+              "barn",
+              "syster",
+              "bror",
+              "kusin",
+              "granne",
+              "namn"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Vad heter din sambo?",
+                "Var bor dina föräldrar?",
+                "Hennes bror bor i ...",
+                "Vårt hus ligger nära ...",
+                "Min systers man jobbar i ..."
+              ]
+            },
+            "usage_guidance": "Integrate 7-9 active words naturally while pairing them with varied possessives and s-genitives."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_5",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 5,
+            "absolute_day": 19,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Modern family structures and everyday family logistics",
+            "words": [
+              "skiljas",
+              "sambo",
+              "föräldrar",
+              "släkting",
+              "hem",
+              "besöka",
+              "träffa",
+              "helg"
+            ],
+            "expressions": {
+              "active": [
+                "bo tillsammans",
+                "varannan vecka"
+              ],
+              "useful_chunks": [
+                "Vi bor tillsammans i ...",
+                "De bor inte tillsammans.",
+                "Barnen bor här varannan vecka.",
+                "Ibland vill föräldrar skiljas.",
+                "Vi besöker våra släktingar på helgen."
+              ]
+            },
+            "usage_guidance": "Use 8-9 active words naturally across practical, respectful adult dialogue about everyday family life."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_6",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 6,
+            "absolute_day": 20,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Talking warmly about an important person",
+            "words": [
+              "mormor",
+              "viktig",
+              "utseende",
+              "egenskaper",
+              "snäll",
+              "omtänksam",
+              "hjälpsam",
+              "glad",
+              "rolig",
+              "hjälpa"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "En viktig person i mitt liv är ...",
+                "Hon är alltid glad och omtänksam.",
+                "Han har ett stort hjärta.",
+                "Vi pratar ofta och skrattar mycket.",
+                "Jag tycker mycket om min ..."
+              ]
+            },
+            "usage_guidance": "Recycle 8-9 active words smoothly to build a rich, affectionate portrait without overloading any single turn."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_3_day_7",
+          "course_position": {
+            "stage": 1,
+            "week": 3,
+            "day": 7,
+            "absolute_day": 21,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: family members and their homes",
+            "words": [
+              "familj",
+              "föräldrar",
+              "syskon",
+              "kusin",
+              "sambo",
+              "lägenhet",
+              "kök",
+              "vardagsrum",
+              "balkong",
+              "trevlig"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Min systers lägenhet har ett stort kök.",
+                "Deras vardagsrum är ljust och mysigt.",
+                "Hur bor dina föräldrar?",
+                "Vår familj äter ofta tillsammans i köket.",
+                "Hans lägenhet är inte stor, men den är fin."
+              ]
+            },
+            "usage_guidance": "Recycle at least 8 active words naturally to bridge Week 3 family vocabulary with Week 2 rooms and housing terms."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_1",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 1,
+            "absolute_day": 22,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Fredagsmys and Friday evening relaxation",
+            "words": [
+              "fredagsmys",
+              "helg",
+              "vila",
+              "chips",
+              "film",
+              "soffa",
+              "middag",
+              "gilla"
+            ],
+            "expressions": {
+              "active": [
+                "tycka om"
+              ],
+              "useful_chunks": [
+                "Vad gör ni på fredagar?",
+                "Vi har fredagsmys hemma och vi tittar på film.",
+                "Jag tycker om en lugn kväll i soffan.",
+                "Jag är trött efter jobbet, men jag gillar helgen.",
+                "Vi äter middag tidigt och vi vilar länge."
+              ]
+            },
+            "usage_guidance": "Weave most active words naturally into the workplace chat about Friday plans and relaxing at home."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_2",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 2,
+            "absolute_day": 23,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Weekend grocery shopping and budgeting",
+            "words": [
+              "handla",
+              "mataffär",
+              "kö",
+              "pengar",
+              "räcka",
+              "frukt",
+              "chips",
+              "kassa"
+            ],
+            "expressions": {
+              "active": [
+                "stå i kö"
+              ],
+              "useful_chunks": [
+                "Vi handlar i en stor mataffär före helgen.",
+                "Vill du ha frukt eller vill du ha chips?",
+                "Kön vid kassan är lång, så vi väntar.",
+                "Pengarna räcker inte, så vi köper inte allt.",
+                "Jag står i kö här och du hämtar mjölk."
+              ]
+            },
+            "usage_guidance": "Use the grocery store, queue, and budget words naturally as Sara and Johan shop and check out."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_3",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 3,
+            "absolute_day": 24,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Everyday plans, excuses, and simple reasons",
+            "words": [
+              "promenad",
+              "vila",
+              "handla",
+              "trött",
+              "regna",
+              "tid",
+              "gilla",
+              "kaffe"
+            ],
+            "expressions": {
+              "active": [
+                "stanna hemma"
+              ],
+              "useful_chunks": [
+                "Jag stannar hemma, för jag är trött.",
+                "Vi går inte på promenad idag, för det regnar.",
+                "Jag har inte tid nu, men jag ringer senare.",
+                "Jag gillar kaffe och jag dricker gärna en kopp.",
+                "Han handlar mat idag, för kylskåpet är tomt."
+              ]
+            },
+            "usage_guidance": "Include the everyday plan, weather, and reason words naturally in the phone call."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_4",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 4,
+            "absolute_day": 25,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Swedish seasons (årstider) and weather small talk",
+            "words": [
+              "årstid",
+              "vår",
+              "sommar",
+              "höst",
+              "vinter",
+              "väder",
+              "favorit",
+              "promenad",
+              "gilla"
+            ],
+            "expressions": {
+              "active": [
+                "tycka om"
+              ],
+              "useful_chunks": [
+                "Vilken årstid är din favorit?",
+                "Sommaren är min favorit, för vädret är varmt.",
+                "Jag gillar våren, men vädret är ofta kallt.",
+                "Hösten har fina färger, men dagarna är korta.",
+                "Jag tycker om en lång promenad på våren."
+              ]
+            },
+            "usage_guidance": "Include all four season names, 'årstid', 'väder', and 'favorit' naturally across the small-talk dialogue."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_5",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 5,
+            "absolute_day": 26,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Weekend hobbies, fika, and visiting friends",
+            "words": [
+              "helg",
+              "besök",
+              "träffa",
+              "vän",
+              "fika",
+              "promenad",
+              "film",
+              "vila",
+              "gilla"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Vad gör du i helgen?",
+                "Jag hälsar på en vän och vi fikar tillsammans.",
+                "Vi kan titta på film eller vi kan ta en promenad.",
+                "Jag gillar besök, men jag vilar på söndag.",
+                "Vädret är fint, så vi tar en promenad i parken."
+              ]
+            },
+            "usage_guidance": "Integrate the social visit, fika, and hobby vocabulary naturally throughout the conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_6",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 6,
+            "absolute_day": 27,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Talking simply about a book or TV story (Läsa bok)",
+            "words": [
+              "bok",
+              "huvudperson",
+              "miljö",
+              "handling",
+              "favorit",
+              "spännande",
+              "gilla"
+            ],
+            "expressions": {
+              "active": [
+                "handla om",
+                "tycka om"
+              ],
+              "useful_chunks": [
+                "Vad handlar boken om?",
+                "Huvudpersonen bor i en liten stad och hon jobbar i en affär.",
+                "Miljön är en vanlig lägenhet, men handlingen är spännande.",
+                "Jag tycker om boken, för språket är lätt.",
+                "Boken är min favorit, för huvudpersonen är rolig."
+              ]
+            },
+            "usage_guidance": "Use 'bok', 'huvudperson', 'miljö', 'handling', and 'favorit' naturally while talking about the story."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_1_week_4_day_7",
+          "course_position": {
+            "stage": 1,
+            "week": 4,
+            "day": 7,
+            "absolute_day": 28,
+            "level": "A2",
+            "stage_name": "Foundations: Everyday Life, Family, and Home"
+          },
+          "vocabulary": {
+            "theme": "Stage 1 capstone: daily life, family, home, and fredagsmys",
+            "words": [
+              "familj",
+              "hem",
+              "lägenhet",
+              "vardag",
+              "fredagsmys",
+              "helg",
+              "vila",
+              "frukt",
+              "film"
+            ],
+            "expressions": {
+              "active": [
+                "tycka om"
+              ],
+              "useful_chunks": [
+                "Min familj bor i en ljus lägenhet och vi har ett fint hem.",
+                "Vardagen är ofta stressig, men helgen är lugn.",
+                "Jag är trött på fredagar, så vi stannar hemma.",
+                "Vi tittar på film eller vi läser en bok.",
+                "Jag tycker om fredagsmys, för min familj vilar tillsammans."
+              ]
+            },
+            "usage_guidance": "Bring together family, home, everyday life, and fredagsmys vocabulary smoothly across the review conversation."
+          }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Past Experiences, Swedish Culture, and School Life",
+      "lessons": [
+        {
+          "lesson_id": "a2_stage_2_week_1_day_1",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 1,
+            "absolute_day": 29,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Midsommar celebrations and Swedish summer customs",
+            "words": [
+              "midsommar",
+              "fira",
+              "tradition",
+              "sång",
+              "blomma",
+              "mat",
+              "dansa",
+              "sommar",
+              "vanligt"
+            ],
+            "expressions": {
+              "active": [
+                "glad midsommar"
+              ],
+              "useful_chunks": [
+                "Hur firar man midsommar i Sverige?",
+                "Man plockar blommor och sjunger sånger.",
+                "Man äter god mat tillsammans ute.",
+                "Det är vanligt i Sverige.",
+                "Glad midsommar!"
+              ]
+            },
+            "usage_guidance": "Natural integration of at least 7–8 active words and all key conversational chunks across the workplace dialogue."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_2",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 2,
+            "absolute_day": 30,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Swedish winter holidays and polite seasonal greetings",
+            "words": [
+              "lucia",
+              "jul",
+              "nyår",
+              "högtid",
+              "ljus",
+              "vinter",
+              "julbord",
+              "hälsning"
+            ],
+            "expressions": {
+              "active": [
+                "god jul",
+                "gott nytt år"
+              ],
+              "useful_chunks": [
+                "Hur säger man till grannar och kollegor?",
+                "Man tänder många ljus, för vintern är mörk.",
+                "På julafton äter man julbord tillsammans.",
+                "God jul och gott nytt år!",
+                "Tack detsamma!"
+              ]
+            },
+            "usage_guidance": "Weave all three winter holidays and both seasonal greetings naturally into the hallway conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_3",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 3,
+            "absolute_day": 31,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Preparing a festive table and describing Swedish celebrations",
+            "words": [
+              "fest",
+              "bord",
+              "gäst",
+              "mat",
+              "tradition",
+              "svensk",
+              "fin",
+              "stor",
+              "typiskt"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Den fina festen är på lördag.",
+                "Vi ställer maten på det stora bordet.",
+                "Jag tycker om de svenska traditionerna.",
+                "Den svenska sommaren är ljus och kort.",
+                "De nya gästerna kommer snart."
+              ]
+            },
+            "usage_guidance": "Use the core adjectives in both indefinite and definite forms across concrete party details and cultural remarks."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_4",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 4,
+            "absolute_day": 32,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Nobeldagen and Swedish public cultural traditions",
+            "words": [
+              "nobeldagen",
+              "pris",
+              "middag",
+              "tal",
+              "kultur",
+              "högtid",
+              "fest",
+              "december",
+              "vanligt",
+              "typiskt"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "På Nobeldagen delar man ut det kända priset.",
+                "Många tittar på den stora middagen på tv.",
+                "Det är en viktig del av svensk kultur.",
+                "Man har fina kläder på festen.",
+                "Det är typiskt i december i Sverige."
+              ]
+            },
+            "usage_guidance": "Use at least 8 active words naturally to keep the workplace explanation concrete and grounded in everyday Swedish life."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_5",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 5,
+            "absolute_day": 33,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Weddings (bröllop och vigsel) in Sweden and abroad",
+            "words": [
+              "bröllop",
+              "vigsel",
+              "gäst",
+              "present",
+              "hemland",
+              "kultur",
+              "kyrka",
+              "ring",
+              "tradition"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "I Sverige har man vigsel och fest samma dag.",
+                "I mitt hemland firar man bröllop i flera dagar.",
+                "Gästerna ger en fin present till paret.",
+                "Man håller roliga tal vid den stora middagen.",
+                "Hur firar man bröllop i ditt hemland?"
+              ]
+            },
+            "usage_guidance": "Integrate wedding ceremony, reception, and cross-cultural vocabulary naturally across both speakers' perspectives."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_6",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 6,
+            "absolute_day": 34,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Holiday dinner invitations and Swedish guest etiquette",
+            "words": [
+              "granne",
+              "gäst",
+              "mat",
+              "present",
+              "blomma",
+              "fira",
+              "tradition"
+            ],
+            "expressions": {
+              "active": [
+                "bjuda in",
+                "ta med"
+              ],
+              "useful_chunks": [
+                "Vill du komma på middag på lördag?",
+                "Tack så mycket, jag kommer gärna!",
+                "Ska jag ta med något?",
+                "Man tar ofta med en blomma eller en liten present.",
+                "Man behöver inte köpa dyra presenter."
+              ]
+            },
+            "usage_guidance": "Keep the vocabulary practical and conversational for hosting or visiting a Swedish home."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_1_day_7",
+          "course_position": {
+            "stage": 2,
+            "week": 1,
+            "day": 7,
+            "absolute_day": 35,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Comparing Swedish holidays and cultural traditions (weekly review)",
+            "words": [
+              "högtid",
+              "tradition",
+              "midsommar",
+              "jul",
+              "fira",
+              "kultur",
+              "hemland",
+              "skillnad",
+              "vanligt",
+              "typiskt"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Vad är skillnaden mellan midsommar och jul?",
+                "På midsommar firar man ute, men på jul är man inne.",
+                "Båda högtiderna har gamla och fina traditioner.",
+                "Den svenska kulturen har många mysiga högtider.",
+                "I mitt hemland firar man inte midsommar, men man har andra stora fester."
+              ]
+            },
+            "usage_guidance": "Recycle core vocabulary from the whole week naturally across the two-holiday comparison."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_1",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 1,
+            "absolute_day": 36,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Yesterday and last weekend routines",
+            "words": [
+              "igår",
+              "träffa",
+              "trevlig",
+              "köpa",
+              "ringa",
+              "promenera"
+            ],
+            "expressions": {
+              "active": [
+                "i lördags",
+                "förra veckan",
+                "laga mat"
+              ],
+              "useful_chunks": [
+                "Stannade du hemma i helgen?",
+                "I lördags träffade jag en vän.",
+                "Igår lagade jag mat hemma.",
+                "Vi åkte till stan och köpte kaffe.",
+                "På kvällen ringde jag min familj."
+              ]
+            },
+            "usage_guidance": "Natural everyday weekend vocabulary recycled smoothly across questions and answers."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_2",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 2,
+            "absolute_day": 37,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Weekend outings, dining, and leisure",
+            "words": [
+              "restaurang",
+              "bio",
+              "film",
+              "fika",
+              "sent",
+              "trött",
+              "efteråt"
+            ],
+            "expressions": {
+              "active": [
+                "i helgen",
+                "i söndags"
+              ],
+              "useful_chunks": [
+                "Vad gjorde du i helgen?",
+                "Vi gick på restaurang i lördags.",
+                "Vi åt middag och drack te.",
+                "Jag såg en bra film på bio.",
+                "Vi hade en jättebra helg, men jag blev trött."
+              ]
+            },
+            "usage_guidance": "Everyday dining and leisure words integrated naturally into workplace small talk."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_3",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 3,
+            "absolute_day": 38,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Describing people, cafés, food, and recommendations",
+            "words": [
+              "kollega",
+              "kaka",
+              "smakade",
+              "kafé",
+              "bok",
+              "mysig",
+              "nära",
+              "jättegott",
+              "vän"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag träffade en kollega som bor i Lund.",
+                "Vi åt en kaka som smakade jättegott.",
+                "Det är ett kafé som ligger nära stationen.",
+                "Jag läste en bok som var väldigt spännande.",
+                "Han är en trevlig person som hjälper alla."
+              ]
+            },
+            "usage_guidance": "Descriptive words for people, cafés, food, and recommendations paired repeatedly with som-clauses."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_4",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 4,
+            "absolute_day": 39,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Special parties, guests, and celebrations",
+            "words": [
+              "speciell",
+              "fest",
+              "fira",
+              "dansa",
+              "sjunga",
+              "skratta",
+              "bjuda",
+              "gäst",
+              "födelsedag"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "När och var var festen?",
+                "Vilka kom till festen?",
+                "Vi firade en speciell födelsedag.",
+                "De bjöd på god mat och tårta.",
+                "Vi dansade, sjöng och skrattade mycket."
+              ]
+            },
+            "usage_guidance": "Core party verbs and celebration nouns actively used to describe guests, food, and activities."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_5",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 5,
+            "absolute_day": 40,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Grocery shopping, receipts, and prices",
+            "words": [
+              "igår",
+              "träffa",
+              "kvitto",
+              "pris",
+              "varor",
+              "affär",
+              "kassa",
+              "betala"
+            ],
+            "expressions": {
+              "active": [
+                "handla mat"
+              ],
+              "useful_chunks": [
+                "Igår handlade jag mat i den stora affären.",
+                "Jag hittade nästan alla varor på listan.",
+                "Jag tittade på kvittot efteråt.",
+                "Det var ett bra pris på grönsaker.",
+                "Jag träffade en vän som bor i närheten."
+              ]
+            },
+            "usage_guidance": "Practical supermarket, checkout, and pricing vocabulary woven naturally into everyday conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_6",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 6,
+            "absolute_day": 41,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Memorable holidays, family traditions, and story sequencing",
+            "words": [
+              "oförglömlig",
+              "först",
+              "sedan",
+              "midsommar",
+              "familj",
+              "tillsammans",
+              "tradition"
+            ],
+            "expressions": {
+              "active": [
+                "förra året",
+                "till slut"
+              ],
+              "useful_chunks": [
+                "Förra året firade vi midsommar med familjen.",
+                "Först lagade vi mat och dukade bordet.",
+                "Sedan kom alla gäster och vi åt tillsammans.",
+                "Till slut sjöng vi och dansade länge.",
+                "Det var en kväll som var helt oförglömlig."
+              ]
+            },
+            "usage_guidance": "Sequencers and Swedish cultural holiday vocabulary used to give clear narrative structure."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_2_day_7",
+          "course_position": {
+            "stage": 2,
+            "week": 2,
+            "day": 7,
+            "absolute_day": 42,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: past events, errands, dining, and celebrations",
+            "words": [
+              "igår",
+              "speciell",
+              "fest",
+              "restaurang",
+              "trevlig",
+              "oförglömlig",
+              "skratta",
+              "smakade"
+            ],
+            "expressions": {
+              "active": [
+                "i lördags",
+                "handla mat"
+              ],
+              "useful_chunks": [
+                "I lördags bjöd vi hem några trevliga gäster.",
+                "Det var en fest som var jättetrevlig.",
+                "Jag åt på restaurang med en vän som bor i Malmö.",
+                "Först handlade vi mat, och sedan lagade vi middag.",
+                "Till slut gick vi hem efter en oförglömlig kväll."
+              ]
+            },
+            "usage_guidance": "Broad, natural recycling of Week 2 core vocabulary across both everyday errands and cultural celebrations."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_1",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 1,
+            "absolute_day": 43,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "The Swedish school and education system",
+            "words": [
+              "skola",
+              "utbildning",
+              "förskola",
+              "grundskola",
+              "gymnasium",
+              "vuxenutbildning",
+              "sfi",
+              "kurs",
+              "elev"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "I Sverige går barnen i grundskolan i nio år.",
+                "Efter grundskolan börjar många på gymnasiet.",
+                "För vuxna finns det vuxenutbildning och sfi.",
+                "På min kurs är vi både unga och äldre elever.",
+                "I förskolan leker barnen och lär sig svenska."
+              ]
+            },
+            "usage_guidance": "Weave at least 7 active words and 4 useful chunks naturally into the conversation without sounding like a textbook list."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_2",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 2,
+            "absolute_day": 44,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "School notes, text messages, and field trips",
+            "words": [
+              "lapp",
+              "meddelande",
+              "sms",
+              "utflykt",
+              "matsäck",
+              "lärare",
+              "tid",
+              "ryggsäck"
+            ],
+            "expressions": {
+              "active": [
+                "kläder efter väder"
+              ],
+              "useful_chunks": [
+                "Jag fick ett meddelande från läraren i dag.",
+                "På lappen står det vilken tid bussen går.",
+                "På torsdag åker klassen på utflykt.",
+                "Då tar barnen med matsäck och en vattenflaska.",
+                "I morgon bitti skickar jag ett sms till läraren."
+              ]
+            },
+            "usage_guidance": "Use all core school-communication words (lapp, meddelande, sms, utflykt, matsäck) naturally while checking the trip details."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_3",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 3,
+            "absolute_day": 45,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Classroom routines and study habits",
+            "words": [
+              "klasskamrat",
+              "lektion",
+              "klassrum",
+              "alltid",
+              "ofta",
+              "ibland",
+              "aldrig",
+              "paus",
+              "öva"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "I skolan pratar vi alltid svenska med varandra.",
+                "Jag förstår inte alltid alla nya ord.",
+                "På rasterna dricker vi ofta kaffe tillsammans.",
+                "Hemma lyssnar jag ibland på svensk radio.",
+                "På helgen studerar jag aldrig på morgonen."
+              ]
+            },
+            "usage_guidance": "Include all five frequency/negation adverbs naturally alongside classroom routine words in conversational turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_4",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 4,
+            "absolute_day": 46,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Handling schedule clashes and school problems",
+            "words": [
+              "problem",
+              "frånvaro",
+              "sjukanmälan",
+              "missa",
+              "hinna",
+              "kontakta",
+              "schema"
+            ],
+            "expressions": {
+              "active": [
+                "byta grupp",
+                "i god tid"
+              ],
+              "useful_chunks": [
+                "I går missade jag lektionen, för jag jobbade extra.",
+                "På tisdag kan jag inte komma i tid.",
+                "Nästa vecka krockar mitt jobb med schemat.",
+                "Vid problem skickar jag alltid ett meddelande till läraren.",
+                "På eftermiddagen hinner jag göra uppgifterna hemma."
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 4 useful chunks while keeping the tone polite, adult, and solution-oriented."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_5",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 5,
+            "absolute_day": 47,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "School memories and past education (Min skoltid)",
+            "words": [
+              "skoltid",
+              "förr",
+              "betyg",
+              "prov",
+              "ämne",
+              "sträng",
+              "snäll",
+              "skoluniform"
+            ],
+            "expressions": {
+              "active": [
+                "tycka om"
+              ],
+              "useful_chunks": [
+                "På min skoltid började dagen klockan åtta.",
+                "Förr hade vi inte datorer i skolan.",
+                "I grundskolan tyckte jag alltid om historia.",
+                "Då var våra lärare ganska stränga.",
+                "Efter skolan spelade jag ofta fotboll med mina klasskamrater."
+              ]
+            },
+            "usage_guidance": "Integrate at least 7 active words and 4 useful chunks organically across both speakers' childhood memories."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_6",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 6,
+            "absolute_day": 48,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Planning the study week, homework, and exams",
+            "words": [
+              "schema",
+              "läxa",
+              "prov",
+              "studera",
+              "planera",
+              "vecka",
+              "kväll",
+              "förbereda"
+            ],
+            "expressions": {
+              "active": [
+                "lugn och ro"
+              ],
+              "useful_chunks": [
+                "På måndag tittar vi tillsammans på veckans schema.",
+                "På tisdag eftermiddag gör barnen sina läxor direkt efter skolan.",
+                "På onsdag har jag ett prov som är ganska svårt.",
+                "På torsdag kväll har vi inte tid att handla.",
+                "På helgen planerar vi alltid nästa vecka."
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 4 useful chunks naturally as Nora and Filip step through the days of the week."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_3_day_7",
+          "course_position": {
+            "stage": 2,
+            "week": 3,
+            "day": 7,
+            "absolute_day": 49,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: Swedish school life, messages, and past school memories",
+            "words": [
+              "skola",
+              "utbildning",
+              "lärare",
+              "meddelande",
+              "sms",
+              "schema",
+              "utflykt",
+              "problem",
+              "betyg",
+              "skoltid"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "I morse läste jag ett viktigt meddelande från läraren.",
+                "Nästa vecka ändrar vi vårt schema, för vi har ett prov.",
+                "På min skoltid pratade vi aldrig med läraren via sms.",
+                "I Sverige skickar skolan ofta en lapp eller ett sms hem.",
+                "På helgen gör jag inte läxor, utan jag vilar."
+              ]
+            },
+            "usage_guidance": "Recycle vocabulary from across the full week naturally, hitting at least 8 active words and 4 useful chunks."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_1",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 1,
+            "absolute_day": 50,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Practical study tips and healthy study routines",
+            "words": [
+              "tycka",
+              "studera",
+              "studieteknik",
+              "tips",
+              "repetera",
+              "anteckna",
+              "paus",
+              "sömn",
+              "bättre"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag tycker att det är bra att...",
+                "Vad tycker du om den här studietekniken?",
+                "Jag tycker att det funkar bättre att ta korta pauser.",
+                "Jag repeterar alltid nya ord på kvällen.",
+                "Tack för tipset, det testar jag i dag!"
+              ]
+            },
+            "usage_guidance": "Weave at least 7 of the active words naturally into the conversation about study routines and tips."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_2",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 2,
+            "absolute_day": 51,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Course schedules, exams, facts, and opinions",
+            "words": [
+              "tycka",
+              "tro",
+              "veta",
+              "åsikt",
+              "kurs",
+              "schema",
+              "prov",
+              "säker",
+              "gissa"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag vet att...",
+                "Jag tror att..., men jag är inte säker.",
+                "Jag tycker att det verkar bra.",
+                "Jag vet inte exakt, men jag gissar att...",
+                "Är du säker på det?"
+              ]
+            },
+            "usage_guidance": "Use at least 7 of the active words naturally while checking course facts, guesses, and opinions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_3",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 3,
+            "absolute_day": 52,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Weekend plans, study balance, and motivation",
+            "words": [
+              "tänka",
+              "tycka",
+              "tro",
+              "motivation",
+              "planera",
+              "helg",
+              "bibliotek",
+              "vila"
+            ],
+            "expressions": {
+              "active": [
+                "tänka på"
+              ],
+              "useful_chunks": [
+                "I helgen tänker jag...",
+                "Vad tänker du göra i morgon?",
+                "Jag tänker ofta på...",
+                "Jag tror att det blir...",
+                "Det låter som en bra plan, tycker jag."
+              ]
+            },
+            "usage_guidance": "Use at least 7 of the active words naturally across the conversation about weekend plans and study motivation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_4",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 4,
+            "absolute_day": 53,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Swedish pronunciation, word stress, and speaking confidence",
+            "words": [
+              "uttal",
+              "betoning",
+              "tålamod",
+              "våga",
+              "krångligt",
+              "misstag",
+              "öva",
+              "tydligt",
+              "långsamt"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag tycker att uttalet är lite krångligt.",
+                "Man behöver mycket tålamod.",
+                "Det viktigaste är att våga prata.",
+                "Jag vet att alla gör misstag i början.",
+                "Betoningen är det som är svårast för mig."
+              ]
+            },
+            "usage_guidance": "Include at least 7 of the active words naturally while discussing Swedish pronunciation and speaking confidence."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_5",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 5,
+            "absolute_day": 54,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Everyday statistics, world languages, and summer habits",
+            "words": [
+              "statistik",
+              "procent",
+              "många",
+              "få",
+              "vanligast",
+              "minst",
+              "flest",
+              "sommarlov",
+              "språk"
+            ],
+            "expressions": {
+              "active": [
+                "de flesta"
+              ],
+              "useful_chunks": [
+                "De flesta stannar i Sverige på sommaren.",
+                "Bara tio procent svarar ja.",
+                "Vad är vanligast i statistiken?",
+                "Det är minst vanligt i gruppen.",
+                "Många talar engelska, men flest talar kinesiska."
+              ]
+            },
+            "usage_guidance": "Use at least 8 of the active words naturally when reacting to the language and summer vacation statistics."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_6",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 6,
+            "absolute_day": 55,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Summarizing study advice clearly in present tense",
+            "words": [
+              "sammanfatta",
+              "råd",
+              "tips",
+              "studieteknik",
+              "anteckna",
+              "repetera",
+              "paus",
+              "sömn",
+              "först"
+            ],
+            "expressions": {
+              "active": [
+                "till sist"
+              ],
+              "useful_chunks": [
+                "Jag kan sammanfatta det i tre tips.",
+                "Först antecknar man det viktigaste.",
+                "Sedan tar man en kort paus.",
+                "Till sist är bra sömn ett väldigt bra råd.",
+                "Det bästa tipset är att repetera varje dag."
+              ]
+            },
+            "usage_guidance": "Include at least 8 of the active words naturally across the structured three-tip summary and follow-up reaction."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_2_week_4_day_7",
+          "course_position": {
+            "stage": 2,
+            "week": 4,
+            "day": 7,
+            "absolute_day": 56,
+            "level": "A2",
+            "stage_name": "Past Experiences, Swedish Culture, and School Life"
+          },
+          "vocabulary": {
+            "theme": "Reflecting on past study habits, progress, and next steps",
+            "words": [
+              "tycka",
+              "tänka",
+              "tro",
+              "veta",
+              "studera",
+              "uttal",
+              "tålamod",
+              "motivation",
+              "råd",
+              "bättre"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Förra veckan testade jag ett nytt tips.",
+                "Nu vet jag att korta pauser funkar bäst för mig.",
+                "Nästa vecka tänker jag öva mer på uttalet.",
+                "Jag tycker att det går mycket bättre nu.",
+                "Jag tror att vi klarar kursen bra."
+              ]
+            },
+            "usage_guidance": "Recycle at least 8 of the active words naturally across past reflections, current opinions, and upcoming study plans."
+          }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Health, Consumer Life, and Work in Sweden",
+      "lessons": [
+        {
+          "lesson_id": "a2_stage_3_week_1_day_1",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 1,
+            "absolute_day": 57,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Describing symptoms and how people feel",
+            "words": [
+              "sjuk",
+              "förkyld",
+              "feber",
+              "hosta",
+              "huvudvärk",
+              "halsen",
+              "magen"
+            ],
+            "expressions": {
+              "active": [
+                "må bra",
+                "må dåligt",
+                "ha ont i"
+              ],
+              "useful_chunks": [
+                "Hur mår du i dag?",
+                "Jag mår dåligt eftersom jag är förkyld.",
+                "Jag har ont i halsen och lite feber.",
+                "Hur mår de andra på jobbet?",
+                "Han är hemma eftersom han har ont i magen."
+              ]
+            },
+            "usage_guidance": "Weave at least 7 active symptom words naturally into both speakers' turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_2",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 2,
+            "absolute_day": 58,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Calling in sick and messaging work",
+            "words": [
+              "sjuk",
+              "feber",
+              "meddelande",
+              "chef",
+              "jobba",
+              "sjukdom"
+            ],
+            "expressions": {
+              "active": [
+                "sjukanmäla sig",
+                "hemma från jobbet",
+                "stanna hemma"
+              ],
+              "useful_chunks": [
+                "Hej, jag måste sjukanmäla mig i dag.",
+                "Jag är hemma från jobbet eftersom jag har feber.",
+                "Jag skickar ett meddelande när jag sjukanmäler mig.",
+                "Jag vet inte ännu när jag kommer tillbaka.",
+                "Du kan skicka ett sms i morgon när du vaknar."
+              ]
+            },
+            "usage_guidance": "Use sjukanmäla sig, hemma från jobbet, and meddelande naturally in context alongside sickness vocabulary."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_3",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 3,
+            "absolute_day": 59,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Coordinating with work while home sick",
+            "words": [
+              "vila",
+              "kollega",
+              "möte",
+              "huvudvärk",
+              "feber"
+            ],
+            "expressions": {
+              "active": [
+                "må bra",
+                "må bättre",
+                "må dåligt",
+                "hemma från jobbet"
+              ],
+              "useful_chunks": [
+                "Jag stannar hemma eftersom jag inte mår bra.",
+                "Jag ringer eftersom jag inte kan komma till mötet.",
+                "Det är synd att du inte mår bra i dag.",
+                "Vi flyttar mötet om du inte mår bättre i morgon.",
+                "Du kan skicka ett sms om du inte orkar prata."
+              ]
+            },
+            "usage_guidance": "Keep vocabulary light and recycled so attention stays firmly on BIFF inte placement in bisatser."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_4",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 4,
+            "absolute_day": 60,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Calling vårdcentralen and booking an appointment",
+            "words": [
+              "vårdcentral",
+              "läkare",
+              "sjuksköterska",
+              "symtom",
+              "feber",
+              "hosta",
+              "halsen",
+              "personnummer"
+            ],
+            "expressions": {
+              "active": [
+                "boka tid",
+                "ha ont i"
+              ],
+              "useful_chunks": [
+                "Hej, jag ringer eftersom jag vill boka tid hos en läkare.",
+                "Vilka symtom har du i dag?",
+                "Det började i måndags, och nu har jag ont i halsen.",
+                "Jag tycker att en läkare ska titta på dig.",
+                "Vi har en tid i morgon klockan tio om det passar dig."
+              ]
+            },
+            "usage_guidance": "Use core clinic terms (vårdcentral, boka tid, läkare, sjuksköterska, symtom) naturally across both caller and nurse turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_5",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 5,
+            "absolute_day": 61,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Visiting a pharmacy and understanding medicine advice",
+            "words": [
+              "apotek",
+              "recept",
+              "medicin",
+              "värktablett",
+              "nässpray",
+              "apotekare",
+              "legitimation",
+              "huvudvärk",
+              "förkyld"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Hej, jag är här för att jag ska hämta min medicin på recept.",
+                "Kan jag se din legitimation, tack?",
+                "Jag behöver också nässpray för att jag är väldigt förkyld.",
+                "Du tar en värktablett på morgonen och en på kvällen.",
+                "Du ska kontakta vårdcentralen om du inte blir bättre."
+              ]
+            },
+            "usage_guidance": "Use apotek, recept, medicin, värktablett, and nässpray naturally in customer requests and pharmacist guidance."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_6",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 6,
+            "absolute_day": 62,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Checking in on a sick friend and giving care suggestions",
+            "words": [
+              "hälsa",
+              "vila",
+              "sjuk",
+              "magen",
+              "halsen"
+            ],
+            "expressions": {
+              "active": [
+                "dricka te",
+                "krya på dig",
+                "må bättre",
+                "må dåligt"
+              ],
+              "useful_chunks": [
+                "Hej, jag ringer eftersom jag undrar hur du mår i dag.",
+                "Jag tycker att du ska vila och dricka varmt te.",
+                "Jag kan handla mat åt dig om du inte orkar gå ut.",
+                "Din hälsa är viktig, så du måste vila när du är sjuk.",
+                "Jag hoppas att du mår bättre i morgon — krya på dig!"
+              ]
+            },
+            "usage_guidance": "Include hälsa, vila, dricka te, and krya på dig naturally alongside warm check-in expressions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_1_day_7",
+          "course_position": {
+            "stage": 3,
+            "week": 1,
+            "day": 7,
+            "absolute_day": 63,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: health calls, clinic and pharmacy updates, and sick-leave messages",
+            "words": [
+              "vårdcentral",
+              "läkare",
+              "symtom",
+              "apotek",
+              "recept",
+              "medicin",
+              "vila"
+            ],
+            "expressions": {
+              "active": [
+                "sjukanmäla sig",
+                "hemma från jobbet",
+                "krya på dig"
+              ],
+              "useful_chunks": [
+                "Jag ringer för att jag måste sjukanmäla mig en dag till.",
+                "Läkaren på vårdcentralen sa att jag måste vila.",
+                "Jag gick till apoteket eftersom jag fick ett recept.",
+                "Jag kommer tillbaka på fredag om jag inte har feber då.",
+                "Du måste tänka på din hälsa — krya på dig!"
+              ]
+            },
+            "usage_guidance": "Recycle core vocabulary from all six prior lessons naturally across the full review conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_1",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 1,
+            "absolute_day": 64,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Exercise, daily movement, and health benefits",
+            "words": [
+              "motion",
+              "motionera",
+              "vardagsmotion",
+              "jogga",
+              "stark",
+              "kropp",
+              "hjärta",
+              "hjärna",
+              "immunförsvar"
+            ],
+            "expressions": {
+              "active": [
+                "gå på gym"
+              ],
+              "useful_chunks": [
+                "Vardagsmotion är viktigt eftersom...",
+                "Man mår bättre eftersom kroppen behöver motion.",
+                "Jag hinner inte gå på gym eftersom jag jobbar mycket.",
+                "Det är bra för både hjärtat och hjärnan.",
+                "Man blir lättare sjuk eftersom man inte har ett starkt immunförsvar."
+              ]
+            },
+            "usage_guidance": "Use at least eight of the active words naturally across both speakers, emphasizing vardagsmotion and body/health terms."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_2",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 2,
+            "absolute_day": 65,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Personal health, nutrition, sleep, and daily balance",
+            "words": [
+              "hälsosam",
+              "ohälsosam",
+              "svag",
+              "sömn",
+              "mat",
+              "stress",
+              "balans",
+              "vila"
+            ],
+            "expressions": {
+              "active": [
+                "röra på sig",
+                "skada sig"
+              ],
+              "useful_chunks": [
+                "Vad är god hälsa för dig?",
+                "Enligt min mening är det viktigt att...",
+                "Man känner sig svag om man inte sover tillräckligt.",
+                "Jag försöker äta hälsosam mat och undvika stress.",
+                "Man måste lyssna på kroppen för att man inte ska skada sig."
+              ]
+            },
+            "usage_guidance": "Weave at least eight active words naturally into the lunch conversation, clearly contrasting hälsosam and ohälsosam habits."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_3",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 3,
+            "absolute_day": 66,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Pros and cons of mobile phones in everyday life",
+            "words": [
+              "fördel",
+              "nackdel",
+              "mobiltelefon",
+              "kommunicera",
+              "söka",
+              "distrahera",
+              "distraktion",
+              "skärmtid"
+            ],
+            "expressions": {
+              "active": [
+                "hålla kontakt",
+                "tappa fokus"
+              ],
+              "useful_chunks": [
+                "Det finns både fördelar och nackdelar med mobiltelefoner.",
+                "Å ena sidan är det lätt att kommunicera med familj och vänner.",
+                "Å andra sidan skapar mobilen ofta distraktion i vardagen.",
+                "En stor fördel är att man kan söka information direkt.",
+                "Man tappar lätt fokus när telefonen ligger på bordet."
+              ]
+            },
+            "usage_guidance": "Use at least eight active words naturally, explicitly pairing fördel/nackdel and contrasting kommunicera/söka with distrahera/distraktion."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_4",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 4,
+            "absolute_day": 67,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Mobile phones, learning tools, and respect in the classroom",
+            "words": [
+              "ordbok",
+              "app",
+              "undervisning",
+              "nödsituation",
+              "regel",
+              "ljudlös"
+            ],
+            "expressions": {
+              "active": [
+                "visa respekt",
+                "sätta på",
+                "stänga av",
+                "leta efter"
+              ],
+              "useful_chunks": [
+                "Jag anser att man måste visa respekt i klassrummet.",
+                "Det beror på hur man använder mobilen.",
+                "Jag använder ofta en app eller en ordbok när jag letar efter ett nytt ord.",
+                "Alla bör stänga av ljudet när undervisningen börjar.",
+                "Det är okej att sätta på telefonen om det är en nödsituation."
+              ]
+            },
+            "usage_guidance": "Include at least eight active words naturally, contrasting sätta på and stänga av and covering study tools versus classroom etiquette."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_5",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 5,
+            "absolute_day": 68,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Learning Swedish, language challenges, and study mindset",
+            "words": [
+              "krångligt",
+              "uttal",
+              "betoning",
+              "tålamod",
+              "motivation",
+              "våga",
+              "grammatik",
+              "öva",
+              "misstag"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Enligt min mening behöver man mycket tålamod.",
+                "Det är krångligt med uttal och betoning i början.",
+                "Jag anser att motivation är viktigare än perfekt grammatik.",
+                "Man lär sig inte så mycket om man inte vågar göra misstag.",
+                "Å ena sidan är ordföljden svår, å andra sidan kan man öva varje dag."
+              ]
+            },
+            "usage_guidance": "Use at least seven of the active words naturally across both speakers, centering on uttal, betoning, tålamod, motivation, and våga."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_6",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 6,
+            "absolute_day": 69,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Everyday lifestyle choices, routines, and personal preferences",
+            "words": [
+              "livsstil",
+              "vana",
+              "åsikt",
+              "föredra",
+              "utomhus",
+              "inomhus",
+              "energi",
+              "avkoppling",
+              "motionera",
+              "skärmfri"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Varför tycker du det?",
+                "Jag föredrar att... eftersom...",
+                "Jag gör det för att jag vill få mer energi.",
+                "Det beror på hur min dag ser ut.",
+                "Enligt min mening är en skärmfri kväll mycket bra avkoppling."
+              ]
+            },
+            "usage_guidance": "Use at least eight active words naturally across both lifestyle topics, pairing utomhus/inomhus and linking livsstil with vana and avkoppling."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_2_day_7",
+          "course_position": {
+            "stage": 3,
+            "week": 2,
+            "day": 7,
+            "absolute_day": 70,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: structured opinion and argumentation across health, phones, and learning",
+            "words": [
+              "vardagsmotion",
+              "hälsosam",
+              "fördel",
+              "nackdel",
+              "distrahera",
+              "undervisning",
+              "tålamod",
+              "argument"
+            ],
+            "expressions": {
+              "active": [
+                "visa respekt",
+                "stänga av"
+              ],
+              "useful_chunks": [
+                "Enligt min mening är det viktigt att röra på sig varje dag.",
+                "Jag anser att man inte bör använda mobilen under undervisningen.",
+                "Å ena sidan finns det många fördelar, å andra sidan finns det tydliga nackdelar.",
+                "Det beror på om man använder telefonen som hjälpmedel eller som distraktion.",
+                "Mitt viktigaste argument är att man mår bättre när man har goda vanor."
+              ]
+            },
+            "usage_guidance": "Recycle at least eight of these weekly review words smoothly across both practice topics."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_1",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 1,
+            "absolute_day": 71,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Personal finances, paying bills, and household budgeting",
+            "words": [
+              "privatekonomi",
+              "räkning",
+              "faktura",
+              "betala",
+              "förfallodatum",
+              "spara",
+              "budget",
+              "hyra",
+              "konto"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Har du redan betalat ...?",
+                "Jag har precis fått en faktura från ...",
+                "När är förfallodatumet på räkningen?",
+                "Vi har sparat ... den här månaden.",
+                "Jag måste kolla min privatekonomi i helgen."
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 3-4 useful chunks organically throughout the monthly bill check-in."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_2",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 2,
+            "absolute_day": 72,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Recent bills, online orders, and finished vs. unfinished time",
+            "words": [
+              "betala",
+              "räkning",
+              "faktura",
+              "köpa",
+              "beställa",
+              "paket",
+              "igår",
+              "redan"
+            ],
+            "expressions": {
+              "active": [
+                "förra veckan"
+              ],
+              "useful_chunks": [
+                "Har du redan köpt ...?",
+                "Ja, jag betalade den igår.",
+                "När beställde du den?",
+                "Jag fick fakturan förra veckan.",
+                "Jag har inte fått något svar ännu."
+              ]
+            },
+            "usage_guidance": "Pair purchasing and payment verbs directly with past and present-relevant time expressions throughout the conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_3",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 3,
+            "absolute_day": 73,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Smart shopping habits, price comparisons, sales, and budgeting",
+            "words": [
+              "brukar",
+              "borde",
+              "prisjämförelse",
+              "rea",
+              "rabatt",
+              "budget",
+              "spara",
+              "jämföra",
+              "inköpslista",
+              "billig"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag brukar alltid jämföra priser först.",
+                "Du borde göra en prisjämförelse på nätet.",
+                "Man kan spara mycket pengar på rea.",
+                "Jag måste hålla min budget den här månaden.",
+                "Vi borde inte köpa saker i onödan."
+              ]
+            },
+            "usage_guidance": "Blend at least 7-8 active words with brukar, borde, kan, and måste across realistic everyday shopping examples."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_4",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 4,
+            "absolute_day": 74,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Cancelling a subscription and speaking with customer service",
+            "words": [
+              "abonnemang",
+              "avsluta",
+              "uppsägningstid",
+              "kundservice",
+              "kundnummer",
+              "bekräftelse",
+              "avtal",
+              "bindningstid"
+            ],
+            "expressions": {
+              "active": [
+                "säga upp"
+              ],
+              "useful_chunks": [
+                "Jag ringer för att avsluta mitt abonnemang.",
+                "Jag ville säga upp det igår, men jag kunde inte logga in.",
+                "Hur lång uppsägningstid har jag?",
+                "Jag har haft abonnemanget i ...",
+                "Kan du skicka en bekräftelse via mejl?"
+              ]
+            },
+            "usage_guidance": "Use realistic subscription and customer-service vocabulary naturally across both caller and representative turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_5",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 5,
+            "absolute_day": 75,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Consumer rights, returning items, receipts, and store credit",
+            "words": [
+              "konsument",
+              "kvitto",
+              "tillgodokvitto",
+              "byta",
+              "bytesrätt",
+              "tröja",
+              "storlek"
+            ],
+            "expressions": {
+              "active": [
+                "kundens rättigheter",
+                "lämna tillbaka",
+                "öppet köp"
+              ],
+              "useful_chunks": [
+                "Jag skulle vilja byta den här tröjan.",
+                "Får jag lämna tillbaka den och få pengarna tillbaka?",
+                "Har du kvittot kvar?",
+                "Som konsument har du rätt att reklamera en trasig vara.",
+                "Du kan få ett tillgodokvitto som gäller i ett år."
+              ]
+            },
+            "usage_guidance": "Use consumer-rights and return vocabulary consistently so the learner hears the distinction between kvitto, tillgodokvitto, byta, and lämna tillbaka."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_6",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 6,
+            "absolute_day": 76,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Friendly city tips, sights, and informal recommendations",
+            "words": [
+              "borde",
+              "rekommendera",
+              "tips",
+              "besöka",
+              "sevärdhet",
+              "mysig",
+              "centrum",
+              "fika",
+              "promenad"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Du borde verkligen besöka ...",
+                "Jag rekommenderar att du provar ...",
+                "Ett bra tips är att ...",
+                "Man kan ta en promenad längs ...",
+                "Hör av dig när du kommer fram!"
+              ]
+            },
+            "usage_guidance": "Combine recommendation verbs and local-city vocabulary naturally in an upbeat, friendly tone."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_3_day_7",
+          "course_position": {
+            "stage": 3,
+            "week": 3,
+            "day": 7,
+            "absolute_day": 77,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: consumer errands, decisions, and everyday habits",
+            "words": [
+              "konsument",
+              "abonnemang",
+              "kvitto",
+              "spara",
+              "räkning",
+              "tips"
+            ],
+            "expressions": {
+              "active": [
+                "bestämma sig",
+                "lära sig",
+                "röra på sig",
+                "skada sig"
+              ],
+              "useful_chunks": [
+                "Jag har bestämt mig för att ...",
+                "Jag har lärt mig att man alltid borde ...",
+                "Förra veckan kunde jag inte ...",
+                "Har du hunnit betala ... än?",
+                "Jag brukar försöka röra på mig varje dag."
+              ]
+            },
+            "usage_guidance": "Recycle key consumer terms from Days 1-6 naturally alongside all four everyday reflexive verbs."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_1",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 1,
+            "absolute_day": 78,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Working in Sweden, professions, and personal traits",
+            "words": [
+              "arbete",
+              "yrke",
+              "arbetsplats",
+              "egenskaper",
+              "noggrann",
+              "social",
+              "stresstålig",
+              "flexibel",
+              "samarbeta"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "På en svensk arbetsplats måste man ofta samarbeta.",
+                "Vilka egenskaper behöver man i det yrket?",
+                "Om man är noggrann, passar man bra som...",
+                "Jag tycker att jag är ganska social och flexibel.",
+                "Det är viktigt att vara stresstålig när man jobbar med..."
+              ]
+            },
+            "usage_guidance": "Weave the active words and trait adjectives naturally into Sara and Erik's comparison of everyday professions in Sweden."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_2",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 2,
+            "absolute_day": 79,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Past work experience, education, and employment history",
+            "words": [
+              "erfarenhet",
+              "utbildning",
+              "anställning",
+              "hemland",
+              "studera",
+              "praktik",
+              "tidigare",
+              "arbeta"
+            ],
+            "expressions": {
+              "active": [
+                "jobba som"
+              ],
+              "useful_chunks": [
+                "När jag bodde i mitt hemland, jobbade jag som...",
+                "När jag kom till Sverige, började jag studera svenska.",
+                "Jag har en utbildning inom...",
+                "Tidigare har jag också haft praktik på...",
+                "Jag har flera års erfarenhet av att arbeta med..."
+              ]
+            },
+            "usage_guidance": "Include all active words naturally as Karim and Maria compare their past studies, employment, and internships."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_3",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 3,
+            "absolute_day": 80,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Job applications, interviews, and changing jobs",
+            "words": [
+              "ansökan",
+              "intervju",
+              "cv",
+              "annons",
+              "erfarenhet"
+            ],
+            "expressions": {
+              "active": [
+                "byta jobb",
+                "personligt brev",
+                "söka jobb",
+                "förbereda sig"
+              ],
+              "useful_chunks": [
+                "Eftersom jag vill byta jobb, tittar jag på nya annonser nu.",
+                "Om du skickar din ansökan i dag, får du kanske svar nästa vecka.",
+                "Eftersom jag inte känner till företaget, ska jag läsa om dem först.",
+                "Om du får komma på intervju, kan vi träna tillsammans.",
+                "I mitt personliga brev skriver jag varför jag passar för jobbet."
+              ]
+            },
+            "usage_guidance": "Use the job-search vocabulary naturally as Lina and Johan go over the ad, the application, and interview prep."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_4",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 4,
+            "absolute_day": 81,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Notifying a manager about lateness and leaving early",
+            "words": [
+              "chef",
+              "meddela",
+              "försening",
+              "arbetsdag",
+              "hinna",
+              "sjuk"
+            ],
+            "expressions": {
+              "active": [
+                "komma sent",
+                "gå hem tidigt",
+                "hämta barn"
+              ],
+              "useful_chunks": [
+                "Hej, jag ringer för att meddela att jag tyvärr kommer sent.",
+                "Eftersom tåget inte går i tid, tar jag bussen i stället.",
+                "Om det går bra, behöver jag gå hem tidigt klockan två.",
+                "Tack för att du meddelar mig så snabbt.",
+                "När jag kommer fram, hör jag av mig till dig."
+              ]
+            },
+            "usage_guidance": "Include the core notification verbs and phrases (meddela, komma sent, gå hem tidigt) naturally alongside polite everyday workplace expressions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_5",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 5,
+            "absolute_day": 82,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Payslips, salary, tax, working hours, and vacation",
+            "words": [
+              "kollega",
+              "lönespecifikation",
+              "lön",
+              "skatt",
+              "semester",
+              "heltid",
+              "deltid",
+              "månadslön",
+              "övertid"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "På lönespecifikationen ser du hur mycket skatt du betalar.",
+                "När man jobbar heltid, har man oftast en fast månadslön.",
+                "Om man arbetar övertid, får man extra lön.",
+                "I Sverige har man rätt till semester varje år.",
+                "Om något ser konstigt ut, kan du prata med chefen."
+              ]
+            },
+            "usage_guidance": "Explain all core payslip and work-condition terms clearly in active, everyday Swedish without passive constructions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_6",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 6,
+            "absolute_day": 83,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Future work and study plans",
+            "words": [
+              "framtidsplaner",
+              "utbildning",
+              "yrke",
+              "kurs",
+              "praktikplats",
+              "spara",
+              "mål"
+            ],
+            "expressions": {
+              "active": [
+                "byta jobb",
+                "klara provet"
+              ],
+              "useful_chunks": [
+                "Vad har du för framtidsplaner efter kurs C?",
+                "Om jag klarar provet, ska jag fortsätta på kurs D.",
+                "När jag är klar med kursen, tänker jag söka en utbildning.",
+                "Jag planerar att byta jobb om ett år.",
+                "Mitt mål är att få ett fast arbete inom mitt yrke."
+              ]
+            },
+            "usage_guidance": "Distribute the future-plan expressions (ska, vill, tänker, planerar att) and all active words naturally across Filip's and Anna's conversation."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_3_week_4_day_7",
+          "course_position": {
+            "stage": 3,
+            "week": 4,
+            "day": 7,
+            "absolute_day": 84,
+            "level": "A2+",
+            "stage_name": "Health, Consumer Life, and Work in Sweden"
+          },
+          "vocabulary": {
+            "theme": "Career counseling capstone: work history, traits, applications, and future plans",
+            "words": [
+              "arbete",
+              "erfarenhet",
+              "utbildning",
+              "egenskaper",
+              "ansökan",
+              "intervju",
+              "anställning",
+              "framtidsplaner"
+            ],
+            "expressions": {
+              "active": [
+                "byta jobb"
+              ],
+              "useful_chunks": [
+                "När jag bodde i mitt hemland, jobbade jag med...",
+                "Jag har både utbildning och flera års erfarenhet.",
+                "Eftersom jag inte har svensk erfarenhet ännu, tänker jag börja med praktik.",
+                "Om du uppdaterar din ansökan, har du större chans att få en intervju.",
+                "Nästa termin ska jag fortsätta studera för att nå mina mål."
+              ]
+            },
+            "usage_guidance": "Recycle key work, study, and career vocabulary from across the week as Nadia moves smoothly from past background to future plans."
+          }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Consolidation, Fluency, and SFI C Readiness",
+      "lessons": [
+        {
+          "lesson_id": "a2_stage_4_week_1_day_1",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 1,
+            "absolute_day": 85,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Hostel prices and room options",
+            "words": [
+              "vandrarhem",
+              "dubbelrum",
+              "pris",
+              "vuxen",
+              "ingå",
+              "boka",
+              "frukost",
+              "lakan"
+            ],
+            "expressions": {
+              "active": [
+                "per natt"
+              ],
+              "useful_chunks": [
+                "Vad kostar ett dubbelrum per natt?",
+                "Ingår frukost i priset?",
+                "Nästa helg vill vi boka...",
+                "Måste man ta med egna lakan?",
+                "Har ni något ledigt rum?"
+              ]
+            },
+            "usage_guidance": "Integrate most active words naturally as Anna and Erik compare room details and fees."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_2",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 2,
+            "absolute_day": 86,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Phone info and booking confirmation",
+            "words": [
+              "telefonsvarare",
+              "öppettider",
+              "avboka",
+              "adress",
+              "bokning",
+              "bekräfta",
+              "reception",
+              "portkod"
+            ],
+            "expressions": {
+              "active": [
+                "knappa in"
+              ],
+              "useful_chunks": [
+                "Jag hörde på er telefonsvarare att...",
+                "Vilka öppettider har receptionen?",
+                "Kan du bekräfta adressen en gång till?",
+                "Om jag behöver avboka, hur gör jag då?",
+                "Du måste knappa in koden vid dörren."
+              ]
+            },
+            "usage_guidance": "Weave core phone-message and booking terms naturally into questions and confirmations."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_3",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 3,
+            "absolute_day": 87,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Local activities, concerts, and courses",
+            "words": [
+              "gratis",
+              "konsert",
+              "kurs",
+              "avgift",
+              "kursavgift",
+              "ålder",
+              "kulturhus",
+              "aktivitet"
+            ],
+            "expressions": {
+              "active": [
+                "anmäla sig"
+              ],
+              "useful_chunks": [
+                "Det finns en gratis konsert som...",
+                "Är den för alla åldrar?",
+                "Hur hög är kursavgiften?",
+                "Man måste anmäla sig i förväg.",
+                "På söndag tänker jag gå på..."
+              ]
+            },
+            "usage_guidance": "Use the event, fee, and sign-up vocabulary organically while evaluating listings."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_4",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 4,
+            "absolute_day": 88,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Handling a train delay and ticket change",
+            "words": [
+              "tåg",
+              "försening",
+              "avgång",
+              "spår",
+              "missa",
+              "anslutning"
+            ],
+            "expressions": {
+              "active": [
+                "försenat tåg",
+                "byta biljett",
+                "fråga om hjälp"
+              ],
+              "useful_chunks": [
+                "Ursäkta, kan jag fråga om hjälp?",
+                "Mitt tåg är försenat med...",
+                "Kan jag byta biljett till nästa avgång?",
+                "Får jag åka med nästa tåg utan extra kostnad?",
+                "Från vilket spår går tåget?"
+              ]
+            },
+            "usage_guidance": "Use practical rail and problem-solving vocabulary consistently across both turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_5",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 5,
+            "absolute_day": 89,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Telling a friend about a recent trip",
+            "words": [
+              "resa",
+              "nöjd",
+              "besviken",
+              "övernatta",
+              "sevärdhet",
+              "stämning",
+              "väder",
+              "upplevelse",
+              "promenera"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Förra helgen åkte jag till...",
+                "Det bästa med resan var att...",
+                "Jag är väldigt nöjd med...",
+                "Däremot var jag lite besviken på...",
+                "Har du någonsin varit där?"
+              ]
+            },
+            "usage_guidance": "Blend trip narrative verbs with descriptive nouns and clear emotional reactions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_6",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 6,
+            "absolute_day": 90,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Recommending a weekend day-trip in Sweden",
+            "words": [
+              "utflykt",
+              "packa",
+              "rekommendera",
+              "matsäck",
+              "skärgård",
+              "färja",
+              "tidig",
+              "tipsa"
+            ],
+            "expressions": {
+              "active": [
+                "bekväma skor"
+              ],
+              "useful_chunks": [
+                "Jag kan verkligen rekommendera en utflykt till...",
+                "Om du åker dit borde du...",
+                "Glöm inte att packa...",
+                "När jag åker dit brukar jag...",
+                "Det tar ungefär en timme med..."
+              ]
+            },
+            "usage_guidance": "Incorporate day-trip, packing, and recommendation words smoothly across Nora's advice and Filip's follow-ups."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_1_day_7",
+          "course_position": {
+            "stage": 4,
+            "week": 1,
+            "day": 7,
+            "absolute_day": 91,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: bookings, local events, and travel plans",
+            "words": [
+              "vandrarhem",
+              "boka",
+              "öppettider",
+              "gratis",
+              "konsert",
+              "tåg",
+              "försening",
+              "resa",
+              "utflykt",
+              "rekommendera"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag har redan bokat ett rum på...",
+                "Om tåget är försenat kan vi...",
+                "Jag kollade deras öppettider och...",
+                "Det bästa med min förra resa var...",
+                "Då borde vi också packa..."
+              ]
+            },
+            "usage_guidance": "Recycle high-utility vocabulary from every day of the week smoothly within a single cohesive dialogue."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_1",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 1,
+            "absolute_day": 92,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Introducing a book or series: main character and setting",
+            "words": [
+              "bok",
+              "serie",
+              "huvudperson",
+              "miljö",
+              "kapitel",
+              "spännande",
+              "författare"
+            ],
+            "expressions": {
+              "active": [
+                "utspela sig",
+                "handla om"
+              ],
+              "useful_chunks": [
+                "Boken handlar om en person som...",
+                "Den utspelar sig i...",
+                "Huvudpersonen är en kvinna som...",
+                "Jag har bara läst de första kapitlen.",
+                "Det låter verkligen spännande!"
+              ]
+            },
+            "usage_guidance": "Weave at least 7 active words and 4 useful chunks organically into the dialogue as Anna and Karim compare their book and series."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_2",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 2,
+            "absolute_day": 93,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Story plot, main conflict, and turning events",
+            "words": [
+              "berättelse",
+              "handling",
+              "konflikt",
+              "händelse",
+              "problem",
+              "lösning",
+              "spännande",
+              "oväntad",
+              "börja"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Hela konflikten började när...",
+                "En viktig händelse i berättelsen var att...",
+                "När det hände, visste han inte vad han skulle göra.",
+                "Handlingen blev mer spännande efter det.",
+                "Jag tänker inte avslöja slutet!"
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 4 useful chunks naturally while tracing the plot from the opening problem to the main turning event."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_3",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 3,
+            "absolute_day": 94,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Favorite parts, reading between the lines, and a story's message",
+            "words": [
+              "budskap",
+              "favoritdel",
+              "kapitel",
+              "rörande",
+              "boksamtal",
+              "tydlig",
+              "förstå",
+              "känsla"
+            ],
+            "expressions": {
+              "active": [
+                "mellan raderna"
+              ],
+              "useful_chunks": [
+                "Min favoritdel var när...",
+                "Jag tycker att det kapitlet var väldigt rörande.",
+                "Jag tror att författarens budskap är att...",
+                "Man måste läsa lite mellan raderna.",
+                "När jag läste slutet, tänkte jag på..."
+              ]
+            },
+            "usage_guidance": "Integrate at least 7 active words and 4 useful chunks smoothly as Maria and Johan compare personal impressions and interpretations."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_4",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 4,
+            "absolute_day": 95,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Everyday local news and summarizing an article",
+            "words": [
+              "nyhet",
+              "artikel",
+              "rubrik",
+              "sammanfatta",
+              "händelse",
+              "lokaltidning",
+              "kommun",
+              "invånare"
+            ],
+            "expressions": {
+              "active": [
+                "handla om"
+              ],
+              "useful_chunks": [
+                "Såg du nyheten om...?",
+                "Jag läste en kort artikel med rubriken...",
+                "Om jag ska sammanfatta den kort...",
+                "Vad hände egentligen?",
+                "Vet du när det nya beslutet börjar gälla?"
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 4 useful chunks naturally across Lina's summary and Omar's follow-up questions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_5",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 5,
+            "absolute_day": 96,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Swedish society, equal rights, freedom, and personal reactions",
+            "words": [
+              "samhälle",
+              "frihet",
+              "reagera",
+              "möjlighet",
+              "skola",
+              "arbetsliv",
+              "åsikt"
+            ],
+            "expressions": {
+              "active": [
+                "lika rättigheter",
+                "hålla med"
+              ],
+              "useful_chunks": [
+                "Jag håller helt med dig om att...",
+                "Jag reagerade direkt när jag hörde...",
+                "I ett bra samhälle borde man kunna...",
+                "Jag tycker att lika rättigheter betyder att...",
+                "Å andra sidan tror jag att..."
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words and 4 useful chunks organically as Hanna and David agree, add nuance, and reflect on everyday life in Sweden."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_6",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 6,
+            "absolute_day": 97,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Real-life human-interest stories: friendship, courage, and overcoming difficulties",
+            "words": [
+              "berättelse",
+              "mod",
+              "vänskap",
+              "svårighet",
+              "rörande",
+              "märka",
+              "reagera",
+              "granne"
+            ],
+            "expressions": {
+              "active": [
+                "förtjust i"
+              ],
+              "useful_chunks": [
+                "Det var en otroligt rörande berättelse.",
+                "Hon märkte att han inte hade någon att prata med.",
+                "Han var verkligen förtjust i att...",
+                "Det kräver stort mod att...",
+                "Hur reagerade du när du hörde slutet?"
+              ]
+            },
+            "usage_guidance": "Use at least 7 active words (including märka conjugated as märkte) and 4 useful chunks naturally throughout the story retelling and reaction."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_2_day_7",
+          "course_position": {
+            "stage": 4,
+            "week": 2,
+            "day": 7,
+            "absolute_day": 98,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Weekly review: stories, local news, and motivated personal reactions",
+            "words": [
+              "bok",
+              "berättelse",
+              "huvudperson",
+              "handling",
+              "budskap",
+              "nyhet",
+              "sammanfatta",
+              "samhälle",
+              "reagera"
+            ],
+            "expressions": {
+              "active": [
+                "hålla med"
+              ],
+              "useful_chunks": [
+                "Om jag sammanfattar det kort, handlar den om...",
+                "Det jag tyckte bäst om var...",
+                "Jag tror att budskapet är att...",
+                "När jag läste den nyheten, reagerade jag på att...",
+                "Jag håller med dig, men jag undrar också om..."
+              ]
+            },
+            "usage_guidance": "Recycle at least 8 of the 10 active words and all 5 useful chunks naturally across the two mini-retellings and reactions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_1",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 1,
+            "absolute_day": 99,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Living in the city vs. a smaller town (pros, cons, and everyday comfort)",
+            "words": [
+              "fördel",
+              "nackdel",
+              "jämföra",
+              "trivsel",
+              "däremot",
+              "dessutom",
+              "storstad",
+              "småstad",
+              "hyra"
+            ],
+            "expressions": {
+              "active": [
+                "lugn och ro"
+              ],
+              "useful_chunks": [
+                "Å ena sidan ..., å andra sidan ...",
+                "En stor fördel är att ...",
+                "En tydlig nackdel är att ...",
+                "Däremot tycker jag att ...",
+                "Dessutom får man ..."
+              ]
+            },
+            "usage_guidance": "Weave at least 7-8 active words naturally into both speakers' comparisons of city and small-town life."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_2",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 2,
+            "absolute_day": 100,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Practical advice for newcomers in Sweden (housing, SFI, and budget)",
+            "words": [
+              "rekommendera",
+              "tips",
+              "råd",
+              "ekonomi",
+              "spara",
+              "eftersom",
+              "bostadskö",
+              "budget",
+              "utgifter",
+              "nyinflyttad"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Du borde ...",
+                "Ett bra tips är att ...",
+                "Jag rekommenderar att du ...",
+                "Mitt bästa råd är att ...",
+                "Det är smart eftersom ..."
+              ]
+            },
+            "usage_guidance": "Use at least 7-8 active words organically across questions, recommendations, and explanations."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_3",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 3,
+            "absolute_day": 101,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Work-life balance, everyday exercise, sleep, and stress",
+            "words": [
+              "balans",
+              "vardag",
+              "hälsa",
+              "arbetsmiljö",
+              "därför",
+              "vardagsmotion",
+              "stress",
+              "sömn",
+              "rutin",
+              "återhämtning"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Det beror på hur ...",
+                "Jag brukar alltid ...",
+                "Enligt min mening är ...",
+                "Och därför försöker jag ...",
+                "För mig handlar balans om att ..."
+              ]
+            },
+            "usage_guidance": "Integrate 7-8 active words smoothly across both speakers' descriptions of stress, sleep, and daily routines."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_4",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 4,
+            "absolute_day": 102,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Transport choices, commuting habits, budget, and environment",
+            "words": [
+              "kollektivtrafik",
+              "cykla",
+              "jämföra",
+              "eftersom",
+              "däremot",
+              "pendla",
+              "miljö",
+              "månadskort",
+              "bil"
+            ],
+            "expressions": {
+              "active": [
+                "spara pengar"
+              ],
+              "useful_chunks": [
+                "Om man cyklar till jobbet sparar man ...",
+                "På vintern brukar man ofta ...",
+                "Man slipper ... när man ...",
+                "Däremot tar det längre tid att ...",
+                "Det är bättre för miljön eftersom ..."
+              ]
+            },
+            "usage_guidance": "Include 7-8 active words naturally while comparing bikes, buses, trains, and cars."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_5",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 5,
+            "absolute_day": 103,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Screen time, mobile etiquette, distraction, and respect",
+            "words": [
+              "skärmtid",
+              "åsikt",
+              "argument",
+              "fördel",
+              "nackdel",
+              "trivsel",
+              "distraktion",
+              "respekt",
+              "mobil",
+              "koncentration"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag anser att man inte borde ...",
+                "Enligt min mening blir det bättre när ...",
+                "Ett viktigt argument är att ...",
+                "Det har både fördelar och nackdelar.",
+                "Av respekt för andra borde man ..."
+              ]
+            },
+            "usage_guidance": "Use at least 7-8 active words naturally while debating phone habits at school and at home."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_6",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 6,
+            "absolute_day": 104,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Preparing for a job interview or new course (structured advice)",
+            "words": [
+              "råd",
+              "tips",
+              "rekommendera",
+              "dessutom",
+              "därför",
+              "arbetsmiljö",
+              "anställningsintervju",
+              "erfarenhet",
+              "självförtroende"
+            ],
+            "expressions": {
+              "active": [
+                "förbereda sig"
+              ],
+              "useful_chunks": [
+                "Innan intervjun borde du ...",
+                "För det första är det bra att ...",
+                "När de frågar om ... kan du ...",
+                "Om du förbereder dig noga känner du dig ...",
+                "Dessutom visar du att du ..."
+              ]
+            },
+            "usage_guidance": "Incorporate 7-8 active words naturally throughout the structured advice and follow-up questions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_3_day_7",
+          "course_position": {
+            "stage": 4,
+            "week": 3,
+            "day": 7,
+            "absolute_day": 105,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Weekly mixed review: everyday priorities, balance, and practical advice",
+            "words": [
+              "åsikt",
+              "argument",
+              "balans",
+              "vardag",
+              "ekonomi",
+              "hälsa",
+              "kollektivtrafik",
+              "skärmtid",
+              "rekommendera",
+              "jämföra"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Å ena sidan ..., å andra sidan ...",
+                "Det beror på vad man prioriterar.",
+                "Enligt min mening borde man ...",
+                "Om man vill få bättre balans kan man ...",
+                "Ett praktiskt råd är att ..."
+              ]
+            },
+            "usage_guidance": "Recycle 8-10 core weekly words smoothly across opinion, comparison, and advice turns."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_1",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 1,
+            "absolute_day": 106,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Personal experiences and storytelling in Sweden",
+            "words": [
+              "erfarenhet",
+              "berätta",
+              "minne",
+              "hända",
+              "kännas",
+              "först",
+              "sedan",
+              "nervös",
+              "nöjd"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Jag vill berätta om en gång när...",
+                "Det hände förra hösten när jag...",
+                "Först kände jag mig lite nervös, men sedan...",
+                "Hur kändes det efteråt?",
+                "Det var en viktig erfarenhet för mig."
+              ]
+            },
+            "usage_guidance": "Weave most active words and all key storytelling frames organically into Karim's narrative and Anna's follow-up questions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_2",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 2,
+            "absolute_day": 107,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Clarification and active conversation management",
+            "words": [
+              "förlåt",
+              "upprepa",
+              "mena",
+              "förstå",
+              "fråga",
+              "förklara",
+              "tydligt",
+              "långsamt",
+              "samtal"
+            ],
+            "expressions": {
+              "active": [],
+              "useful_chunks": [
+                "Förlåt, kan du säga det igen?",
+                "Hur menar du när du säger så?",
+                "Kan du förklara det lite tydligare?",
+                "Om jag förstår dig rätt menar du att...",
+                "Vad tycker du själv om det?"
+              ]
+            },
+            "usage_guidance": "Distribute clarification and turn-taking vocabulary across two natural misunderstandings so the dialogue stays realistic and unhurried."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_3",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 3,
+            "absolute_day": 108,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Everyday priorities: family, friends, and free time",
+            "words": [
+              "viktig",
+              "familj",
+              "vänner",
+              "fritid",
+              "vardag",
+              "balans",
+              "umgås",
+              "vila"
+            ],
+            "expressions": {
+              "active": [
+                "hålla med"
+              ],
+              "useful_chunks": [
+                "För mig är det viktigaste att...",
+                "Jag håller med dig, men samtidigt tycker jag att...",
+                "Det beror lite på hur min vardag ser ut.",
+                "Vad tycker du är viktigast i vardagen?",
+                "Jag brukar umgås med vänner när jag har fritid."
+              ]
+            },
+            "usage_guidance": "Both speakers use priority, agreement, and free-time vocabulary naturally to maintain an equal back-and-forth exchange."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_4",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 4,
+            "absolute_day": 109,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Health, housing, and feeling at home in Sweden",
+            "words": [
+              "hälsa",
+              "trygghet",
+              "boende",
+              "område",
+              "grannar",
+              "trivas",
+              "motion",
+              "sömn"
+            ],
+            "expressions": {
+              "active": [
+                "känna sig hemma"
+              ],
+              "useful_chunks": [
+                "För att må bra behöver man...",
+                "Jag trivs väldigt bra i mitt område eftersom...",
+                "Det betyder mycket för tryggheten att...",
+                "Vad gör du för att ta hand om din hälsa?",
+                "Nu känner jag mig verkligen hemma här."
+              ]
+            },
+            "usage_guidance": "Integrate health and housing vocabulary evenly across both speakers, linking personal living experiences to general wellbeing habits."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_5",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 5,
+            "absolute_day": 110,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Work, education, and learning Swedish for the future",
+            "words": [
+              "arbete",
+              "språk",
+              "framtid",
+              "mål",
+              "utbildning",
+              "yrke",
+              "praktik",
+              "möjlighet"
+            ],
+            "expressions": {
+              "active": [
+                "söka jobb"
+              ],
+              "useful_chunks": [
+                "Tidigare arbetade jag som...",
+                "Mitt mål för framtiden är att...",
+                "Nästa termin tänker jag...",
+                "Språket öppnar många nya möjligheter.",
+                "Vad har du för planer efter SFI?"
+              ]
+            },
+            "usage_guidance": "Distribute work, study, and future-goal vocabulary naturally across both Nora and Filip so both paths feel grounded and realistic."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_6",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 6,
+            "absolute_day": 111,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Practical errands, changed plans, and everyday opinions",
+            "words": [
+              "planera",
+              "ärende",
+              "ändra",
+              "schema",
+              "tyvärr",
+              "lösning",
+              "passa",
+              "fungera"
+            ],
+            "expressions": {
+              "active": [
+                "boka om"
+              ],
+              "useful_chunks": [
+                "Tyvärr måste jag ändra våra planer.",
+                "Jag har ett viktigt ärende innan de stänger.",
+                "Passar det bättre för dig på torsdag?",
+                "Det fungerar bra för mig, det är en bra lösning.",
+                "Jag tycker att det är skönt när man kan planera i förväg."
+              ]
+            },
+            "usage_guidance": "Use the errand and rescheduling vocabulary naturally during the negotiation, then close with planning and opinion expressions."
+          }
+        },
+        {
+          "lesson_id": "a2_stage_4_week_4_day_7",
+          "course_position": {
+            "stage": 4,
+            "week": 4,
+            "day": 7,
+            "absolute_day": 112,
+            "level": "A2+",
+            "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+          },
+          "vocabulary": {
+            "theme": "Reflecting on language progress and preparing for B1 / SFI D",
+            "words": [
+              "utveckling",
+              "stolt",
+              "nöjd",
+              "framsteg",
+              "självförtroende",
+              "fortsätta",
+              "öva",
+              "utmaning"
+            ],
+            "expressions": {
+              "active": [
+                "nästa steg"
+              ],
+              "useful_chunks": [
+                "När jag började på SFI var det svårt att...",
+                "Jag är stolt över att jag har lärt mig...",
+                "Min största utmaning är fortfarande att...",
+                "Mitt nästa steg är att börja på kurs D.",
+                "Hur tänker du fortsätta öva svenska i vardagen?"
+              ]
+            },
+            "usage_guidance": "Distribute reflection, pride, challenge, and next-step vocabulary naturally across both Emma and Tariq to cap off SFI Kurs C."
+          }
+        }
+      ]
+    }
+  ]
+}

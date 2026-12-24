@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_3",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 3,
+    "absolute_day": 94,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Expressing personal appreciation of a story, inferring implied meaning, and articulating a story's message.",
+    "one_sentence_goal": "Share your favorite part of a story, explain what you notice between the lines, and state what you think the message is.",
+    "real_life_context": "SFI Kurs C boksamtal (book discussion) with a classmate after reading a short novel or easy-reader chapter together."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Maria and Johan are preparing their reflections in an SFI boksamtal discussion group, sharing their favorite part of a short novel they read together, interpreting what is shown between the lines, and discussing the story's message."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling tycka (opinion), tro (interpretation/belief), tänka (reflection), and veta (fact) with att-clauses, som-clauses, and impersonal man.",
+      "desired_presence": "Include clear contrasts between tycka and tro across 4-5 turns, plus at least 2 uses of impersonal man when interpreting the story.",
+      "model_examples": [
+        "Min favoritdel var det sista kapitlet, som jag tyckte var både varmt och rörande.",
+        "Jag tror att budskapet handlar om att man måste våga prata ärligt med varandra.",
+        "Om man läser mellan raderna, märker man att systrarna egentligen saknar varandra."
+      ],
+      "name": "Recycling tycka, tro, tänka, and impersonal man for story interpretation"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "budskap",
+      "favoritdel",
+      "mellan raderna",
+      "kapitel",
+      "rörande",
+      "boksamtal",
+      "tydlig",
+      "förstå",
+      "känsla"
+    ],
+    "desired_presence": "Integrate at least 7 active words and 4 useful chunks smoothly as Maria and Johan compare personal impressions and interpretations.",
+    "theme": "Favorite parts, reading between the lines, and a story's message",
+    "useful_chunks": [
+      "Min favoritdel var när...",
+      "Jag tycker att det kapitlet var väldigt rörande.",
+      "Jag tror att författarens budskap är att...",
+      "Man måste läsa lite mellan raderna.",
+      "När jag läste slutet, tänkte jag på..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Maria and Johan agree that discussing the book together helped them notice more details, and they note down two key thoughts to share with the rest of the SFI group.",
+    "middle": "They compare their favorite chapters, discuss subtle clues between the lines using impersonal man and fronted om-clauses, and share what they think the message is.",
+    "opening": "At an SFI boksamtal session, Maria asks Johan which part of their shared class book he liked best and shares her own favorite chapter.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Contrast tycka, tro, and tänka repeatedly across turns while recycling budskap, favoritdel, and läsa mellan raderna."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which part or chapter each speaker chooses as their favoritdel and why it stood out to them.",
+      "What unspoken feelings or details the speakers discover by reading between the lines (mellan raderna).",
+      "What main message (budskap) the speakers believe the story wants to share."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Naming a favorite part of a story with Min favoritdel var... and a som-clause or när-clause.",
+      "Contrasting personal opinion (tycka) with interpretation (tro) when discussing a story's message (budskap).",
+      "Using impersonal man with läsa mellan raderna in a fronted om-clause with V2 inversion.",
+      "Describing an emotional chapter with accurate neuter adjective agreement (det sista kapitlet / ett rörande kapitel).",
+      "Reflecting on the ending with a fronted när-clause and tänka på (När jag läste..., tänkte jag på...)."
+    ]
+  }
+}

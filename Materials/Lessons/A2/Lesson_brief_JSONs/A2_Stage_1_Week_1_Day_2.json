@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_1_day_2",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 2,
+    "absolute_day": 2,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Sharing family status and asking or telling about occupations and studies.",
+    "one_sentence_goal": "Talk about family status, children, and jobs or studies using personal pronouns and presens verbs.",
+    "real_life_context": "Having friendly neighborly small talk in the courtyard of an apartment building in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Maria and Omar are adult neighbors chatting over coffee in the courtyard of their apartment building in Uppsala. They talk about their family status, whether they have children, and what they and their family members do for work or study."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Using subject personal pronouns (jag, du, han, hon, vi, ni, de) with presens verbs (är, har, jobbar, studerar) in simple SVO statements and yes/no or wh-questions about family and occupations.",
+      "desired_presence": "Frequent throughout the dialogue, naturally switching between jag, du, han, hon, vi, ni, and de when describing themselves and family members.",
+      "model_examples": [
+        "Jag är gift och vi har två barn.",
+        "Hon jobbar på sjukhus och han studerar svenska.",
+        "Vad jobbar du med och hur många barn har ni?"
+      ],
+      "name": "Personal pronouns (jag, du, han, hon, vi, ni, de) with family and work in presens"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "gift",
+      "sambo",
+      "singel",
+      "barn",
+      "yrke",
+      "jobba",
+      "studera",
+      "familj",
+      "lärare"
+    ],
+    "desired_presence": "Weave family-status terms and work or study vocabulary naturally into friendly neighborly small talk.",
+    "theme": "Family status, children, and occupations",
+    "useful_chunks": [
+      "Är du gift, sambo eller singel?",
+      "Har du barn?",
+      "Vad jobbar du med?",
+      "Vilket yrke har hon?",
+      "Han jobbar på kontor och hon studerar."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They wrap up their coffee break warmly and wish each other a good day.",
+    "middle": "They ask about family status (gift, sambo, singel), children, and each person's occupation or studies, referring to partners and children with han, hon, vi, and de.",
+    "opening": "Maria and Omar greet each other in the courtyard and start friendly small talk over coffee.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "high — recycle presens verbs (är, har, jobbar, studerar) across multiple personal pronouns"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify each speaker's family status and whether they have children.",
+      "Match each family member mentioned (han, hon, de) to their occupation or daily role.",
+      "Distinguish between who works and who studies in the conversation."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking about family status with Är du gift, sambo eller singel?",
+      "Saying you have children using Vi har ... barn.",
+      "Asking someone's occupation with Vad jobbar du med? or Vilket yrke har du?",
+      "Describing a partner's work or studies using han/hon + jobbar/studerar.",
+      "Referring to children or family members with de in a simple presens statement."
+    ]
+  }
+}

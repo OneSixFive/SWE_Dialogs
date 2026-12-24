@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_1_day_2",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 2,
+    "absolute_day": 30,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing winter holiday customs and asking for socially appropriate seasonal greetings.",
+    "one_sentence_goal": "Describe Swedish winter traditions (Lucia, jul, nyår) and ask for polite holiday greetings using Hur säger man?",
+    "real_life_context": "Talking with a neighbor in December about winter holidays and learning what greetings to say to neighbors and coworkers."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Anna and Omar are neighbors chatting by the mailboxes in their apartment building in December. Omar asks Anna about Lucia, jul, and nyår in Sweden, and wants to know the right polite greetings to say to neighbors and coworkers."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite adjective forms",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Use impersonal man to describe winter holiday habits and to ask about standard Swedish expressions with Hur säger man ...?, linking short main clauses with och, men, and för.",
+      "desired_presence": "High: include multiple man statements for Lucia, jul, and nyår plus at least two Hur säger man questions about polite holiday greetings.",
+      "model_examples": [
+        "På lucia tänder man ljus och sjunger fina sånger.",
+        "Man firar jul med familjen, men man firar ofta nyår med vänner.",
+        "Hur säger man till grannar i december?"
+      ],
+      "name": "Impersonal man for winter traditions and Hur säger man?"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "lucia",
+      "jul",
+      "nyår",
+      "högtid",
+      "ljus",
+      "vinter",
+      "julbord",
+      "hälsning",
+      "god jul",
+      "gott nytt år"
+    ],
+    "desired_presence": "Weave all three winter holidays and both seasonal greetings naturally into the hallway conversation.",
+    "theme": "Swedish winter holidays and polite seasonal greetings",
+    "useful_chunks": [
+      "Hur säger man till grannar och kollegor?",
+      "Man tänder många ljus, för vintern är mörk.",
+      "På julafton äter man julbord tillsammans.",
+      "God jul och gott nytt år!",
+      "Tack detsamma!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar practices the seasonal greeting with Anna, Anna replies warmly, and they wish each other a pleasant December week.",
+    "middle": "Anna explains what people do on Lucia, julafton, and nyår using impersonal man, and she teaches Omar which greetings fit neighbors and colleagues.",
+    "opening": "Anna and Omar meet in the lobby of their apartment building in early December; Omar notices candles in the windows and asks about the upcoming winter holidays.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat Hur säger man and man + present-tense verbs across all three winter holidays so the pattern becomes automatic."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which activities people typically do on Lucia, Christmas Eve, and New Year's Eve.",
+      "Why lighting candles is an important part of Swedish winter holidays.",
+      "Which polite Swedish greetings to use in December and how to respond to them."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Ask what one says to neighbors and colleagues in December using Hur säger man ...?",
+      "Explain that people light many candles because winter is dark using man and för.",
+      "State that people eat Christmas buffet food together on Christmas Eve using man.",
+      "Contrast celebrating Christmas with family and New Year with friends using man and men.",
+      "Give a polite seasonal greeting and reply using God jul och gott nytt år! and Tack detsamma!"
+    ]
+  }
+}

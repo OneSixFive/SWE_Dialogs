@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_4_day_3",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 3,
+    "absolute_day": 24,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving simple everyday reasons, declining an invitation politely, and contrasting plans.",
+    "one_sentence_goal": "Give simple reasons with 'för' and maintain accurate SVO word order with 'inte' across linked main clauses.",
+    "real_life_context": "Calling a friend to change afternoon plans due to rain, tiredness, or lack of time."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Two adult friends, Maria and Omar, talk on the phone on a rainy afternoon about taking a walk, grocery shopping, and resting. They give simple reasons with 'för' and practice keeping SVO word order and 'inte' after the verb in main clauses."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men, eller, så",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Giving simple reasons with 'för' and maintaining main-clause word order (subject + verb + 'inte') in both clauses joined by 'och', 'men', and 'för'.",
+      "desired_presence": "Feature 'för' at least 3-4 times alongside 'men' and main-clause 'inte' in short, clear SVO sentences.",
+      "model_examples": [
+        "Jag stannar hemma, för jag är trött.",
+        "Jag går inte på promenad, för det regnar.",
+        "Maria handlar mat, men hon lagar inte middag."
+      ],
+      "name": "Main-clause word order with 'för', 'men', and 'och'"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "promenad",
+      "vila",
+      "handla",
+      "stanna hemma",
+      "trött",
+      "regna",
+      "tid",
+      "gilla",
+      "kaffe"
+    ],
+    "desired_presence": "Include the everyday plan, weather, and reason words naturally in the phone call.",
+    "theme": "Everyday plans, excuses, and simple reasons",
+    "useful_chunks": [
+      "Jag stannar hemma, för jag är trött.",
+      "Vi går inte på promenad idag, för det regnar.",
+      "Jag har inte tid nu, men jag ringer senare.",
+      "Jag gillar kaffe och jag dricker gärna en kopp.",
+      "Han handlar mat idag, för kylskåpet är tomt."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree to rest now and check in again later for a simple coffee or chat.",
+    "middle": "Both explain why they are skipping a walk or staying home using 'för' and 'inte' in clear SVO clauses, while contrasting what they still need to do with 'men'.",
+    "opening": "Maria calls Omar in the afternoon to ask if he wants to go for a walk or grab coffee.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Reinforce 'S + V + inte' and 'för + S + V' across several short back-and-forth turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why one friend decides not to go for a walk today",
+      "What everyday errands or rest plans Maria and Omar each explain with 'för'",
+      "What alternative plan they settle on for later in the day"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Giving a simple reason with 'för' in SVO order ('Jag stannar hemma, för jag är trött.')",
+      "Placing 'inte' after the verb before 'för' ('Vi går inte på promenad idag, för det regnar.')",
+      "Placing 'inte' after the verb in the second clause after 'men' ('hon lagar inte middag')",
+      "Using 'har inte tid' with 'men' to promise a later call ('Jag har inte tid nu, men jag ringer senare.')",
+      "Giving a practical reason for grocery shopping with 'för' and a predicate adjective ('för kylskåpet är tomt')"
+    ]
+  }
+}

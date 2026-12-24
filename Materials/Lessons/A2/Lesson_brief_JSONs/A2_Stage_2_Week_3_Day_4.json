@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_3_day_4",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 4,
+    "absolute_day": 46,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reporting an absence, explaining a schedule clash, and agreeing on a practical solution",
+    "one_sentence_goal": "Explain a missed class or schedule problem and agree on a solution using V2 inversion and correct main-clause placement of inte.",
+    "real_life_context": "Speaking with an sfi or adult-education teacher about a missed lesson, sick child, or clashing work shift."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "After class, adult sfi student Lina talks to her teacher Johan about missing yesterday's lesson and a schedule clash with her work shift next Tuesday, working out how to report absence and stay on track."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "V2 inverted word order after fronted time/place expressions",
+      "present tense and preteritum",
+      "coordinating conjunctions and impersonal man",
+      "relative clause with som",
+      "noun, adjective, and possessive forms"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Combine fronted time or situation phrases (I går, På tisdag, Vid problem) with V2 inversion and main-clause satsadverbial (inte, alltid), including present-tense modal + subject + inte + infinitive (På tisdag kan jag inte komma).",
+      "desired_presence": "5-7 inverted main clauses handling absences, schedule clashes, and rules, using coordinating för/men rather than fronted subordinate clauses.",
+      "model_examples": [
+        "I går kom jag inte till lektionen, för mitt barn var sjukt.",
+        "På tisdag kan jag inte komma till kursen.",
+        "Vid problem kontaktar man alltid läraren i god tid."
+      ],
+      "name": "V2 inversion and main-clause inte placement when resolving school problems"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "problem",
+      "frånvaro",
+      "sjukanmälan",
+      "byta grupp",
+      "missa",
+      "hinna",
+      "kontakta",
+      "schema",
+      "i god tid"
+    ],
+    "desired_presence": "Use at least 7 active words and 4 useful chunks while keeping the tone polite, adult, and solution-oriented.",
+    "theme": "Handling schedule clashes and school problems",
+    "useful_chunks": [
+      "I går missade jag lektionen, för jag jobbade extra.",
+      "På tisdag kan jag inte komma i tid.",
+      "Nästa vecka krockar mitt jobb med schemat.",
+      "Vid problem skickar jag alltid ett meddelande till läraren.",
+      "På eftermiddagen hinner jag göra uppgifterna hemma."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Lina confirms her plan to complete the exercises at home and thanks Johan for the clear solution.",
+    "middle": "Lina explains yesterday's absence and next week's work clash using fronted time expressions and main-clause inte, and Johan explains practical options and school routines.",
+    "opening": "After class, Lina speaks with her sfi teacher Johan to apologize for missing yesterday's lesson and raise a schedule problem for next week.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat fronted time/situation starters (I går, På tisdag, Nästa vecka, Vid problem) paired with main-clause inte and alltid."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Lina missed yesterday's lesson and what clashes with her schedule next week",
+      "How Johan helps her catch up on the missed classwork or adjust her attendance",
+      "What routine students should follow when a schedule problem or absence comes up"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate an inverted past-tense sentence starting with I går and using inte to explain a missed lesson",
+      "Translate an inverted sentence with a fronted weekday and present-tense kan inte (e.g., På tisdag kan jag inte komma i tid)",
+      "Translate a sentence with a fronted time phrase explaining that work clashes with the schedule (krockar med schemat)",
+      "Translate a general school routine starting with Vid problem using impersonal man and alltid",
+      "Translate a practical solution starting with På eftermiddagen about having time (hinna) to finish exercises at home"
+    ]
+  }
+}

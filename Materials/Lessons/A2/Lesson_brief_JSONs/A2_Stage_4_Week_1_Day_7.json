@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_1_day_7",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 7,
+    "absolute_day": 91,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Integrating past trip storytelling, booking verification, local-info planning, and travel advice",
+    "one_sentence_goal": "Combine practical booking checks, local event planning, transport backup plans, and trip storytelling fluidly at SFI C level.",
+    "real_life_context": "Planning a weekend trip in Sweden with a friend while drawing on recent travel experience, hostel details, and local event listings."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation review",
+    "scenario": "Erik and Nora finalize plans for a weekend trip together: Erik briefly recaps a recent trip where he had a short train delay, they confirm their hostel booking and opening hours, pick a free local concert, and agree on a day-trip packing list and delay backup plan."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future with ska/vill/tänker",
+      "V2 inversion and variera fundamentet",
+      "huvudsats + bisats and fronted bisatser",
+      "hjälpverb (present & past, brukar) and reflexives",
+      "impersonal man and som-clauses"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Consolidate all weekly SFI C grammar targets in one natural conversation: V2 inversion, perfekt vs. preteritum, hjälpverb, and subordinate clauses (att, om, eftersom, som) with zero new grammar.",
+      "desired_presence": "Even, natural integration of all four weekly grammar pillars across past narration, booking verification, local-info planning, and travel advice.",
+      "model_examples": [
+        "Förra månaden åkte jag tåg dit och fick en kort försening, men i övrigt var jag jättenöjd.",
+        "Jag har redan bokat ett dubbelrum på vandrarhemmet eftersom frukost ingår i priset.",
+        "Om vi kommer fram före klockan sex kan vi gå på en gratis konsert som börjar på kvällen."
+      ],
+      "name": "Weekly mixed review: V2, perfekt vs. preteritum, hjälpverb, and bisatser"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "vandrarhem",
+      "boka",
+      "öppettider",
+      "gratis",
+      "konsert",
+      "tåg",
+      "försening",
+      "resa",
+      "utflykt",
+      "rekommendera"
+    ],
+    "desired_presence": "Recycle high-utility vocabulary from every day of the week smoothly within a single cohesive dialogue.",
+    "theme": "Weekly review: bookings, local events, and travel plans",
+    "useful_chunks": [
+      "Jag har redan bokat ett rum på...",
+      "Om tåget är försenat kan vi...",
+      "Jag kollade deras öppettider och...",
+      "Det bästa med min förra resa var...",
+      "Då borde vi också packa..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Erik and Nora confirm their train departure, agree on what to pack for a short excursion, and wrap up their weekend plan.",
+    "middle": "They review the hostel booking and opening hours, mention a free local concert they found, and make a calm backup plan in case of a train delay.",
+    "opening": "Erik briefly tells Nora about a recent train trip he enjoyed and transitions into finalizing their shared weekend getaway.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Broad, natural spiral review of all week-one themes, vocabulary, and grammar frames without introducing new rules."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Erik shares about his previous train trip, including the delay and why he was still satisfied",
+      "Which hostel booking details and free local concert they have already confirmed for their upcoming weekend",
+      "What backup plan for train delays and what packing recommendation they agree on"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Summarizing a past train trip with a short delay using a fronted time phrase and preteritum ('Förra månaden åkte jag tåg...')",
+      "Confirming a hostel booking in perfekt with an 'eftersom'-clause ('Jag har redan bokat... eftersom frukost ingår')",
+      "Referring to checked opening hours and a free local concert using a 'som'-clause ('Det finns en gratis konsert som...')",
+      "Making a travel backup plan with a fronted 'om'-clause and V2 inversion ('Om tåget är försenat kan vi...')",
+      "Giving a closing trip or packing recommendation with 'borde' and 'rekommendera' ('Då borde vi också packa...')"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_3_day_2",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 2,
+    "absolute_day": 72,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Checking whether errands are done and giving exact past times for payments and purchases",
+    "one_sentence_goal": "Contrast Swedish perfekt and preteritum accurately when talking about recent bills and purchases.",
+    "real_life_context": "Chatting with a colleague or friend in Sweden about recent online orders, invoices, and everyday purchases."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Sara and Karim are coworkers chatting during a fika break about recent bills, invoices, and online purchases, naturally shifting from asking whether something has happened (perfekt) to saying exactly when it happened (preteritum)."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "time adverbials distinguishing unfinished/present-relevant time (redan, än, ännu) from finished past time (igår, i morse, förra veckan)",
+      "V2 inversion after fronted past time adverbials (Igår beställde jag..., Förra veckan fick jag...)",
+      "huvudsats + bisats (Jag hoppas att paketet kommer imorgon)",
+      "hjälpverb + infinitiv"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Contrast perfekt (har + supinum) for asking or stating whether an action has happened up to now with preteritum for specifying when a finished action took place in the past.",
+      "desired_presence": "Clear, repeated contrast pairs across the dialogue so the shift from perfekt to preteritum is unmistakable.",
+      "model_examples": [
+        "Har du betalat tandläkarfakturan än? – Ja, jag betalade den i tisdags.",
+        "Jag har köpt en ny vinterjacka på nätet, och jag beställde den igår kväll.",
+        "Karim har inte fått paketet ännu, men han fick ett mejl i morse."
+      ],
+      "name": "Perfekt vs. preteritum contrast with time expressions"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "betala",
+      "räkning",
+      "faktura",
+      "köpa",
+      "beställa",
+      "paket",
+      "igår",
+      "förra veckan",
+      "redan"
+    ],
+    "desired_presence": "Pair purchasing and payment verbs directly with past and present-relevant time expressions throughout the conversation.",
+    "theme": "Recent bills, online orders, and finished vs. unfinished time",
+    "useful_chunks": [
+      "Har du redan köpt ...?",
+      "Ja, jag betalade den igår.",
+      "När beställde du den?",
+      "Jag fick fakturan förra veckan.",
+      "Jag har inte fått något svar ännu."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They wrap up their fika break by comparing what they still need to pay or pick up later in the week.",
+    "middle": "Sara and Karim exchange follow-up questions that move from general perfekt check-ins to concrete preteritum details with finished past time expressions like igår, i tisdags, and förra veckan.",
+    "opening": "During an afternoon fika break at work, Sara asks Karim whether he has already bought the winter jacket he mentioned earlier.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Model at least 4-5 clear perfekt-to-preteritum shifts paired with explicit time markers (än/redan vs. igår/förra veckan/i morse)."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which bill or purchase Sara has already paid for and the exact past time when she paid it",
+      "What Karim ordered online, when he placed the order, and what update he received this morning",
+      "Which payment or delivery is still unfinished and why it has not happened yet"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Perfekt yes/no question with än asking if someone has paid the invoice (Har du betalat fakturan än?)",
+      "Preteritum reply naming a specific finished time when you paid it (Ja, jag betalade den igår)",
+      "Preteritum wh-question asking when someone ordered an item online (När beställde du...?)",
+      "Negative perfekt statement saying you have not received the package or reply yet (har inte fått ... ännu)",
+      "V2 preteritum sentence starting with a past time expression such as Förra veckan or I morse"
+    ]
+  }
+}

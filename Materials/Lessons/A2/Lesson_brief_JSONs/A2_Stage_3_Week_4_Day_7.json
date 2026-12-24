@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_7",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 7,
+    "absolute_day": 84,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Synthesizing past work and study experience, highlighting personal strengths, explaining reasons and conditions, and stating future plans.",
+    "one_sentence_goal": "Combine past work and study experience, personal traits, fronted subordinate clauses with V2 inversion, and future plans in a realistic career counseling conversation.",
+    "real_life_context": "An adult SFI student meeting with a study and career counselor in Sweden to review their background, strengths, applications, and next steps."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ review",
+    "scenario": "Nadia meets with a study and career counselor, Henrik, at the adult education center. She summarizes her past education and work experience, describes her personal traits and why she wants to change jobs, and plans concrete next steps for her studies, job applications, and future employment in Sweden."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted subordinate clauses with main-clause V2 inversion (När..., Eftersom..., Om...)",
+      "variera fundamentet (subject, time, place, subordinate clause)",
+      "presens, preteritum, perfekt, and future plans (ska, vill, tänker, planerar att)",
+      "hjälpverb + infinitiv, past modals, subordinate inte, reflexive verbs, and impersonal man"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Synthesize the week's grammar in one natural conversation: fronted När-, Eftersom-, and Om-clauses with V2 inversion, varied sentence fronts, preteritum and perfekt for past experience, and ska, vill, tänker, or planerar att for future goals.",
+      "desired_presence": "Balanced, fluent integration of all three fronted clause types alongside past-to-future transitions and zero newly introduced grammar.",
+      "model_examples": [
+        "När jag bodde i mitt hemland, arbetade jag på kontor i fem år.",
+        "Eftersom jag är noggrann och social, vill jag söka ett nytt arbete inom kundservice.",
+        "Om jag får en praktikplats i höst, kan jag få mer svensk erfarenhet och sedan söka anställning."
+      ],
+      "name": "Capstone review: Fronted bisatser (När, Eftersom, Om) + past experience and future plans"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "arbete",
+      "erfarenhet",
+      "utbildning",
+      "egenskaper",
+      "ansökan",
+      "intervju",
+      "anställning",
+      "framtidsplaner",
+      "byta jobb"
+    ],
+    "desired_presence": "Recycle key work, study, and career vocabulary from across the week as Nadia moves smoothly from past background to future plans.",
+    "theme": "Career counseling capstone: work history, traits, applications, and future plans",
+    "useful_chunks": [
+      "När jag bodde i mitt hemland, jobbade jag med...",
+      "Jag har både utbildning och flera års erfarenhet.",
+      "Eftersom jag inte har svensk erfarenhet ännu, tänker jag börja med praktik.",
+      "Om du uppdaterar din ansökan, har du större chans att få en intervju.",
+      "Nästa termin ska jag fortsätta studera för att nå mina mål."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree on a concrete two-step plan for the coming term and set a follow-up meeting after Nadia sends her next application.",
+    "middle": "Nadia links her past work history (preteritum/perfekt) and personal strengths to her reasons for changing jobs, while Henrik offers realistic advice on applications, interviews, and internships using fronted Om- and Eftersom-clauses.",
+    "opening": "Henrik welcomes Nadia to the career counseling meeting and asks her to summarize her past education and work experience.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Consolidate all week-4 patterns (fronted När-, Eftersom-, and Om-clauses with V2 inversion, varied sentence fronts, and past-to-future transitions) without introducing new grammar."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What past education and work experience Nadia brings from her home country and Sweden",
+      "Which personal traits and reasons Nadia gives for wanting to change jobs",
+      "What concrete next steps Henrik and Nadia agree on for her studies and job applications"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Fronted När-clause in preteritum summarizing past work experience (När jag bodde i mitt hemland, arbetade jag...)",
+      "Fronted Eftersom-clause with subordinate 'inte' explaining a practical first step (Eftersom jag inte har svensk erfarenhet ännu, tänker jag...)",
+      "Connecting personal traits to a career goal using 'egenskaper' and 'byta jobb'",
+      "Fronted Om-clause with V2 inversion giving practical advice about an application and interview (Om du uppdaterar din ansökan, har du...)",
+      "Fronted future time phrase combining study plans and long-term goals (Nästa termin ska jag...)"
+    ]
+  }
+}

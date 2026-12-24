@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_2_day_7",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 7,
+    "absolute_day": 70,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Delivering a structured, balanced spoken argument and responding constructively to another speaker's points.",
+    "one_sentence_goal": "Synthesize the week's SFI C argumentation frames and subordinate clauses in a structured review discussion on health, exercise, and mobile phones.",
+    "real_life_context": "Practicing for an SFI Kurs C oral argumentation task with a classmate after school in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ review",
+    "scenario": "Elin and Samir are SFI Kurs C classmates rehearsing a structured speaking discussion after class, taking turns arguing pros and cons about everyday exercise for good health and mobile phone rules in daily life and school."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "opinion and argumentation frames (Jag anser att, Enligt min mening, Å ena sidan... å andra sidan, Det beror på)",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Consolidate the week's grammar by delivering structured spoken arguments that combine Jag anser att, Enligt min mening, Å ena sidan... å andra sidan, and Det beror på with huvudsats + bisats (eftersom, för att, när, om, att), V2 inversion, and subordinate inte.",
+      "desired_presence": "Natural integration of all four SFI C argumentation frames and at least four subordinate clauses (including subordinate inte) across the review dialogue.",
+      "model_examples": [
+        "Enligt min mening behöver alla vardagsmotion eftersom kroppen blir svag om man inte rör på sig.",
+        "Å ena sidan kan en app hjälpa mycket i undervisningen, å andra sidan tappar man fokus när telefonen distraherar.",
+        "Jag anser att man måste stänga av mobilen ibland, men det beror på om man väntar på ett viktigt samtal."
+      ],
+      "name": "Weekly review: SFI C argumentation frames with huvudsats + bisats and subordinate inte"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "vardagsmotion",
+      "hälsosam",
+      "fördel",
+      "nackdel",
+      "distrahera",
+      "undervisning",
+      "visa respekt",
+      "stänga av",
+      "tålamod",
+      "argument"
+    ],
+    "desired_presence": "Recycle at least eight of these weekly review words smoothly across both practice topics.",
+    "theme": "Weekly review: structured opinion and argumentation across health, phones, and learning",
+    "useful_chunks": [
+      "Enligt min mening är det viktigt att röra på sig varje dag.",
+      "Jag anser att man inte bör använda mobilen under undervisningen.",
+      "Å ena sidan finns det många fördelar, å andra sidan finns det tydliga nackdelar.",
+      "Det beror på om man använder telefonen som hjälpmedel eller som distraktion.",
+      "Mitt viktigaste argument är att man mår bättre när man har goda vanor."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They give each other encouraging feedback on presenting clear arguments with patience and feel confident about next week's SFI class discussion.",
+    "middle": "They take turns building structured arguments on exercise/health and mobile phones, weaving together Enligt min mening, Jag anser att, Å ena sidan... å andra sidan, Det beror på, and bisatser (eftersom, för att, när, om, att) with subordinate inte.",
+    "opening": "Elin and Samir meet after school to rehearse for an SFI C speaking discussion (en argumentation), choosing everyday exercise and mobile phone rules as their two practice topics.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle all four weekly opinion frames and subordinate-clause inte across both review topics without introducing new grammar."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What main argument (argument) Elin gives for combining everyday exercise (vardagsmotion) with healthy daily habits (hälsosam).",
+      "How Samir uses Å ena sidan... å andra sidan and Det beror på to evaluate mobile phones in daily life and teaching (undervisning).",
+      "What both classmates agree helps make a spoken argumentation in Swedish clear and calm (tålamod and concrete reasons)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Combining Enligt min mening + V2 inversion with eftersom and an om-clause containing subordinate inte (needing everyday exercise because the body gets weak if one does not move).",
+      "Weighing pros and cons of mobile phones with Å ena sidan... å andra sidan + V2 inversion using fördel, nackdel, and distrahera.",
+      "Stating a firm classroom rule stance with Jag anser att + subordinate inte using stänga av and visa respekt.",
+      "Adding nuance with Det beror på + om-clause (whether one uses the phone as a tool or a distraction during undervisning).",
+      "Summarizing a personal argument using mitt viktigaste argument är att... and a när- or eftersom-clause with recycled health or learning vocabulary (hälsosam, tålamod)."
+    ]
+  }
+}

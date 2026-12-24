@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_1",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 1,
+    "absolute_day": 92,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Introducing a book or series, describing the main character and setting, and giving a brief first impression.",
+    "one_sentence_goal": "Introduce a book or TV series by explaining who the main character is, where the story takes place, and why it feels engaging.",
+    "real_life_context": "Casual book or TV-series conversation with a classmate or friend over fika in Sweden, preparing for SFI Kurs C boksamtal."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Anna and Karim are having fika after an SFI class and talking about a Swedish book Anna is reading and a TV series Karim recently started, focusing on who the main character is and where each story takes place."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling som-clauses with present-tense story presentation (handla om, utspela sig) and V2 word order after fronted place or time phrases.",
+      "desired_presence": "Use 2-3 som-clauses to describe characters and places, plus at least 2 fronted place or time phrases with accurate V2 inversion.",
+      "model_examples": [
+        "Boken handlar om en ung kvinna som flyttar till en liten stad i norra Sverige.",
+        "I början av berättelsen utspelar sig allt i en lugn miljö vid havet.",
+        "Jag tycker att huvudpersonen är väldigt intressant, eftersom hon vågar börja om."
+      ],
+      "name": "Recycling som-clauses and V2 word order when introducing a story"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bok",
+      "serie",
+      "huvudperson",
+      "miljö",
+      "utspela sig",
+      "handla om",
+      "kapitel",
+      "spännande",
+      "författare"
+    ],
+    "desired_presence": "Weave at least 7 active words and 4 useful chunks organically into the dialogue as Anna and Karim compare their book and series.",
+    "theme": "Introducing a book or series: main character and setting",
+    "useful_chunks": [
+      "Boken handlar om en person som...",
+      "Den utspelar sig i...",
+      "Huvudpersonen är en kvinna som...",
+      "Jag har bara läst de första kapitlen.",
+      "Det låter verkligen spännande!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Karim decides to borrow the book from the library, and Anna recommends starting with the first two chapters before they compare impressions next week.",
+    "middle": "Anna describes the main character and the setting using som-clauses and fronted place phrases, while Karim asks follow-up questions about the chapters and whether the book is easy to follow.",
+    "opening": "Over fika after SFI class, Karim asks Anna what book or series she is currently reading, and Anna introduces a Swedish novel she started this week.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle handla om, utspela sig, huvudperson, miljö, and som-clauses naturally across both speakers' turns as they ask and answer details about the story."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Who the main character (huvudperson) of the book or series is and what situation they are in.",
+      "Where and in what kind of setting (miljö) the story takes place.",
+      "How far the speaker has read and why they find the book or series worth recommending."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing a book's topic with handla om and a som-clause describing the main character (huvudperson).",
+      "Stating where a story takes place using utspela sig and a fronted place or time phrase with V2 inversion.",
+      "Describing the setting (miljö) with accurate indefinite adjective agreement (e.g., en lugn miljö).",
+      "Mentioning reading progress in present perfect (har läst) with kapitel.",
+      "Giving a short personal impression using Jag tycker att... and spännande."
+    ]
+  }
+}

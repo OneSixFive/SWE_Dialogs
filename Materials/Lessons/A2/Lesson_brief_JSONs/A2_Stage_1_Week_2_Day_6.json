@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_2_day_6",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 6,
+    "absolute_day": 13,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Comparing two practical housing options across rooms, rent, and everyday convenience.",
+    "one_sentence_goal": "Compare two simple housing options in terms of rooms, rent, and distance to the bus or shop using det är, det finns, and men/inte.",
+    "real_life_context": "Discussing two realistic rental or housing listings with a friend or partner in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Friends Nora and Filip compare two everyday housing options—a two-room apartment in centrum with a balcony and a four-room house near the bus—looking at rooms, rent, and distance to shops and transit."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "common plural noun forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Contrasting two housing options clearly using det är vs. det finns, definite nouns (lägenheten, huset, hyran, området), and simple main-clause contrasts with men and inte.",
+      "desired_presence": "Clear parallel comparisons contrasting det är (location, rent, atmosphere) with det finns / har (rooms, balcony, nearby shop) without subordinate clauses or complex adjectives.",
+      "model_examples": [
+        "Lägenheten i centrum har två rum, men hyran är hög.",
+        "Huset ligger inte i centrum, men det ligger nära bussen.",
+        "I lägenheten finns det en balkong, och i huset finns det fyra rum."
+      ],
+      "name": "Contrasting two options with det är vs. det finns, definite nouns, and men/inte"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bostad",
+      "lägenhet",
+      "hus",
+      "villa",
+      "hyra",
+      "rum",
+      "balkong",
+      "område",
+      "centrum",
+      "nära"
+    ],
+    "desired_presence": "Use the housing, rent, and location words naturally as Nora and Filip weigh the two listings side by side.",
+    "theme": "Comparing two everyday housing options",
+    "useful_chunks": [
+      "Lägenheten ligger i centrum, nära affären.",
+      "Hyran i centrum är hög, men lägenheten har en balkong.",
+      "Huset har fyra rum och ett kök.",
+      "Området är lugnt och nära bussen.",
+      "Det är inte nära centrum, men hyran är låg."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Nora and Filip summarize the main trade-off between location and rent and say which option they like best.",
+    "middle": "They go point by point through size, number of rooms, balcony, rent, and distance to centrum, the shop, and the bus using short contrasting main clauses with men and inte.",
+    "opening": "Nora and Filip look at two housing options together—an apartment in the city center and a house outside centrum—and start comparing the basic facts.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Contrast lägenheten and huset repeatedly using parallel det är / det finns / har structures and simple men/inte pairs."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How the two housing options differ in number of rooms and balcony access.",
+      "How the two options compare in rent and location relative to centrum, a shop, and the bus.",
+      "Which housing option Nora or Filip prefers at the end and the simple reason they give."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Saying that the apartment is in the city center, near the shop (Lägenheten ligger i centrum, nära affären.).",
+      "Contrasting high rent with having a balcony using men (Hyran i centrum är hög, men lägenheten har en balkong.).",
+      "Stating that the house is not in the city center, but it is near the bus (Huset ligger inte i centrum, men det ligger nära bussen.).",
+      "Contrasting what exists in each home using det finns (I lägenheten finns det en balkong, och i huset finns det fyra rum.).",
+      "Describing a quiet neighborhood with low rent using det är and simple predicative adjectives (Området är lugnt, och hyran är låg.)."
+    ]
+  }
+}

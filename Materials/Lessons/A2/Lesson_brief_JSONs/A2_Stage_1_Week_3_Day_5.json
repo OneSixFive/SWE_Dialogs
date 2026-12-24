@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_3_day_5",
+  "course_position": {
+    "stage": 1,
+    "week": 3,
+    "day": 5,
+    "absolute_day": 19,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Discussing family living arrangements, alternating schedules, and visiting relatives",
+    "one_sentence_goal": "Talk practically and respectfully about modern family structures, living together or apart, and visiting relatives in Sweden.",
+    "real_life_context": "Chatting with a colleague over lunch about everyday family schedules and weekend visits to relatives"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Nora and Johan are coworkers eating lunch together at work. They discuss everyday family logistics and different modern family structures in Sweden—living with a sambo, parents who live separately, children staying every other week, and visiting relatives on weekends."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "en/ett nouns in singular and plural",
+      "indefinite adjective agreement (en, ett, plural, and predicative)",
+      "possessive pronouns: min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras",
+      "basic s-genitive",
+      "questions and main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses",
+      "reflexive possessives (sin/sitt/sina)",
+      "definite adjective forms",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Describe modern family structures, shared living, separation, and visiting routines in present-tense main clauses with possessives and main-clause negation inte.",
+      "desired_presence": "Combine affirmative and negative present-tense statements about living arrangements (bo tillsammans / bor inte tillsammans, vill skiljas) with possessives like min, vår/våra, and deras.",
+      "model_examples": [
+        "Jag och min sambo bor tillsammans i en liten lägenhet.",
+        "Ibland vill föräldrar skiljas, men barnen har två bra hem.",
+        "Vi bor inte nära våra släktingar, men vi besöker vår mormor på helgen."
+      ],
+      "name": "Present-tense family logistics with possessives and negation inte"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bo tillsammans",
+      "skiljas",
+      "sambo",
+      "föräldrar",
+      "släkting",
+      "hem",
+      "besöka",
+      "träffa",
+      "varannan vecka",
+      "helg"
+    ],
+    "desired_presence": "Use 8-9 active words naturally across practical, respectful adult dialogue about everyday family life.",
+    "theme": "Modern family structures and everyday family logistics",
+    "useful_chunks": [
+      "Vi bor tillsammans i ...",
+      "De bor inte tillsammans.",
+      "Barnen bor här varannan vecka.",
+      "Ibland vill föräldrar skiljas.",
+      "Vi besöker våra släktingar på helgen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Nora and Johan wish each other a nice weekend with their families and finish lunch.",
+    "middle": "Nora and Johan talk about living with a sambo, parents who do not live together, children living in two homes every other week, and practical weekend plans for visiting relatives.",
+    "opening": "Nora and Johan sit together during lunch at work and ask about each other's weekend family plans.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Recycle everyday family-logistics expressions (bo tillsammans, varannan vecka, besöka, på helgen) alongside possessives and negation inte."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify who lives together and how each family's everyday living arrangement works.",
+      "Understand alternating-week schedules or how often family members see each other.",
+      "Note concrete weekend plans for visiting parents or other relatives."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Saying two people live together using bo tillsammans (Vi bor tillsammans i en lägenhet.).",
+      "Negating a living arrangement with inte (Mina föräldrar bor inte tillsammans.).",
+      "Talking about separation naturally in present tense using skiljas (Ibland vill föräldrar skiljas.).",
+      "Describing an alternating-week routine (Barnen bor här varannan vecka.).",
+      "Saying you visit relatives on the weekend using våra (Vi besöker våra släktingar på helgen.)."
+    ]
+  }
+}

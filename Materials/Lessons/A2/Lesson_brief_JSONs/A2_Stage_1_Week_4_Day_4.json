@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_1_week_4_day_4",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 4,
+    "absolute_day": 25,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Stating favorite seasons, describing weather, and giving simple reasons and contrasts.",
+    "one_sentence_goal": "Talk about Swedish seasons and weather using indefinite and predicate adjectives connected with 'men' and 'för'.",
+    "real_life_context": "Making everyday small talk with a neighbor in Sweden about the four seasons and changing weather."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Neighbors Lina and David chat at the bus stop about Swedish seasons ('årstider') and weather. They share their favorite seasons, describe each season with simple adjectives, and explain why using 'men' and 'för'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Pairing seasons and weather descriptions (indefinite and predicate adjectives agreeing with en/ett/plural nouns) with 'men' and 'för' in two linked main clauses.",
+      "desired_presence": "Include all four seasons and at least 4 linked 'men' or 'för' statements featuring clear en/ett/plural adjective agreement.",
+      "model_examples": [
+        "Sommaren är min favorit, för vädret är varmt och ljust.",
+        "Jag tycker om vintern, men det är kallt och mörkt.",
+        "Våren är fin, för solen skiner och luften är frisk."
+      ],
+      "name": "Seasons and weather adjectives linked with 'men' and 'för'"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "årstid",
+      "vår",
+      "sommar",
+      "höst",
+      "vinter",
+      "väder",
+      "favorit",
+      "promenad",
+      "tycka om",
+      "gilla"
+    ],
+    "desired_presence": "Include all four season names, 'årstid', 'väder', and 'favorit' naturally across the small-talk dialogue.",
+    "theme": "Swedish seasons (årstider) and weather small talk",
+    "useful_chunks": [
+      "Vilken årstid är din favorit?",
+      "Sommaren är min favorit, för vädret är varmt.",
+      "Jag gillar våren, men vädret är ofta kallt.",
+      "Hösten har fina färger, men dagarna är korta.",
+      "Jag tycker om en lång promenad på våren."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree that every season in Sweden has something nice despite the shifting weather.",
+    "middle": "Lina and David compare spring, summer, autumn, and winter using predicate and indefinite adjectives, linking preferences with 'för' and contrasts with 'men'.",
+    "opening": "Lina and David chat while waiting at the bus stop and comment on the day's weather and which season they prefer.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Cycle through all four seasons with repeated 'tycker om / gillar', adjective agreement, and 'men / för'."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which Swedish season is Lina's favorite and the reason she gives with 'för'",
+      "What David likes and dislikes about the other seasons using 'men'",
+      "How the weather influences when they enjoy taking walks outdoors"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking someone which season is their favorite ('Vilken årstid är din favorit?')",
+      "Explaining a favorite season with 'för' and ett-word adjective agreement ('Sommaren är min favorit, för vädret är varmt.')",
+      "Contrasting liking spring or winter with cold weather using 'men' ('Jag gillar våren, men vädret är ofta kallt.')",
+      "Using plural adjective agreement to describe autumn colors and short days ('Hösten har fina färger, men dagarna är korta.')",
+      "Describing a walk using 'tycker om' and an indefinite adjective ('Jag tycker om en lång promenad på våren.')"
+    ]
+  }
+}

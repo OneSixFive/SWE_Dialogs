@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_1",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 1,
+    "absolute_day": 99,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Weighing pros and cons, contrasting alternatives, and adding supporting arguments in a balanced discussion.",
+    "one_sentence_goal": "Compare the pros and cons of living in a big city versus a smaller town using fluent two-sided argumentation frames.",
+    "real_life_context": "Talking with a colleague or friend in Sweden when weighing a move between a larger city and a smaller municipality."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Anna and her colleague Karim chat during an afternoon fika at work about whether Anna should stay in a big Swedish city or move to a smaller town nearby. They compare housing costs, commuting, peace and quiet, and everyday convenience from both sides."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Presenting balanced two-sided comparisons using 'Å ena sidan... å andra sidan...', 'däremot', and 'dessutom' while maintaining accurate V2 word order after fronted adverbials.",
+      "desired_presence": "Use 'Å ena sidan... å andra sidan...' at least twice, plus 'däremot' and 'dessutom' naturally across contrasting turns.",
+      "model_examples": [
+        "Å ena sidan finns det många jobb i storstaden, å andra sidan är hyrorna mycket höga.",
+        "I en småstad får man ofta mer lugn och ro. Däremot kan det vara längre till jobbet.",
+        "Dessutom blir det lättare att lära känna grannarna i ett mindre område."
+      ],
+      "name": "Two-sided comparison frames and contrast connectors (Å ena sidan... å andra sidan..., däremot, dessutom)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "fördel",
+      "nackdel",
+      "jämföra",
+      "trivsel",
+      "däremot",
+      "dessutom",
+      "storstad",
+      "småstad",
+      "hyra",
+      "lugn och ro"
+    ],
+    "desired_presence": "Weave at least 7-8 active words naturally into both speakers' comparisons of city and small-town life.",
+    "theme": "Living in the city vs. a smaller town (pros, cons, and everyday comfort)",
+    "useful_chunks": [
+      "Å ena sidan ..., å andra sidan ...",
+      "En stor fördel är att ...",
+      "En tydlig nackdel är att ...",
+      "Däremot tycker jag att ...",
+      "Dessutom får man ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Anna summarizes the two sides and says she will visit the smaller town on the weekend to compare commuting times and local neighborhoods before deciding.",
+    "middle": "Both speakers weigh housing costs, job options, quiet surroundings, and access to services using balanced two-sided contrasts and added supporting points.",
+    "opening": "Anna mentions over fika that she is considering moving from the city to a smaller town and asks Karim for his thoughts.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle two-sided framing and contrast connectors across 2-3 exchanges so V2 word order feels automatic."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify the main advantages and disadvantages Anna mentions about staying in the big city versus moving to a smaller town.",
+      "Explain why Karim thinks commuting distance and local services matter for everyday trivsel.",
+      "Determine what Anna decides to check or compare next before making her final moving decision."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a balanced city-vs-town comparison using 'Å ena sidan..., å andra sidan...' with correct V2 verb placement.",
+      "Translate a sentence introducing a key advantage with 'En stor fördel är att...'.",
+      "Translate a contrasting statement starting with 'Däremot' followed by inverted subject-verb order.",
+      "Translate an added point starting with 'Dessutom' describing everyday comfort ('trivsel') or peace and quiet ('lugn och ro').",
+      "Translate a sentence comparing rent ('hyra') and commute time between a big city and a smaller town using 'jämföra'."
+    ]
+  }
+}

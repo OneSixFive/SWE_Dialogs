@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_1_day_4",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 4,
+    "absolute_day": 4,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking for, stating, and confirming dates, birthdays, and scheduled appointments.",
+    "one_sentence_goal": "Ask and state calendar dates, course start dates, meetings, and birthdays using Swedish ordinal numbers.",
+    "real_life_context": "Checking course dates, appointments, and registration details at an SFI school reception desk."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Hanna visits the SFI reception desk in Stockholm to check her calendar with David, a school administrator. They verify today's and tomorrow's dates, the start date of her next course module, an upcoming meeting date, and Hanna's birthday on her registration form."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de",
+      "basic main-clause negation with inte",
+      "ordinal numbers and dates"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Asking and stating calendar dates in Swedish using den + ordinal number + month (första, andra, tredje, femte, etc.) alongside Vilket datum är det...? and När börjar...?",
+      "desired_presence": "Central to the whole dialogue; both speakers ask for, state, and confirm multiple dates with ordinal numbers.",
+      "model_examples": [
+        "Vilket datum är det idag? — Det är den första oktober.",
+        "Kursen börjar den tredje november.",
+        "När fyller du år? — Jag fyller år den femte maj."
+      ],
+      "name": "Ordinal numbers and dates (ordningstal och datum)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "datum",
+      "månad",
+      "idag",
+      "imorgon",
+      "första",
+      "andra",
+      "tredje",
+      "fylla år",
+      "möte",
+      "börja"
+    ],
+    "desired_presence": "Use ordinal numbers, months, idag, and imorgon naturally as Hanna and David verify calendar entries.",
+    "theme": "Calendar dates, ordinal numbers, months, and appointments",
+    "useful_chunks": [
+      "Vilket datum är det idag?",
+      "Det är den andra oktober imorgon.",
+      "När börjar kursen?",
+      "Vi har ett möte den tredje maj.",
+      "Jag fyller år den femte april."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna writes down the confirmed dates, thanks David, and says goodbye.",
+    "middle": "They confirm today's and tomorrow's dates, check when the course starts and when her meeting is, and verify Hanna's birthday on the form, including one correction using inte.",
+    "opening": "Hanna greets David at the SFI reception desk and asks to check her upcoming dates on the calendar.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "high — repeat the pattern den + ordinal number + month across several calendar dates"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify today's date and tomorrow's date as confirmed at the reception desk.",
+      "Recall the exact start date of the course and the date of Hanna's scheduled meeting.",
+      "Catch the date correction regarding Hanna's birthday on her registration form."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking for today's date with Vilket datum är det idag?",
+      "Stating today's or tomorrow's date using Det är den första/andra ...",
+      "Asking when a course or meeting starts with När börjar ...?",
+      "Saying you have an appointment on a date using Vi har ett möte den tredje ...",
+      "Stating a birthday with Jag fyller år den femte ..."
+    ]
+  }
+}

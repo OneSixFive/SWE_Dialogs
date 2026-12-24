@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_1_day_1",
+  "course_position": {
+    "stage": 3,
+    "week": 1,
+    "day": 1,
+    "absolute_day": 57,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking how people feel, describing common illness symptoms, and giving reasons with eftersom.",
+    "one_sentence_goal": "Describe how you and others feel and explain common symptoms using huvudsats + eftersom + bisats.",
+    "real_life_context": "Everyday workplace or social check-ins in Sweden when someone is unwell or absent due to illness (SFI C: Hur mår de?)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "During a morning coffee break at their office, Sara and Erik talk about how they feel today and why two of their coworkers are home sick with different symptoms."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and preteritum",
+      "basic modal verbs in present (kan, måste, vill, ska)",
+      "V2 inversion and main-clause satsadverbial",
+      "tycka, tänka, tro, veta and som-clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supine)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "pluskvamperfekt",
+      "conditional with skulle",
+      "subordinate-clause inte placement (introduced on Day 3)"
+    ],
+    "main_focus": {
+      "description": "Attach a subordinate clause introduced by eftersom after a main clause to explain why someone feels unwell or stays home, keeping straight subject-before-verb order inside the bisats.",
+      "desired_presence": "Use 4-5 natural huvudsats + eftersom + bisats sentences with affirmative subordinate clauses describing symptoms and feelings.",
+      "model_examples": [
+        "Jag mår dåligt i dag eftersom jag är förkyld och har feber.",
+        "Hon stannar hemma eftersom hon har ont i halsen.",
+        "Han kommer inte till jobbet eftersom han har huvudvärk och hosta."
+      ],
+      "name": "Huvudsats + bisats with eftersom (explaining symptoms and feelings)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "må bra",
+      "må dåligt",
+      "sjuk",
+      "förkyld",
+      "feber",
+      "hosta",
+      "huvudvärk",
+      "ha ont i",
+      "halsen",
+      "magen"
+    ],
+    "desired_presence": "Weave at least 7 active symptom words naturally into both speakers' turns.",
+    "theme": "Describing symptoms and how people feel",
+    "useful_chunks": [
+      "Hur mår du i dag?",
+      "Jag mår dåligt eftersom jag är förkyld.",
+      "Jag har ont i halsen och lite feber.",
+      "Hur mår de andra på jobbet?",
+      "Han är hemma eftersom han har ont i magen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sara wishes Erik a smooth rest of the workday and hopes their sick coworkers feel better soon.",
+    "middle": "They compare symptoms across themselves and two absent colleagues, giving clear reasons with eftersom for how each person feels.",
+    "opening": "Sara and Erik greet each other during a morning coffee break and ask how everyone in the office is feeling today.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle hur mår, må bra/dåligt, symptom expressions, and huvudsats + eftersom + bisats 4-5 times across the dialogue."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify which symptoms Erik and the two absent coworkers have today.",
+      "Explain why each unwell person is staying home or feeling bad based on the eftersom-clauses.",
+      "Distinguish who feels fine (mår bra) from who feels unwell (mår dåligt) in the workplace update."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Ask how someone is feeling today (Hur mår du i dag?).",
+      "Explain feeling unwell because of a cold using eftersom (Jag mår dåligt eftersom jag är förkyld.).",
+      "Describe having a sore throat and fever in present tense (Jag har ont i halsen och feber.).",
+      "Explain why a colleague is at home using eftersom and stomach ache (Han är hemma eftersom han har ont i magen.).",
+      "Describe a colleague's headache and cough in present tense (Hon har huvudvärk och hosta i dag.)."
+    ]
+  }
+}

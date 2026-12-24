@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_1_week_4_day_1",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 1,
+    "absolute_day": 22,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing Friday evening habits, expressing simple likes, and contrasting two ideas.",
+    "one_sentence_goal": "Explain and discuss Swedish 'fredagsmys' and simple Friday evening plans by linking two main clauses with 'och' and 'men'.",
+    "real_life_context": "Chatting with a colleague on Friday afternoon about weekend relaxation habits in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Two adult coworkers, Anna and Karim, chat over coffee in the office break room on Friday afternoon. Anna explains what 'fredagsmys' means in Sweden, and they compare their simple Friday evening plans using 'och' and 'men'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Linking two full main clauses with coordinating conjunctions 'och' (addition) and 'men' (contrast) while keeping straight SVO main-clause word order and placing 'inte' after the verb.",
+      "desired_presence": "Use 'och' and 'men' naturally across at least 4-5 turns so both speakers join two short main clauses cleanly.",
+      "model_examples": [
+        "Vi äter tacos och vi tittar på film.",
+        "Jag är trött på fredagar, men jag gillar fredagsmys.",
+        "Vi köper chips, men vi köper inte godis."
+      ],
+      "name": "Coordinating conjunctions 'och' and 'men' (huvudsats + huvudsats)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "fredagsmys",
+      "helg",
+      "vila",
+      "chips",
+      "film",
+      "soffa",
+      "middag",
+      "tycka om",
+      "gilla"
+    ],
+    "desired_presence": "Weave most active words naturally into the workplace chat about Friday plans and relaxing at home.",
+    "theme": "Fredagsmys and Friday evening relaxation",
+    "useful_chunks": [
+      "Vad gör ni på fredagar?",
+      "Vi har fredagsmys hemma och vi tittar på film.",
+      "Jag tycker om en lugn kväll i soffan.",
+      "Jag är trött efter jobbet, men jag gillar helgen.",
+      "Vi äter middag tidigt och vi vilar länge."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They wish each other a nice weekend and look forward to relaxing at home that evening.",
+    "middle": "Anna describes her typical Friday evening routine using 'och' and 'men', and Karim shares what he likes to eat and do to unwind.",
+    "opening": "Anna and Karim chat in the office break room on Friday afternoon and ask about each other's plans for the evening.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Reuse 'och', 'men', and 'fredagsmys' across 4-5 turns with simple SVO clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How Anna explains the Swedish tradition of fredagsmys to Karim",
+      "What specific Friday evening plans Anna and Karim each mention",
+      "The contrast Karim expresses between feeling tired after work and enjoying the weekend"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Connecting two Friday evening activities with 'och' in straight SVO order (e.g., 'Vi äter middag och vi tittar på film.')",
+      "Contrasting feeling tired after work with enjoying the weekend using 'men'",
+      "Expressing a simple like about a calm evening using 'tycker om' and an indefinite adjective ('en lugn kväll')",
+      "Negating the second main clause after 'men' with 'inte' after the verb ('men vi köper inte godis')",
+      "Asking a colleague a simple question about Friday habits ('Vad gör ni på fredagar?')"
+    ]
+  }
+}

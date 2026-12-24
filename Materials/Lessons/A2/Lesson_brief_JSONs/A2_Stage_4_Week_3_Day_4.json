@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_4",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 4,
+    "absolute_day": 102,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Generalizing about everyday habits, comparing transport choices, and explaining practical and environmental reasons.",
+    "one_sentence_goal": "Compare everyday transport habits and their cost and environmental impact using impersonal 'man'.",
+    "real_life_context": "Everyday conversations with neighbors or coworkers in Sweden about commuting by bike, bus, train, or car."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Neighbors Lina and David chat at the bike rack outside their apartment building in Sweden, comparing commuting by bicycle, public transport, and car across different seasons, focusing on saving money, convenience, and the environment."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Making general statements and everyday comparisons with impersonal 'man' combined with fronted 'Om'-clauses, 'eftersom', and 'däremot'.",
+      "desired_presence": "Use impersonal 'man' frequently (at least 5-6 times across the dialogue) with accurate V2 inversion when a clause or time phrase is fronted.",
+      "model_examples": [
+        "Om man cyklar till jobbet sparar man både pengar och tid, och samtidigt gör man något bra för miljön.",
+        "På vintern brukar man ofta välja kollektivtrafiken, eftersom vägarna kan vara hala.",
+        "Med bil kommer man snabbt fram på helgen, men däremot kostar bensin och parkering mycket."
+      ],
+      "name": "Impersonal 'man' in everyday comparisons and seasonal habits"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "kollektivtrafik",
+      "cykla",
+      "spara pengar",
+      "jämföra",
+      "eftersom",
+      "däremot",
+      "pendla",
+      "miljö",
+      "månadskort",
+      "bil"
+    ],
+    "desired_presence": "Include 7-8 active words naturally while comparing bikes, buses, trains, and cars.",
+    "theme": "Transport choices, commuting habits, budget, and environment",
+    "useful_chunks": [
+      "Om man cyklar till jobbet sparar man ...",
+      "På vintern brukar man ofta ...",
+      "Man slipper ... när man ...",
+      "Däremot tar det längre tid att ...",
+      "Det är bättre för miljön eftersom ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "David decides to fix his bike before spring so he can cycle on sunny days while keeping his transit pass for bad weather.",
+    "middle": "They compare cycling, taking the bus or train, and driving a car in terms of cost, time, weather, and the environment using impersonal 'man' generalizations.",
+    "opening": "Lina meets her neighbor David at the apartment building's bicycle rack as she is locking up her bike after commuting home.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Use impersonal 'man' repeatedly in both main clauses and fronted 'Om'-clauses to reinforce natural Swedish generalization patterns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Compare the reasons Lina gives for cycling to work with the reasons David prefers public transport in winter.",
+      "Identify the financial and environmental trade-offs they mention regarding owning a car.",
+      "Explain what seasonal commuting habit David says he wants to try when spring arrives."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a fronted 'Om man...'-sentence describing how cycling to work saves money ('spara pengar') and helps the environment ('miljö').",
+      "Translate a seasonal generalization starting with 'På vintern' using impersonal 'man' and 'brukar' about public transport ('kollektivtrafik').",
+      "Translate a sentence using 'Man slipper...' paired with a 'när man...'-clause about avoiding traffic or parking costs.",
+      "Translate a contrasting sentence with 'Däremot' comparing commuting ('pendla') by bus versus driving a car ('bil').",
+      "Translate an explanation using 'eftersom' about why a monthly transit pass ('månadskort') is practical."
+    ]
+  }
+}

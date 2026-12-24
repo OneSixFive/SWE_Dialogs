@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_4_day_6",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 6,
+    "absolute_day": 27,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Summarizing basic story elements (character, setting, plot) and explaining why you like a story.",
+    "one_sentence_goal": "Chat simply about a short book or TV story's 'huvudperson', 'miljö', and 'handling' and explain what you like using 'för'.",
+    "real_life_context": "Discussing an easy-to-read Swedish book or TV story with a classmate in an SFI reading circle."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "SFI classmates Nora and Erik chat at a café about a short, easy-to-read Swedish book. They describe the main character ('huvudperson'), setting ('miljö'), and plot ('handling') in present tense and explain what they like with 'för'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Summarizing a book or TV story in present tense and giving simple opinions and reasons using 'för', 'men', and 'och' in main clauses without relying on subordinate clauses.",
+      "desired_presence": "Include at least 3-4 opinion/summary turns using 'för', 'men', and 'och' strictly in present-tense main clauses.",
+      "model_examples": [
+        "Huvudpersonen heter Lisa och hon bor i en liten stad.",
+        "Miljön är en vanlig lägenhet, men handlingen är spännande.",
+        "Jag tycker om boken, för handlingen är enkel och intressant."
+      ],
+      "name": "Describing a story and giving simple opinions with 'för' and 'men'"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bok",
+      "huvudperson",
+      "miljö",
+      "handling",
+      "favorit",
+      "handla om",
+      "spännande",
+      "tycka om",
+      "gilla"
+    ],
+    "desired_presence": "Use 'bok', 'huvudperson', 'miljö', 'handling', and 'favorit' naturally while talking about the story.",
+    "theme": "Talking simply about a book or TV story (Läsa bok)",
+    "useful_chunks": [
+      "Vad handlar boken om?",
+      "Huvudpersonen bor i en liten stad och hon jobbar i en affär.",
+      "Miljön är en vanlig lägenhet, men handlingen är spännande.",
+      "Jag tycker om boken, för språket är lätt.",
+      "Boken är min favorit, för huvudpersonen är rolig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Erik recommends trying the book, and Nora agrees to borrow or read it over the weekend.",
+    "middle": "Erik describes the main character ('huvudperson'), setting ('miljö'), and plot ('handling') in present tense, and both say what they like and why using 'för' and 'men'.",
+    "opening": "Nora and Erik sit in a café after SFI class and Nora asks about the short Swedish book Erik is reading.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Reuse 'huvudperson', 'miljö', 'handling', and 'för' in short present-tense SVO statements."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Who the main character (huvudperson) is and where the story is set (miljö)",
+      "What the short book or TV story is about (handling) in simple present tense",
+      "Why Nora or Erik likes the story, based on the reasons given with 'för'"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking what a book is about ('Vad handlar boken om?')",
+      "Introducing the main character and connecting two facts with 'och' ('Huvudpersonen bor i en liten stad och hon jobbar i en affär.')",
+      "Contrasting an everyday setting with an exciting plot using 'men' ('Miljön är en vanlig lägenhet, men handlingen är spännande.')",
+      "Giving a simple reason for liking a book using 'tycker om' and 'för' ('Jag tycker om boken, för språket är lätt.')",
+      "Calling a book your favorite and explaining why with 'för' ('Boken är min favorit, för huvudpersonen är rolig.')"
+    ]
+  }
+}

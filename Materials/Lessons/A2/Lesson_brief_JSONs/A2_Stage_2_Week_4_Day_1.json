@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_2_week_4_day_1",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 1,
+    "absolute_day": 50,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving and reacting to personal opinions and practical study advice",
+    "one_sentence_goal": "Express personal opinions about effective study habits using tycka and simple att-clauses.",
+    "real_life_context": "Chatting with a classmate during a school break about how to study Swedish more effectively"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Anna and Karim are adult SFI Kurs C classmates chatting over coffee during a break at school. Karim studied late last night and still forgot several words, so Anna shares practical study tips about taking short breaks, repeating words, taking notes, and sleeping well, using tycka to express her opinions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and preteritum",
+      "V2 inverted word order and main-clause satsadverbial",
+      "basic comparative forms (bättre)",
+      "infinitive with att after adjectives (bra att repetera)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Using tycka + simple affirmative att-clauses (and tycka om) to share personal opinions about practical study habits.",
+      "desired_presence": "Use tycka + att-clause at least four times across both speakers to state and ask for opinions about study techniques.",
+      "model_examples": [
+        "Jag tycker att korta pauser hjälper mycket.",
+        "Jag tycker att det är bättre att repetera lite varje dag.",
+        "God sömn är jätteviktig, tycker jag."
+      ],
+      "name": "Expressing opinions with tycka + simple att-clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "tycka",
+      "studera",
+      "studieteknik",
+      "tips",
+      "repetera",
+      "anteckna",
+      "paus",
+      "sömn",
+      "bättre"
+    ],
+    "desired_presence": "Weave at least 7 of the active words naturally into the conversation about study routines and tips.",
+    "theme": "Practical study tips and healthy study routines",
+    "useful_chunks": [
+      "Jag tycker att det är bra att...",
+      "Vad tycker du om den här studietekniken?",
+      "Jag tycker att det funkar bättre att ta korta pauser.",
+      "Jag repeterar alltid nya ord på kvällen.",
+      "Tack för tipset, det testar jag i dag!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Karim thanks Anna for the practical advice, picks one tip to try tonight, and they head back to class.",
+    "middle": "Anna shares her opinions on effective study habits—taking short breaks, repeating words daily, and getting enough sleep—while Karim reacts and compares them with his own routine.",
+    "opening": "Anna and Karim meet during a coffee break at SFI and Karim mentions that he feels tired after studying late last night.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle tycka + simple att-clauses naturally across 4-5 turns so the learner sees the opinion frame repeatedly in context."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify which specific study habits Anna recommends to help remember new Swedish words.",
+      "Check what Karim finds difficult about studying late in the evening and what he decides to test next.",
+      "Recognize why both speakers agree that short breaks and good sleep make studying more effective."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Expressing an opinion about breaks with tycka + att-clause (Jag tycker att korta pauser hjälper mycket.)",
+      "Stating that repeating words every day works better using bättre (Jag tycker att det är bättre att repetera varje dag.)",
+      "Asking a classmate's opinion about a study technique (Vad tycker du om den här studietekniken?)",
+      "Using a main-clause adverb with present tense to describe a study habit (Jag repeterar alltid nya ord på kvällen.)",
+      "Reacting warmly to a tip with V2 inverted word order (Tack för tipset, det testar jag i dag!)"
+    ]
+  }
+}

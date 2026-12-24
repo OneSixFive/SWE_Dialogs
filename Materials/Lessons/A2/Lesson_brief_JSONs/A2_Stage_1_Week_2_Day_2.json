@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_1_week_2_day_2",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 2,
+    "absolute_day": 9,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Listing and asking about the rooms inside an apartment.",
+    "one_sentence_goal": "Name and ask about the different rooms in an apartment using accurate en and ett singular forms with har and det finns.",
+    "real_life_context": "Chatting with a new neighbor in an apartment building in Sweden about apartment layouts."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "New neighbors Karim and Anna meet in the stairwell and talk about the different rooms in their apartments, including how many rooms they have and which rooms have windows."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "common plural noun forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Naming rooms in a home with accurate indefinite singular gender (en hall vs. ett rum, ett kök, ett vardagsrum, ett sovrum, ett badrum, ett fönster) using har and det finns.",
+      "desired_presence": "Frequent, natural use of en and ett room nouns with har and det finns across both speakers' turns.",
+      "model_examples": [
+        "Lägenheten har en hall, ett kök och ett badrum.",
+        "Det finns ett vardagsrum och ett sovrum.",
+        "I köket finns det ett fönster."
+      ],
+      "name": "Indefinite singular en/ett nouns for rooms with har and det finns"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "rum",
+      "hall",
+      "kök",
+      "vardagsrum",
+      "sovrum",
+      "badrum",
+      "fönster",
+      "granne",
+      "olika rum"
+    ],
+    "desired_presence": "Use all five core room names plus hall, fönster, and granne naturally as the neighbors describe their layouts.",
+    "theme": "Rooms in an apartment",
+    "useful_chunks": [
+      "Hur många rum har din lägenhet?",
+      "Den har två rum och kök.",
+      "Det finns en hall och ett badrum.",
+      "Har du ett sovrum eller två sovrum?",
+      "Det finns ett fönster i köket också."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They wish each other a good day and agree to say hello again in the building soon.",
+    "middle": "Karim lists the rooms in his apartment with en/ett nouns and det finns; Anna asks follow-up questions about the number of rooms and compares her own rooms simply.",
+    "opening": "Karim and Anna meet in the stairwell of their apartment building, introduce themselves as neighbors, and start talking about their apartments.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Repeat en hall alongside ett-nouns (ett kök, ett vardagsrum, ett sovrum, ett badrum, ett fönster) in both questions and short answers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How many rooms Karim's apartment has and which specific rooms he mentions.",
+      "How Anna's apartment layout differs from Karim's (for example, number of bedrooms or presence of a window).",
+      "Which room both neighbors mention when talking about windows or everyday space."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking how many rooms a neighbor's apartment has (Hur många rum har din lägenhet?).",
+      "Using the Swedish apartment-size phrase for two rooms and a kitchen (Den har två rum och kök.).",
+      "Listing en hall and ett badrum with det finns (Det finns en hall och ett badrum.).",
+      "Asking whether someone has one bedroom or two bedrooms (Har du ett sovrum eller två sovrum?).",
+      "Saying that there is a window in the kitchen using det finns and i (I köket finns det ett fönster.)."
+    ]
+  }
+}

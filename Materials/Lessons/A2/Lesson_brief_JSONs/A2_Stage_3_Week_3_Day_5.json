@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_3_week_3_day_5",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 5,
+    "absolute_day": 75,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking to return or exchange an item and understanding store policies and consumer rights",
+    "one_sentence_goal": "Handle returns, exchanges, receipts, and store credit in Sweden using hjälpverb and consumer-rights vocabulary.",
+    "real_life_context": "Returning or exchanging clothes at a retail counter in Sweden and understanding öppet köp, kvitto, and tillgodokvitto."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Hanna visits a Swedish clothing store and talks to store clerk David about returning or exchanging a sweater she bought on sale, discussing receipts, öppet köp, store credit, and consumer rights."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "perfekt vs. preteritum when describing the purchase (Jag köpte den förra lördagen / Jag har inte använt den)",
+      "huvudsats + bisats (Jag undrar om jag får byta den)",
+      "V2 inversion after fronted adverbials (Tyvärr har vi inte..., Istället kan du få...)",
+      "skulle vilja + infinitiv for polite customer requests"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Use hjälpverb (får, kan, måste, skulle vilja) + infinitiv to ask politely about returns and explain store policies and consumer rights clearly in active voice.",
+      "desired_presence": "At least 6-7 natural uses of får, kan, måste, and skulle vilja paired with return/exchange verbs and consumer vocabulary.",
+      "model_examples": [
+        "Jag har köpt den här tröjan hos er, men jag vill gärna byta den mot en större storlek.",
+        "Du får lämna tillbaka tröjan inom trettio dagar, men du måste visa kvittot.",
+        "Vi har inte öppet köp på reavaror, så du kan få ett tillgodokvitto istället."
+      ],
+      "name": "Consumer rights and store policies with hjälpverb (får, kan, måste, skulle vilja)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "konsument",
+      "kundens rättigheter",
+      "kvitto",
+      "tillgodokvitto",
+      "byta",
+      "lämna tillbaka",
+      "öppet köp",
+      "bytesrätt",
+      "tröja",
+      "storlek"
+    ],
+    "desired_presence": "Use consumer-rights and return vocabulary consistently so the learner hears the distinction between kvitto, tillgodokvitto, byta, and lämna tillbaka.",
+    "theme": "Consumer rights, returning items, receipts, and store credit",
+    "useful_chunks": [
+      "Jag skulle vilja byta den här tröjan.",
+      "Får jag lämna tillbaka den och få pengarna tillbaka?",
+      "Har du kvittot kvar?",
+      "Som konsument har du rätt att reklamera en trasig vara.",
+      "Du kan få ett tillgodokvitto som gäller i ett år."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna decides between exchanging for a different size or taking store credit, thanks David for explaining the store policy clearly, and leaves satisfied.",
+    "middle": "David checks whether Hanna still has the receipt, explains the difference between öppet köp, bytesrätt, and tillgodokvitto using får, kan, and måste, and clarifies a consumer's right to complain about a faulty item.",
+    "opening": "Hanna approaches the counter at a clothing store in Sweden, greets David, and explains that she bought a sweater there last week and would like to exchange or return it.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle får/kan/måste + infinitiv alongside key consumer-rights terms (kvitto, tillgodokvitto, byta, lämna tillbaka)."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Hanna wants to return or exchange the sweater she bought last week",
+      "What store rules David explains about receipts (kvitto), öppet köp, and store credit (tillgodokvitto)",
+      "What Hanna decides to do in the end after hearing her options as a consumer"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Polite request using skulle vilja + infinitiv to exchange a sweater (skulle vilja byta den här tröjan)",
+      "Permission question with Får jag + infinitiv asking to return an item for a refund (Får jag lämna tillbaka den...)",
+      "Rule statement with måste + infinitiv about showing the receipt (du måste visa kvittot)",
+      "Option statement with kan + infinitiv explaining store credit (du kan få ett tillgodokvitto)",
+      "Active statement about a consumer's right to complain about a faulty product (Som konsument har du rätt att reklamera...)"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_1_day_5",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 5,
+    "absolute_day": 33,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Comparing cultural customs and life-event traditions between Sweden and another country.",
+    "one_sentence_goal": "Compare Swedish wedding traditions (bröllop och vigsel) with customs in another country using impersonal man and possessive phrases.",
+    "real_life_context": "Discussing an upcoming wedding invitation with a friend at a café and comparing Swedish wedding norms with traditions from home."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Sara and Filip are friends meeting at a café after Sara receives an invitation to a coworker's wedding in Sweden. Filip explains typical Swedish wedding customs (vigsel, speeches, gifts), and Sara compares them with how people celebrate weddings in her home country."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite and definite adjective forms (den/det/de + -a)",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Compare wedding customs across countries using impersonal man with V2 inversion (I Sverige ..., I mitt hemland ...), possessive pronouns, coordinating conjunctions (och, men, eller), and definite/indefinite adjectives.",
+      "desired_presence": "High: include balanced comparisons between Sweden and Sara's home country using man, possessives (mitt/ditt hemland), and both indefinite and definite noun phrases.",
+      "model_examples": [
+        "I Sverige har man ofta en kort vigsel i kyrkan eller i stadshuset.",
+        "I mitt hemland bjuder man in många gäster till det stora bröllopet.",
+        "Man håller tal och sjunger sånger, men man dansar också sent på kvällen."
+      ],
+      "name": "Comparing wedding customs with man, possessives, and coordinating conjunctions"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bröllop",
+      "vigsel",
+      "gäst",
+      "present",
+      "hemland",
+      "kultur",
+      "kyrka",
+      "ring",
+      "tradition"
+    ],
+    "desired_presence": "Integrate wedding ceremony, reception, and cross-cultural vocabulary naturally across both speakers' perspectives.",
+    "theme": "Weddings (bröllop och vigsel) in Sweden and abroad",
+    "useful_chunks": [
+      "I Sverige har man vigsel och fest samma dag.",
+      "I mitt hemland firar man bröllop i flera dagar.",
+      "Gästerna ger en fin present till paret.",
+      "Man håller roliga tal vid den stora middagen.",
+      "Hur firar man bröllop i ditt hemland?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Filip says he looks forward to attending a wedding in Sara's culture someday, and they finish their coffee while talking about gift ideas.",
+    "middle": "Filip describes typical Swedish wedding customs with man, and Sara compares them with weddings in her home country using I mitt hemland, men, and och.",
+    "opening": "Sara and Filip meet at a café; Sara mentions that she has an invitation to her first Swedish wedding and asks Filip what a typical vigsel and bröllop are like.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Alternate I Sverige + verb + man and I mitt hemland + verb + man to make cultural comparison structures clear and memorable."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How a typical Swedish wedding ceremony (vigsel) and party are structured.",
+      "The main differences between weddings in Sweden and weddings in Sara's home country.",
+      "What guests typically give and do during the wedding dinner."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Ask how people celebrate weddings in someone's home country using Hur firar man ... i ditt hemland?",
+      "State that in Sweden people often have a short ceremony in church or city hall using man and eller.",
+      "Contrast celebrating a wedding for one day vs. several days using I mitt hemland, man, and men.",
+      "Say that the guests give a nice gift to the couple using an indefinite adjective (en fin present).",
+      "Describe giving funny speeches at the big dinner using man and den stora middagen."
+    ]
+  }
+}

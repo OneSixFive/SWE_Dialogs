@@ -152,6 +152,13 @@ class LessonProgressSyncResponse(BaseModel):
     current_lesson_id: str
 
 
+class LessonProgressResetResponse(BaseModel):
+    reset_count: int
+    course_level: str
+    stage_number: int
+    current_lesson_id: str
+
+
 class LessonSessionUpsertRequest(BaseModel):
     state: dict[str, Any]
     generated_lesson: dict[str, Any] | None = None

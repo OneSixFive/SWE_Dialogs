@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_7",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 7,
+    "absolute_day": 105,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Synthesizing balanced argumentation, nuanced opinion-giving, and practical advice across everyday adult topics.",
+    "one_sentence_goal": "Hold a fluent, balanced two-sided discussion and give practical advice across familiar everyday topics in Sweden.",
+    "real_life_context": "Open-ended adult conversations with friends or classmates in Sweden about everyday priorities, habits, and practical choices."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation review",
+    "scenario": "Friends Sofia and Lukas meet at a local library café for a relaxed catch-up about balancing everyday life in Sweden—work, study, budget, commuting, and evening screen habits. They share nuanced opinions, weigh pros and cons, and exchange practical, realistic advice."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Weekly consolidation integrating balanced opinion frames ('Å ena sidan... å andra sidan...', 'Det beror på...', 'Enligt min mening...'), impersonal 'man', 'borde'/'brukar', and fronted subordinate clauses ('Om', 'När', 'Eftersom') with fluent V2 word order.",
+      "desired_presence": "Blend at least one two-sided comparison, one nuanced 'Det beror på...'-qualification, one practical 'borde'/advice turn, and two fronted subordinate clauses with impersonal 'man'.",
+      "model_examples": [
+        "Å ena sidan vill man spara tid i vardagen, å andra sidan borde man tänka på både hälsan och ekonomin.",
+        "Det beror på vilken livssituation man har, men enligt min mening hjälper tydliga rutiner väldigt mycket.",
+        "Om man inte tar pauser från skärmen på kvällen sover man ofta sämre dagen efter."
+      ],
+      "name": "Weekly review: integrated opinion frames, impersonal man, hjälpverb, and fronted bisatser"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "åsikt",
+      "argument",
+      "balans",
+      "vardag",
+      "ekonomi",
+      "hälsa",
+      "kollektivtrafik",
+      "skärmtid",
+      "rekommendera",
+      "jämföra"
+    ],
+    "desired_presence": "Recycle 8-10 core weekly words smoothly across opinion, comparison, and advice turns.",
+    "theme": "Weekly mixed review: everyday priorities, balance, and practical advice",
+    "useful_chunks": [
+      "Å ena sidan ..., å andra sidan ...",
+      "Det beror på vad man prioriterar.",
+      "Enligt min mening borde man ...",
+      "Om man vill få bättre balans kan man ...",
+      "Ett praktiskt råd är att ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both friends summarize one small, realistic adjustment they will test in the coming week and agree to check in again over coffee.",
+    "middle": "They move smoothly across familiar adult topics—budgeting, commuting, evening screen habits, and daily routines—balancing two-sided arguments with practical recommendations and varied sentence openings.",
+    "opening": "Friends Sofia and Lukas meet at a library café to catch up and talk about how to make everyday life in Sweden smoother, healthier, and more affordable.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Integrate and recycle all key Week 3 frames naturally without introducing any new grammatical structures."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Summarize the two-sided pros and cons Sofia and Lukas discuss regarding saving time versus protecting health and finances in everyday life.",
+      "Identify the practical advice Lukas gives Sofia about commuting and cutting down evening screen time.",
+      "Explain how both speakers qualify their views using personal priorities rather than giving one rigid rule for everyone."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a balanced two-sided sentence using 'Å ena sidan..., å andra sidan...' with impersonal 'man' and 'borde' about everyday life ('vardag'), health ('hälsa'), and finances ('ekonomi').",
+      "Translate a nuanced response using 'Det beror på vad man prioriterar' when comparing ('jämföra') different daily habits.",
+      "Translate an opinion sentence opening with 'Enligt min mening borde man...' about using public transport ('kollektivtrafik') or managing time.",
+      "Translate a conditional sentence with a fronted 'Om man inte...'-clause (correct negation placement + V2 main clause) about evening screen time ('skärmtid').",
+      "Translate a practical recommendation framed with 'Ett praktiskt råd är att...' or 'rekommendera' aimed at better everyday balance ('balans')."
+    ]
+  }
+}

@@ -136,8 +136,8 @@ final class CurriculumStore: ObservableObject {
     }
 
     private func lessonOrder(_ lhs: LessonPayload, _ rhs: LessonPayload) -> Bool {
-        if lhs.courseLevel.rawValue != rhs.courseLevel.rawValue {
-            return lhs.courseLevel.rawValue < rhs.courseLevel.rawValue
+        if lhs.courseLevel.sortOrder != rhs.courseLevel.sortOrder {
+            return lhs.courseLevel.sortOrder < rhs.courseLevel.sortOrder
         }
         if lhs.coursePosition.stage != rhs.coursePosition.stage {
             return lhs.coursePosition.stage < rhs.coursePosition.stage

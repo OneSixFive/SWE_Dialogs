@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_1_week_3_day_4",
+  "course_position": {
+    "stage": 1,
+    "week": 3,
+    "day": 4,
+    "absolute_day": 18,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Clarifying family connections and talking about different people's households and relatives",
+    "one_sentence_goal": "Contrast possessive pronouns and use basic s-genitives to talk clearly about your own and other people's families.",
+    "real_life_context": "Chatting with a neighbor in the courtyard about partners, siblings, and extended family"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Maria and David are neighbors chatting over coffee in their courtyard. They ask about each other's partners (sambo, man, fru), children, and relatives, contrasting possessive pronouns and using simple s-genitives to clarify who is related to whom."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "en/ett nouns in singular and plural",
+      "indefinite adjective agreement (en, ett, plural, and predicative)",
+      "possessive pronouns: min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras",
+      "basic s-genitive",
+      "questions and main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses",
+      "reflexive possessives (sin/sitt/sina)",
+      "definite adjective forms",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Contrast possessive pronouns across persons (min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras) and express family links with basic s-genitive (Marias bror, min systers man), placing hans/hennes/deras only where Swedish does not require reflexive sin/sitt/sina.",
+      "desired_presence": "Include clear question-and-answer contrasts between min/din, at least two third-person possessives (hans/hennes/deras) in grammatically safe subject or distinct-subject positions, vår/vårt/våra, and at least two basic s-genitives.",
+      "model_examples": [
+        "Bor din syster nära, eller bor hon långt bort?",
+        "Hennes sambo heter Jonas, och deras barn är glada.",
+        "Vår granne känner Marias bror och min systers man."
+      ],
+      "name": "Possessive pronouns contrast and basic s-genitive"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "sambo",
+      "man",
+      "fru",
+      "barn",
+      "syster",
+      "bror",
+      "kusin",
+      "granne",
+      "namn"
+    ],
+    "desired_presence": "Integrate 7-9 active words naturally while pairing them with varied possessives and s-genitives.",
+    "theme": "Partners, relatives, and family connections",
+    "useful_chunks": [
+      "Vad heter din sambo?",
+      "Var bor dina föräldrar?",
+      "Hennes bror bor i ...",
+      "Vårt hus ligger nära ...",
+      "Min systers man jobbar i ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Maria and David say goodbye in the courtyard and mention seeing each other and their families again soon.",
+    "middle": "Maria and David ask about each other's partners, siblings, and relatives, naturally alternating between min/din/vår, third-person hans/hennes/deras in subject or non-reflexive positions, and s-genitives like Marias bror and min systers man.",
+    "opening": "Maria and David run into each other in their courtyard and start a friendly conversation about their households and families.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Contrast pairs of possessives in Q&A exchanges (e.g., din -> min, hennes/deras as subjects) and repeat at least two clear s-genitive phrases."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Trace exact family relationships expressed with s-genitives (such as whose brother, partner, or husband is mentioned).",
+      "Match possessive pronouns (din, hans, hennes, vår, deras) to the correct speaker, relative, or household.",
+      "Identify where different relatives live or work based on the conversation."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking a neighbor about their partner or parents using din or dina (Vad heter din sambo? / Var bor dina föräldrar?).",
+      "Referring to someone else's sibling in subject position with hans or hennes (Hennes bror bor i Malmö.).",
+      "Describing a shared home using vårt with an ett-noun (Vårt hus ligger nära parken.).",
+      "Describing another household's home using deras (Deras lägenhet är ljus och stor.).",
+      "Expressing a family relationship with a basic s-genitive (Min systers man jobbar här. / Marias bror är snäll.)."
+    ]
+  }
+}

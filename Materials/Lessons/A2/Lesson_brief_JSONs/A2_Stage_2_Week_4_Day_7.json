@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_4_day_7",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 7,
+    "absolute_day": 56,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reflecting on past learning experiences, evaluating progress, and stating future study plans",
+    "one_sentence_goal": "Combine past experiences in preteritum, V2 word order, and tycka/tänka/tro/veta in a fluent end-of-stage conversation.",
+    "real_life_context": "Reflecting with a classmate over fika on how your Swedish studies went this month and how you plan to study next week"
+  },
+  "dialogue_task": {
+    "difficulty": "A2 review",
+    "scenario": "Sofia and Henrik are adult SFI Kurs C classmates catching up over fika at the end of the month. They look back on past study habits and class experiences in preteritum, share what they now know works best, give opinions on their progress with pronunciation and motivation, and state concrete study plans for next week using V2 inversion and tycka/tänka/tro/veta."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tänka, tro, and veta",
+      "simple att-clauses",
+      "present tense and preteritum",
+      "V2 inverted word order and main-clause satsadverbial",
+      "relative clause with som",
+      "basic comparative and superlative forms (bättre, bäst, flest, vanligast, minst)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Stage 2 capstone integration: combining past experiences in preteritum and V2 inverted word order with present-tense opinions (tycka), plans (tänka), guesses (tro), facts (veta), and basic comparisons.",
+      "desired_presence": "Include at least two preteritum turns with V2 time-fronting and at least one clear, idiomatic use of each verb: tycka, tänka, tro, and veta.",
+      "model_examples": [
+        "Förra månaden studerade jag varje kväll, men jag tog nästan inga pauser.",
+        "Nu vet jag att sömn hjälper, och nästa månad tänker jag planera bättre.",
+        "Jag tycker att mitt uttal blir bättre, och jag tror att provet går bra."
+      ],
+      "name": "Stage 2 review: preteritum, V2 inversion, and tycka/tänka/tro/veta"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "tycka",
+      "tänka",
+      "tro",
+      "veta",
+      "studera",
+      "uttal",
+      "tålamod",
+      "motivation",
+      "råd",
+      "bättre"
+    ],
+    "desired_presence": "Recycle at least 8 of the active words naturally across past reflections, current opinions, and upcoming study plans.",
+    "theme": "Reflecting on past study habits, progress, and next steps",
+    "useful_chunks": [
+      "Förra veckan testade jag ett nytt tips.",
+      "Nu vet jag att korta pauser funkar bäst för mig.",
+      "Nästa vecka tänker jag öva mer på uttalet.",
+      "Jag tycker att det går mycket bättre nu.",
+      "Jag tror att vi klarar kursen bra."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both classmates express optimism about finishing Kurs C well, exchange one final piece of advice, and say see you on Monday.",
+    "middle": "They contrast past study habits and school experiences (preteritum + V2 inversion) with what they now know (veta), think (tycka), believe about the upcoming exam (tro), and plan to do next week (tänka + bare infinitive).",
+    "opening": "Sofia and Henrik chat at a café at the end of the month, reflecting on their first weeks in SFI Kurs C and how their study habits changed.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Integrate preteritum narration, V2 inversion, and all four cognitive verbs (tycka, tänka, tro, veta) smoothly without introducing new grammar structures."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Compare how Sofia studied last month (past habits in preteritum) with what she knows and plans to do now.",
+      "Identify what Henrik thinks has improved most in his Swedish and what he plans to practice next week.",
+      "Distinguish each speaker's known facts (veta), personal opinions (tycka), plans (tänka), and expectations for the course (tro)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Narrating a past study experiment with V2 time-fronting and preteritum (Förra veckan testade jag ett nytt tips.)",
+      "Stating a learned fact with V2 inversion, veta + att-clause, and superlative bäst (Nu vet jag att korta pauser funkar bäst för mig.)",
+      "Stating a next-week study plan with V2 inversion and tänka + bare infinitive (Nästa vecka tänker jag öva mer på uttalet.)",
+      "Giving a personal opinion about progress using tycka + att-clause and bättre (Jag tycker att det går mycket bättre nu.)",
+      "Sharing an optimistic belief about the course using tro + att-clause (Jag tror att vi klarar kursen bra.)"
+    ]
+  }
+}

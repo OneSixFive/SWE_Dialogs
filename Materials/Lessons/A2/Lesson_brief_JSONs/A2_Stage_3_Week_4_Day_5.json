@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_5",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 5,
+    "absolute_day": 82,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking for clarification about a payslip, explaining everyday salary and tax basics, and comparing full-time and part-time work terms.",
+    "one_sentence_goal": "Check a Swedish payslip and discuss salary, tax, working hours, and vacation basics with a colleague using varied sentence fronts and fronted subordinate clauses.",
+    "real_life_context": "Two colleagues sitting in a workplace break room while one helps the other read their first Swedish payslip."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "David shows his first Swedish payslip to his colleague Nora in the workplace break room. Nora helps him understand the main lines—salary, tax, overtime, and vacation—and explains how pay differs when working full-time compared to part-time."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "variera fundamentet (place, time, and fronted Om-/Eftersom-/När-clauses with V2 inversion)",
+      "impersonal man in presens",
+      "subordinate-clause inte (Om du inte förstår...)",
+      "hjälpverb + infinitiv (kan, måste, får)"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Alternate between fronted place/document phrases (På lönespecifikationen..., I Sverige...) and fronted Om-, När-, and Eftersom-clauses with V2 inversion when explaining everyday workplace terms in active voice.",
+      "desired_presence": "Consistent across Nora's explanations and David's clarifying questions, pairing impersonal 'man' with clean V2 inversion.",
+      "model_examples": [
+        "På lönespecifikationen ser man både lön och skatt.",
+        "Eftersom jag jobbar heltid, får jag en fast månadslön.",
+        "Om du inte förstår en rad, kan du alltid fråga chefen."
+      ],
+      "name": "Variera fundamentet (place, time, and fronted bisats) for workplace basics"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "kollega",
+      "lönespecifikation",
+      "lön",
+      "skatt",
+      "semester",
+      "heltid",
+      "deltid",
+      "månadslön",
+      "övertid"
+    ],
+    "desired_presence": "Explain all core payslip and work-condition terms clearly in active, everyday Swedish without passive constructions.",
+    "theme": "Payslips, salary, tax, working hours, and vacation",
+    "useful_chunks": [
+      "På lönespecifikationen ser du hur mycket skatt du betalar.",
+      "När man jobbar heltid, har man oftast en fast månadslön.",
+      "Om man arbetar övertid, får man extra lön.",
+      "I Sverige har man rätt till semester varje år.",
+      "Om något ser konstigt ut, kan du prata med chefen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "David feels relieved now that the payslip makes sense and notes that he can always check with their manager if a question comes up later.",
+    "middle": "Nora walks him through monthly pay, tax, full-time versus part-time hours, overtime, and vacation rights using varied sentence fronts and impersonal 'man'.",
+    "opening": "David asks his colleague Nora during a break if she has a few minutes to look at his first Swedish payslip with him.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat key payslip terms (lönespecifikation, lön, skatt, semester, heltid, deltid) and V2 inversion after fronted place phrases and Om-/När-clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which items on David's payslip he asks Nora to explain",
+      "What Nora explains about working full-time versus part-time and working overtime",
+      "What Nora advises David to do if something on the payslip looks unclear or wrong"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Fronted place phrase with V2 inversion describing what appears on a payslip (På lönespecifikationen ser man...)",
+      "Fronted Eftersom-clause explaining full-time monthly pay (Eftersom jag jobbar heltid, får jag...)",
+      "Fronted Om-clause with impersonal 'man' explaining overtime pay (Om man arbetar övertid, får man...)",
+      "Fronted Om-clause with subordinate 'inte' advising when to ask the manager (Om du inte förstår..., kan du...)",
+      "Fronted place phrase stating annual vacation rights in Sweden (I Sverige har man rätt till semester varje år)"
+    ]
+  }
+}

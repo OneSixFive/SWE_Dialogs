@@ -88,9 +88,24 @@ struct LessonsHomeView: View {
                                                         sessionStore.markCompleted(lessonID: lesson.id)
                                                     },
                                                     onMarkWeekComplete: { week in
-                                                        for lesson in week.lessons {
-                                                            sessionStore.markCompleted(lessonID: lesson.id)
-                                                        }
+                                                        sessionStore.markManyCompleted(
+                                                            lessonIDs: week.lessons.map(\.id),
+                                                            generationStore: generationStore
+                                                        )
+                                                    },
+                                                    hasIncompleteEarlier: { lesson in
+                                                        curriculumStore.lessons
+                                                            .prefix { $0.id != lesson.id }
+                                                            .contains { !sessionStore.state(for: $0.id).isCompleted }
+                                                    },
+                                                    onMarkAllEarlierComplete: { lesson in
+                                                        let earlierIDs = curriculumStore.lessons
+                                                            .prefix { $0.id != lesson.id }
+                                                            .map(\.id)
+                                                        sessionStore.markManyCompleted(
+                                                            lessonIDs: earlierIDs,
+                                                            generationStore: generationStore
+                                                        )
                                                     }
                                                 )
                                                 .id(week.id)
@@ -205,6 +220,14 @@ struct LessonsHomeView: View {
                 guard phase == .active else { return }
                 Task {
                     await sessionStore.uploadDirtySessions()
+                }
+            }
+            .onReceive(NotificationCenter.default.publisher(for: .lessonCompletionsDidReset)) { _ in
+                sessionStore.clearCompletedFlagsLocally { lessonID in
+                    generationStore.generatedLesson(for: lessonID) != nil
+                }
+                Task {
+                    await sessionStore.syncFromBackend(generationStore: generationStore)
                 }
             }
             .navigationDestination(for: String.self) { lessonID in
@@ -588,6 +611,8 @@ private struct LessonPathWeekSection: View {
     let onLessonTap: (LessonPayload) -> Void
     let onMarkLessonComplete: (LessonPayload) -> Void
     let onMarkWeekComplete: (LessonPathWeek) -> Void
+    let hasIncompleteEarlier: (LessonPayload) -> Bool
+    let onMarkAllEarlierComplete: (LessonPayload) -> Void
 
     private static let stepsPerRow = 7
 
@@ -646,6 +671,10 @@ private struct LessonPathWeekSection: View {
                         },
                         onMarkWeekComplete: {
                             onMarkWeekComplete(week)
+                        },
+                        hasIncompleteEarlier: hasIncompleteEarlier(lesson),
+                        onMarkAllEarlierComplete: {
+                            onMarkAllEarlierComplete(lesson)
                         }
                     )
                     .id(lesson.id)
@@ -698,6 +727,8 @@ private struct LessonPathStep: View {
     let onTap: () -> Void
     let onMarkLessonComplete: () -> Void
     let onMarkWeekComplete: () -> Void
+    let hasIncompleteEarlier: Bool
+    let onMarkAllEarlierComplete: () -> Void
 
     private var tint: RetroKeyTint {
         if isActive { return .accent }
@@ -761,6 +792,13 @@ private struct LessonPathStep: View {
                 Label("Markera veckan som klar", systemImage: "checkmark.circle.fill")
             }
             .disabled(isWeekCompleted)
+
+            Button {
+                onMarkAllEarlierComplete()
+            } label: {
+                Label("Markera alla tidigare som klara", systemImage: "checklist")
+            }
+            .disabled(!hasIncompleteEarlier)
         }
     }
 

@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_3_day_5",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 5,
+    "absolute_day": 47,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Sharing personal memories and describing past school routines",
+    "one_sentence_goal": "Talk about your own school days by combining fronted past-time expressions with V2 inversion and preteritum verbs.",
+    "real_life_context": "Informal conversation with a colleague or friend in Sweden comparing childhood school experiences (min skoltid)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "During a lunch break at work, friends and colleagues Hanna and David reminisce about their own school days (min skoltid), talking about teachers, subjects, grades (betyg), exams (prov), and how school in the past (förr) differed from today."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig)",
+      "present tense and preteritum",
+      "coordinating conjunctions and impersonal man",
+      "relative clause with som",
+      "noun, adjective, and possessive forms"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Pair fronted past-time expressions (Förr, På min skoltid, I grundskolan, Då, Efter skolan) with V2 inverted preteritum verbs and main-clause satsadverbial to narrate past school experiences.",
+      "desired_presence": "6-8 preteritum main clauses with fronted past-time expressions, including at least 3 with inte, alltid, or ofta placed directly after the subject.",
+      "model_examples": [
+        "Förr gick jag i en liten skola nära mitt hem.",
+        "På min skoltid hade vi alltid mycket läxor och många prov.",
+        "Då fick vi betyg tidigt, men vi använde inte datorer i klassrummet."
+      ],
+      "name": "Fronted past-time expressions with V2 inversion and preteritum"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "skoltid",
+      "förr",
+      "betyg",
+      "prov",
+      "ämne",
+      "sträng",
+      "snäll",
+      "tycka om",
+      "skoluniform"
+    ],
+    "desired_presence": "Integrate at least 7 active words and 4 useful chunks organically across both speakers' childhood memories.",
+    "theme": "School memories and past education (Min skoltid)",
+    "useful_chunks": [
+      "På min skoltid började dagen klockan åtta.",
+      "Förr hade vi inte datorer i skolan.",
+      "I grundskolan tyckte jag alltid om historia.",
+      "Då var våra lärare ganska stränga.",
+      "Efter skolan spelade jag ofta fotboll med mina klasskamrater."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna and David note how much school life has changed compared with today and wrap up their lunch break.",
+    "middle": "They trade stories about teachers, favorite subjects, exams, grades, and after-school routines using fronted past-time expressions with preteritum verbs and satsadverbial.",
+    "opening": "Over lunch at work, colleagues Hanna and David start comparing what their own school days (min skoltid) were like when they grew up.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Anchor past-tense narration with recurring fronted time markers (Förr, På min skoltid, I grundskolan, Då, Efter skolan) followed immediately by a preteritum verb."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Hanna's and David's schools and teachers were like during their childhood school days",
+      "Which subjects they liked and how tests (prov) and grades (betyg) worked back then",
+      "One clear difference between their past school days and schools in Sweden today"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a preteritum sentence starting with Förr and using inte about school in the past (e.g., Förr hade vi inte datorer i skolan)",
+      "Translate a sentence starting with På min skoltid stating when the school day started or what routines pupils had",
+      "Translate a sentence starting with I grundskolan using tyckte om and alltid in inverted word order",
+      "Translate a sentence starting with Då describing teachers or receiving grades (betyg) in preteritum",
+      "Translate a sentence starting with Efter skolan about an after-school activity with classmates using ofta"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_4_day_2",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 2,
+    "absolute_day": 23,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Offering alternatives and stating practical consequences while shopping.",
+    "one_sentence_goal": "Shop for weekend groceries in Sweden and express simple choices and consequences using 'eller' and 'så'.",
+    "real_life_context": "Doing Friday afternoon grocery shopping in a busy Swedish supermarket on a budget."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Partners Sara and Johan go grocery shopping in a busy Swedish 'mataffär' before the weekend. They choose snacks with 'eller' and react to a long checkout line and a tight budget using 'så'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Linking two main clauses with 'eller' (alternatives) and 'så' (practical consequence) while preserving straight SVO word order after 'så' (subject before verb).",
+      "desired_presence": "Include at least 2-3 clear uses of 'eller' and 2-3 clear uses of 'så' with SVO word order in the dialogue.",
+      "model_examples": [
+        "Vill du ha frukt eller vill du ha chips?",
+        "Kön är lång, så vi väntar lite.",
+        "Pengarna räcker inte, så jag köper bara frukt."
+      ],
+      "name": "Coordinating conjunctions 'eller' and 'så' in main clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "handla",
+      "mataffär",
+      "kö",
+      "stå i kö",
+      "pengar",
+      "räcka",
+      "frukt",
+      "chips",
+      "kassa"
+    ],
+    "desired_presence": "Use the grocery store, queue, and budget words naturally as Sara and Johan shop and check out.",
+    "theme": "Weekend grocery shopping and budgeting",
+    "useful_chunks": [
+      "Vi handlar i en stor mataffär före helgen.",
+      "Vill du ha frukt eller vill du ha chips?",
+      "Kön vid kassan är lång, så vi väntar.",
+      "Pengarna räcker inte, så vi köper inte allt.",
+      "Jag står i kö här och du hämtar mjölk."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They finish paying for the essentials and head home ready for the weekend.",
+    "middle": "They choose between fruit and chips using 'eller', notice the long checkout line, and adjust their basket with 'så' when their budget is tight.",
+    "opening": "Sara and Johan meet outside a big Swedish grocery store before the weekend to plan what they need to buy.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Repeat 'eller' and 'så' in clear SVO main clauses across multiple shopping decisions."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What weekend snack or grocery choices Sara and Johan weigh with 'eller'",
+      "Why they have to wait in the grocery store and what they do as a result",
+      "What adjustment they make because their money is not enough"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Offering a choice between two snacks in a question with 'eller' ('Vill du ha frukt eller vill du ha chips?')",
+      "Stating a consequence with 'så' while keeping SVO word order ('Kön är lång, så vi väntar.')",
+      "Using 'räcker inte' with 'så' to show a budget decision ('Pengarna räcker inte, så jag köper bara frukt.')",
+      "Describing shopping in a grocery store and standing in line ('handlar i en stor mataffär', 'står i kö')",
+      "Splitting two practical store tasks cleanly with 'och' ('Jag står i kö här och du hämtar mjölk.')"
+    ]
+  }
+}

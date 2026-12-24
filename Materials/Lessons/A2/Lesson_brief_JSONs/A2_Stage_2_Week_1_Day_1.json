@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_1_day_1",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 1,
+    "absolute_day": 29,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking about and explaining general cultural traditions and seasonal routines using impersonal man.",
+    "one_sentence_goal": "Explain how people in Sweden celebrate Midsommar using the impersonal pronoun man in present-tense main clauses.",
+    "real_life_context": "Chatting with a Swedish coworker in June about Midsommar traditions, typical food, and seasonal greetings."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Erik and Karim are coworkers taking a coffee break in the office kitchen in June. Karim is spending his first summer in Sweden and asks Erik what people normally do on Midsommar, what food they eat, and what greeting to use with colleagues."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite adjective forms",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Use the impersonal pronoun man with present-tense verbs in statements and direct questions to describe general Swedish customs and typical holiday activities, maintaining standard V2 word order after time or place expressions.",
+      "desired_presence": "High: use man in at least 6–8 turns across both statements and direct questions, including V2 inversion after time/place phrases like I Sverige and På midsommar.",
+      "model_examples": [
+        "I Sverige firar man midsommar i juni.",
+        "Man äter färskpotatis och jordgubbar, och man sjunger gamla sånger.",
+        "Vad gör man på midsommarafton?"
+      ],
+      "name": "Impersonal pronoun man for general customs"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "midsommar",
+      "fira",
+      "tradition",
+      "sång",
+      "blomma",
+      "mat",
+      "dansa",
+      "sommar",
+      "vanligt",
+      "glad midsommar"
+    ],
+    "desired_presence": "Natural integration of at least 7–8 active words and all key conversational chunks across the workplace dialogue.",
+    "theme": "Midsommar celebrations and Swedish summer customs",
+    "useful_chunks": [
+      "Hur firar man midsommar i Sverige?",
+      "Man plockar blommor och sjunger sånger.",
+      "Man äter god mat tillsammans ute.",
+      "Det är vanligt i Sverige.",
+      "Glad midsommar!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Karim thanks Erik for the clear explanation, shares his own weekend plan, and they exchange warm Midsummer greetings before heading back to work.",
+    "middle": "Erik describes typical Midsommar customs step by step with impersonal man—picking flowers, dancing, singing traditional songs, and eating classic summer foods—while Karim asks brief follow-up questions.",
+    "opening": "In the office break room in mid-June, Karim notices everyone talking about the upcoming Friday and asks Erik how people in Sweden celebrate Midsommar.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reuse man + present-tense verb across multiple everyday customs and recycle core Midsommar nouns in both questions and answers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "When and where people in Sweden typically celebrate Midsommar.",
+      "Traditional Midsommar foods and outdoor activities described with impersonal man.",
+      "The standard Swedish greeting used to wish someone a happy Midsummer."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Ask how people celebrate Midsommar in Sweden using Hur firar man ...?",
+      "State that people eat good food and sing songs using man and och.",
+      "Explain that people pick flowers in the summer using man.",
+      "Say that people do not work on Midsummer Eve using man and inte.",
+      "Wish a colleague a happy Midsummer using Glad midsommar!"
+    ]
+  }
+}

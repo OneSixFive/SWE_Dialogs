@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_3_day_6",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 6,
+    "absolute_day": 76,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving informal recommendations, travel tips, and friendly suggestions to a visitor",
+    "one_sentence_goal": "Give warm, practical tips and recommendations to a friend visiting a Swedish city.",
+    "real_life_context": "Giving informal email-style or spoken advice to a friend coming to visit Malmö or another Swedish city."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Nora lives in Malmö and shares warm, informal email-style travel tips with her friend Filip before his weekend visit, recommending sights, a neighborhood walk, and cozy fika spots."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "hjälpverb + infinitiv (borde, kan, ska, brukar, måste)",
+      "huvudsats + bisats (när du kommer, eftersom man kan se..., om ni har tid)",
+      "perfekt for sharing places you have visited (Jag har varit där flera gånger)",
+      "V2 inversion after time or place adverbials (På eftermiddagen kan ni..., Där finns det...)"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Give warm, informal recommendations and city tips using borde and kan + infinitiv alongside explicit recommendation frames (Jag rekommenderar att..., Ett bra tips är att...).",
+      "desired_presence": "At least 6-7 friendly recommendation expressions delivered in a natural, informal register suited to a friend.",
+      "model_examples": [
+        "Du borde verkligen besöka Västra Hamnen när du kommer till Malmö.",
+        "Jag rekommenderar att ni hyr cyklar, eftersom man kan se många sevärdheter på en dag.",
+        "Ett bra tips är att ta en fika på Lilla Torg på eftermiddagen."
+      ],
+      "name": "Friendly advice and recommendations (borde, kan, rekommenderar, ett tips är att...)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "borde",
+      "rekommendera",
+      "tips",
+      "besöka",
+      "sevärdhet",
+      "mysig",
+      "centrum",
+      "fika",
+      "promenad"
+    ],
+    "desired_presence": "Combine recommendation verbs and local-city vocabulary naturally in an upbeat, friendly tone.",
+    "theme": "Friendly city tips, sights, and informal recommendations",
+    "useful_chunks": [
+      "Du borde verkligen besöka ...",
+      "Jag rekommenderar att du provar ...",
+      "Ett bra tips är att ...",
+      "Man kan ta en promenad längs ...",
+      "Hör av dig när du kommer fram!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Filip thanks Nora for all the great tips, and Nora tells him to get in touch as soon as he arrives so they can meet for fika.",
+    "middle": "Nora shares concrete recommendations in warm, informal message-like style using borde, kan, rekommenderar att, and ett bra tips är att, mentioning sights, walks, and cozy spots in Malmö.",
+    "opening": "Filip tells Nora that he has just booked a weekend trip to Malmö and asks for her best local tips on what to see and do.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Cycle through varied friendly recommendation frames (Du borde..., Jag rekommenderar att..., Ett bra tips är att..., Man kan...) without sounding repetitive."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which sights or neighborhoods in Malmö Nora specifically recommends that Filip should visit",
+      "What practical advice Nora gives about getting around the city or finding a cozy place for fika",
+      "What Nora and Filip plan to do together once Filip arrives in town"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Warm advice with borde verkligen + infinitiv to visit a local sight (Du borde verkligen besöka...)",
+      "Recommendation frame using Jag rekommenderar att + clause (Jag rekommenderar att ni...)",
+      "Tip construction using Ett bra tips är att + infinitiv (Ett bra tips är att ta en fika...)",
+      "Possibility statement with man kan + infinitiv and a non-fronted eftersom-clause (eftersom man kan se många sevärdheter)",
+      "Informal friendly closing telling a friend to get in touch when they arrive (Hör av dig när du kommer fram!)"
+    ]
+  }
+}

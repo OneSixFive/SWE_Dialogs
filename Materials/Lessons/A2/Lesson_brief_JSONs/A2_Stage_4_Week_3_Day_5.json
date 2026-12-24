@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_5",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 5,
+    "absolute_day": 103,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Stating an opinion clearly, presenting supporting arguments, and responding respectfully to another point of view.",
+    "one_sentence_goal": "Debate the pros, cons, and etiquette of screen time and mobile phone use with clear opinion and argument frames.",
+    "real_life_context": "Discussing mobile phone rules and screen habits with classmates at SFI, teachers, or family members at home."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "SFI classmates Hanna and Filip talk after class about mobile phone etiquette during lessons and screen-time habits at home with family. They debate the benefits of digital tools versus distraction, concentration, and showing respect for others."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Stating reasoned opinions and supporting arguments using 'Jag anser att...', 'Enligt min mening...', and 'Ett viktigt argument är att...' with accurate subordinate-clause word order (including 'inte' before the finite verb).",
+      "desired_presence": "Include formal-yet-natural SFI C opinion frames and at least two clear subordinate clauses with 'inte' or another sentence adverb before the verb.",
+      "model_examples": [
+        "Jag anser att man inte borde titta på mobilen under lektionen, eftersom det stör koncentrationen.",
+        "Enligt min mening blir trivseln bättre i familjen när alla lägger bort mobilen vid middagen.",
+        "Ett viktigt argument för mobilen i klassrummet är att man snabbt kan slå upp nya ord."
+      ],
+      "name": "Opinion and argument frames (Jag anser att..., Enligt min mening..., Ett viktigt argument är att...)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "skärmtid",
+      "åsikt",
+      "argument",
+      "fördel",
+      "nackdel",
+      "trivsel",
+      "distraktion",
+      "respekt",
+      "mobil",
+      "koncentration"
+    ],
+    "desired_presence": "Use at least 7-8 active words naturally while debating phone habits at school and at home.",
+    "theme": "Screen time, mobile etiquette, distraction, and respect",
+    "useful_chunks": [
+      "Jag anser att man inte borde ...",
+      "Enligt min mening blir det bättre när ...",
+      "Ett viktigt argument är att ...",
+      "Det har både fördelar och nackdelar.",
+      "Av respekt för andra borde man ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna and Filip agree that phones are useful study tools when used intentionally, and they decide to try keeping phones on silent during class and family meals.",
+    "middle": "They exchange clear opinions and counterarguments about screen time, distraction, and respect in both the classroom and at home with family.",
+    "opening": "After an SFI lesson, classmates Hanna and Filip talk in the school corridor because several students were checking their phones during group work.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Reinforce opinion openers ('Jag anser att...', 'Enligt min mening...') and subordinate negation placement across multiple turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify the main advantages and disadvantages of mobile phones in the classroom that Hanna and Filip discuss.",
+      "Explain why Hanna feels putting phones away at dinner improves family comfort ('trivsel') and respect.",
+      "Describe the practical compromise they agree works well for using phones while studying Swedish."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate an opinion using 'Jag anser att man inte borde...' with correct subordinate-clause placement of 'inte' before the modal verb.",
+      "Translate a sentence opening with 'Enligt min mening' (V2 inversion) about family comfort ('trivsel') and less screen time ('skärmtid').",
+      "Translate a supporting point using 'Ett viktigt argument är att...' about looking up words or staying in touch.",
+      "Translate a balanced observation using 'Det har både fördelar och nackdelar' about using a mobile phone ('mobil') during study.",
+      "Translate an etiquette rule starting with 'Av respekt för andra borde man...' addressing distraction ('distraktion') and concentration ('koncentration')."
+    ]
+  }
+}

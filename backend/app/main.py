@@ -50,6 +50,7 @@ from .models import (
     LessonArtifactSummary,
     LessonArtifactAudioSummary,
     LessonMessageRequest,
+    LessonProgressResetResponse,
     LessonProgressSyncRequest,
     LessonProgressSyncResponse,
     LessonRegenerationRequest,
@@ -267,7 +268,7 @@ _HOME_PAGE_HTML = """<!doctype html>
 </head>
 <body>
   <h1>Jaha</h1>
-  <p class="meta">Swedish language learning with structured B1&ndash;B2 dialogues, audio lessons, and AI speaking practice.</p>
+  <p class="meta">Swedish language learning with structured A2&ndash;B2 dialogues, audio lessons, and AI speaking practice.</p>
   <p>Jaha helps intermediate learners build real fluency in Swedish through daily lessons, natural spoken dialogues, vocabulary practice, and interactive speaking sessions on iOS and Android.</p>
   <p><a href="/privacy">Privacy Policy</a> &middot; Contact: <a href="mailto:jaha.support@gmail.com">jaha.support@gmail.com</a></p>
 </body>
@@ -442,6 +443,51 @@ async def sync_lesson_progress(
     progression = catalog.progression(database.completed_lesson_ids(user_id=current_user.user_id))
     return LessonProgressSyncResponse(
         completed_count=completed_count,
+        course_level=str(progression["course_level"]),
+        stage_number=int(progression["stage_number"]),
+        current_lesson_id=str(progression["current_lesson_id"]),
+    )
+
+
+@app.post("/me/lesson-progress/mark-completed", response_model=LessonProgressSyncResponse)
+async def mark_lessons_completed(
+    request: LessonProgressSyncRequest,
+    current_user: CurrentUser = Depends(require_user),
+    database: Database = Depends(get_database),
+) -> LessonProgressSyncResponse:
+    catalog = get_learning_catalog()
+    lesson_ids = list(request.completed_lesson_ids)
+    unknown_ids = sorted(set(lesson_ids) - set(catalog.lessons_by_id))
+    if unknown_ids:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=f"Unknown lesson IDs: {', '.join(unknown_ids[:5])}",
+        )
+
+    database.mark_lessons_completed_by_placement(
+        user_id=current_user.user_id,
+        lesson_ids=lesson_ids,
+    )
+    completed = database.completed_lesson_ids(user_id=current_user.user_id)
+    progression = catalog.progression(completed)
+    return LessonProgressSyncResponse(
+        completed_count=len(completed),
+        course_level=str(progression["course_level"]),
+        stage_number=int(progression["stage_number"]),
+        current_lesson_id=str(progression["current_lesson_id"]),
+    )
+
+
+@app.post("/me/lesson-progress/reset-completed", response_model=LessonProgressResetResponse)
+async def reset_completed_lessons(
+    current_user: CurrentUser = Depends(require_user),
+    database: Database = Depends(get_database),
+) -> LessonProgressResetResponse:
+    catalog = get_learning_catalog()
+    reset_count = database.reset_completed_lessons(user_id=current_user.user_id)
+    progression = catalog.progression(database.completed_lesson_ids(user_id=current_user.user_id))
+    return LessonProgressResetResponse(
+        reset_count=reset_count,
         course_level=str(progression["course_level"]),
         stage_number=int(progression["stage_number"]),
         current_lesson_id=str(progression["current_lesson_id"]),

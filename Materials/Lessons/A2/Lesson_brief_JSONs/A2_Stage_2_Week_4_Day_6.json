@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_4_day_6",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 6,
+    "absolute_day": 55,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Summarizing key points from a text clearly and concisely in conversation",
+    "one_sentence_goal": "Summarize three practical study tips to a friend in present tense using clear sequencing and V2 word order.",
+    "real_life_context": "Retelling the main points of a short study-skills article to a classmate who missed the lesson"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Nora and Erik are adult SFI classmates meeting for fika. Erik missed today's reading about Studera bättre, so Nora summarizes the three best study tips in clear present tense—taking short notes, taking regular breaks and repeating words, and getting enough sleep—while sharing which tip she thinks is best."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tänka, tro, and veta with simple att-clauses",
+      "present tense and preteritum",
+      "basic comparative and superlative forms (bättre, bäst, bästa)",
+      "relative clause with som"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Summarizing practical advice clearly in present tense using sequencing adverbs (först, sedan, till sist) with V2 inverted word order, paired with tycka and superlatives (bäst/bästa).",
+      "desired_presence": "Present a clear three-point present-tense summary using först, sedan, and till sist with accurate V2 word order, plus at least two opinion/superlative frames.",
+      "model_examples": [
+        "Först antecknar man korta ord, och sedan repeterar man dem.",
+        "Till sist tycker jag att det bästa rådet är bra sömn.",
+        "Jag kan sammanfatta texten i tre enkla tips."
+      ],
+      "name": "Present-tense summarizing with sequencing adverbs and V2 inversion"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "sammanfatta",
+      "råd",
+      "tips",
+      "studieteknik",
+      "anteckna",
+      "repetera",
+      "paus",
+      "sömn",
+      "först",
+      "till sist"
+    ],
+    "desired_presence": "Include at least 8 of the active words naturally across the structured three-tip summary and follow-up reaction.",
+    "theme": "Summarizing study advice clearly in present tense",
+    "useful_chunks": [
+      "Jag kan sammanfatta det i tre tips.",
+      "Först antecknar man det viktigaste.",
+      "Sedan tar man en kort paus.",
+      "Till sist är bra sömn ett väldigt bra råd.",
+      "Det bästa tipset är att repetera varje dag."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Erik recaps the three tips quickly in his own words, thanks Nora for the clear summary, and decides to start taking better notes tomorrow.",
+    "middle": "Nora summarizes the three main points in present tense using först, sedan, and till sist with V2 inversion, while Erik asks brief follow-up questions and reacts with his own opinions.",
+    "opening": "Nora and Erik meet for fika after school; Erik missed the lesson on the text Studera bättre and asks Nora to summarize the main advice.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Use clear present-tense summary sequencing (först, sedan, till sist) with V2 inversion so the learner practices structured retelling in conversation."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "List the three study tips Nora summarizes from the text in the order she presents them.",
+      "Identify which of the three tips Erik already uses and which one he finds hardest to follow.",
+      "Recognize which study tip Nora personally thinks is the very best advice."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing a concise three-point summary in present tense (Jag kan sammanfatta det i tre tips.)",
+      "Sequencing the first step with V2 inversion after först (Först antecknar man det viktigaste.)",
+      "Sequencing the next step with V2 inversion after sedan (Sedan tar man en kort paus.)",
+      "Closing a summary with V2 inversion after till sist (Till sist är bra sömn ett väldigt bra råd.)",
+      "Highlighting the top tip with a superlative and att + infinitive (Det bästa tipset är att repetera varje dag.)"
+    ]
+  }
+}

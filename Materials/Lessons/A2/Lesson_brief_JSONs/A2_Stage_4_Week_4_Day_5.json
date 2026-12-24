@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_5",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 5,
+    "absolute_day": 110,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Connecting past background with current language learning and future goals, and asking about a partner's career or study plans.",
+    "one_sentence_goal": "Discuss work, education, and learning Swedish for the future by smoothly linking past experience, present studies, and concrete upcoming goals.",
+    "real_life_context": "Talking about career paths, studies, and language goals with an SFI classmate, study counselor, or colleague in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone",
+    "scenario": "Nora and Filip talk during a break at SFI about work, education, and learning Swedish for the future. Nora describes her previous office work before moving to Sweden and her plan to start a vocational course next term, while Filip shares what he has learned during an internship (praktik) and how he plans to apply for jobs once his Swedish improves."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum for past work and study background",
+      "perfekt for experience gained up to now",
+      "future expressions with ska, tänker + infinitive, vill + infinitive, and kommer att",
+      "fronted time expressions (tidigare, nu, nästa termin) with V2 inversion",
+      "subordinate clauses with eftersom, när, för att, and att"
+    ],
+    "avoid_grammar": [
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences",
+      "new heavy grammar beyond SFI Kurs C"
+    ],
+    "main_focus": {
+      "description": "Shifting smoothly between preteritum (past work or studies), perfekt (recent experience), presens (current Swedish studies), and future plans (ska, tänker, kommer att) while maintaining accurate V2 word order.",
+      "desired_presence": "Both speakers connect past experience, present Swedish study, and at least one concrete future goal across the conversation.",
+      "model_examples": [
+        "Tidigare arbetade jag på kontor, men nu läser jag svenska för att kunna söka ett nytt yrke.",
+        "Jag har haft praktik på en förskola, och nästa termin tänker jag fortsätta med en utbildning.",
+        "När mitt språk blir bättre kommer jag att ha fler möjligheter på arbetsmarknaden."
+      ],
+      "name": "Smooth time-frame switching across past experience, present studies, and future plans"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "arbete",
+      "språk",
+      "framtid",
+      "mål",
+      "utbildning",
+      "yrke",
+      "praktik",
+      "möjlighet",
+      "söka jobb"
+    ],
+    "desired_presence": "Distribute work, study, and future-goal vocabulary naturally across both Nora and Filip so both paths feel grounded and realistic.",
+    "theme": "Work, education, and learning Swedish for the future",
+    "useful_chunks": [
+      "Tidigare arbetade jag som...",
+      "Mitt mål för framtiden är att...",
+      "Nästa termin tänker jag...",
+      "Språket öppnar många nya möjligheter.",
+      "Vad har du för planer efter SFI?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both encourage each other about their plans and mention one small step they will take this month toward their work or study goal.",
+    "middle": "Nora shares her previous work experience and explains why she wants to combine Swedish with a vocational education, and they discuss how language skills open doors in Sweden.",
+    "opening": "Nora asks Filip about his plans after SFI Kurs C, and Filip connects his recent internship experience to his job goals.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Contrast time frames repeatedly with markers like tidigare, nu, nästa termin, and i framtiden to reinforce clean tense transitions."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What previous work or internship experience Nora and Filip each describe",
+      "What concrete education or job plans each speaker has for the near future",
+      "Why both speakers think stronger Swedish skills are important for their goals"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Describing past work experience with a fronted time adverb and V2 inversion (e.g., Tidigare arbetade jag i en butik i tre år.)",
+      "Sharing recent experience with perfekt (e.g., Jag har haft praktik och lärt mig mycket om yrket.)",
+      "Stating a concrete future plan with tänker + infinitive and V2 inversion (e.g., Nästa termin tänker jag börja en ny utbildning.)",
+      "Expressing a future outcome with a fronted när-clause and kommer att (e.g., När jag kan bättre svenska kommer jag att få fler möjligheter.)",
+      "Asking someone about their plans or goals after SFI (e.g., Vad har du för planer efter SFI?)"
+    ]
+  }
+}

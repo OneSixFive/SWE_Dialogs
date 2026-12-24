@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_3",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 3,
+    "absolute_day": 108,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Expressing life priorities, giving short reasons, agreeing or adding a contrasting perspective, and comparing everyday habits.",
+    "one_sentence_goal": "Sustain a balanced two-way discussion about what matters most in everyday life—family, friends, and free time—by giving reasons, reacting to a partner, and comparing priorities.",
+    "real_life_context": "Completing the paired discussion task of the SFI Kurs C national speaking exam or discussing everyday priorities with friends in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone",
+    "scenario": "Maria and Omar sit in a study room practicing the paired discussion for the SFI Kurs C speaking test on what matters most in everyday life: family, friends, and free time. Maria highlights family support and quiet evening rest, while Omar emphasizes close friends and active free time; they react to each other's points, agree partly, and ask follow-up questions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "indirect questions with vad som (mandatory som as subject)",
+      "tycka, tro, and tänka followed by att-clauses",
+      "subordinate clauses with eftersom, för att, and när (with BIFF word order)",
+      "impersonal man and brukar + infinitive for everyday habits",
+      "comparative and superlative forms of common adjectives (viktig, viktigare, viktigast)"
+    ],
+    "avoid_grammar": [
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences",
+      "new heavy grammar beyond SFI Kurs C"
+    ],
+    "main_focus": {
+      "description": "Using priority and opinion frames (vad som är viktigt, tycka att), agreement and contrast markers (hålla med, men samtidigt), and causal clauses (eftersom) to sustain a balanced two-way discussion.",
+      "desired_presence": "Consistent across both speakers' turns, pairing each opinion with a clear reason and a direct response to the partner's viewpoint.",
+      "model_examples": [
+        "Jag tycker att familjen är det som är viktigast i vardagen, eftersom man alltid kan stötta varandra.",
+        "Jag håller med dig om att familjen är viktig, men jag behöver också egen fritid för att vila.",
+        "Det är svårt att säga vad som är viktigast, för både vänner och familj ger mycket glädje."
+      ],
+      "name": "Opinion and priority structures with vad som, tycka/tro, and argumentation connectors"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "viktig",
+      "familj",
+      "vänner",
+      "fritid",
+      "hålla med",
+      "vardag",
+      "balans",
+      "umgås",
+      "vila"
+    ],
+    "desired_presence": "Both speakers use priority, agreement, and free-time vocabulary naturally to maintain an equal back-and-forth exchange.",
+    "theme": "Everyday priorities: family, friends, and free time",
+    "useful_chunks": [
+      "För mig är det viktigaste att...",
+      "Jag håller med dig, men samtidigt tycker jag att...",
+      "Det beror lite på hur min vardag ser ut.",
+      "Vad tycker du är viktigast i vardagen?",
+      "Jag brukar umgås med vänner när jag har fritid."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Maria and Omar reach a shared conclusion that a healthy balance between social time and personal rest matters most, and wrap up their practice discussion positively.",
+    "middle": "Maria agrees partly, adds her own view on family and quiet rest, and both compare how they make room for family, friends, and free time during a busy week.",
+    "opening": "Maria opens the discussion by asking Omar what he thinks is most important in everyday life, and Omar shares his first priority with a short reason.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Reinforce core discussion frames (tycker att, håller med, viktigast, eftersom) across alternating turns by both speakers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Maria says is most important in her everyday life and why",
+      "What Omar values most about close friends and active free time",
+      "What shared conclusion Maria and Omar reach about everyday priorities"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Stating a top priority with a fronted prepositional phrase and V2 inversion (e.g., För mig är det viktigaste att umgås med familjen.)",
+      "Agreeing partly and adding another perspective (e.g., Jag håller med dig, men samtidigt behöver man egen fritid.)",
+      "Using vad som in an indirect question about priorities (e.g., Det är svårt att säga vad som är viktigast i vardagen.)",
+      "Giving a reason with eftersom and BIFF word order (e.g., Jag träffar gärna vänner eftersom vi alltid har roligt tillsammans.)",
+      "Describing an everyday free-time habit with brukar (e.g., På helgen brukar jag vila och laga mat hemma.)"
+    ]
+  }
+}

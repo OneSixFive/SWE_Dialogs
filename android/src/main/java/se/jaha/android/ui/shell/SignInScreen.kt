@@ -57,7 +57,7 @@ fun SignInScreen(auth: AuthViewModel) {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Wordmark(54.sp)
-            BasicText("SVENSK KONVERSATION · B1–B2", style = RetroFont.label(10.sp, color = Retro.brass))
+            BasicText("SVENSK KONVERSATION · A2–B2", style = RetroFont.label(10.sp, color = Retro.brass))
         }
         SchoolComputer(320.dp)
         Spacer(Modifier.weight(1f))

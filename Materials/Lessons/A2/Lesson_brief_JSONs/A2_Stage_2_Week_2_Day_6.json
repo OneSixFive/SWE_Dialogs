@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_2_day_6",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 6,
+    "absolute_day": 41,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Narrating a memorable holiday or family celebration in chronological order and evaluating the experience.",
+    "one_sentence_goal": "Narrate a memorable holiday or family celebration in sequence using först, sedan, and till slut with preteritum and som.",
+    "real_life_context": "Sharing a favorite holiday or family tradition story with a conversation partner at a Swedish language café."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Nora and Filip chat at a local library språkcafé (language café). Filip asks about a memorable celebration from last year, and Nora narrates a midsummer family gathering step by step using först, sedan, and till slut, describing the food, guests, songs, and atmosphere."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum (regular and high-frequency irregular verbs)",
+      "relative clause with som",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Structure a memorable past narrative in chronological sequence using simple time markers (först, sedan, till slut) with standard V2 verb placement in preteritum, enriched by som-clauses.",
+      "desired_presence": "Explicit three-step sequence (först, sedan, till slut) in the main story, combined with preteritum verbs and 2 to 3 som-clauses.",
+      "model_examples": [
+        "Förra året firade vi midsommar på en plats som var helt oförglömlig.",
+        "Först lagade vi mat tillsammans, och sedan kom alla gäster.",
+        "Till slut dansade vi och sjöng gamla sånger i trädgården."
+      ],
+      "name": "Chronological past storytelling with först, sedan, till slut (V2) and som"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "förra året",
+      "oförglömlig",
+      "först",
+      "sedan",
+      "till slut",
+      "midsommar",
+      "familj",
+      "tillsammans",
+      "tradition"
+    ],
+    "desired_presence": "Sequencers and Swedish cultural holiday vocabulary used to give clear narrative structure.",
+    "theme": "Memorable holidays, family traditions, and story sequencing",
+    "useful_chunks": [
+      "Förra året firade vi midsommar med familjen.",
+      "Först lagade vi mat och dukade bordet.",
+      "Sedan kom alla gäster och vi åt tillsammans.",
+      "Till slut sjöng vi och dansade länge.",
+      "Det var en kväll som var helt oförglömlig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both reflect on how meaningful it is to celebrate traditions with family and friends.",
+    "middle": "Nora narrates the celebration chronologically using först, sedan, and till slut with preteritum verbs and som-clauses, while Filip asks short follow-up questions and shares a brief memory of his own.",
+    "opening": "Filip asks Nora at a library language café about a holiday or family celebration from last year that she remembers well.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Clear chronological anchoring with först, sedan, and till slut paired with preteritum verbs."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which holiday or family celebration Nora describes and when it took place",
+      "The chronological sequence of the day—what happened first, next, and in the end",
+      "Why Nora describes the celebration as unforgettable"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Setting a story in the past with 'förra året' and 'firade'",
+      "Starting a sequence with 'Först' and V2 verb order in preteritum",
+      "Continuing a sequence with 'Sedan' and an irregular preteritum verb (e.g., 'kom' or 'åt')",
+      "Ending a sequence with 'Till slut' and celebration verbs",
+      "Describing an unforgettable evening or place using 'oförglömlig' and a som-clause"
+    ]
+  }
+}

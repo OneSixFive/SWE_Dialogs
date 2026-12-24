@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_2_week_4_day_3",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 3,
+    "absolute_day": 52,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Stating personal plans, sharing what is on one's mind, and reacting with opinions or predictions",
+    "one_sentence_goal": "Use tänka for plans and thoughts while keeping it distinct from tycka (opinions) and tro (guesses).",
+    "real_life_context": "Chatting with a friend on Friday afternoon about weekend study plans, rest, and motivation"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Maria and Omar are friends taking the same SFI course, having fika on Friday afternoon. They talk about what they plan to do over the weekend—balancing studying at the library with resting—and what is on their minds regarding motivation, contrasting tänka (plans and thoughts) with tycka and tro."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tänka, tro, and veta",
+      "simple att-clauses after tycka and tro",
+      "present tense and preteritum",
+      "V2 inverted word order and main-clause satsadverbial (ofta, alltid, inte)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Using tänka + bare infinitive (without att) for plans and intentions and tänka på for directing thoughts toward something, contrasted with tycka (opinion) and tro (prediction/guess).",
+      "desired_presence": "Include at least three uses of tänka + bare infinitive, two uses of tänka på, and clear contrasts with tycka and tro.",
+      "model_examples": [
+        "I helgen tänker jag studera på biblioteket.",
+        "Jag tror att det blir lugnt där, och jag tycker att det är skönt.",
+        "Jag tänker mycket på provet nästa vecka."
+      ],
+      "name": "Using tänka (plans and thoughts) vs. tycka and tro"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "tänka",
+      "tänka på",
+      "tycka",
+      "tro",
+      "motivation",
+      "planera",
+      "helg",
+      "bibliotek",
+      "vila"
+    ],
+    "desired_presence": "Use at least 7 of the active words naturally across the conversation about weekend plans and study motivation.",
+    "theme": "Weekend plans, study balance, and motivation",
+    "useful_chunks": [
+      "I helgen tänker jag...",
+      "Vad tänker du göra i morgon?",
+      "Jag tänker ofta på...",
+      "Jag tror att det blir...",
+      "Det låter som en bra plan, tycker jag."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree to meet briefly at the library on Saturday morning and wish each other a restful weekend.",
+    "middle": "Maria and Omar discuss their study and rest plans using tänka + bare infinitive, mention what is on their minds with tänka på, and share guesses (tro) and opinions (tycka) about the library and weekend weather.",
+    "opening": "Maria and Omar sit at a neighborhood café on Friday afternoon after class and ask about each other's weekend plans.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Pair tänka + bare infinitive and tänka på repeatedly alongside tro and tycka to cement the form and meaning difference."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify what Maria plans to do this weekend to study and rest.",
+      "Determine what Omar has been thinking about lately regarding his study motivation and upcoming exam.",
+      "Distinguish between the speakers' concrete weekend plans (tänka) and their predictions or opinions (tro/tycka)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Stating a weekend plan with V2 inversion and tänka + bare infinitive (I helgen tänker jag studera på biblioteket.)",
+      "Asking a friend about tomorrow's plans using tänka + bare infinitive (Vad tänker du göra i morgon?)",
+      "Expressing what is on one's mind using tänka på + main-clause adverb (Jag tänker ofta på provet nästa vecka.)",
+      "Making a prediction with tro + att-clause (Jag tror att det blir lugnt där.)",
+      "Reacting positively to a friend's plan with tycka and V2 inversion (Det låter som en bra plan, tycker jag.)"
+    ]
+  }
+}

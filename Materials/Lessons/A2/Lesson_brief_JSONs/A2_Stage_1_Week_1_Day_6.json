@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_1_week_1_day_6",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 6,
+    "absolute_day": 6,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Talking about evening habits, dinner, free time at home, and bedtime.",
+    "one_sentence_goal": "Describe evening routines and bedtime in presens, including cooking, resting, calling family, and using lägga sig.",
+    "real_life_context": "Chatting casually with a friend during an afternoon walk about how you spend your evenings at home."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Nora and Filip are adult friends taking an afternoon walk in a park in Lund. They talk about their typical evening routines at home: cooking dinner, resting, calling family, reading, what they avoid doing at night, when they go to bed, and a simple plan for tomorrow evening."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de",
+      "basic main-clause negation with inte",
+      "ordinal numbers and dates"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Describing evening routines and free-time habits in presens using simple SVO main clauses, negation with inte, and the high-frequency reflexive routine verb lägga sig (jag lägger mig, du lägger dig, han/hon lägger sig).",
+      "desired_presence": "Frequent throughout the dialogue; model cooking, eating dinner, resting, calling family, and going to bed in presens.",
+      "model_examples": [
+        "Jag lagar mat klockan sex och äter middag hemma.",
+        "Jag vilar på kvällen och ringer familjen.",
+        "När lägger du dig? — Jag lägger mig klockan tio."
+      ],
+      "name": "Present tense (presens) for evening routines and reflexive lägga sig"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "kväll",
+      "middag",
+      "laga mat",
+      "lägga sig",
+      "imorgon",
+      "vila",
+      "ringa",
+      "hemma",
+      "läsa"
+    ],
+    "desired_presence": "Use all core evening routine expressions naturally as Nora and Filip compare how they unwind at home.",
+    "theme": "Evening routines, dinner, and relaxing at home",
+    "useful_chunks": [
+      "Vad gör du på kvällen?",
+      "Jag lagar mat och äter middag hemma.",
+      "Jag ringer familjen och vilar en stund.",
+      "Jag pluggar inte på kvällen.",
+      "Jag lägger mig klockan tio."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They say goodbye as they head home to cook dinner.",
+    "middle": "They compare cooking dinner, resting, reading or calling family, mention one activity they do not do in the evening, ask when they go to bed (lägger sig), and briefly mention tomorrow evening (imorgon kväll).",
+    "opening": "Nora and Filip chat during their park walk and ask what each other normally does after getting home.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "high — recycle SVO presens evening actions and contrast habits with verb + inte"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify what Nora and Filip do for dinner and who cooks at home.",
+      "Recall how each speaker relaxes in the evening and what they do not do at night.",
+      "Compare what time each speaker goes to bed and what is mentioned for tomorrow evening."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking about evening habits with Vad gör du på kvällen?",
+      "Describing cooking and dinner in presens with Jag lagar mat och äter middag hemma.",
+      "Talking about resting and calling family using Jag vilar och ringer familjen.",
+      "Negating an evening activity with Jag ... inte på kvällen.",
+      "Asking and stating bedtime using När lägger du dig? and Jag lägger mig klockan ..."
+    ]
+  }
+}

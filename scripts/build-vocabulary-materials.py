@@ -11,7 +11,7 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[1]
 LESSONS_ROOT = REPO_ROOT / "Materials" / "Lessons"
 VOCABULARY_ROOT = REPO_ROOT / "Materials" / "Vocabulary"
-CURRICULUM_LEVELS = ("B1", "B2")
+CURRICULUM_LEVELS = ("A2", "B1", "B2")
 
 
 def read_json(path: Path) -> dict[str, Any]:

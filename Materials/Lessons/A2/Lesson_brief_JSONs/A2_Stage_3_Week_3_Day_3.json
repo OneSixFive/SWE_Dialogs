@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_3_week_3_day_3",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 3,
+    "absolute_day": 73,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing everyday shopping habits and giving friendly financial advice",
+    "one_sentence_goal": "Describe shopping habits and give practical budgeting advice using hjälpverb + infinitiv.",
+    "real_life_context": "Talking with a friend about food prices, price comparisons, sales, and saving money in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Maria and Johan are friends talking over coffee about rising prices in Sweden, sharing their regular shopping habits, comparing prices online, using sales and discounts wisely, and giving practical budgeting advice."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and occasional perfekt for recent shopping examples",
+      "huvudsats + bisats with innan, så att, or eftersom",
+      "V2 inversion after fronted adverbials (På rea kan man..., Ibland brukar jag...)",
+      "negation placement after hjälpverb (Man borde inte köpa...)"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Use modal and habitual auxiliary verbs (brukar, borde, måste, kan, vill, ska, får) directly followed by a bare infinitive (without att) to talk about regular shopping habits, give advice, and describe budgeting options.",
+      "desired_presence": "High density (at least 8 natural hjälpverb + bare infinitiv phrases) balancing habits (brukar) and advice/rules (borde, kan, måste).",
+      "model_examples": [
+        "Jag brukar göra en prisjämförelse innan jag köper dyra saker.",
+        "Du borde skriva en inköpslista så att du kan hålla din budget.",
+        "Vi måste spara mer pengar, men man får ofta bra rabatt på rea."
+      ],
+      "name": "Hjälpverb + bare infinitiv (brukar, borde, måste, kan, får)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "brukar",
+      "borde",
+      "prisjämförelse",
+      "rea",
+      "rabatt",
+      "budget",
+      "spara",
+      "jämföra",
+      "inköpslista",
+      "billig"
+    ],
+    "desired_presence": "Blend at least 7-8 active words with brukar, borde, kan, and måste across realistic everyday shopping examples.",
+    "theme": "Smart shopping habits, price comparisons, sales, and budgeting",
+    "useful_chunks": [
+      "Jag brukar alltid jämföra priser först.",
+      "Du borde göra en prisjämförelse på nätet.",
+      "Man kan spara mycket pengar på rea.",
+      "Jag måste hålla min budget den här månaden.",
+      "Vi borde inte köpa saker i onödan."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Johan agrees that making a shopping list and comparing prices online makes sense, and he plans to wait for the upcoming sale before buying new shoes.",
+    "middle": "Maria explains her everyday shopping routines using brukar and gives Johan friendly budgeting advice using borde, måste, and kan while discussing price comparisons, sales, and discounts.",
+    "opening": "Over coffee, Johan complains that food and everyday shopping have become expensive lately and asks Maria how she manages to stick to her budget.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat hjälpverb + bare infinitiv (brukar jämföra, borde skriva, måste spara, kan hitta) across habits, advice, and budgeting tips."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What regular shopping habits Maria uses to save money on groceries and clothes",
+      "What budgeting and price-comparison advice Maria gives Johan about sales and discounts",
+      "Which new habit Johan decides to try before his next purchase"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Habitual statement using brukar + infinitiv about comparing prices before buying (brukar jämföra priser)",
+      "Friendly advice using borde + infinitiv about doing an online price comparison (borde göra en prisjämförelse)",
+      "Possibility statement using kan + infinitiv about saving money during a sale (kan spara ... på rea)",
+      "Necessity statement using måste + infinitiv about keeping to one's monthly budget (måste hålla min budget)",
+      "Negative advice using borde inte + infinitiv about avoiding unnecessary purchases (borde inte köpa ... i onödan)"
+    ]
+  }
+}

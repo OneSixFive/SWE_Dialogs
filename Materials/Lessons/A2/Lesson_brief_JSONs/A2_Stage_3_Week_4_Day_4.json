@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_4",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 4,
+    "absolute_day": 81,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reporting lateness, giving clear reasons, politely requesting to leave early, and confirming practical follow-up with a manager.",
+    "one_sentence_goal": "Notify a manager clearly and politely when running late or needing to leave early using fronted Eftersom-, Om-, and När-clauses.",
+    "real_life_context": "An employee contacting their manager by phone before work to report a transit delay and ask about leaving early the next afternoon."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Omar calls his manager Hanna on his way to work to let her know that his bus is delayed and he will arrive late. After telling her when he expects to arrive, he also asks if he can leave early tomorrow afternoon to pick up his child and go to the health clinic."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted Eftersom-, Om-, and När-clauses with V2 inversion",
+      "subordinate-clause inte (Eftersom tåget inte går i tid...)",
+      "presens for immediate/scheduled future and hjälpverb + infinitiv (måste, kan, behöver)",
+      "variera fundamentet with time expressions (I morgon..., Klockan två...)"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Use fronted Eftersom-, Om-, and När-clauses with V2 inversion to explain why you are late, politely check whether leaving early is possible, and state what you will do once you arrive.",
+      "desired_presence": "Used clearly in Omar's explanations and requests as well as Hanna's practical responses, with consistent V2 inversion in every main clause.",
+      "model_examples": [
+        "Eftersom bussen är försenad, kommer jag tyvärr tjugo minuter sent i dag.",
+        "Om det går bra, måste jag gå hem tidigt i morgon eftermiddag.",
+        "När jag kommer till jobbet, gör jag klart mina uppgifter direkt."
+      ],
+      "name": "Fronted Eftersom-, Om-, and När-clauses for workplace notifications"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "chef",
+      "komma sent",
+      "gå hem tidigt",
+      "meddela",
+      "försening",
+      "arbetsdag",
+      "hinna",
+      "sjuk",
+      "hämta barn"
+    ],
+    "desired_presence": "Include the core notification verbs and phrases (meddela, komma sent, gå hem tidigt) naturally alongside polite everyday workplace expressions.",
+    "theme": "Notifying a manager about lateness and leaving early",
+    "useful_chunks": [
+      "Hej, jag ringer för att meddela att jag tyvärr kommer sent.",
+      "Eftersom tåget inte går i tid, tar jag bussen i stället.",
+      "Om det går bra, behöver jag gå hem tidigt klockan två.",
+      "Tack för att du meddelar mig så snabbt.",
+      "När jag kommer fram, hör jag av mig till dig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna approves the request, confirms what to note for the schedule, and Omar thanks her before ending the call.",
+    "middle": "Hanna thanks him for calling quickly and checks on his morning tasks; Omar confirms he will catch up and also asks if he can leave early the next day for his child's clinic visit.",
+    "opening": "Omar greets his manager Hanna, apologizes, and immediately explains why he is running late and when he expects to arrive.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reinforce 'meddela', 'komma sent', 'gå hem tidigt', and fronted Eftersom-/Om-/När-clauses across both schedule updates."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Omar is arriving late today and how much later he expects to get to work",
+      "Why Omar asks to leave early tomorrow and what time he needs to leave",
+      "How Hanna responds and what practical follow-up they agree on"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Calling a manager to notify them about running late (Jag ringer för att meddela att jag kommer sent)",
+      "Fronted Eftersom-clause with subordinate 'inte' explaining a transit delay (Eftersom tåget inte går i tid, tar jag...)",
+      "Fronted Om-clause politely asking to leave early (Om det går bra, behöver jag gå hem tidigt...)",
+      "Fronted När-clause with V2 inversion saying what you will do upon arriving (När jag kommer fram, hör jag av mig...)",
+      "Thanking an employee for letting you know quickly using 'meddela'"
+    ]
+  }
+}

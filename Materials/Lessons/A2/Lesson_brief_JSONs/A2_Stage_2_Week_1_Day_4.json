@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_1_day_4",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 4,
+    "absolute_day": 32,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving clear, factual everyday explanations of a Swedish public holiday and cultural tradition.",
+    "one_sentence_goal": "Explain Nobeldagen and Swedish public traditions factually using active impersonal man clauses and definite adjectives.",
+    "real_life_context": "Talking with a colleague during fika on December 10 about the Nobel Prize ceremony, banquet, and TV broadcast."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Johan and Nora are colleagues having afternoon fika at work on December 10. Nora notices news about Nobeldagen and asks Johan what the day celebrates, what happens at the formal dinner, and how people in Sweden usually follow it."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite and definite adjective forms (den/det/de + -a)",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Combine impersonal man in active present-tense main clauses with definite adjective phrases to give factual explanations of public traditions—avoiding passive constructions.",
+      "desired_presence": "High: present public customs strictly with active man clauses and pair them with definite adjective phrases like det kända priset and den stora middagen.",
+      "model_examples": [
+        "På Nobeldagen delar man ut det kända Nobelpriset.",
+        "Man ser den stora festen på tv hemma i december.",
+        "Man firar inte med fyrverkeri, men man lyssnar på de viktiga talen."
+      ],
+      "name": "Factual public-tradition explanations with active man and definite adjectives"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "nobeldagen",
+      "pris",
+      "middag",
+      "tal",
+      "kultur",
+      "högtid",
+      "fest",
+      "december",
+      "vanligt",
+      "typiskt"
+    ],
+    "desired_presence": "Use at least 8 active words naturally to keep the workplace explanation concrete and grounded in everyday Swedish life.",
+    "theme": "Nobeldagen and Swedish public cultural traditions",
+    "useful_chunks": [
+      "På Nobeldagen delar man ut det kända priset.",
+      "Många tittar på den stora middagen på tv.",
+      "Det är en viktig del av svensk kultur.",
+      "Man har fina kläder på festen.",
+      "Det är typiskt i december i Sverige."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Nora says she wants to watch part of the broadcast that evening, and they finish their fika before returning to their desks.",
+    "middle": "Johan gives clear, factual explanations of the Nobel Prize ceremony, the formal dinner, and the speeches using impersonal man and definite adjective phrases, while Nora asks curious questions.",
+    "opening": "During afternoon fika at work on December 10, Nora sees news about Stockholm City Hall on her phone and asks Johan what people do on Nobeldagen.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle man + active present-tense verbs alongside definite phrases (det kända priset, den stora middagen, de viktiga talen) without drifting into passive voice."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "When Nobeldagen takes place and what happens at the official ceremony and banquet.",
+      "How ordinary people in Sweden typically follow Nobeldagen at home.",
+      "Why Johan considers Nobeldagen a typical part of Swedish public culture."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Explain that people award the famous prize on Nobel Day using man and det kända priset.",
+      "State that many people watch the big dinner on TV using den stora middagen.",
+      "Say that people wear nice clothes at the party using man and indefinite plural adjectives.",
+      "Contrast what people do not do with what they do on Nobel Day using man + inte and men.",
+      "State that Nobel Day is an important part of Swedish culture using indefinite adjectives."
+    ]
+  }
+}

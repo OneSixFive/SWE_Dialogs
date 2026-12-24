@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_1_week_2_day_5",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 5,
+    "absolute_day": 12,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking and giving practical information about rent, private rooms, and shared apartment building spaces.",
+    "one_sentence_goal": "Ask and explain where the bedroom, bathroom, and shared laundry room are and state the monthly rent using definite singular nouns.",
+    "real_life_context": "Getting oriented when moving into a Swedish apartment building with a shared tvättstuga."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Hanna explains the practical basics of the apartment and building to Omar, who is moving in: the bedroom and bathroom, the monthly rent, the neighbors on the floor, and where the shared laundry room is."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "common plural noun forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Using definite singular nouns for private rooms and shared building facilities (sovrummet, badrummet, tvättstugan, källaren, hyran) with basic place prepositions (i, på, bredvid, nära) and simple questions.",
+      "desired_presence": "Consistent, accurate definite singular endings and clear distinction between i (källaren, sovrummet), på (andra våningen), and bredvid (sovrummet).",
+      "model_examples": [
+        "Sängen står i sovrummet, och badrummet ligger bredvid sovrummet.",
+        "Tvättstugan ligger i källaren, inte på vår våning.",
+        "Hyran är 7 500 kronor i månaden."
+      ],
+      "name": "Definite singular nouns and place prepositions for rooms and building facilities"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "sovrum",
+      "badrum",
+      "säng",
+      "skåp",
+      "tvättstuga",
+      "hyra",
+      "våning",
+      "granne",
+      "källare"
+    ],
+    "desired_presence": "Include tvättstuga, hyra, sovrum, badrum, and källare naturally in realistic building-orientation turns.",
+    "theme": "Bedroom, bathroom, and apartment building basics",
+    "useful_chunks": [
+      "Var ligger tvättstugan?",
+      "Tvättstugan ligger i källaren.",
+      "Badrummet ligger bredvid sovrummet.",
+      "Vad är hyran i månaden?",
+      "Grannen bor på andra våningen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar thanks Hanna for the practical information and says he feels ready to settle into the building.",
+    "middle": "Omar asks practical questions about the rent, the bedroom and bathroom setup, and the laundry room; Hanna answers clearly with definite singular nouns and i, på, bredvid, and nära.",
+    "opening": "Hanna greets Omar, who is moving into the apartment building, and offers to answer practical questions about the apartment and the building.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Recycle definite singular forms of practical housing nouns (sovrummet, badrummet, sängen, tvättstugan, källaren, hyran, grannen) with i, på, and bredvid."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Where the shared laundry room is located in the building and which floor Omar or the neighbor lives on.",
+      "How much the monthly rent is and what Hanna says about the bedroom and bathroom layout.",
+      "Which space in the apartment or building Omar specifically asks about for daily practical use."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking where the laundry room is located (Var ligger tvättstugan?).",
+      "Saying that the laundry room is in the basement and not on our floor (Tvättstugan ligger i källaren, inte på vår våning.).",
+      "Stating that the bathroom is next to the bedroom using bredvid (Badrummet ligger bredvid sovrummet.).",
+      "Asking about and stating the monthly rent (Vad är hyran i månaden? Hyran är 7 500 kronor i månaden.).",
+      "Saying which floor the neighbor lives on using på (Grannen bor på andra våningen.)."
+    ]
+  }
+}

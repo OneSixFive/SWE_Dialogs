@@ -42,6 +42,10 @@ def test_snake_case_keys_converts_nested_payload():
 
 
 def test_course_context_from_lesson_id():
+    assert course_context_object({"id": "a2_s1_w1_d1"}) == {
+        "course_level": "A2",
+        "explanation_swedish_level": "A1",
+    }
     assert course_context_object({"id": "b1_s1_w1_d1"}) == {
         "course_level": "B1",
         "explanation_swedish_level": "A2",

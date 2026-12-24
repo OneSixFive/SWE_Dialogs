@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_3",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 3,
+    "absolute_day": 101,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Qualifying opinions, describing personal routines, and explaining cause-and-effect in everyday health discussions.",
+    "one_sentence_goal": "Discuss work-life balance, sleep, stress, and daily exercise using nuanced opinion frames and habit verbs.",
+    "real_life_context": "Talking with colleagues or friends in Sweden about managing stress, recovery, and everyday physical activity."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Colleagues Maria and Johan take a short lunch walk near their office and discuss how to maintain a healthy work-life balance, manage work stress, get enough sleep, and fit everyday exercise into busy weekdays."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Expressing nuanced opinions and cause-effect relationships using 'Det beror på...', habitual 'brukar' + infinitive, and 'därför' with V2 inversion.",
+      "desired_presence": "Feature 'Det beror på...', 'brukar', and 'därför' naturally across turns describing daily habits and health choices.",
+      "model_examples": [
+        "Det beror på hur mycket man jobbar, men jag brukar alltid ta en promenad efter middagen.",
+        "Jag sover dåligt när jag har för mycket stress på jobbet, och därför försöker jag stänga av mejlen på kvällen.",
+        "Enligt min mening är en bra arbetsmiljö lika viktig för hälsan som träning och sömn."
+      ],
+      "name": "Nuanced opinion and consequence frames (Det beror på..., brukar, därför)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "balans",
+      "vardag",
+      "hälsa",
+      "arbetsmiljö",
+      "därför",
+      "vardagsmotion",
+      "stress",
+      "sömn",
+      "rutin",
+      "återhämtning"
+    ],
+    "desired_presence": "Integrate 7-8 active words smoothly across both speakers' descriptions of stress, sleep, and daily routines.",
+    "theme": "Work-life balance, everyday exercise, sleep, and stress",
+    "useful_chunks": [
+      "Det beror på hur ...",
+      "Jag brukar alltid ...",
+      "Enligt min mening är ...",
+      "Och därför försöker jag ...",
+      "För mig handlar balans om att ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree to keep taking a short lunch walk together twice a week as an easy routine for energy and recovery.",
+    "middle": "Both speakers discuss how sleep, workplace environment, and stress affect health, qualifying their opinions with 'Det beror på...' and explaining consequences with 'därför'.",
+    "opening": "Maria and Johan start a lunchtime walk outside their workplace and mention how tired they felt after a hectic week.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Revisit habit descriptions with 'brukar' and consequence clauses with 'därför' across both speakers' routines."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Describe how Maria and Johan each try to fit daily exercise ('vardagsmotion') into a busy workweek.",
+      "Explain what Maria says happens to her sleep when work stress increases and how she handles it.",
+      "Summarize why both speakers think a healthy work environment ('arbetsmiljö') is essential for overall balance."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a nuanced statement beginning with 'Det beror på hur...' about finding time for daily exercise ('vardagsmotion').",
+      "Translate a routine sentence using 'brukar' + infinitive to describe an evening habit that helps sleep ('sömn').",
+      "Translate a cause-and-consequence sentence using 'och därför' with V2 word order about switching off work stress.",
+      "Translate an opinion sentence opening with 'Enligt min mening' (with V2 inversion) about work environment ('arbetsmiljö') and health ('hälsa').",
+      "Translate a reflection explaining what work-life balance ('balans') and recovery ('återhämtning') mean in everyday life ('vardag')."
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_4",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 4,
+    "absolute_day": 109,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Discussing conditions for wellbeing, describing housing and neighborhood needs, sharing health habits, and responding constructively to a partner.",
+    "one_sentence_goal": "Discuss what matters most for health, housing, and feeling safe and at home in Sweden using clear examples, comparisons, and general observations.",
+    "real_life_context": "Having an adult conversation with a friend or neighbor, or completing a paired SFI Kurs C discussion on health, housing, and daily life in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone",
+    "scenario": "Lina and David talk over coffee about what matters most for good health, comfortable housing, and feeling at home in Sweden. Lina focuses on living in a calm neighborhood with friendly neighbors and a strong sense of safety (trygghet), while David highlights regular exercise, good sleep, and closeness to nature; they compare experiences and exchange practical ideas."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "impersonal pronoun man in general reflections about health and daily life",
+      "reflexive verbs and expressions (känna sig hemma, röra på sig)",
+      "relative som-clauses describing places, housing, and habits",
+      "fronted bisatser and purpose phrases (när, om, för att) with V2 inversion",
+      "presens, perfekt, and modal verbs (behöver, kan, vill)"
+    ],
+    "avoid_grammar": [
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences",
+      "new heavy grammar beyond SFI Kurs C"
+    ],
+    "main_focus": {
+      "description": "Combining impersonal man for general observations, reflexive expressions (känna sig hemma), and descriptive som-clauses to explain what supports health, security, and belonging.",
+      "desired_presence": "Natural mix of personal statements (jag) and general observations (man), including at least two som-clauses and two reflexive wellbeing expressions.",
+      "model_examples": [
+        "För att må bra behöver man både god sömn och regelbunden motion.",
+        "Jag bor i ett lugnt område som ligger nära skogen, så jag känner mig väldigt trygg där.",
+        "När man har trevliga grannar blir det mycket lättare att känna sig hemma."
+      ],
+      "name": "General wellbeing statements with impersonal man, reflexives, and som-clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "hälsa",
+      "trygghet",
+      "boende",
+      "område",
+      "grannar",
+      "trivas",
+      "motion",
+      "sömn",
+      "känna sig hemma"
+    ],
+    "desired_presence": "Integrate health and housing vocabulary evenly across both speakers, linking personal living experiences to general wellbeing habits.",
+    "theme": "Health, housing, and feeling at home in Sweden",
+    "useful_chunks": [
+      "För att må bra behöver man...",
+      "Jag trivs väldigt bra i mitt område eftersom...",
+      "Det betyder mycket för tryggheten att...",
+      "Vad gör du för att ta hand om din hälsa?",
+      "Nu känner jag mig verkligen hemma här."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both summarize one everyday habit or detail they appreciate about living in Sweden and agree to go for a walk together later in the week.",
+    "middle": "They broaden the discussion to what makes people feel at home and stay healthy in Sweden, comparing housing factors (calm area, neighbors, safety) with personal health habits (sleep, exercise, nature).",
+    "opening": "David asks Lina how she likes her apartment and neighborhood, and Lina explains why she feels settled and safe there.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Cycle core wellbeing phrases (må bra, trivas, känna sig hemma, trygghet) across both speakers' perspectives."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Lina feels comfortable and safe in her current neighborhood",
+      "Which everyday habits David considers most important for his health",
+      "What Lina and David agree to do together later in the week"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Using a fronted purpose phrase and impersonal man with V2 inversion (e.g., För att må bra behöver man god sömn och motion.)",
+      "Describing a neighborhood with a relative som-clause (e.g., Jag bor i ett lugnt område som ligger nära naturen.)",
+      "Expressing feeling at home with a reflexive verb (e.g., Efter två år känner jag mig verkligen hemma här.)",
+      "Explaining why you like your housing with trivas and eftersom (e.g., Jag trivs bra i mitt boende eftersom grannarna är vänliga.)",
+      "Asking a partner about their health routines (e.g., Vad gör du för att ta hand om din hälsa?)"
+    ]
+  }
+}

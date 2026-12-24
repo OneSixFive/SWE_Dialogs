@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_2_day_1",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 1,
+    "absolute_day": 36,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking about and reporting completed everyday activities from yesterday and last weekend.",
+    "one_sentence_goal": "Talk about yesterday and last weekend using regular Swedish preteritum verbs (-ade, -te, -de).",
+    "real_life_context": "Catching up with a classmate on Monday morning before SFI class about everyday weekend routines."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Anna and Karim meet in the SFI school break room on Monday morning before class. They catch up about yesterday, last Saturday, and last week, sharing everyday activities such as cooking, going into town, shopping, walking, and calling family."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion",
+      "irregular preteritum verbs (introduced on Day 2)"
+    ],
+    "main_focus": {
+      "description": "Use regular simple past endings to talk about completed actions at a finished past time: Group 1 adds -ade (lagade, träffade), Group 2b adds -te after voiceless consonants (köpte, åkte, läste), and Group 2a adds -de after voiced consonants (ringde, hörde).",
+      "desired_presence": "Frequent and balanced across both speakers, featuring all three regular verb endings (-ade, -te, -de) with simple past time expressions.",
+      "model_examples": [
+        "Igår lagade jag mat och städade lägenheten.",
+        "I lördags träffade jag en kompis och vi köpte fika.",
+        "Förra veckan ringde jag min syster och vi pratade länge."
+      ],
+      "name": "Regular preteritum verbs (-ade, -te, -de)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "igår",
+      "i lördags",
+      "förra veckan",
+      "laga mat",
+      "träffa",
+      "trevlig",
+      "köpa",
+      "ringa",
+      "promenera"
+    ],
+    "desired_presence": "Natural everyday weekend vocabulary recycled smoothly across questions and answers.",
+    "theme": "Yesterday and last weekend routines",
+    "useful_chunks": [
+      "Stannade du hemma i helgen?",
+      "I lördags träffade jag en vän.",
+      "Igår lagade jag mat hemma.",
+      "Vi åkte till stan och köpte kaffe.",
+      "På kvällen ringde jag min familj."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They notice that class is about to start and agree to continue chatting during the break.",
+    "middle": "Both describe what they did on Saturday, yesterday, and last week using regular -ade, -te, and -de verbs, reacting warmly to each other's stories.",
+    "opening": "Anna greets Karim in the SFI school break room before class and asks whether he stayed home over the weekend.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "High recycling of regular -ade, -te, and -de preteritum endings across both speakers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Karim did on Saturday and who he met",
+      "What Anna cooked or bought yesterday",
+      "Who one of the speakers called in the evening or last week"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Forming a Group 1 (-ade) preteritum statement with 'igår' (e.g., cooking or walking)",
+      "Saying you met a friend on Saturday using 'i lördags' and 'träffade'",
+      "Using a Group 2b (-te) verb such as 'köpte' or 'åkte' for a completed weekend outing",
+      "Using a Group 2a (-de) verb such as 'ringde' or 'hörde' in a past sentence",
+      "Connecting two regular past actions in one sentence with 'och' or 'men'"
+    ]
+  }
+}

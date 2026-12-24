@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_2_day_2",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 2,
+    "absolute_day": 37,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking open questions about a weekend and narrating completed outings with irregular past-tense verbs.",
+    "one_sentence_goal": "Recap weekend activities using high-frequency irregular Swedish preteritum verbs (var, hade, gick, kom, åt, drack, såg, gjorde).",
+    "real_life_context": "Chatting with a colleague during Monday morning fika at work about how the weekend went."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Erik and Sara take a Monday morning fika break in their office kitchen. They swap stories about their weekend—going to a restaurant, eating and drinking together, seeing a film at the cinema, and coming home late—using high-frequency irregular preteritum verbs."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "regular preteritum verbs (-ade, -te, -de)",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Use essential irregular and strong preteritum verbs—var (vara), hade (ha), gick (gå), kom (komma), åt (äta), drack (dricka), såg (se), gjorde (göra), fick (få), blev (bli)—to ask about and narrate completed weekend events.",
+      "desired_presence": "Central across nearly every turn, contrasting high-frequency irregular forms naturally alongside familiar regular verbs.",
+      "model_examples": [
+        "Vad gjorde du i helgen? Vi gick på restaurang i lördags.",
+        "Maten var god, och vi åt fisk och drack kaffe efteråt.",
+        "På söndagen såg jag en bra film och kom hem sent."
+      ],
+      "name": "High-frequency irregular preteritum verbs"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "restaurang",
+      "i helgen",
+      "i söndags",
+      "bio",
+      "film",
+      "fika",
+      "sent",
+      "trött",
+      "efteråt"
+    ],
+    "desired_presence": "Everyday dining and leisure words integrated naturally into workplace small talk.",
+    "theme": "Weekend outings, dining, and leisure",
+    "useful_chunks": [
+      "Vad gjorde du i helgen?",
+      "Vi gick på restaurang i lördags.",
+      "Vi åt middag och drack te.",
+      "Jag såg en bra film på bio.",
+      "Vi hade en jättebra helg, men jag blev trött."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They laugh about feeling slightly tired on Monday morning and head back to their work.",
+    "middle": "Sara recounts going to a restaurant and seeing a movie, and Erik shares what he ate, drank, and did on Sunday, including coming home late.",
+    "opening": "Erik pours coffee in the workplace kitchen and asks Sara what she did over the weekend.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "High repetition of high-frequency irregular preteritum verbs in both questions and responses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Where Sara went on Saturday and what she ate and drank",
+      "What Erik saw or did on Sunday",
+      "Why one of the colleagues feels tired on Monday morning"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking what someone did over the weekend using 'Vad gjorde du...?'",
+      "Saying you went to a restaurant on Saturday with 'gick på restaurang'",
+      "Reporting what you ate and drank using 'åt' and 'drack'",
+      "Saying you saw a film and came home late using 'såg' and 'kom'",
+      "Summarizing how the weekend felt with 'hade', 'var', or 'blev'"
+    ]
+  }
+}

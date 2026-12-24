@@ -236,7 +236,7 @@ struct OnboardingView: View {
                             .font(RetroFont.reading())
                             .foregroundStyle(Retro.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        if result.level != "B1" || Self.lessonNumber(for: result) > 1 {
+                        if result.level != "A2" || Self.lessonNumber(for: result) > 1 {
                             Text("Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.")
                                 .font(RetroFont.reading(.footnote))
                                 .foregroundStyle(Retro.inkSoft)
@@ -462,7 +462,7 @@ struct OnboardingView: View {
 extension OnboardingView {
     /// The welcome text, typed out on the computer's screen (about 20 characters a line, 5 lines a page).
     static let welcomePages: [[String]] = [
-        ["> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> B1–B2 MED KORTA", "> DIALOGER."],
+        ["> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> A2–B2 MED KORTA", "> DIALOGER."],
         ["> GÖR ETT NIVÅTEST:", "> ÖVERSÄTT HÖGST", "> 5 MENINGAR, SÅ", "> BÖRJAR DU PÅ", "> RÄTT STÄLLE."],
     ]
 }

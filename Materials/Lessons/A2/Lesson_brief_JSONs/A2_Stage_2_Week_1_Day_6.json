@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_1_day_6",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 6,
+    "absolute_day": 34,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Extending and accepting a dinner invitation while asking about and explaining local social customs.",
+    "one_sentence_goal": "Invite a neighbor to a holiday meal, accept warmly, and explain Swedish guest etiquette using impersonal man and adjectives.",
+    "real_life_context": "Inviting a neighbor in an apartment courtyard to a seasonal dinner and clarifying everyday customs like timing and small host gifts."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Lina and Hanna are neighbors chatting in their apartment courtyard. Lina invites Hanna to a seasonal holiday meal on Saturday, and Hanna asks about Swedish guest etiquette—what to bring, when to arrive, and what people usually do at a dinner invitation."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite and definite adjective forms (den/det/de + -a)",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Combine polite present-tense invitations and responses with impersonal man (including man + inte) and indefinite/definite adjectives to explain everyday Swedish host and guest etiquette.",
+      "desired_presence": "High: feature a clear invitation-and-acceptance exchange followed by at least 4 practical etiquette explanations with man and adjectives.",
+      "model_examples": [
+        "Jag bjuder in några grannar till den trevliga middagen på lördag.",
+        "Man tar ofta med en blomma eller en liten present.",
+        "Man kommer i tid, för det är en viktig tradition i Sverige."
+      ],
+      "name": "Invitations and explaining guest customs with man and adjectives"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bjuda in",
+      "granne",
+      "gäst",
+      "mat",
+      "present",
+      "blomma",
+      "ta med",
+      "fira",
+      "tradition"
+    ],
+    "desired_presence": "Keep the vocabulary practical and conversational for hosting or visiting a Swedish home.",
+    "theme": "Holiday dinner invitations and Swedish guest etiquette",
+    "useful_chunks": [
+      "Vill du komma på middag på lördag?",
+      "Tack så mycket, jag kommer gärna!",
+      "Ska jag ta med något?",
+      "Man tar ofta med en blomma eller en liten present.",
+      "Man behöver inte köpa dyra presenter."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna confirms the time, thanks Lina again for the invitation, and says she looks forward to the dinner on Saturday.",
+    "middle": "Hanna happily accepts and asks whether she should bring anything; Lina explains everyday Swedish guest customs—bringing flowers or a small gift, arriving on time, and keeping gifts simple—using impersonal man.",
+    "opening": "Lina meets her neighbor Hanna in the apartment courtyard and invites her to a small holiday dinner with a few friends and neighbors on Saturday evening.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Pair practical invitation phrases with short man explanations of etiquette, including one negated rule with man + inte."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What holiday dinner Lina invites Hanna to and when it takes place.",
+      "What Hanna asks about bringing something and what Lina suggests.",
+      "Which everyday Swedish guest expectations Lina explains with impersonal man."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Invite a neighbor to dinner on Saturday using Vill du komma ...?",
+      "Accept an invitation warmly using Tack så mycket, jag kommer gärna!",
+      "Ask whether to bring something using Ska jag ta med något?",
+      "Explain that people often bring a flower or a small gift using man and eller.",
+      "Reassure a guest that people do not need to buy expensive gifts using man + inte."
+    ]
+  }
+}

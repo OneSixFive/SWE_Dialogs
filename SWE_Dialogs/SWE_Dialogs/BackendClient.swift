@@ -154,6 +154,22 @@ final class BackendClient {
         )
     }
 
+    func markLessonsCompleted(lessonIDs: [String]) async throws -> BackendLessonProgressSyncResponse {
+        try await sendJSON(
+            path: "/me/lesson-progress/mark-completed",
+            body: LessonProgressSyncRequest(completedLessonIDs: lessonIDs),
+            requiresAuth: true
+        )
+    }
+
+    func resetCompletedLessons() async throws -> BackendLessonProgressResetResponse {
+        try await sendJSON(
+            path: "/me/lesson-progress/reset-completed",
+            body: EmptyRequestBody(),
+            requiresAuth: true
+        )
+    }
+
     func uploadLessonAudio(lessonID: String, data: Data) async throws {
         _ = try await sendData(
             path: "/me/lesson-sessions/\(lessonID)/audio",
@@ -1157,6 +1173,22 @@ struct BackendLessonProgressSyncResponse: Decodable {
         case currentLessonID = "current_lesson_id"
     }
 }
+
+struct BackendLessonProgressResetResponse: Decodable {
+    let resetCount: Int
+    let courseLevel: String
+    let stageNumber: Int
+    let currentLessonID: String
+
+    enum CodingKeys: String, CodingKey {
+        case resetCount = "reset_count"
+        case courseLevel = "course_level"
+        case stageNumber = "stage_number"
+        case currentLessonID = "current_lesson_id"
+    }
+}
+
+private struct EmptyRequestBody: Encodable {}
 
 private struct AppleAuthRequest: Encodable {
     let idToken: String

@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_1_week_2_day_1",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 1,
+    "absolute_day": 8,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking and answering basic questions about home type, floor, and neighborhood location.",
+    "one_sentence_goal": "Describe what kind of home you live in and what your neighborhood is like using en/ett nouns and basic place prepositions.",
+    "real_life_context": "Making everyday small talk with a coworker in Sweden about where you live."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Coworkers Sara and Erik chat during fika at work about where they live, what kind of home they have, which floor they are on, and what their neighborhood is like."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Using Swedish en and ett nouns for housing types and neighborhoods together with basic location prepositions (i, på, nära) and det är in simple present-tense statements.",
+      "desired_presence": "Clear, repeated contrast of en vs. ett housing nouns (en lägenhet, en balkong, en villa vs. ett hus, ett område) paired with i, på, and nära throughout the dialogue.",
+      "model_examples": [
+        "Jag bor i en lägenhet på tredje våningen.",
+        "Min familj bor i ett hus nära centrum.",
+        "Det är ett lugnt område nära bussen."
+      ],
+      "name": "en vs. ett housing nouns and basic location prepositions (i, på, nära)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bostad",
+      "lägenhet",
+      "hus",
+      "villa",
+      "våning",
+      "balkong",
+      "område",
+      "centrum",
+      "nära"
+    ],
+    "desired_presence": "Weave at least 7 of the active words naturally across Sara and Erik's turns without turning the exchange into a word list.",
+    "theme": "Home types and neighborhoods",
+    "useful_chunks": [
+      "Bor du i hus eller lägenhet?",
+      "Jag bor i en lägenhet på tredje våningen.",
+      "Jag bor i en villa nära centrum.",
+      "Lägenheten har en balkong.",
+      "Det är ett lugnt område nära bussen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree that both neighborhoods sound pleasant and wrap up their coffee break before returning to work.",
+    "middle": "Sara describes her apartment, floor, balcony, and bus access; Erik describes his house/villa, quiet area, and distance to centrum, with a simple negation using inte.",
+    "opening": "Sara and Erik greet each other during a short coffee break at work and ask what kind of home the other lives in.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Recycle en/ett housing nouns (en lägenhet, en villa, ett hus, ett område) and i/på/nära naturally across multiple turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which type of housing each speaker lives in (lägenhet vs. villa/hus) and what floor Sara lives on.",
+      "Whether Sara's apartment has a balcony and how she describes her neighborhood.",
+      "How close each home is to the city center and to the bus."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking whether someone lives in a house or an apartment (Bor du i hus eller lägenhet?).",
+      "Saying that you live in an apartment on the third floor using i and på (Jag bor i en lägenhet på tredje våningen.).",
+      "Saying that the apartment has a balcony (Lägenheten har en balkong.).",
+      "Describing a quiet neighborhood near the bus with det är and ett (Det är ett lugnt område nära bussen.).",
+      "Saying with inte that your home is not in the city center, but near a villa area or the bus (Min bostad ligger inte i centrum.)."
+    ]
+  }
+}

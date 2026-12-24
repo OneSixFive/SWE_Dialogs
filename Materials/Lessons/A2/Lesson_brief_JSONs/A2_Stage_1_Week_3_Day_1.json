@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_1_week_3_day_1",
+  "course_position": {
+    "stage": 1,
+    "week": 3,
+    "day": 1,
+    "absolute_day": 15,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Introducing family members, naming relatives, and stating where they live",
+    "one_sentence_goal": "Talk about your family tree using min, mitt, and mina to introduce parents, siblings, and relatives.",
+    "real_life_context": "Chatting with a classmate during an SFI break while comparing simple family trees"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Lina and Omar are adult SFI classmates taking a short coffee break together. They look at a simple family tree worksheet (ett familjeträd) and tell each other about their parents, siblings, and relatives, including their names and where they live."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "en/ett nouns in singular and plural",
+      "possessive pronouns: min/mitt/mina",
+      "questions and main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses",
+      "reflexive possessives (sin/sitt/sina)",
+      "definite adjective forms",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Choose min (en-nouns), mitt (ett-nouns), or mina (plural nouns) to introduce family members and relatives accurately in present-tense main clauses.",
+      "desired_presence": "Use min, mitt, and mina consistently across the dialogue so every gender and number form appears naturally multiple times.",
+      "model_examples": [
+        "Här är mitt familjeträd.",
+        "Min mamma och min pappa bor i Göteborg.",
+        "Mina syskon bor i Sverige, men mina föräldrar bor inte här."
+      ],
+      "name": "Possessive pronouns: min, mitt, mina"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "familj",
+      "familjeträd",
+      "föräldrar",
+      "mamma",
+      "pappa",
+      "syskon",
+      "syster",
+      "bror",
+      "släkting",
+      "mormor"
+    ],
+    "desired_presence": "Weave 7-9 of the active words into the conversation naturally and reuse core family terms across questions and replies.",
+    "theme": "Family tree and core relatives",
+    "useful_chunks": [
+      "Här är mitt familjeträd.",
+      "Jag har många släktingar.",
+      "Min syster heter ...",
+      "Mina föräldrar bor i ...",
+      "Har du många syskon?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both speakers briefly summarize how nice it is to know about each other's families and wrap up before class resumes.",
+    "middle": "Lina and Omar take turns pointing to relatives on their family trees, naming parents, siblings, and grandparents, stating where they live, and asking simple follow-up questions.",
+    "opening": "Lina and Omar greet each other during an SFI break and introduce their family tree worksheets.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Recycle min, mitt, and mina naturally across at least two turns per form so agreement with en-words, ett-words, and plural nouns feels automatic."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify which family members and relatives appear in Lina's and Omar's family trees.",
+      "Determine where specific parents, siblings, or grandparents live.",
+      "Confirm how many siblings or relatives each speaker has."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Showing a family tree using mitt with an ett-noun (Här är mitt familjeträd.).",
+      "Naming a sibling using min with an en-noun (Min syster heter ... / Min bror heter ...).",
+      "Stating where parents live using mina with a plural noun (Mina föräldrar bor i ...).",
+      "Saying you do not have many siblings using main-clause negation inte (Jag har inte många syskon.).",
+      "Asking a classmate whether they have many siblings or relatives (Har du många syskon?)."
+    ]
+  }
+}

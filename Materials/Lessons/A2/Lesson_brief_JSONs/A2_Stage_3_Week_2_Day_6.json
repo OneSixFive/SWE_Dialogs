@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_2_day_6",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 6,
+    "absolute_day": 69,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Probing for reasons with Varför? and justifying personal lifestyle preferences clearly.",
+    "one_sentence_goal": "Express and defend personal opinions across two everyday lifestyle topics by answering Varför? with eftersom- and för att-clauses.",
+    "real_life_context": "Having an informal break-time conversation with a study partner in Sweden about exercise preferences and screen-free evenings."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Nora and Filip are study-group partners taking a break and comparing opinions on two everyday lifestyle topics in Sweden: exercising outdoors versus at a gym, and turning off screens in the evening."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "opinion and argumentation frames (Jag anser att, Enligt min mening, Å ena sidan... å andra sidan, Det beror på)",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Follow up on a partner's opinion with Varför? / Varför tycker du det? and justify lifestyle preferences using full eftersom- and för att-clauses with subordinate inte plus Det beror på.",
+      "desired_presence": "At least four explicit Varför? -> eftersom / för att justification exchanges across the two lifestyle topics.",
+      "model_examples": [
+        "Jag föredrar att motionera utomhus eftersom man inte behöver betala för ett gym.",
+        "Jag stänger av mobilen på kvällen för att jag inte vill sova dåligt.",
+        "Det beror på hur mycket tid man har, men enligt min mening ger kvällspromenader mest energi."
+      ],
+      "name": "Justifying opinions after Varför? with eftersom, för att, and subordinate inte"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "livsstil",
+      "vana",
+      "åsikt",
+      "föredra",
+      "utomhus",
+      "inomhus",
+      "energi",
+      "avkoppling",
+      "motionera",
+      "skärmfri"
+    ],
+    "desired_presence": "Use at least eight active words naturally across both lifestyle topics, pairing utomhus/inomhus and linking livsstil with vana and avkoppling.",
+    "theme": "Everyday lifestyle choices, routines, and personal preferences",
+    "useful_chunks": [
+      "Varför tycker du det?",
+      "Jag föredrar att... eftersom...",
+      "Jag gör det för att jag vill få mer energi.",
+      "Det beror på hur min dag ser ut.",
+      "Enligt min mening är en skärmfri kväll mycket bra avkoppling."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They conclude that even though their daily routines differ, they share the same goals of better energy and calm relaxation after work.",
+    "middle": "Each speaker states a preference on the two topics and responds to Varför? or Varför tycker du det? with full eftersom- and för att-clauses (including subordinate inte) as well as Det beror på.",
+    "opening": "Nora and Filip sit down during a break and compare two everyday lifestyle choices: exercising outdoors versus indoors, and keeping evenings screen-free.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Include at least four Varför? follow-up prompts answered with full eftersom- or för att-clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Nora prefers exercising outdoors (utomhus) instead of indoors (inomhus) when Filip asks Varför?.",
+      "What reason Filip gives using för att for keeping part of his evening screen-free (skärmfri).",
+      "On which topic one speaker uses Det beror på to show that their choice depends on the day or weather."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking a conversation partner to justify an opinion (Varför tycker du det?).",
+      "Expressing an exercise preference with föredra, utomhus, and eftersom + subordinate inte (not needing to pay for a gym).",
+      "Justifying a screen-free habit (stänga av, skärmfri) with för att and subordinate inte (not wanting to sleep poorly).",
+      "Nuancing a lifestyle answer with Det beror på + hur-clause (depending on how one's day looks or how much time one has).",
+      "Stating a personal view on relaxation (avkoppling) and habits (vana) using Enligt min mening + V2 inversion."
+    ]
+  }
+}

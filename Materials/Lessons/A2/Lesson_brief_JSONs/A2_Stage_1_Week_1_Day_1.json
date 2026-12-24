@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_1_day_1",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 1,
+    "absolute_day": 1,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Greeting someone, introducing yourself, and asking basic personal background questions.",
+    "one_sentence_goal": "Introduce yourself in simple presens and ask a new acquaintance about their name, age, origin, languages, and residence.",
+    "real_life_context": "Meeting a new classmate for the first time before an SFI Kurs C class in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Anna and Karim meet for the first time in the corridor before their SFI Kurs C class in Malmö. They introduce themselves and share their names, ages, home countries, native languages, other languages they speak, and where they live."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Using high-frequency presens verbs (heter, är, kommer från, bor, talar) in simple SVO statements alongside core wh-questions (Vad, Varifrån, Var, Hur, Vilka) and personal pronouns jag and du.",
+      "desired_presence": "Natural and frequent across the greeting and mutual introduction; both speakers ask and answer core wh-questions in presens.",
+      "model_examples": [
+        "Jag heter Karim och jag kommer från Jordanien.",
+        "Varifrån kommer du och var bor du nu?",
+        "Jag är trettio år och jag talar arabiska och lite svenska."
+      ],
+      "name": "Present tense (presens) in self-introductions and basic wh-questions"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "heta",
+      "komma från",
+      "bo",
+      "språk",
+      "modersmål",
+      "tala",
+      "land",
+      "stad",
+      "gammal"
+    ],
+    "desired_presence": "Use most active words naturally during the self-introductions without turning the conversation into a rigid interview.",
+    "theme": "First meetings, names, origin, age, residence, and languages",
+    "useful_chunks": [
+      "Hej! Vad heter du?",
+      "Jag heter ... och jag kommer från ...",
+      "Var bor du nu?",
+      "Hur gammal är du?",
+      "Vilka språk talar du?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both welcome each other to the course and walk into the classroom together.",
+    "middle": "They exchange information about age, home countries, native languages, and which languages they speak.",
+    "opening": "Anna greets Karim outside the classroom and introduces herself with her name and where she lives.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "high — echo the same core introduction questions and answers across both speakers"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify where Karim comes from and where he currently lives.",
+      "Recognize which languages and native language each speaker mentions.",
+      "Recall the age and basic background details Anna shares about herself."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing your name and home country with Jag heter ... och jag kommer från ...",
+      "Asking someone's name and origin with Vad heter du? and Varifrån kommer du?",
+      "Stating your age in presens using Jag är ... år.",
+      "Asking where someone lives using Var bor du nu?",
+      "Naming the languages you speak with Jag talar ... och ..."
+    ]
+  }
+}

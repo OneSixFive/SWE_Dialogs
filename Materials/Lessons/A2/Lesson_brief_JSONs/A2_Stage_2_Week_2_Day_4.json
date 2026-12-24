@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_2_day_4",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 4,
+    "absolute_day": 39,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking structured follow-up questions and describing a special party or celebration in the past.",
+    "one_sentence_goal": "Tell about a special party or celebration by answering when, where, who came, and what happened in preteritum.",
+    "real_life_context": "Chatting with a neighbor about a birthday party or special gathering you recently attended."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Lina and Omar run into each other in the courtyard of their apartment building. Omar asks about a special birthday party Lina attended on Saturday—when and where it happened, who came, what the host served, and how the guests celebrated."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum (regular and high-frequency irregular verbs)",
+      "relative clause with som",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Ask and answer structured questions about a past celebration using question words (När, Var, Vilka, Vad gjorde ni) with regular and irregular preteritum verbs (firade, dansade, sjöng, skrattade, bjöd på) and simple som-clauses.",
+      "desired_presence": "Balanced alternation between Omar's direct wh-questions in preteritum and Lina's rich past-tense answers.",
+      "model_examples": [
+        "I lördags firade vi min systers födelsedag på en speciell fest.",
+        "Det kom många gäster, och hon bjöd på god mat och tårta.",
+        "Vi sjöng, dansade och skrattade hela kvällen."
+      ],
+      "name": "Preteritum celebration storytelling with wh-questions (När, Var, Vilka, Vad)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "speciell",
+      "fest",
+      "fira",
+      "dansa",
+      "sjunga",
+      "skratta",
+      "bjuda",
+      "gäst",
+      "födelsedag"
+    ],
+    "desired_presence": "Core party verbs and celebration nouns actively used to describe guests, food, and activities.",
+    "theme": "Special parties, guests, and celebrations",
+    "useful_chunks": [
+      "När och var var festen?",
+      "Vilka kom till festen?",
+      "Vi firade en speciell födelsedag.",
+      "De bjöd på god mat och tårta.",
+      "Vi dansade, sjöng och skrattade mycket."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar says it sounds like a wonderful celebration and Lina agrees everyone had a great time.",
+    "middle": "Omar asks when and where the party was, who came, and what they did; Lina answers with preteritum celebration verbs and brief som-clauses describing the guests and atmosphere.",
+    "opening": "Omar greets Lina in the courtyard of their apartment building and asks about the special party she attended on Saturday.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Structured question-and-answer recycling of celebration verbs in preteritum."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What special occasion was celebrated and when and where the party took place",
+      "Who came as guests and what the host served",
+      "What activities the guests did together during the party"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking when and where a party took place using 'När', 'Var', and 'var'",
+      "Saying you celebrated a special birthday using 'firade' and 'speciell'",
+      "Reporting what a host served using 'bjöd på'",
+      "Listing past celebration activities with 'dansade', 'sjöng', and 'skrattade'",
+      "Describing a party or guest with a som-clause (e.g., 'en fest som var jättetrevlig')"
+    ]
+  }
+}

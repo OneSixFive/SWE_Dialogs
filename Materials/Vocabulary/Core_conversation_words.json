@@ -2,6 +2,70 @@
   "description": "Everyday conversation words per stage that the Ord vocabulary fallback mixes in. Add or remove words freely; each must be a vocabulary word from the lessons (spelled as in the lesson). A word becomes available once the learner is past its stage.",
   "stages": [
     {
+      "course_level": "A2",
+      "stage_number": 1,
+      "words": [
+        "komma från",
+        "jobba",
+        "studera",
+        "idag",
+        "imorgon",
+        "frukost",
+        "laga mat",
+        "lägenhet",
+        "familj",
+        "vila"
+      ]
+    },
+    {
+      "course_level": "A2",
+      "stage_number": 2,
+      "words": [
+        "fira",
+        "vanligt",
+        "bjuda in",
+        "igår",
+        "träffa",
+        "trevlig",
+        "köpa",
+        "promenera",
+        "ta med",
+        "skillnad"
+      ]
+    },
+    {
+      "course_level": "A2",
+      "stage_number": 3,
+      "words": [
+        "må bra",
+        "ha ont i",
+        "stanna hemma",
+        "boka tid",
+        "vårdcentral",
+        "hälsa",
+        "motionera",
+        "chef",
+        "kollega",
+        "meddelande"
+      ]
+    },
+    {
+      "course_level": "A2",
+      "stage_number": 4,
+      "words": [
+        "boka",
+        "avboka",
+        "bekräfta",
+        "öppettider",
+        "gratis",
+        "försening",
+        "fråga om hjälp",
+        "nöjd",
+        "besviken",
+        "rekommendera"
+      ]
+    },
+    {
       "course_level": "B1",
       "stage_number": 1,
       "words": [

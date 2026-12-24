@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_3_week_1_day_7",
+  "course_position": {
+    "stage": 3,
+    "week": 1,
+    "day": 7,
+    "absolute_day": 63,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving a complete health and sick-leave update that connects symptoms, clinic advice, pharmacy pickup, and work plans.",
+    "one_sentence_goal": "Review and combine all weekly health vocabulary with huvudsats + bisats and subordinate inte in a realistic workplace-and-healthcare update.",
+    "real_life_context": "Following up with work after calling vårdcentralen and visiting apotek during a week of illness in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ review",
+    "scenario": "Sofia calls her manager Daniel after visiting vårdcentralen and apotek to update him on her symptoms, explain what the doctor recommended, extend her sick leave, and agree on when she will message or return to work."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement (BIFF order in simple bisatser)",
+      "present tense and preteritum",
+      "basic modal verbs in present (kan, måste, vill, ska)",
+      "V2 inversion and main-clause satsadverbial",
+      "tycka, tänka, tro, veta and som-clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supine)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "pluskvamperfekt",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Recycle huvudsats + bisats across all five core subordinating conjunctions (eftersom, för att, när, om, att) and subordinate-clause inte placement (BIFF) in a complete sick-leave and healthcare update, with zero new concepts introduced.",
+      "desired_presence": "Integrate at least 5-6 varied huvudsats + bisats sentences across the dialogue, including at least 2 with subordinate inte before the verb.",
+      "model_examples": [
+        "Jag är hemma från jobbet i morgon också eftersom jag inte mår bra ännu.",
+        "Läkaren på vårdcentralen sa att jag måste vila och hämta medicin på apoteket.",
+        "Jag skickar ett meddelande till jobbet i morgon kväll om febern inte går ner."
+      ],
+      "name": "Weekly review: huvudsats + bisats and subordinate inte across health calls and messages"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "sjukanmäla sig",
+      "hemma från jobbet",
+      "vårdcentral",
+      "läkare",
+      "symtom",
+      "apotek",
+      "recept",
+      "medicin",
+      "vila",
+      "krya på dig"
+    ],
+    "desired_presence": "Recycle core vocabulary from all six prior lessons naturally across the full review conversation.",
+    "theme": "Weekly review: health calls, clinic and pharmacy updates, and sick-leave messages",
+    "useful_chunks": [
+      "Jag ringer för att jag måste sjukanmäla mig en dag till.",
+      "Läkaren på vårdcentralen sa att jag måste vila.",
+      "Jag gick till apoteket eftersom jag fick ett recept.",
+      "Jag kommer tillbaka på fredag om jag inte har feber då.",
+      "Du måste tänka på din hälsa — krya på dig!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Daniel reminds Sofia to focus on her health, confirms she can text tomorrow evening if needed, and wishes her krya på dig.",
+    "middle": "Sofia recounts her visit to vårdcentralen and apotek in preteritum and present using att-, eftersom-, and för att-clauses, and they agree on her return-to-work condition using om + subordinate inte.",
+    "opening": "Sofia calls her manager Daniel after her clinic appointment to extend her sick leave by one more day and give a full health update.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Consolidate all five core subordinating conjunctions (eftersom, för att, när, om, att), BIFF inte placement, and core health vocabulary with no new grammar introduced."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Summarize what the doctor at vårdcentralen told Sofia and what she got at apotek.",
+      "Explain why Sofia needs to stay home from work one more day (eftersom/för att + subordinate inte).",
+      "State under what condition Sofia will return to work or send another update message (om + subordinate inte)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Call work to extend sick leave using för att and sjukanmäla sig (Jag ringer för att jag måste sjukanmäla mig en dag till.).",
+      "Report what the doctor said using preteritum sa and an att-clause (Läkaren sa att jag måste vila i två dagar.).",
+      "Explain a pharmacy visit using preteritum and eftersom (Jag gick till apoteket eftersom jag fick ett recept.).",
+      "State a return-to-work condition using om and subordinate inte (Jag kommer till jobbet på fredag om jag inte har feber då.).",
+      "Combine a health reminder with a warm recovery wish (Du måste tänka på din hälsa och vila — krya på dig!)."
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_6",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 6,
+    "absolute_day": 90,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Recommending a destination and giving practical conditional advice",
+    "one_sentence_goal": "Recommend a weekend day-trip in Sweden and give practical packing and timing advice using om-clauses and borde.",
+    "real_life_context": "Trading local travel tips with a friend or colleague in Sweden before a weekend excursion."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Filip wants to take a weekend day-trip in Sweden and asks his friend Nora for ideas; Nora recommends a ferry excursion to the archipelago and gives practical advice on timing, packing, and what to see."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted bisatser (om, när) with V2 inversion",
+      "hjälpverb (borde, kan, måste, brukar)",
+      "presens and future with ska/tänker",
+      "huvudsats + bisats (att, eftersom) with BIFF word order"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Give realistic travel recommendations using fronted om- and när-clauses followed by V2 inversion, combined with borde for advice and brukar for personal habits.",
+      "desired_presence": "At least three fronted om- or när-clauses with V2 inversion, plus clear uses of borde, brukar, and rekommendera.",
+      "model_examples": [
+        "Om du åker dit på morgonen, borde du ta en tidig färja innan det kommer mycket folk.",
+        "Jag rekommenderar att du packar en varm tröja och bekväma skor eftersom det ofta blåser.",
+        "När jag gör en utflykt dit brukar jag ta med egen matsäck."
+      ],
+      "name": "Fronted om-clauses and practical advice with borde and brukar"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "utflykt",
+      "packa",
+      "rekommendera",
+      "matsäck",
+      "skärgård",
+      "bekväma skor",
+      "färja",
+      "tidig",
+      "tipsa"
+    ],
+    "desired_presence": "Incorporate day-trip, packing, and recommendation words smoothly across Nora's advice and Filip's follow-ups.",
+    "theme": "Recommending a weekend day-trip in Sweden",
+    "useful_chunks": [
+      "Jag kan verkligen rekommendera en utflykt till...",
+      "Om du åker dit borde du...",
+      "Glöm inte att packa...",
+      "När jag åker dit brukar jag...",
+      "Det tar ungefär en timme med..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Filip thanks Nora for the tips, repeats what he plans to pack, and says he is looking forward to the day-trip.",
+    "middle": "Nora suggests an archipelago day-trip, explains how long the ferry takes, recommends what to pack, and shares what she usually does there.",
+    "opening": "Filip mentions that he wants to make a day-trip this weekend and asks Nora for a good recommendation in Sweden.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle conditional advice frames (om du åker dit borde du...) and packing recommendations naturally."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which Swedish day-trip destination Nora recommends and how long it takes to get there",
+      "What practical items Nora advises Filip to pack and her reasons for each item",
+      "What Nora usually does on that trip and what timing tip she gives to avoid crowds"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Recommending a day-trip destination using 'rekommendera' and 'utflykt' ('Jag kan verkligen rekommendera en utflykt till...')",
+      "Giving conditional advice with a fronted 'om'-clause and 'borde' ('Om du åker dit borde du...')",
+      "Reminding someone to pack practical items and giving a reason with 'eftersom' and BIFF word order ('Glöm inte att packa... eftersom det ofta blåser')",
+      "Describing a personal day-trip habit using a fronted 'när'-clause and 'brukar' ('När jag gör en utflykt dit brukar jag...')",
+      "Stating travel duration and suggesting an early departure ('Det tar ungefär en timme med färja')"
+    ]
+  }
+}

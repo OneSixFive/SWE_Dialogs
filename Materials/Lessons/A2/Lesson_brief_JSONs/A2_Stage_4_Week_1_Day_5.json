@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_5",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 5,
+    "absolute_day": 89,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Narrating a past trip and evaluating what went well and what did not",
+    "one_sentence_goal": "Tell a friend about a recent trip using fluent past-tense sequencing and clear positive and negative impressions.",
+    "real_life_context": "Catching up with a friend in Sweden after a weekend getaway (mirroring the SFI C task of writing or telling about a trip)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Over fika, Hanna tells her friend David about a recent weekend trip to Gothenburg—where she went, where she stayed, what she did, what she was happy with, and what disappointed her."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum for completed past narratives",
+      "perfekt for general experience",
+      "V2 inversion and variera fundamentet",
+      "huvudsats + bisats (när, eftersom, även om)"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Narrate a completed trip in preteritum with varied sentence openings (variera fundamentet), while switching naturally to perfekt for overall life experience and using clear clauses to express positive and negative reactions.",
+      "desired_presence": "Sustained preteritum narrative with at least three varied sentence openings, at least one perfekt experience reference, and explicit nöjd/besviken evaluations.",
+      "model_examples": [
+        "Förra helgen åkte jag till Göteborg och bodde på ett litet vandrarhem.",
+        "På lördagen gick vi runt i stan, men på söndagen regnade det hela dagen.",
+        "Jag har aldrig varit i Göteborg förut, men jag är väldigt nöjd även om jag var lite besviken på vädret."
+      ],
+      "name": "Preteritum trip storytelling with perfekt evaluation and variera fundamentet"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "resa",
+      "nöjd",
+      "besviken",
+      "övernatta",
+      "sevärdhet",
+      "stämning",
+      "väder",
+      "upplevelse",
+      "promenera"
+    ],
+    "desired_presence": "Blend trip narrative verbs with descriptive nouns and clear emotional reactions.",
+    "theme": "Telling a friend about a recent trip",
+    "useful_chunks": [
+      "Förra helgen åkte jag till...",
+      "Det bästa med resan var att...",
+      "Jag är väldigt nöjd med...",
+      "Däremot var jag lite besviken på...",
+      "Har du någonsin varit där?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna sums up whether she would visit again and asks David about his own past trips or upcoming travel plans.",
+    "middle": "Hanna walks through what she did day by day, shares the highlights she was happy with, and honestly mentions what disappointed her.",
+    "opening": "David asks Hanna how her recent weekend trip to Gothenburg went, and Hanna sets the scene.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Encourage smooth past-tense storytelling with recurring time markers and clear reaction phrases."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Where Hanna traveled, where she stayed overnight, and what activities she did during the weekend",
+      "What Hanna liked best about the trip and why she felt satisfied overall",
+      "What disappointed her during the trip and how David responds to her story"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Opening a trip story with a fronted time phrase and V2 preteritum ('Förra helgen åkte jag till...')",
+      "Sequencing weekend activities in preteritum using varied sentence beginnings ('På lördagen gick vi...')",
+      "Highlighting the best part of a trip ('Det bästa med resan var att...')",
+      "Contrasting satisfaction and disappointment with 'nöjd' and 'besviken' ('Däremot var jag lite besviken på...')",
+      "Asking about someone's general travel experience in perfekt ('Har du någonsin varit där?')"
+    ]
+  }
+}

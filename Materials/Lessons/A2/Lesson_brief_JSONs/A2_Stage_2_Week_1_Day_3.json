@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_1_day_3",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 3,
+    "absolute_day": 31,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Referring to specific festive items, events, and cultural traditions using accurate Swedish definite adjective agreement.",
+    "one_sentence_goal": "Use definite adjective forms with den, det, and de to describe a festive dinner and specific Swedish traditions.",
+    "real_life_context": "Preparing a holiday dinner table with a friend and talking about the party, guests, and Swedish customs."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Maria and David are friends preparing Maria's apartment for a festive dinner with friends. While setting the table and putting out food, they talk about the party, the large table, the new guests, and favorite Swedish traditions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite and definite adjective forms (den/det/de + -a)",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Form definite adjective noun phrases with double definiteness: den + adjective(-a) + definite en-noun, det + adjective(-a) + definite ett-noun, and de + adjective(-a) + definite plural noun.",
+      "desired_presence": "High: include clear examples of all three genders/numbers (den, det, de + -a + definite noun) naturally embedded in present-tense main clauses.",
+      "model_examples": [
+        "Den fina festen börjar klockan sex.",
+        "Man dukar det stora bordet med vita ljus.",
+        "Jag gillar de svenska traditionerna och den goda maten."
+      ],
+      "name": "Definite adjective forms (den/det/de + -a + definite noun)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "fest",
+      "bord",
+      "gäst",
+      "mat",
+      "tradition",
+      "svensk",
+      "fin",
+      "stor",
+      "typiskt"
+    ],
+    "desired_presence": "Use the core adjectives in both indefinite and definite forms across concrete party details and cultural remarks.",
+    "theme": "Preparing a festive table and describing Swedish celebrations",
+    "useful_chunks": [
+      "Den fina festen är på lördag.",
+      "Vi ställer maten på det stora bordet.",
+      "Jag tycker om de svenska traditionerna.",
+      "Den svenska sommaren är ljus och kort.",
+      "De nya gästerna kommer snart."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They check the finished table, agree that everything looks festive, and get ready to welcome the arriving guests.",
+    "middle": "While setting out dishes and candles, Maria and David refer to specific items and well-known customs using den/det/de + -a + definite noun forms alongside familiar indefinite descriptions.",
+    "opening": "Maria and David are getting Maria's apartment ready for a festive dinner on Saturday afternoon and talk about the table setup and upcoming party.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Contrast indefinite phrases (en fin fest, ett stort bord) with definite adjective phrases (den fina festen, det stora bordet, de svenska traditionerna) naturally across turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How Maria and David arrange the room and the large table for the gathering.",
+      "Which specific Swedish traditions, seasons, or foods they describe with definite adjective phrases.",
+      "When the party begins and who is arriving soon."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Refer to a specific nice party starting on Saturday using den fina festen.",
+      "Say that we put the food on the big table using det stora bordet.",
+      "Express liking the Swedish traditions using de svenska traditionerna.",
+      "Describe the Swedish summer as bright and short using den svenska sommaren.",
+      "Combine impersonal man with a definite adjective phrase to describe setting the big table."
+    ]
+  }
+}

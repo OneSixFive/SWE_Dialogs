@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_3_day_4",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 4,
+    "absolute_day": 74,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Cancelling a subscription, explaining a past issue, and confirming terms with customer service",
+    "one_sentence_goal": "Cancel a subscription with customer service using past modals (ville, kunde, skulle, måste) and perfekt.",
+    "real_life_context": "Calling a Swedish telecom, gym, or streaming customer service line to end a recurring subscription."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Lina calls telecom customer service and speaks with representative Omar to cancel her mobile subscription after failing to cancel it online, discussing her earlier attempt, her customer number, the notice period, and email confirmation."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "perfekt (har haft, har betalat, har skickat) for subscription history and current status",
+      "present modals (vill avsluta, kan hjälpa, måste betala)",
+      "huvudsats + bisats (Jag ringer eftersom jag vill avsluta...)",
+      "V2 inversion after fronted adverbials (Förra veckan ville jag..., Tyvärr kunde jag inte...)"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Use past-tense modals (ville, kunde, skulle, måste) + infinitiv to explain earlier intentions, obstacles, or obligations, combined with perfekt to report current account status.",
+      "desired_presence": "At least 5-6 past modal constructions integrated naturally with perfekt updates during the customer-service call.",
+      "model_examples": [
+        "Jag ville avsluta mitt abonnemang på hemsidan, men jag kunde inte logga in.",
+        "Jag har haft det här mobilabonnemanget i två år och nu vill jag säga upp det.",
+        "Jag skulle säga upp abonnemanget förra veckan, men jag måste vänta på mitt kundnummer."
+      ],
+      "name": "Past modals (ville, kunde, skulle, måste) paired with perfekt"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "abonnemang",
+      "avsluta",
+      "säga upp",
+      "uppsägningstid",
+      "kundservice",
+      "kundnummer",
+      "bekräftelse",
+      "avtal",
+      "bindningstid"
+    ],
+    "desired_presence": "Use realistic subscription and customer-service vocabulary naturally across both caller and representative turns.",
+    "theme": "Cancelling a subscription and speaking with customer service",
+    "useful_chunks": [
+      "Jag ringer för att avsluta mitt abonnemang.",
+      "Jag ville säga upp det igår, men jag kunde inte logga in.",
+      "Hur lång uppsägningstid har jag?",
+      "Jag har haft abonnemanget i ...",
+      "Kan du skicka en bekräftelse via mejl?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar confirms that the cancellation is registered, explains the final billing month, and promises to send a written confirmation by email.",
+    "middle": "Lina explains what she tried to do earlier using past modals (ville, kunde, skulle, måste), gives her customer number, states how long she has had the subscription in perfekt, and asks about the notice period.",
+    "opening": "Lina calls mobile customer service, greets Omar politely, and states that she is calling to cancel her subscription.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reinforce past modals (ville avsluta, kunde inte logga in, skulle säga upp, måste vänta) alongside perfekt status phrases (har haft, har skickat)."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Lina is calling customer service and what prevented her from cancelling her subscription online earlier",
+      "How long the notice period (uppsägningstid) is and when her subscription will officially end",
+      "What confirmation Omar agrees to send Lina to complete the cancellation"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Purpose statement explaining that you are calling to cancel a subscription (ringer för att avsluta mitt abonnemang)",
+      "Past modal sentence combining ville and kunde inte to explain a failed online cancellation attempt",
+      "Question asking about the length of the notice period (Hur lång uppsägningstid har jag?)",
+      "Perfekt statement stating how long you have had the subscription (har haft abonnemanget i...)",
+      "Polite request with kan asking customer service to email a confirmation (Kan du skicka en bekräftelse via mejl?)"
+    ]
+  }
+}

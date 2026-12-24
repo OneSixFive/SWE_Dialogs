@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_1_day_5",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 5,
+    "absolute_day": 5,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing and comparing typical weekday morning and daytime routines.",
+    "one_sentence_goal": "Describe your morning and daytime schedule in presens and ask someone about their daily routine and commute.",
+    "real_life_context": "Comparing everyday weekday schedules with a classmate during a break at SFI."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Sara and Johan are SFI classmates chatting during a coffee break at school in Linköping. They compare their typical weekday mornings and daytime schedules: waking up, eating breakfast, taking the bus, studying Swedish, eating lunch, and working."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de",
+      "basic main-clause negation with inte",
+      "ordinal numbers and dates"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Describing habitual morning and daytime routines in presens using simple SVO main clauses (subject + verb + object/time expression) and asking routine questions with När and Hur.",
+      "desired_presence": "Steady throughout the conversation as both classmates describe their weekday morning and daytime steps in presens.",
+      "model_examples": [
+        "Jag vaknar klockan sex på morgonen och äter frukost.",
+        "Hur åker du till skolan? — Jag åker buss klockan sju.",
+        "Vi pluggar svenska på förmiddagen och äter lunch klockan tolv."
+      ],
+      "name": "Present tense (presens) for morning and daytime routines with När and Hur"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "vakna",
+      "morgon",
+      "frukost",
+      "åka buss",
+      "lunch",
+      "plugga",
+      "studera",
+      "jobba",
+      "idag",
+      "klockan"
+    ],
+    "desired_presence": "Include routine verbs and meal or commute expressions in natural chronological order from morning to afternoon.",
+    "theme": "Morning and daytime daily routines",
+    "useful_chunks": [
+      "När vaknar du på morgonen?",
+      "Jag vaknar klockan sju och äter frukost.",
+      "Jag åker buss till skolan.",
+      "Vi äter lunch klockan tolv.",
+      "Jag jobbar inte på morgonen, jag studerar."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They notice the break is ending and head back into class together.",
+    "middle": "They walk chronologically through their morning and daytime schedules — waking up, breakfast, taking the bus, studying Swedish, lunch, and afternoon work or study — noting one thing they do not do in the morning.",
+    "opening": "Sara and Johan chat during a break at school and Sara asks how Johan's morning starts on a typical weekday.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "high — pair subject + presens verb + klockan/time expression repeatedly across morning and daytime steps"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Compare what time Sara and Johan wake up and what they do for breakfast.",
+      "Identify how each speaker commutes to school or work.",
+      "Summarize what each speaker does around lunch and during the afternoon."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking when someone wakes up using När vaknar du på morgonen?",
+      "Stating wake-up time and breakfast in presens with Jag vaknar klockan ... och äter frukost.",
+      "Describing commuting by bus using Jag åker buss till ...",
+      "Talking about lunch time with Vi äter lunch klockan ...",
+      "Contrasting morning study and work using Jag jobbar inte på morgonen, jag studerar svenska."
+    ]
+  }
+}

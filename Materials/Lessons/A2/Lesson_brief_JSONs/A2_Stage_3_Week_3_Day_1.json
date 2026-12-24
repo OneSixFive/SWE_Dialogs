@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_3_day_1",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 1,
+    "absolute_day": 71,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Confirming completed payments, checking due dates, and discussing monthly savings",
+    "one_sentence_goal": "Talk about personal finances, monthly bills, and savings using Swedish perfekt (har + supinum).",
+    "real_life_context": "Managing monthly household bills, digital invoices, and a personal budget in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Anna and Erik live together in Sweden and sit down at the end of the month to review their personal finances, check which bills and invoices they have already paid, verify an upcoming due date, and see how much they have saved in their household budget."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense for ongoing household expenses and habits",
+      "hjälpverb + infinitiv (måste betala, vill spara, kan kolla)",
+      "huvudsats + bisats (Jag tror att..., eftersom det är...)",
+      "V2 word order after fronted time or place adverbials (Den här månaden har vi...)"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Use perfekt (har + supinum) to talk about recent bill payments, received invoices, and monthly savings that have direct relevance right now without specifying a finished past time.",
+      "desired_presence": "Frequent and natural across both speakers (at least 6-8 perfekt forms in statements, yes/no questions, and negative replies).",
+      "model_examples": [
+        "Jag har redan betalat hyran och elräkningen.",
+        "Har du kollat förfallodatumet på den nya fakturan?",
+        "Vi har sparat två tusen kronor den här månaden."
+      ],
+      "name": "Perfekt (har + supinum) for completed financial tasks with present relevance"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "privatekonomi",
+      "räkning",
+      "faktura",
+      "betala",
+      "förfallodatum",
+      "spara",
+      "budget",
+      "hyra",
+      "konto"
+    ],
+    "desired_presence": "Use at least 7 active words and 3-4 useful chunks organically throughout the monthly bill check-in.",
+    "theme": "Personal finances, paying bills, and household budgeting",
+    "useful_chunks": [
+      "Har du redan betalat ...?",
+      "Jag har precis fått en faktura från ...",
+      "När är förfallodatumet på räkningen?",
+      "Vi har sparat ... den här månaden.",
+      "Jag måste kolla min privatekonomi i helgen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree to pay the remaining invoice before the due date and set a clear savings goal for next month.",
+    "middle": "Anna and Erik go through their monthly bills, confirm which ones they have already paid, spot one new invoice with an upcoming due date, and check how much they have saved this month.",
+    "opening": "Anna sits down at the kitchen table with her laptop and asks Erik whether he has already paid this month's rent and electricity bill.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle har + supinum forms (har betalat, har fått, har sparat, har kollat) naturally across both speakers' turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which monthly bills Anna and Erik have already paid and which invoice still needs to be paid",
+      "The due date (förfallodatum) of the unpaid invoice and how they plan to pay it on time",
+      "How much money they have managed to save this month and what they decide about their budget"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Perfekt statement with redan about paying the rent and electricity bill (har redan betalat)",
+      "Yes/no perfekt question asking whether someone has checked the due date on the new invoice (Har du kollat förfallodatumet...)",
+      "Perfekt statement about receiving an invoice from a company (har precis fått en faktura)",
+      "Perfekt statement about saving money this month in the household budget (har sparat ... den här månaden)",
+      "Necessity statement with måste + infinitiv about reviewing one's personal finances (måste kolla min privatekonomi)"
+    ]
+  }
+}

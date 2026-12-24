@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_3_day_6",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 6,
+    "absolute_day": 48,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Planning a weekly schedule, assigning study time, and negotiating daily routines",
+    "one_sentence_goal": "Coordinate a child's or adult's study week—including schedule, homework, and exams—using V2 inversion and main-clause satsadverbial.",
+    "real_life_context": "Family planning session at home organizing school schedules, homework sessions, and preparation for an sfi exam."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "On Sunday evening at the kitchen table, Nora and Filip coordinate a busy study week—balancing Nora's sfi exam (prov) on Wednesday, their children's school schedule (schema) and homework (läxor), and everyday family routines."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "V2 inverted word order after fronted time/place expressions",
+      "main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig)",
+      "present tense and preteritum",
+      "relative clause with som",
+      "coordinating conjunctions and impersonal man",
+      "noun, adjective, and possessive forms"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Chain fronted weekdays and time-of-day phrases (På måndag, På tisdag eftermiddag, På kvällen) with V2 inversion and satsadverbial (inte, alltid, ofta, ibland) to coordinate schedules, homework, and exam preparation.",
+      "desired_presence": "6-8 fronted weekday/time-of-day main clauses with V2 inversion, mixing positive plans, inte negations, and one simple som relative clause.",
+      "model_examples": [
+        "På måndag eftermiddag gör vi läxor tillsammans vid köksbordet.",
+        "På onsdag har jag ett viktigt prov på sfi.",
+        "På kvällen tittar vi inte på tv, för jag behöver lugn och ro."
+      ],
+      "name": "Coordinating a weekly study schedule with V2 inversion and satsadverbial"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "schema",
+      "läxa",
+      "prov",
+      "studera",
+      "planera",
+      "vecka",
+      "kväll",
+      "förbereda",
+      "lugn och ro"
+    ],
+    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally as Nora and Filip step through the days of the week.",
+    "theme": "Planning the study week, homework, and exams",
+    "useful_chunks": [
+      "På måndag tittar vi tillsammans på veckans schema.",
+      "På tisdag eftermiddag gör barnen sina läxor direkt efter skolan.",
+      "På onsdag har jag ett prov som är ganska svårt.",
+      "På torsdag kväll har vi inte tid att handla.",
+      "På helgen planerar vi alltid nästa vecka."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Nora and Filip feel organized for the week ahead and write down the final plan on the kitchen calendar.",
+    "middle": "They walk through Monday to Friday, matching school schedules, homework time, exam preparation, and chores using fronted weekdays and satsadverbial.",
+    "opening": "On Sunday evening at the kitchen table, partners Nora and Filip sit down with the family calendar to plan a busy study week.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Step through the week with fronted day/time-of-day phrases (På måndag, På tisdag eftermiddag, På onsdag, På torsdag kväll, På helgen) to build fluency with V2 and satsadverbial."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which days include homework sessions, classes, and Nora's upcoming exam (prov)",
+      "How Nora and Filip share household tasks so there is quiet time to study",
+      "Which evening activities they skip or move to another day during the study week"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a sentence starting with a weekday about looking at the weekly schedule (schema) together",
+      "Translate a sentence starting with a time-of-day phrase about doing homework (läxor) right after school",
+      "Translate an inverted sentence with a fronted weekday and a som relative clause describing an upcoming exam (prov)",
+      "Translate an inverted evening-plan sentence with inte explaining what there is no time for",
+      "Translate an inverted weekend-routine sentence with alltid about planning the coming week"
+    ]
+  }
+}

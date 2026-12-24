@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_2_day_7",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 7,
+    "absolute_day": 14,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Introducing where and how you live and connecting your home spaces to daily routines.",
+    "one_sentence_goal": "Tell a new classmate where and how you live by combining Week 2 housing and room nouns with Week 1 everyday routines.",
+    "real_life_context": "Getting to know a new SFI classmate during a break in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+ review",
+    "scenario": "New SFI classmates Sofia and Ali chat during a break about where and how they live, describing their homes, rooms, basic furniture, nearby bus stop, and everyday routines at home."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "common plural noun forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Integrated weekly review combining en/ett indefinite and definite nouns, common plural forms, det finns/det är, and basic place prepositions (i, på, bredvid, nära) with Week 1 present-tense daily routines.",
+      "desired_presence": "Balanced review across the dialogue combining home descriptions, room/furniture nouns in singular and plural, location prepositions, and simple morning/evening/weekend routines.",
+      "model_examples": [
+        "Jag bor i en lägenhet nära centrum, och jag tar bussen till skolan på morgonen.",
+        "Lägenheten har två rum och ett kök. På morgonen dricker jag kaffe i köket.",
+        "I vardagsrummet finns det en soffa och två stolar, och på kvällen läser jag där."
+      ],
+      "name": "Weekly review: nouns, rooms, det finns/det är, and everyday home routines"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bostad",
+      "lägenhet",
+      "rum",
+      "kök",
+      "sovrum",
+      "vardagsrum",
+      "balkong",
+      "tvättstuga",
+      "nära",
+      "bredvid"
+    ],
+    "desired_presence": "Recycle core Week 2 housing and room vocabulary seamlessly alongside familiar Week 1 routine verbs (äter, dricker, tar bussen, läser, tvättar).",
+    "theme": "Weekly review: where and how you live",
+    "useful_chunks": [
+      "Var bor du och hur bor du?",
+      "Jag bor i en lägenhet. Den har två rum och kök.",
+      "På morgonen äter jag frukost i köket.",
+      "På helgen tvättar jag i tvättstugan.",
+      "Min bostad ligger nära bussen, bredvid en affär."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sofia and Ali note something they have in common about their homes or routines and head back to class together.",
+    "middle": "Sofia and Ali take turns describing their homes, rooms, furniture, nearby bus/shop, and everyday routines in the kitchen, living room, and laundry room using short present-tense main clauses.",
+    "opening": "New SFI classmates Sofia and Ali sit down together during a class break and ask each other where and how they live.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 0,
+      "repetition": "Recycle all Week 2 noun forms (indefinite, definite, common plurals), det finns/det är, and i/på/bredvid/nära alongside Week 1 present-tense routines."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Where each classmate lives, how many rooms their home has, and what is located near their home.",
+      "Which rooms and furniture items they connect to their daily morning or evening routines.",
+      "When and where one of the classmates does laundry or relaxes at home."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking a classmate where and how they live (Var bor du och hur bor du?).",
+      "Describing your apartment and number of rooms (Jag bor i en lägenhet. Den har två rum och kök.).",
+      "Connecting a morning routine to a definite room noun with V2 word order (På morgonen äter jag frukost i köket.).",
+      "Talking about using the laundry room on the weekend (På helgen tvättar jag i tvättstugan.).",
+      "Describing what is near and next to your home using nära and bredvid (Min bostad ligger nära bussen, bredvid en affär.)."
+    ]
+  }
+}

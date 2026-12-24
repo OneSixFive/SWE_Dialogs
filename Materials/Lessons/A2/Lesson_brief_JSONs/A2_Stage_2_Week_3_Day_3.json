@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_3_day_3",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 3,
+    "absolute_day": 45,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Comparing daily study habits and stating frequency or negation accurately",
+    "one_sentence_goal": "Contrast straight and inverted main-clause word order while placing inte, alltid, ofta, ibland, and aldrig correctly.",
+    "real_life_context": "Chatting with a classmate during a break at sfi about classroom rules, study habits, and practicing Swedish outside school."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "During a morning break at sfi, adult classmates Maria and Omar compare their classroom routines and home study habits, talking about what they always, often, sometimes, or never do when learning Swedish."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "V2 inverted word order after fronted time/place expressions",
+      "present tense and preteritum",
+      "coordinating conjunctions and impersonal man",
+      "relative clause with som",
+      "noun, adjective, and possessive forms"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Contrast straight main-clause word order (Subject + Verb + satsadverbial) with inverted main-clause word order after a fronted time or place phrase (Time/Place + Verb + Subject + satsadverbial) using inte, alltid, ofta, ibland, and aldrig.",
+      "desired_presence": "Include at least 3 straight-order clauses and 5 inverted-order clauses featuring inte, alltid, ofta, ibland, and aldrig in main clauses only.",
+      "model_examples": [
+        "Vi pratar alltid svenska i klassrummet.",
+        "I klassrummet pratar vi alltid svenska.",
+        "På fredagar har vi inte lektion på eftermiddagen."
+      ],
+      "name": "Straight vs. inverted main-clause word order (rak och omvänd ordföljd) with satsadverbial"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "klasskamrat",
+      "lektion",
+      "klassrum",
+      "alltid",
+      "ofta",
+      "ibland",
+      "aldrig",
+      "paus",
+      "öva"
+    ],
+    "desired_presence": "Include all five frequency/negation adverbs naturally alongside classroom routine words in conversational turns.",
+    "theme": "Classroom routines and study habits",
+    "useful_chunks": [
+      "I skolan pratar vi alltid svenska med varandra.",
+      "Jag förstår inte alltid alla nya ord.",
+      "På rasterna dricker vi ofta kaffe tillsammans.",
+      "Hemma lyssnar jag ibland på svensk radio.",
+      "På helgen studerar jag aldrig på morgonen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Maria and Omar agree on a simple study habit to practice together after class and head back into the classroom.",
+    "middle": "They compare classroom habits and home study routines, alternating straight word order (Subject + Verb + Adverb) and inverted word order (Place/Time + Verb + Subject + Adverb).",
+    "opening": "During a break at sfi, classmates Maria and Omar grab coffee and talk about how they practice Swedish during lessons and at home.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Pair straight-order sentences and inverted-order sentences with inte, alltid, ofta, ibland, and aldrig so the adverb position after Verb (straight) vs. after Subject (inverted) stands out clearly."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How Maria and Omar practice Swedish during lessons versus during school breaks",
+      "Which study habits they do always, often, sometimes, or never",
+      "What study routine they agree to try together next week"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a straight-order main clause with inte and alltid (e.g., Jag förstår inte alltid alla nya ord)",
+      "Translate an inverted main clause with a fronted place expression and alltid (e.g., I klassrummet pratar vi alltid svenska)",
+      "Translate an inverted main clause with a fronted weekday and inte (e.g., På fredagar har vi inte lektion på eftermiddagen)",
+      "Translate an inverted main clause placing ofta or ibland directly after the subject",
+      "Translate a main clause using aldrig about weekend or evening study routines"
+    ]
+  }
+}

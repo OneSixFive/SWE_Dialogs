@@ -88,9 +88,9 @@ def test_completed_lesson_progress_sync_backfills_valid_ids_without_evaluation(t
     assert response.status_code == 200
     assert response.json() == {
         "completed_count": 130,
-        "course_level": "B2",
+        "course_level": "B1",
         "stage_number": 1,
-        "current_lesson_id": "b2_stage_1_week_3_day_5",
+        "current_lesson_id": "b1_stage_1_week_3_day_5",
     }
     assert database.completed_lesson_ids(user_id=user.id) == set(completed_ids)
     with database._connect() as connection:

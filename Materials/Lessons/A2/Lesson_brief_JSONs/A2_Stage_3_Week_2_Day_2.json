@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_2_day_2",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 2,
+    "absolute_day": 65,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Expressing personal opinions on health habits and stating conditions or precautions.",
+    "one_sentence_goal": "Share personal views on what good health means using Enligt min mening with V2 inversion alongside om- and för att-clauses.",
+    "real_life_context": "Talking with a friend over lunch about sleep, food, stress, and staying active without getting injured."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Sara and Erik are friends having lunch at a café in Sweden and talking about what good health really means in everyday adult life, including food, sleep, stress, and moving regularly."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "opinion framing with Enligt min mening + V2 inversion",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Introduce personal opinions about health using Enligt min mening followed directly by the finite verb (V2 inversion), and support claims with om- and för att-clauses including subordinate inte.",
+      "desired_presence": "At least three clear Enligt min mening + V2 sentences paired with om- or för att-clauses across the dialogue.",
+      "model_examples": [
+        "Enligt min mening är sömn lika viktigt som hälsosam mat.",
+        "Enligt min mening mår man sämre om man inte rör på sig varje dag.",
+        "Man måste värma upp ordentligt för att man inte ska skada sig."
+      ],
+      "name": "Opinion framing with Enligt min mening + V2 inversion and om / för att clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "hälsosam",
+      "ohälsosam",
+      "röra på sig",
+      "skada sig",
+      "svag",
+      "sömn",
+      "mat",
+      "stress",
+      "balans",
+      "vila"
+    ],
+    "desired_presence": "Weave at least eight active words naturally into the lunch conversation, clearly contrasting hälsosam and ohälsosam habits.",
+    "theme": "Personal health, nutrition, sleep, and daily balance",
+    "useful_chunks": [
+      "Vad är god hälsa för dig?",
+      "Enligt min mening är det viktigt att...",
+      "Man känner sig svag om man inte sover tillräckligt.",
+      "Jag försöker äta hälsosam mat och undvika stress.",
+      "Man måste lyssna på kroppen för att man inte ska skada sig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree that good health is about realistic balance between movement, healthy food, and enough rest rather than strict perfection.",
+    "middle": "Both speakers share personal definitions of good health using Enligt min mening + V2 inversion, contrasting healthy and unhealthy habits around food, sleep, stress, moving regularly, and avoiding injury.",
+    "opening": "Sara asks Erik what good health means to him after he mentions that he slept poorly the night before and chose a lighter lunch.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Use Enligt min mening + V2 inversion three to four times, supported by om- and för att-clauses with subordinate inte."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Erik considers most important for good health when he gives his view with Enligt min mening.",
+      "How Sara describes what happens to the body when someone does not sleep enough or lives with too much stress.",
+      "Why both friends mention resting and warming up so they do not injure themselves (skada sig)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking someone directly about their view of health (Vad är god hälsa för dig?).",
+      "Stating an opinion with Enligt min mening + V2 inversion about sömn and hälsosam mat.",
+      "Describing a consequence with om and subordinate inte (feeling weak if one does not move or sleep enough).",
+      "Contrasting hälsosam and ohälsosam daily habits using impersonal man.",
+      "Stating a precaution with för att, subordinate inte, and skada sig (listening to the body so one does not get hurt)."
+    ]
+  }
+}

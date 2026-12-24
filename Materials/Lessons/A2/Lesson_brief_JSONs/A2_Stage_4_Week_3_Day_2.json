@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_2",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 2,
+    "absolute_day": 100,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking for and giving practical, well-justified advice to a friend in an informal adult conversation.",
+    "one_sentence_goal": "Give practical, well-reasoned advice to a newcomer in Sweden on housing, SFI, and everyday finances.",
+    "real_life_context": "Helping a newly arrived friend, neighbor, or classmate settle into daily life in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Sara meets her friend Omar, who recently moved to Sweden, at a neighborhood café. Omar asks for practical advice on navigating housing queues, getting the most out of SFI classes, and keeping his monthly budget under control."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Giving friendly, practical advice using 'borde', 'ett tips är att...', and 'jag rekommenderar att...', supported by causal 'eftersom'-clauses with accurate subordinate-clause word order.",
+      "desired_presence": "Include multiple advice structures ('borde', 'ett bra tips är att', 'rekommendera') paired with 'eftersom' justifications.",
+      "model_examples": [
+        "Du borde ställa dig i bostadskön så snart som möjligt, eftersom väntetiden ofta är lång.",
+        "Ett bra tips är att skriva upp alla utgifter första månaden så att du har koll på ekonomin.",
+        "Jag rekommenderar att du pratar svenska med grannar och klasskamrater varje dag."
+      ],
+      "name": "Informal advice frames (borde, ett tips är att, rekommendera) with eftersom-clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "rekommendera",
+      "tips",
+      "råd",
+      "ekonomi",
+      "spara",
+      "eftersom",
+      "bostadskö",
+      "budget",
+      "utgifter",
+      "nyinflyttad"
+    ],
+    "desired_presence": "Use at least 7-8 active words organically across questions, recommendations, and explanations.",
+    "theme": "Practical advice for newcomers in Sweden (housing, SFI, and budget)",
+    "useful_chunks": [
+      "Du borde ...",
+      "Ett bra tips är att ...",
+      "Jag rekommenderar att du ...",
+      "Mitt bästa råd är att ...",
+      "Det är smart eftersom ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar thanks Sara for the concrete suggestions and decides to join the local housing queue and set up a simple monthly budget right away.",
+    "middle": "Sara gives step-by-step advice on joining housing queues, practicing Swedish outside SFI, and managing everyday finances, justifying each tip clearly.",
+    "opening": "Omar tells Sara over coffee that he recently moved to Sweden and feels a bit overwhelmed by housing, SFI, and everyday costs.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Repeat core advice frames with different everyday topics (housing, SFI, budget) to build smooth retrieval."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "List the specific housing and SFI tips Sara gives Omar during the conversation.",
+      "Explain the reason Sara gives for tracking monthly expenses early after moving to Sweden.",
+      "Identify which piece of advice Omar plans to act on first this week."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a recommendation using 'Du borde...' combined with an 'eftersom'-clause containing an adverb before the verb.",
+      "Translate a practical suggestion framed with 'Ett bra tips är att...' about managing a monthly budget ('budget' / 'ekonomi').",
+      "Translate a recommendation using 'Jag rekommenderar att du...' focused on practicing Swedish outside SFI.",
+      "Translate a sentence sharing a top piece of advice with 'Mitt bästa råd är att...' about saving money ('spara').",
+      "Translate a question asking a friend for tips and advice as a newcomer ('nyinflyttad') in Sweden."
+    ]
+  }
+}

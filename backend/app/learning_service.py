@@ -8,6 +8,7 @@ from typing import Any, Iterable
 
 from .db import Database, VocabularyPracticeSession
 from .learning_catalog import (
+    COURSE_LEVEL_RANK,
     MATERIALS_DIR,
     CatalogTarget,
     LearningCatalog,
@@ -162,7 +163,7 @@ def select_practice_targets(
     fallback_vocab: list[dict[str, Any]] = []
     fallback_grammar: list[dict[str, Any]] = []
     current_stage_key = (_level_rank(str(progression["course_level"])), int(progression["stage_number"]))
-    # Fallback words come from the stage below first (B2 Stage 2 -> B2 Stage 1, B2 Stage 1 -> B1 Stage 4),
+    # Fallback words come from the stage below first (B2 Stage 1 -> B1 Stage 4, B1 Stage 1 -> A2 Stage 4),
     # then older stages, and the current stage only as a last resort.
     ordered = sorted(
         eligible_lessons,
@@ -187,9 +188,11 @@ def select_practice_targets(
     )
     # Fallback grammar comes from the highest stage allowed, in random order for variety.
     if fallback_grammar:
-        top_stage = max((target["source_level"], target["stage_number"]) for target in fallback_grammar)
+        top_stage = max((_level_rank(target["source_level"]), target["stage_number"]) for target in fallback_grammar)
         fallback_grammar = [
-            target for target in fallback_grammar if (target["source_level"], target["stage_number"]) == top_stage
+            target
+            for target in fallback_grammar
+            if (_level_rank(target["source_level"]), target["stage_number"]) == top_stage
         ]
         random.shuffle(fallback_grammar)
 
@@ -571,17 +574,21 @@ def _random_interleave(first: list[dict[str, Any]], second: list[dict[str, Any]]
 
 
 def _level_rank(course_level: str) -> int:
-    return 0 if course_level == "B1" else 1
+    return COURSE_LEVEL_RANK.get(course_level, len(COURSE_LEVEL_RANK))
 
 
 def _is_practice_grammar_eligible(target: dict[str, Any], progression: dict[str, Any]) -> bool:
-    # Practice grammar must sit below the learner: B1 grammar at B2, an earlier stage at B1.
+    # Practice grammar must sit below the learner:
+    # B1 grammar at B2; A2 grammar or an earlier B1 stage at B1; an earlier A2 stage at A2.
     source_level = str(target.get("source_level") or "")
-    if str(progression["course_level"]) == "B2":
+    current_level = str(progression["course_level"])
+    if current_level == "B2":
         return source_level == "B1"
+    if current_level == "B1" and source_level == "A2":
+        return True
     stage = target.get("stage_number")
     return (
-        source_level == str(progression["course_level"])
+        source_level == current_level
         and stage is not None
         and int(stage) < int(progression["stage_number"])
     )
@@ -606,7 +613,7 @@ def _lookup_candidate(
     occurrence_count = catalog.target_occurrence_count(definition.target_key)
     commonness_boost = min(2.0, max(0.0, float(occurrence_count - 1) * 0.5))
     subtype_boost = 1.0 if definition.target_subtype == "expression" else 0.0
-    level_boost = 0.75 if definition.source_level == "B1" else 0.25
+    level_boost = {"A2": 1.0, "B1": 0.75, "B2": 0.25}.get(definition.source_level, 0.25)
     base = DIRECT_LOOKUP_PRIORITY if lookup_kind == "direct" else SENTENCE_LOOKUP_PRIORITY
     candidate["selection_origin"] = "manual_translation_lookup"
     candidate["lookup_context"] = surrounding_text or selected_text.strip()

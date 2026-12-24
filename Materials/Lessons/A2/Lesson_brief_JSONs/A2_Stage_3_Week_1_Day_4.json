@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_3_week_1_day_4",
+  "course_position": {
+    "stage": 3,
+    "week": 1,
+    "day": 4,
+    "absolute_day": 60,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Calling a Swedish health center, describing symptoms, and booking a doctor's appointment.",
+    "one_sentence_goal": "Describe symptoms and book a clinic appointment over the phone using att-, eftersom-, and om-clauses.",
+    "real_life_context": "Telephoning a Swedish vårdcentral to speak with a nurse and schedule a doctor's visit (SFI C: Ett samtal till vårdcentralen)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Omar calls his local vårdcentral and speaks with nurse Lina to describe his worsening symptoms, state when they started, and book an appointment with a doctor."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, när, om, att",
+      "subordinate-clause inte placement (BIFF order in simple bisatser)",
+      "present tense and preteritum",
+      "basic modal verbs in present (kan, måste, vill, ska)",
+      "V2 inversion and main-clause satsadverbial",
+      "tycka, tänka, tro, veta and som-clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supine, e.g. har haft feber)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "pluskvamperfekt",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Combine reporting and opinion verbs (säga, tycka, tro) with att-clauses alongside eftersom- and om-clauses (with BIFF inte when negated) to explain symptoms and confirm a clinic appointment.",
+      "desired_presence": "Include 4-5 huvudsats + bisats sentences mixing att, eftersom, and om, using preteritum (började) rather than present perfect for symptom onset.",
+      "model_examples": [
+        "Jag vill boka tid hos en läkare eftersom jag har hög feber och stark hosta.",
+        "Sjuksköterskan säger att en läkare kan ta emot mig i morgon klockan tio.",
+        "Jag ringer vårdcentralen eftersom febern inte går ner."
+      ],
+      "name": "Huvudsats + bisats with att, eftersom, and om in healthcare calls"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "vårdcentral",
+      "boka tid",
+      "läkare",
+      "sjuksköterska",
+      "symtom",
+      "feber",
+      "hosta",
+      "ha ont i",
+      "halsen",
+      "personnummer"
+    ],
+    "desired_presence": "Use core clinic terms (vårdcentral, boka tid, läkare, sjuksköterska, symtom) naturally across both caller and nurse turns.",
+    "theme": "Calling vårdcentralen and booking an appointment",
+    "useful_chunks": [
+      "Hej, jag ringer eftersom jag vill boka tid hos en läkare.",
+      "Vilka symtom har du i dag?",
+      "Det började i måndags, och nu har jag ont i halsen.",
+      "Jag tycker att en läkare ska titta på dig.",
+      "Vi har en tid i morgon klockan tio om det passar dig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Lina confirms the appointment time and doctor's visit, and Omar thanks her before hanging up.",
+    "middle": "Lina asks about Omar's symptoms and personnummer; Omar explains when the illness started in preteritum and why he is calling (eftersom + BIFF inte), and Lina recommends seeing a doctor using an att-clause.",
+    "opening": "Omar calls his local vårdcentral and tells nurse Lina that he wants to book an appointment with a doctor.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reuse healthcare booking phrases (vårdcentral, boka tid, symtom, läkare) alongside att-, eftersom-, and om-clauses while keeping symptom onset in preteritum (började)."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "List the symptoms Omar reports and when they started (using preteritum time reference).",
+      "Identify what information nurse Lina asks Omar for before offering an appointment.",
+      "State the appointment time with the doctor and why Lina thinks Omar needs a visit."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "State why you are calling the health center using eftersom and boka tid (Jag ringer vårdcentralen eftersom jag vill boka tid hos en läkare.).",
+      "Ask what symptoms a patient has today (Vilka symtom har du i dag?).",
+      "Say when symptoms started in preteritum and add a reason with eftersom + subordinate inte (Hostan började i måndags, och jag ringer eftersom febern inte går ner.).",
+      "Report a nurse's recommendation with tycker att and modal ska (Sjuksköterskan tycker att jag ska träffa en läkare.).",
+      "Offer an appointment time using an om-clause (Vi har en tid i morgon klockan tio om det passar dig.)."
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_4",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 4,
+    "absolute_day": 88,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Asking for help and negotiating a practical solution during a transport delay",
+    "one_sentence_goal": "Handle a train delay calmly by explaining the problem, asking to change a ticket, and confirming the next departure.",
+    "real_life_context": "Speaking with customer service staff at a Swedish train station when a train is delayed and a connection is at risk."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "At a Swedish train station, Lina's train is delayed and she risks missing her connection, so she calmly speaks with customer service agent Omar to ask for help, check if she can change her ticket, and find the next departure."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "perfekt vs. preteritum",
+      "presens and future with ska/kan",
+      "hjälpverb (kan, får, måste, kunde)",
+      "huvudsats + bisats (eftersom, om, så att) and V2 inversion"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Contrast perfekt for recent disruptions affecting the present moment with preteritum for completed past ticket details, while using polite hjälpverb (kan, får, måste) and eftersom-clauses to resolve a travel snag.",
+      "desired_presence": "Clear distinction between perfekt and preteritum plus frequent polite modal questions and clear V2 answers.",
+      "model_examples": [
+        "Mitt tåg har fått en stor försening, så jag missar tyvärr min anslutning.",
+        "Jag köpte biljetten igår kväll, men kan jag byta den till nästa avgång?",
+        "Eftersom tåget är försenat får du ta nästa tåg från spår fyra utan extra kostnad."
+      ],
+      "name": "Perfekt vs. preteritum and polite hjälpverb in travel problem-solving"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "tåg",
+      "försening",
+      "försenat tåg",
+      "byta biljett",
+      "avgång",
+      "spår",
+      "missa",
+      "anslutning",
+      "fråga om hjälp"
+    ],
+    "desired_presence": "Use practical rail and problem-solving vocabulary consistently across both turns.",
+    "theme": "Handling a train delay and ticket change",
+    "useful_chunks": [
+      "Ursäkta, kan jag fråga om hjälp?",
+      "Mitt tåg är försenat med...",
+      "Kan jag byta biljett till nästa avgång?",
+      "Får jag åka med nästa tåg utan extra kostnad?",
+      "Från vilket spår går tåget?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Lina confirms the new departure time and platform number, thanks Omar for his help, and heads to the track.",
+    "middle": "Lina explains when she bought her ticket and asks if she can change it or take the next departure; Omar checks the system and explains her options calmly.",
+    "opening": "Lina politely asks station customer service agent Omar for help because her train has a major delay.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Revisit key transport terms (delay, ticket, next departure, track) cleanly while clarifying the solution."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Lina approaches station staff and how the delay affects her journey",
+      "Whether she can exchange her ticket or board the next train without paying extra",
+      "Which new departure time and track number Omar gives her"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking station staff politely for help ('Ursäkta, kan jag fråga om hjälp?')",
+      "Using perfekt to report a travel delay that affects you right now ('Mitt tåg har fått en försening')",
+      "Using preteritum with a finished past time marker ('Jag köpte biljetten igår kväll')",
+      "Asking permission to exchange a ticket or take the next train ('Kan jag byta biljett till nästa avgång?' / 'Får jag åka med nästa tåg...?')",
+      "Explaining the solution with a fronted 'eftersom'-clause and V2 word order ('Eftersom tåget är försenat får du...')"
+    ]
+  }
+}

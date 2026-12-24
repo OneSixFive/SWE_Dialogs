@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_5",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 5,
+    "absolute_day": 96,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reacting to a local civic or society topic, agreeing or adding nuance, and justifying a personal viewpoint.",
+    "one_sentence_goal": "React to a local society topic about school, work, and equal rights by stating your opinion clearly and responding respectfully to another viewpoint.",
+    "real_life_context": "Community café conversation with a friend or neighbor in Sweden reflecting on civic values and equal opportunities (SFI C Modul 7)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Hanna and David are talking at a neighborhood café after a local community meeting about equal opportunities in Swedish schools and working life, sharing their reactions and discussing what equal rights and freedom mean in practice."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling tycka, tänka, and tro with att-clauses, concessive bisatser (även om), fronted adverbials, and impersonal man to react to a society topic.",
+      "desired_presence": "Include at least 3 justified opinions with att-clauses, 2 uses of impersonal man, and accurate BIFF word order in subordinate clauses.",
+      "model_examples": [
+        "Jag tycker att alla barn i samhället ska ha lika rättigheter till en bra skola.",
+        "Jag håller med dig, även om man ibland märker att reglerna inte alltid fungerar lika bra överallt.",
+        "När man pratar om frihet och arbete, tänker jag ofta på hur viktigt det är med lika möjligheter."
+      ],
+      "name": "Recycling opinion bisatser and impersonal man for society reflection"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "samhälle",
+      "lika rättigheter",
+      "frihet",
+      "reagera",
+      "hålla med",
+      "möjlighet",
+      "skola",
+      "arbetsliv",
+      "åsikt"
+    ],
+    "desired_presence": "Use at least 7 active words and 4 useful chunks organically as Hanna and David agree, add nuance, and reflect on everyday life in Sweden.",
+    "theme": "Swedish society, equal rights, freedom, and personal reactions",
+    "useful_chunks": [
+      "Jag håller helt med dig om att...",
+      "Jag reagerade direkt när jag hörde...",
+      "I ett bra samhälle borde man kunna...",
+      "Jag tycker att lika rättigheter betyder att...",
+      "Å andra sidan tror jag att..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna and David agree that open local discussions are valuable even when people hold different opinions, and they head home feeling more informed about the topic.",
+    "middle": "They exchange viewpoints using tycka, tro, hålla med, and impersonal man, supporting their reactions with everyday examples from school and working life.",
+    "opening": "At a neighborhood café after a local community meeting, Hanna shares how she reacted to a debate about equal opportunities in schools and workplaces.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle opinion verbs (tycka, tro, tänka), hålla med, and impersonal man across balanced back-and-forth turns about Swedish society."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What local society topic involving school or working life prompted Hanna and David's discussion.",
+      "Which core points about lika rättigheter and frihet both speakers agree on (hålla med).",
+      "What practical challenge or nuance one speaker adds to balance the discussion."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Stating a value about samhälle and lika rättigheter using Jag tycker att....",
+      "Agreeing with hålla med and adding a nuance using även om with subordinate-clause adverb placement (inte alltid).",
+      "Describing an immediate reaction in preteritum with reagera and a när-clause.",
+      "Making a general statement with impersonal man after a fronted place phrase (I ett öppet samhälle...) with V2 inversion.",
+      "Introducing a contrasting viewpoint using Å andra sidan tror jag att...."
+    ]
+  }
+}

@@ -16,7 +16,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import java.io.File
 
-enum class LessonLevel(val tag: String) { B1("B1"), B2("B2") }
+enum class LessonLevel(val tag: String) { A2("A2"), B1("B1"), B2("B2") }
 
 /**
  * One lesson brief. [payload] is the brief exactly as served; the lesson chat
@@ -92,7 +92,7 @@ class CurriculumRepository(filesDir: File, private val backend: BackendClient) {
     }
 
     companion object {
-        /** Validates like iOS `CurriculumStore.decodeResource` and orders B1 before B2, then stage, week, day. */
+        /** Validates like iOS `CurriculumStore.decodeResource` and orders A2 before B1 before B2, then stage, week, day. */
         fun parse(json: Json, text: String): List<CurriculumLesson> {
             val root = json.parseToJsonElement(text).jsonObject
             val raw = root.getValue("lessons").jsonArray.map { it.jsonObject }
@@ -129,7 +129,13 @@ class CurriculumRepository(filesDir: File, private val backend: BackendClient) {
         }
 
         /** Same rule as iOS `LessonLevel.fromLessonID`: the id prefix, B1 by default. */
-        fun levelFromId(id: String): LessonLevel =
-            if (id.lowercase().startsWith("b2_")) LessonLevel.B2 else LessonLevel.B1
+        fun levelFromId(id: String): LessonLevel {
+            val lowercased = id.lowercase()
+            return when {
+                lowercased.startsWith("a2_") -> LessonLevel.A2
+                lowercased.startsWith("b2_") -> LessonLevel.B2
+                else -> LessonLevel.B1
+            }
+        }
     }
 }

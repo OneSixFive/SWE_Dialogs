@@ -1,16 +1,44 @@
 # Placement requirements: what each Stage and Week asks for
 
 Condensed from the lesson briefs in `Materials/Lessons/*/Lesson_brief_JSONs/` for the Level assessor.
-The course is one ordered ladder of 8 stages, 4 weeks each. A learner placed at a stage and week
+The course is one ordered ladder of 12 stages, 4 weeks each (48 weeks in all). A learner placed at a stage and week
 starts at Day 1 of that week; every earlier lesson counts as done.
 
-Order: B1 S1 < B1 S2 < B1 S3 < B1 S4 < B2 S1 < B2 S2 < B2 S3 < B2 S4.
+Order: A2 S1 < A2 S2 < A2 S3 < A2 S4 < B1 S1 < B1 S2 < B1 S3 < B1 S4 < B2 S1 < B2 S2 < B2 S3 < B2 S4.
 
 "New" marks the structures a stage introduces. Structures marked "review" come back from earlier
 stages and do not, on their own, show that a learner is ready for that stage.
 
+## A2 Stage 1 — Foundations: everyday life, family and home (level A1+ to A2, SFI Kurs C)
+Entry stage. Place here anyone who is a beginner or cannot yet produce simple correct present-tense main clauses, basic nouns, and adjectives.
+- W1: presens in simple main clauses; basic SVO word order; simple yes/no and wh-questions (Vad, Var, Varifrån, Vilka, Hur); personal pronouns; main-clause negation with inte; ordinal numbers and dates.
+- W2: en and ett nouns in singular indefinite/definite and common plural forms; det finns / det är; basic place prepositions (i, på, bredvid, nära).
+- W3: indefinite adjective agreement (en/ett/plural); possessive pronouns (min/mitt/mina, din, hans, hennes, vår, deras) and basic s-genitive.
+- W4: coordinating conjunctions (och, men, eller, så, för) linking two main clauses with stable SVO word order.
+
+## A2 Stage 2 — Past experiences, Swedish culture and school life (level A2, SFI Kurs C)
+New: impersonal man, definite adjectives, preteritum, relative som, V2 inversion after fronted time/place, tycka/tänka/tro/veta.
+- W1: impersonal pronoun man for general customs and facts; definite adjective forms (den stora festen, det svenska vädret).
+- W2: preteritum (regular + core irregular verbs) for completed past events; relative clauses with som.
+- W3: V2 inverted word order (omvänd ordföljd) after fronted time/place phrases; main-clause satsadverbial (inte, alltid, ofta, ibland, aldrig).
+- W4: tycka vs tänka vs tro vs veta with simple att-clauses; everyday comparisons/quantities (de flesta, vanligast, minst).
+
+## A2 Stage 3 — Health, consumer life and work in Sweden (level A2+, SFI Kurs C)
+New: huvudsats + bisats with subordinate inte, argumentation frames, perfekt vs preteritum, hjälpverb (including brukar and past modals), reflexives, fronted bisatser.
+- W1: huvudsats + bisats (eftersom, för att, när, om, att) with inte before the verb in the subordinate clause (…eftersom jag inte mår bra).
+- W2: opinion and pro/con frames (Jag anser att…, Enligt min mening…, Å ena sidan… å andra sidan…, Det beror på…) with subordinate clauses.
+- W3: perfekt (har + supinum) vs preteritum; hjälpverb + infinitiv (kan, ska, vill, måste, får, borde, brukar), past modals (kunde, skulle, ville, måste), everyday reflexives (lära sig, röra på sig, skada sig).
+- W4: starting a sentence with a subordinate clause -> V2 inversion in the main clause (När jag bodde i…, jobbade jag…; Eftersom…, …); variera fundamentet; past experience + future plans.
+
+## A2 Stage 4 — Consolidation, fluency and SFI C readiness (level A2+, SFI Kurs C)
+Mostly review of A2 Stages 1–3 across practical Swedish life (services/bookings, stories/books/news, advice/pros-and-cons, clarification and two-way discussion). No heavy new grammar.
+- W1: practical bookings, prices, trips, fronted om-clauses + advice with borde.
+- W2: story/news frames (handlar om, utspelar sig, huvudperson, konflikt, budskap) with preteritum and som.
+- W3: balanced comparison, advice, and det beror på with impersonal man and fronted bisatser.
+- W4: integrated SFI C capstone: personal experience narration, clarification requests (kan du säga det igen…), and balanced two-way discussion.
+
 ## B1 Stage 1 — Consolidate A2 foundations (level A2)
-Entry stage. Place here anyone who cannot yet produce simple correct main clauses.
+Bridge from A2 into B1. Reviews A2 core at faster everyday pace with modal suggestions and broader past/perfect fluency.
 - W1: present tense; V2 after a fronted time or place phrase (Idag jobbar jag hemma); yes/no questions with inversion; wh-questions; main-clause negation with inte; brukar + infinitive.
 - W2: modal verbs + infinitive: kan, vill, ska (plans), måste, får (permission); modal questions for suggestions (Ska vi…?).
 - W3: preterite for completed actions (regular verbs, var, hade, common irregulars); past-tense wh-questions; time sequencing; preterite + result with så.

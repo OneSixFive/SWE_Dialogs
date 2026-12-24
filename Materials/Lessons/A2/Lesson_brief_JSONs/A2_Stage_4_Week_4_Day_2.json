@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_2",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 2,
+    "absolute_day": 107,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Repairing communication breakdowns, confirming understanding, and inviting the other speaker's viewpoint.",
+    "one_sentence_goal": "Politely ask for repetition or clarification when something is unclear and use natural follow-up questions to keep a two-way conversation moving.",
+    "real_life_context": "Handling minor misunderstandings and maintaining active turn-taking during everyday workplace or SFI conversations in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone",
+    "scenario": "Sara and Erik chat in the workplace kitchen about an upcoming team day and a small change in their weekly schedule. When Erik speaks quickly and uses an expression Sara does not catch, Sara politely asks him to repeat and clarify what he means, checks that she understood correctly, and asks for Erik's opinion to keep the conversation moving naturally."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "modal verbs (kan, vill, ska, måste) in polite questions and requests",
+      "yes/no questions and wh-questions with accurate V2 word order",
+      "subordinate clauses with att and om (indirect statements and comprehension checks)",
+      "presens, preteritum, and perfekt in everyday updates",
+      "opinion verbs (tycka, tro, tänka, veta)"
+    ],
+    "avoid_grammar": [
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences",
+      "new heavy grammar beyond SFI Kurs C"
+    ],
+    "main_focus": {
+      "description": "Using polite modal requests (kan du...), clarification questions (hur menar du?), comprehension checks with om-clauses, and reciprocal follow-up questions to repair misunderstandings smoothly and sustain conversation.",
+      "desired_presence": "High frequency across the conversation, modeling at least two polite clarification requests, one paraphrase check, and two reciprocal follow-up questions.",
+      "model_examples": [
+        "Förlåt, kan du upprepa det lite långsammare?",
+        "Hur menar du? Jag förstod inte riktigt det sista ordet.",
+        "Menar du att vi ska träffas klockan nio, eller har jag missförstått?"
+      ],
+      "name": "Interactive clarification questions, comprehension checks, and turn-taking frames"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "förlåt",
+      "upprepa",
+      "mena",
+      "förstå",
+      "fråga",
+      "förklara",
+      "tydligt",
+      "långsamt",
+      "samtal"
+    ],
+    "desired_presence": "Distribute clarification and turn-taking vocabulary across two natural misunderstandings so the dialogue stays realistic and unhurried.",
+    "theme": "Clarification and active conversation management",
+    "useful_chunks": [
+      "Förlåt, kan du säga det igen?",
+      "Hur menar du när du säger så?",
+      "Kan du förklara det lite tydligare?",
+      "Om jag förstår dig rätt menar du att...",
+      "Vad tycker du själv om det?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both agree that the plan is clear and sounds positive, and Sara thanks Erik for explaining clearly before they return to work.",
+    "middle": "Sara politely asks Erik to repeat and explain what he means, paraphrases his explanation to check understanding, and asks follow-up questions about his opinion to keep the dialogue balanced.",
+    "opening": "Erik tells Sara in the break room about an upcoming team activity and a small schedule change, speaking quickly enough that Sara misses an important part.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle core clarification verbs (mena, förstå, förklara, upprepa) naturally across both question and confirmation turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which detail or phrase Sara did not catch at first during Erik's update",
+      "How Erik explained his point more clearly and how Sara confirmed she understood",
+      "What Erik thinks about the planned team day and routine change"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Politely asking someone to repeat something more slowly (e.g., Förlåt, kan du upprepa det lite långsammare?)",
+      "Asking what someone means when a word is unclear (e.g., Hur menar du? Jag förstod inte det ordet.)",
+      "Checking understanding with a fronted om-clause and V2 inversion (e.g., Om jag förstår dig rätt menar du att vi börjar nio.)",
+      "Asking a partner to explain something more clearly (e.g., Kan du förklara det lite tydligare?)",
+      "Keeping the conversation moving by asking for the partner's opinion (e.g., Vad tycker du själv om det nya schemat?)"
+    ]
+  }
+}

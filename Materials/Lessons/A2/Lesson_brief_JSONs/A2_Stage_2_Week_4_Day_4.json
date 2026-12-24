@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_4_day_4",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 4,
+    "absolute_day": 53,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing learning difficulties, offering encouragement, and sharing beliefs about progress",
+    "one_sentence_goal": "Talk naturally about what makes Swedish tricky using simple att-clauses and language-learning vocabulary.",
+    "real_life_context": "Talking with a classmate after a lesson about pronunciation, stress, patience, and daring to speak Swedish"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Lina and David are SFI C classmates walking to the bus stop after class. Lina felt frustrated during a speaking activity and talks about what makes Swedish tricky—pronunciation, word stress, patience, and daring to speak—using simple att-clauses with tycka, tro, and veta."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tänka, tro, and veta with simple att-clauses",
+      "present tense and preteritum",
+      "relative clause with som",
+      "basic superlative forms (viktigast, svårast)",
+      "V2 inverted word order and main-clause satsadverbial"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Building natural simple affirmative att-clauses after tycka, tro, and veta to explain language-learning difficulties, paired with våga + infinitive and simple som-clauses.",
+      "desired_presence": "Include at least five simple att-clauses across both speakers plus natural use of våga + infinitive and one som-clause.",
+      "model_examples": [
+        "Jag tycker att svenskt uttal är ganska krångligt.",
+        "Jag vet att man behöver mycket tålamod.",
+        "Jag tror att det är viktigast att våga prata svenska varje dag."
+      ],
+      "name": "Simple att-clauses for discussing language challenges"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "uttal",
+      "betoning",
+      "tålamod",
+      "våga",
+      "krångligt",
+      "misstag",
+      "öva",
+      "tydligt",
+      "långsamt"
+    ],
+    "desired_presence": "Include at least 7 of the active words naturally while discussing Swedish pronunciation and speaking confidence.",
+    "theme": "Swedish pronunciation, word stress, and speaking confidence",
+    "useful_chunks": [
+      "Jag tycker att uttalet är lite krångligt.",
+      "Man behöver mycket tålamod.",
+      "Det viktigaste är att våga prata.",
+      "Jag vet att alla gör misstag i början.",
+      "Betoningen är det som är svårast för mig."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Lina feels encouraged, decides to practice speaking more openly in class tomorrow, and they say goodbye at the bus stop.",
+    "middle": "Lina describes why pronunciation and word stress feel tricky using simple att-clauses and a som-clause, while David reassures her about patience, making mistakes, and daring to speak.",
+    "opening": "Lina and David walk toward the bus stop after Swedish class, and Lina sighs about a difficult speaking exercise from today's lesson.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat simple att-clause frames after tycka, tro, and veta alongside våga + infinitive so the learner builds fluency discussing language challenges."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify which two aspects of spoken Swedish Lina finds trickiest right now.",
+      "Explain what advice David gives about making mistakes and daring to speak Swedish every day.",
+      "Recognize what both speakers know or believe is necessary to improve pronunciation over time."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Expressing an opinion that Swedish pronunciation is tricky with tycka + att-clause (Jag tycker att svenskt uttal är ganska krångligt.)",
+      "Stating a known truth about needing patience with veta + att-clause (Jag vet att man behöver mycket tålamod.)",
+      "Highlighting what matters most using a superlative and våga + infinitive (Det viktigaste är att våga prata.)",
+      "Normalizing beginner mistakes using veta + att-clause (Jag vet att alla gör misstag i början.)",
+      "Identifying the hardest feature using a som relative clause and superlative (Betoningen är det som är svårast för mig.)"
+    ]
+  }
+}

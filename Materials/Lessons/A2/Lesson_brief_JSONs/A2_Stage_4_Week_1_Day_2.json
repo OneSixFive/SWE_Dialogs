@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_2",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 2,
+    "absolute_day": 86,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Clarifying recorded service information and confirming booking conditions",
+    "one_sentence_goal": "Verify phone-recorded practical details, opening hours, address, and cancellation rules for a booking.",
+    "real_life_context": "Following up on a Swedish telefonsvarare message to confirm check-in, door codes, and cancellation terms."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "After listening to a hostel's answering machine message, Karim speaks with staff member Maria to confirm his booking, double-check reception opening hours and the address, ask about the door code, and clarify the cancellation rules."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "presens, preteritum, and perfekt",
+      "huvudsats + bisats and fronted bisatser",
+      "V2 inversion and variera fundamentet",
+      "hjälpverb (kan, måste, vill, behöver) and impersonal man"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Recycle subordinate clauses (att, om, när, innan) with correct BIFF word order and fronted om-clauses with V2 inversion when verifying phone info and booking rules.",
+      "desired_presence": "At least four natural subordinate clauses across the dialogue, including at least one fronted om-clause and one clause with inte before the verb.",
+      "model_examples": [
+        "Jag lyssnade på er telefonsvarare och hörde att ni stänger klockan åtta.",
+        "Om man inte hinner fram i tid, måste man ringa receptionen innan klockan sex.",
+        "Jag vill bara dubbelkolla att jag kan avboka gratis om jag blir sjuk."
+      ],
+      "name": "Bisatser with att, om, and innan in booking confirmations"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "telefonsvarare",
+      "knappa in",
+      "öppettider",
+      "avboka",
+      "adress",
+      "bokning",
+      "bekräfta",
+      "reception",
+      "portkod"
+    ],
+    "desired_presence": "Weave core phone-message and booking terms naturally into questions and confirmations.",
+    "theme": "Phone info and booking confirmation",
+    "useful_chunks": [
+      "Jag hörde på er telefonsvarare att...",
+      "Vilka öppettider har receptionen?",
+      "Kan du bekräfta adressen en gång till?",
+      "Om jag behöver avboka, hur gör jag då?",
+      "Du måste knappa in koden vid dörren."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Karim repeats the key details to make sure everything is right and thanks Maria for confirming the booking.",
+    "middle": "Karim checks reception opening hours, confirms the street address and door code, and asks how free cancellation works if plans change.",
+    "opening": "Karim greets receptionist Maria and explains that he listened to the answering machine and wants to confirm a few booking details.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Reinforce practical service details (times, address, cancellation deadline) by having Karim verify Maria's answers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Karim already heard on the hostel's answering machine and which code he needs to enter",
+      "The reception opening hours and what guests must do if they arrive late",
+      "The exact street address and the rules for cancelling a booking free of charge"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Reporting what you heard on an answering machine with an 'att'-clause ('Jag hörde på er telefonsvarare att...')",
+      "Asking about reception opening hours and confirming an address ('Vilka öppettider har receptionen?')",
+      "Forming a fronted 'om'-clause with V2 inversion to ask about cancellation ('Om jag behöver avboka, hur gör jag då?')",
+      "Using BIFF word order with 'inte' in a subordinate clause ('Om man inte hinner fram före klockan åtta...')",
+      "Giving a clear practical instruction with 'måste' and 'knappa in' ('Du måste knappa in portkoden vid dörren')"
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_1_week_2_day_3",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 3,
+    "absolute_day": 10,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Introducing rooms and furniture and describing where specific items are placed.",
+    "one_sentence_goal": "Switch smoothly between indefinite and definite singular Swedish nouns while showing a friend around your home.",
+    "real_life_context": "Giving a visiting friend a short tour of your apartment in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Maria shows her friend Johan around her apartment for the first time, pointing out the sofa, table, chair, bed, and cabinet and explaining where each piece of furniture stands."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Switching from indefinite singular nouns (en soffa, en stol, en säng, ett bord, ett skåp, ett fönster) to definite singular forms (-en/-n and -et/-t: soffan, stolen, sängen, bordet, skåpet, fönstret) when referring to specific known furniture and rooms.",
+      "desired_presence": "At least 4 clear indefinite-to-definite noun pairs in context, reinforced by bredvid, i, and på.",
+      "model_examples": [
+        "Här är en soffa. Soffan står i vardagsrummet.",
+        "Här är ett bord. Bordet står bredvid soffan.",
+        "Det finns ett skåp i sovrummet. Skåpet står bredvid sängen."
+      ],
+      "name": "Definite vs. indefinite singular nouns (-en/-n and -et/-t)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "soffa",
+      "bord",
+      "stol",
+      "säng",
+      "skåp",
+      "fönster",
+      "bredvid",
+      "vardagsrum",
+      "sovrum"
+    ],
+    "desired_presence": "Use every furniture noun in both indefinite and definite singular forms naturally across the apartment tour.",
+    "theme": "Showing someone around and placing furniture",
+    "useful_chunks": [
+      "Här är vardagsrummet.",
+      "Soffan står bredvid fönstret.",
+      "Bordet står i köket.",
+      "Sängen står i sovrummet.",
+      "Stolen står inte här, den står i hallen."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Johan compliments the apartment and Maria invites him to sit down in the kitchen or living room.",
+    "middle": "Maria walks Johan through the living room and bedroom, introducing each item in the indefinite form and then referring to it in the definite form with i, på, or bredvid.",
+    "opening": "Maria welcomes her friend Johan at the door and starts showing him around her apartment.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Pair indefinite introductions (en soffa, ett bord, ett skåp) immediately with definite follow-ups (soffan, bordet, skåpet) across multiple rooms."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which furniture items Maria points out in the living room and where each one stands.",
+      "Where the bed and the cabinet are placed inside the bedroom.",
+      "Which item Johan asks about that is located in a different room than expected."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing a room with a definite singular noun (Här är vardagsrummet.).",
+      "Moving from indefinite to definite with an en-noun (Här är en soffa. Soffan står i vardagsrummet.).",
+      "Moving from indefinite to definite with an ett-noun and bredvid (Här är ett bord. Bordet står bredvid soffan.).",
+      "Stating where the bed and the cabinet stand using definite singular forms (Sängen står i sovrummet, och skåpet står bredvid sängen.).",
+      "Correcting a location with inte and definite singular forms (Stolen står inte här, den står i hallen.)."
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_2_day_4",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 4,
+    "absolute_day": 67,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Taking a clear position on a workplace or classroom rule and expressing exceptions or conditions.",
+    "one_sentence_goal": "Debate mobile phone rules in the classroom using Jag anser att with subordinate-clause word order and Det beror på to express nuance.",
+    "real_life_context": "Discussing classroom phone etiquette, dictionary apps, and emergency exceptions with an SFI classmate before a lesson."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Lina and Omar are adult SFI Kurs C classmates talking in the corridor before class about whether students should keep mobile phones off during lessons or be allowed to use dictionary apps."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "opinion and nuance frames Jag anser att and Det beror på",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "State a clear stance using Jag anser att + subordinate clause (with inte before the finite verb) and qualify an answer using Det beror på + noun or om/hur-clause.",
+      "desired_presence": "At least two clear Jag anser att statements (one with subordinate inte) and two Det beror på qualifications in the dialogue.",
+      "model_examples": [
+        "Jag anser att elever inte bör använda mobiltelefonen under undervisningen.",
+        "Det beror på om man använder en ordbok eller om man tittar på sociala medier.",
+        "Man måste stänga av ljudet för att visa respekt, men man kan sätta på mobilen om det är en nödsituation."
+      ],
+      "name": "Stating and nuancing opinions with Jag anser att and Det beror på"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "ordbok",
+      "app",
+      "undervisning",
+      "visa respekt",
+      "sätta på",
+      "stänga av",
+      "nödsituation",
+      "leta efter",
+      "regel",
+      "ljudlös"
+    ],
+    "desired_presence": "Include at least eight active words naturally, contrasting sätta på and stänga av and covering study tools versus classroom etiquette.",
+    "theme": "Mobile phones, learning tools, and respect in the classroom",
+    "useful_chunks": [
+      "Jag anser att man måste visa respekt i klassrummet.",
+      "Det beror på hur man använder mobilen.",
+      "Jag använder ofta en app eller en ordbok när jag letar efter ett nytt ord.",
+      "Alla bör stänga av ljudet när undervisningen börjar.",
+      "Det är okej att sätta på telefonen om det är en nödsituation."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree that keeping phones on silent during class and using study apps only when the teacher permits it is the fairest rule.",
+    "middle": "Omar states a firm opinion with Jag anser att about turning off sound to show respect, while Lina nuances the issue with Det beror på, describing dictionary apps for looking up words and family emergencies.",
+    "opening": "Lina mentions that their SFI teacher reminded the group yesterday to put mobile phones away, and asks Omar what he thinks about the classroom rule.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Alternate Jag anser att (clear stance) and Det beror på (nuanced condition) across three to four exchanges."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Omar argues (Jag anser att) that phones disrupt teaching (undervisning) and classroom respect (visa respekt).",
+      "In what learning situation Lina thinks a phone app or dictionary (ordbok) is useful during class.",
+      "Under what specific condition (nödsituation) both classmates agree it is acceptable to turn on (sätta på) the phone."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Expressing a firm classroom view with Jag anser att and subordinate inte (students should not use phones during teaching).",
+      "Qualifying a point with Det beror på + om-clause (whether one uses a dictionary or checks social media).",
+      "Using app, ordbok, and leta efter with a när-clause (using a dictionary app when looking for a new word).",
+      "Connecting stänga av and visa respekt (turning off the sound when class starts to show respect).",
+      "Stating an exception with sätta på and an om-clause (turning on the phone if there is an emergency)."
+    ]
+  }
+}

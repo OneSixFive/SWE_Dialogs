@@ -12,7 +12,7 @@ sentence or places the learner at a Level, Stage and Week. Applying the
 placement marks every lesson before Day 1 of that week done (lessons only, not
 Speaking), so the path opens there.
 
-Adaptive testing: the backend keeps a Bayesian posterior over the 32 course
+Adaptive testing: the backend keeps a Bayesian posterior over the 48 course
 weeks (where the learner should start), updated from each grade with a simple
 item-response model. For every grade the assessor might give, it works out the
 next sentences that would shrink the posterior's entropy the most (expected
@@ -54,7 +54,7 @@ logger = logging.getLogger("uvicorn.error")
 
 PLACEMENT_DIR = REPO_ROOT / "Materials" / "Placement"
 PROMPT_PATH = REPO_ROOT / "Materials" / "Level_assessor_prompt.md"
-LEVEL_ASSESSOR_PROMPT_CACHE_KEY = "svenska_level_assessor_v1"
+LEVEL_ASSESSOR_PROMPT_CACHE_KEY = "svenska_level_assessor_v2"
 MAX_QUESTIONS = 5
 MAX_ANSWER_CHARS = 400
 # Placement tests one account may start per day (each costs up to MAX_QUESTIONS - 1 model calls).
@@ -64,7 +64,7 @@ GUEST_CREATIONS_PER_HOUR = 10
 GUEST_SUBJECT_PREFIX = "guest:"
 # The first sentence is one of the few most informative ones under the flat prior.
 FIRST_SENTENCE_CHOICES = 3
-STAGES = [(level, stage) for level in ("B1", "B2") for stage in (1, 2, 3, 4)]
+STAGES = [(level, stage) for level in ("A2", "B1", "B2") for stage in (1, 2, 3, 4)]
 GRADES = ("correct", "other_structure", "minor_errors", "target_wrong", "failed")
 
 guest_router = APIRouter(prefix="/auth")
@@ -138,7 +138,7 @@ class PlacementSentence(BaseModel):
 
 
 class PlacementResult(BaseModel):
-    level: Literal["B1", "B2"]
+    level: Literal["A2", "B1", "B2"]
     stage: int
     week: int = 1
     lesson_id: str
@@ -422,7 +422,7 @@ async def _assess(
         max_output_tokens=4_000,
         prompt_cache_key=LEVEL_ASSESSOR_PROMPT_CACHE_KEY,
         explicit_prompt_cache=explicit_cache,
-        prompt_version="level_assessor_v2",
+        prompt_version="level_assessor_v3",
         usage_recorder=database.record_openai_usage,
     )
     return _checked_decision(decision, items, options)
@@ -486,14 +486,14 @@ def _checked_decision(
     return checked
 
 
-# Adaptive testing: a posterior over the 32 course weeks.
+# Adaptive testing: a posterior over the 48 course weeks.
 #
-# theta = the week the learner should start at (0 = B1 Stage 1 Week 1, 31 = B2 Stage 4 Week 4).
+# theta = the week the learner should start at (0 = A2 Stage 1 Week 1, 47 = B2 Stage 4 Week 4).
 # A learner at theta controls the sentences of earlier weeks. An item-response curve
 # with guessing and slipping turns that into a pass probability, so one surprising
 # answer moves the estimate without ruling anything out.
 
-POSITIONS = 32
+POSITIONS = len(STAGES) * 4
 IRT_SLOPE = 1.1  # how sharply mastery switches on around a week
 IRT_GUESS = 0.08  # passing a sentence from beyond one's level (cognates, luck)
 IRT_SLIP = 0.12  # failing a sentence one does know (slips, an unknown word)

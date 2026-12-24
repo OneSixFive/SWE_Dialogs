@@ -525,6 +525,44 @@ final class LessonSessionStore: ObservableObject {
         save(record, lessonID: lessonID)
     }
 
+    /// Marks many lessons done in one atomic backend call (no evaluator jobs, preserves content).
+    func markManyCompleted(lessonIDs: [String], generationStore: LessonGenerationStore) {
+        guard !lessonIDs.isEmpty else { return }
+        let now = Date()
+        for lessonID in lessonIDs {
+            var record = ensuredRecord(for: lessonID)
+            if record.state.isCompleted { continue }
+            record.state.phase = .completed
+            record.state.isCompleted = true
+            record.state.updatedAt = now
+            records[lessonID] = record
+        }
+        persist()
+        Task {
+            do {
+                _ = try await BackendClient.shared.markLessonsCompleted(lessonIDs: lessonIDs)
+                await syncFromBackend(generationStore: generationStore)
+            } catch {
+                // Keep optimistic local state; next sync will reconcile.
+            }
+        }
+    }
+
+    /// Clears completion status locally on all completed lessons without erasing dialogues or chat.
+    func clearCompletedFlagsLocally(hasGeneratedLesson: (String) -> Bool) {
+        let now = Date()
+        for (lessonID, existing) in records {
+            guard existing.state.isCompleted || existing.state.phase == .completed else { continue }
+            var record = existing
+            record.state.isCompleted = false
+            record.state.phase = hasGeneratedLesson(lessonID) ? .generated : .notStarted
+            record.state.updatedAt = now
+            record.isDirty = false
+            records[lessonID] = record
+        }
+        persist()
+    }
+
     func resetForRegeneratedLesson(lessonID: String) {
         cancelLessonAudioReconciliation(lessonID: lessonID)
         audioAvailabilityByLessonID[lessonID] = .missing

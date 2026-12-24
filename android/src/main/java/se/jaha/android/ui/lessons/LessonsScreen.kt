@@ -206,6 +206,15 @@ fun LessonsScreen(container: AppContainer, onOpenLesson: (String) -> Unit) {
                             onOpen = onOpenLesson,
                             onMarkLesson = { lesson -> scope.launch { runCatching { container.progress.markCompleted(listOf(lesson.id)) } } },
                             onMarkWeek = { week -> scope.launch { runCatching { container.progress.markCompleted(week.lessons.map { it.id }) } } },
+                            hasIncompleteEarlier = { lesson ->
+                                curriculum.lessons.takeWhile { it.id != lesson.id }.any { !done(it.id) }
+                            },
+                            onMarkAllEarlier = { lesson ->
+                                val earlierIds = curriculum.lessons.takeWhile { it.id != lesson.id }.map { it.id }
+                                if (earlierIds.isNotEmpty()) {
+                                    scope.launch { runCatching { container.progress.markCompleted(earlierIds) } }
+                                }
+                            },
                         )
                     }
                 }
@@ -351,6 +360,8 @@ private fun WeekModule(
     onOpen: (String) -> Unit,
     onMarkLesson: (CurriculumLesson) -> Unit,
     onMarkWeek: (PathWeek) -> Unit,
+    hasIncompleteEarlier: (CurriculumLesson) -> Boolean,
+    onMarkAllEarlier: (CurriculumLesson) -> Unit,
 ) {
     val completed = week.lessons.count { progress[it.id]?.isCompleted == true }
     val weekDone = completed == week.lessons.size
@@ -399,6 +410,8 @@ private fun WeekModule(
                         onOpen = { onOpen(lesson.id) },
                         onMarkLesson = { onMarkLesson(lesson) },
                         onMarkWeek = { onMarkWeek(week) },
+                        hasIncompleteEarlier = hasIncompleteEarlier(lesson),
+                        onMarkAllEarlier = { onMarkAllEarlier(lesson) },
                         modifier = Modifier.weight(1f).coachAnchor(CoachAnchor.ActiveLesson, enabled = lesson.id == activeId),
                     )
                 }
@@ -426,6 +439,8 @@ private fun StepKey(
     onOpen: () -> Unit,
     onMarkLesson: () -> Unit,
     onMarkWeek: () -> Unit,
+    hasIncompleteEarlier: Boolean,
+    onMarkAllEarlier: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var menu by remember { mutableStateOf(false) }
@@ -474,6 +489,11 @@ private fun StepKey(
                     text = { Text("Markera veckan som klar", color = Retro.ink) },
                     enabled = !weekDone,
                     onClick = { menu = false; onMarkWeek() },
+                )
+                DropdownMenuItem(
+                    text = { Text("Markera alla tidigare som klara", color = Retro.ink) },
+                    enabled = hasIncompleteEarlier,
+                    onClick = { menu = false; onMarkAllEarlier() },
                 )
             }
         }

@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_3_day_6",
+  "course_position": {
+    "stage": 4,
+    "week": 3,
+    "day": 6,
+    "absolute_day": 104,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving structured, sequential preparation advice with varied sentence openings and clear conditional/temporal framing.",
+    "one_sentence_goal": "Give structured advice for a job interview or new course using varied sentence openings and fronted Om/När clauses.",
+    "real_life_context": "Preparing with a friend, mentor, or study partner for a job interview or starting a vocational course in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Nora helps her friend Erik prepare for an upcoming job interview in Sweden. Drawing on her own recent interview experience, Nora gives structured, step-by-step advice on researching the employer, talking about past experience, asking about the work environment, and practicing answers in advance."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar",
+      "fronted bisatser and variera fundamentet",
+      "argumentation and advice frames",
+      "perfekt vs. preteritum and hjälpverb"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "abstract political or academic jargon"
+    ],
+    "main_focus": {
+      "description": "Varying sentence openings ('variera fundamentet') with fronted 'Om'/'När' subordinate clauses and structuring adverbials ('Innan intervjun...', 'För det första...', 'Dessutom...'), keeping strict V2 word order in the main clause.",
+      "desired_presence": "Use at least 4 varied fronted elements (fronted 'Om'/'När' clauses plus time/sequencing adverbials) with clean V2 inversion in the following main clause.",
+      "model_examples": [
+        "Innan du går på intervjun borde du läsa på om företaget och fundera på några egna frågor.",
+        "När de frågar om dina tidigare erfarenheter kan du ge ett konkret exempel från ett jobb du har haft.",
+        "Om du övar på att presentera dig i förväg känner du dig mycket lugnare på själva dagen."
+      ],
+      "name": "Variera fundamentet with fronted Om/När clauses and sequencing adverbials"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "råd",
+      "tips",
+      "rekommendera",
+      "dessutom",
+      "därför",
+      "arbetsmiljö",
+      "anställningsintervju",
+      "förbereda sig",
+      "erfarenhet",
+      "självförtroende"
+    ],
+    "desired_presence": "Incorporate 7-8 active words naturally throughout the structured advice and follow-up questions.",
+    "theme": "Preparing for a job interview or new course (structured advice)",
+    "useful_chunks": [
+      "Innan intervjun borde du ...",
+      "För det första är det bra att ...",
+      "När de frågar om ... kan du ...",
+      "Om du förbereder dig noga känner du dig ...",
+      "Dessutom visar du att du ..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Erik feels more confident and asks Nora if they can practice two short interview questions together tomorrow evening.",
+    "middle": "Nora gives structured, ordered advice using varied sentence openings ('Innan intervjun...', 'För det första...', 'När de frågar...', 'Om du...', 'Dessutom...') while sharing what worked in her own past interview.",
+    "opening": "Erik tells his friend Nora that he has been invited to a job interview next week and feels nervous about how to prepare.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Cycle through varied sentence-initial elements (time phrases, 'Om'/'När' clauses, and 'Dessutom') so V2 inversion stays consistent throughout."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "List the three main preparation steps Nora advises Erik to take before his job interview.",
+      "Explain what Nora says Erik should do if the interviewer asks about his past experience or questions about the workplace.",
+      "Identify how Erik plans to practice his self-introduction before the interview day."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a preparation tip starting with 'Innan intervjun borde du...' about reading up on the workplace and its 'arbetsmiljö'.",
+      "Translate a structured point beginning with 'För det första är det bra att...' about preparing ('förbereda sig') well.",
+      "Translate a sentence with a fronted 'När'-clause ('När de frågar om...') and V2 inversion advising someone to mention past experience ('erfarenhet').",
+      "Translate a sentence with a fronted 'Om'-clause ('Om du övar...') showing how preparation builds confidence ('självförtroende').",
+      "Translate an added tip starting with 'Dessutom' (with V2 inversion) explaining what good questions show an employer."
+    ]
+  }
+}

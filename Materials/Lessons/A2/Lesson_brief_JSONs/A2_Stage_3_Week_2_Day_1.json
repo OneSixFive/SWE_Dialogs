@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_3_week_2_day_1",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 1,
+    "absolute_day": 64,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Explaining reasons and cause-and-effect relationships in everyday health discussions.",
+    "one_sentence_goal": "Explain why daily movement and exercise matter for physical and mental health using eftersom-clauses with accurate subordinate-clause word order.",
+    "real_life_context": "Discussing everyday exercise habits and a newspaper opinion piece with a colleague during a workplace break in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Anna and Karim are colleagues chatting during a coffee break at their workplace in Sweden after Anna read a newspaper letter about why everyday exercise matters. They talk about how they fit movement into a busy week and explain its effects on health."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "present tense, preteritum, and basic present modals (kan, måste, vill, ska, bör, får)",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Explain reasons for exercising or skipping exercise by attaching an eftersom-clause after a main clause, placing inte before the finite verb inside the subordinate clause.",
+      "desired_presence": "At least four natural eftersom-clauses across the dialogue, including at least two with subordinate inte before the verb.",
+      "model_examples": [
+        "Jag tar alltid trappan eftersom vardagsmotion är viktigt för hjärtat.",
+        "Många blir trötta på jobbet eftersom de inte motionerar regelbundet.",
+        "Karim går på gym två gånger i veckan eftersom han vill få en stark kropp."
+      ],
+      "name": "Causal subordinate clauses with eftersom and subordinate inte"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "motion",
+      "motionera",
+      "vardagsmotion",
+      "gå på gym",
+      "jogga",
+      "stark",
+      "kropp",
+      "hjärta",
+      "hjärna",
+      "immunförsvar"
+    ],
+    "desired_presence": "Use at least eight of the active words naturally across both speakers, emphasizing vardagsmotion and body/health terms.",
+    "theme": "Exercise, daily movement, and health benefits",
+    "useful_chunks": [
+      "Vardagsmotion är viktigt eftersom...",
+      "Man mår bättre eftersom kroppen behöver motion.",
+      "Jag hinner inte gå på gym eftersom jag jobbar mycket.",
+      "Det är bra för både hjärtat och hjärnan.",
+      "Man blir lättare sjuk eftersom man inte har ett starkt immunförsvar."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They decide to take a brisk walk together during lunch tomorrow so they can fit simple everyday exercise into their workday.",
+    "middle": "They compare going to the gym, jogging, and everyday movement, using eftersom-clauses (including subordinate inte) to explain how exercise strengthens the body, heart, brain, and immune system and why busy people sometimes skip it.",
+    "opening": "Anna notices Karim took the stairs instead of the elevator and brings up a short newspaper letter to the editor (en insändare) she read about everyday exercise.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle eftersom-clauses both with and without subordinate inte across four to five turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Anna thinks everyday exercise (vardagsmotion) matters even without going to a gym.",
+      "Which benefits for the heart, brain, and immune system Karim mentions when talking about regular exercise.",
+      "Why Karim sometimes skips jogging and what plan the two colleagues make for the next day."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Explaining an everyday habit with eftersom and vardagsmotion (taking the stairs because everyday exercise is important for the heart).",
+      "Using subordinate inte before the finite verb after eftersom (feeling tired because one does not exercise regularly).",
+      "Stating a personal fitness reason with gå på gym, stark, and kropp (going to the gym because one wants a strong body).",
+      "Connecting jogging to mental alertness with jogga, hjärna, and eftersom (jogging in the morning because the brain works better).",
+      "Describing immune health with impersonal man and immunförsvar (moving daily because one gets a stronger immune system)."
+    ]
+  }
+}

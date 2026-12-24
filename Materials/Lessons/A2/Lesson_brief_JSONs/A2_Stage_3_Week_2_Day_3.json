@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_2_day_3",
+  "course_position": {
+    "stage": 3,
+    "week": 2,
+    "day": 3,
+    "absolute_day": 66,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Weighing advantages and disadvantages objectively in an everyday discussion.",
+    "one_sentence_goal": "Discuss the pros and cons of mobile phones in daily life using Å ena sidan... å andra sidan with V2 inversion and när-clauses.",
+    "real_life_context": "Talking with a neighbor or friend in Sweden about smartphone habits, staying reachable, and managing screen time."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Maria and Johan are neighbors chatting over coffee at home about the pros and cons of mobile phones in daily life, from staying in touch to dealing with constant screen distractions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement before the finite verb",
+      "balanced argumentation with Å ena sidan... å andra sidan + V2 inversion",
+      "present tense, preteritum, and basic present modals",
+      "impersonal man and V2 inversion in main clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "fronted subordinate clauses as main target",
+      "passive voice (-s passive or bli-passive)",
+      "pluskvamperfekt (hade + supinum)",
+      "hypothetical skulle"
+    ],
+    "main_focus": {
+      "description": "Present two contrasting sides of a topic with Å ena sidan and å andra sidan using V2 inversion (verb immediately after each marker), supported by när- and att-clauses.",
+      "desired_presence": "At least two complete Å ena sidan... å andra sidan pairs plus supporting när- and att-clauses with accurate word order.",
+      "model_examples": [
+        "Å ena sidan är mobiltelefonen praktisk när man vill söka information snabbt.",
+        "Å andra sidan kan mobilen distrahera mycket när man umgås med familjen.",
+        "En stor nackdel är att man inte lyssnar ordentligt när telefonen plingar."
+      ],
+      "name": "Balanced argumentation with Å ena sidan... å andra sidan + V2 inversion"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "fördel",
+      "nackdel",
+      "mobiltelefon",
+      "kommunicera",
+      "söka",
+      "distrahera",
+      "distraktion",
+      "skärmtid",
+      "hålla kontakt",
+      "tappa fokus"
+    ],
+    "desired_presence": "Use at least eight active words naturally, explicitly pairing fördel/nackdel and contrasting kommunicera/söka with distrahera/distraktion.",
+    "theme": "Pros and cons of mobile phones in everyday life",
+    "useful_chunks": [
+      "Det finns både fördelar och nackdelar med mobiltelefoner.",
+      "Å ena sidan är det lätt att kommunicera med familj och vänner.",
+      "Å andra sidan skapar mobilen ofta distraktion i vardagen.",
+      "En stor fördel är att man kan söka information direkt.",
+      "Man tappar lätt fokus när telefonen ligger på bordet."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Johan shares his habit of leaving his phone in another room during dinner, and Maria decides to try reducing her screen time this week.",
+    "middle": "They weigh the pros and cons of smartphones using Å ena sidan... å andra sidan with V2 inversion, contrasting easy communication and searching for information with constant distraction and losing focus during conversations.",
+    "opening": "Maria admits she spent too long scrolling on her phone yesterday evening and asks Johan how he views smartphone use in everyday life.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Include at least two full Å ena sidan... å andra sidan contrasts with crisp V2 word order and supporting när-clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which two everyday advantages (fördelar) of mobile phones Maria and Johan agree on.",
+      "What kind of distraction (distraktion) annoys them most when spending time with family or friends.",
+      "What simple household habit Johan uses to cut down his screen time (skärmtid)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing a balanced discussion with Det finns både fördelar och nackdelar med mobiltelefoner.",
+      "Stating a benefit using Å ena sidan + V2 inversion and kommunicera.",
+      "Stating a drawback using Å andra sidan + V2 inversion and distrahera or distraktion.",
+      "Describing poor attention with att + subordinate inte and a när-clause (not listening properly when the phone pings).",
+      "Explaining a practical use with söka and impersonal man (being able to search for information quickly)."
+    ]
+  }
+}

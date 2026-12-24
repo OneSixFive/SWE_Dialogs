@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_1",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 1,
+    "absolute_day": 78,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Describing professions and workplace expectations, matching personality traits to jobs, and expressing opinions with varied sentence openings.",
+    "one_sentence_goal": "Describe working in Sweden and match personal traits to different professions using varied sentence openings with V2 word order.",
+    "real_life_context": "Two adult SFI students chatting during a break at school about Swedish workplaces, everyday jobs, and which traits fit each profession."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Sara and Erik talk during a break at their SFI school about what it is like to work in Sweden and which jobs match their personalities. They compare traits such as being thorough, sociable, flexible, and able to handle stress across different everyday professions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "variera fundamentet (subject, place, time, and simple Om-clause with V2 inversion)",
+      "presens and hjälpverb + infinitiv (måste, kan, vill)",
+      "impersonal man and reflexive verbs",
+      "huvudsats + bisats with att and som"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Start sentences with a place phrase, job context, or simple Om-clause instead of always starting with the subject, placing the finite verb in second position before the subject in the main clause.",
+      "desired_presence": "Natural and recurring throughout the dialogue, with at least 4–5 non-subject sentence openings showing accurate V2 inversion.",
+      "model_examples": [
+        "På en svensk arbetsplats samarbetar man ofta med sina kollegor.",
+        "Om man är social, passar man bra i ett serviceyrke.",
+        "I det här yrket måste man vara både noggrann och stresstålig."
+      ],
+      "name": "Varying the sentence front (variera fundamentet) with V2 inversion"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "arbete",
+      "yrke",
+      "arbetsplats",
+      "egenskaper",
+      "noggrann",
+      "social",
+      "stresstålig",
+      "flexibel",
+      "samarbeta"
+    ],
+    "desired_presence": "Weave the active words and trait adjectives naturally into Sara and Erik's comparison of everyday professions in Sweden.",
+    "theme": "Working in Sweden, professions, and personal traits",
+    "useful_chunks": [
+      "På en svensk arbetsplats måste man ofta samarbeta.",
+      "Vilka egenskaper behöver man i det yrket?",
+      "Om man är noggrann, passar man bra som...",
+      "Jag tycker att jag är ganska social och flexibel.",
+      "Det är viktigt att vara stresstålig när man jobbar med..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They summarize their own strongest traits and agree to practice describing them before the next SFI lesson.",
+    "middle": "They compare two or three concrete professions (such as childcare, café work, and office or warehouse work), matching each role to personal traits using fronted place phrases and Om-clauses.",
+    "opening": "Sara brings up a recent class topic about working in Sweden and asks Erik what kind of profession interests him.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle core trait adjectives (noggrann, social, stresstålig, flexibel) and V2 inversion patterns across both speakers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which professions Sara and Erik discuss and which personal traits each job requires",
+      "How Sara and Erik describe their own personal strengths for a Swedish workplace",
+      "What they say is important when working on a Swedish workplace, such as cooperating with others"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Fronting a place phrase with V2 inversion when talking about a Swedish workplace (På en svensk arbetsplats...)",
+      "Using a fronted Om-clause with V2 inversion to match a trait to a job (Om man är social, passar man bra...)",
+      "Asking which personal traits a profession requires using 'egenskaper' and 'behöver man'",
+      "Describing personal traits using 'noggrann', 'stresstålig', and 'flexibel'",
+      "Expressing what is important at work using impersonal 'man' and 'samarbeta'"
+    ]
+  }
+}

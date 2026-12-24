@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_1_week_2_day_4",
+  "course_position": {
+    "stage": 1,
+    "week": 2,
+    "day": 4,
+    "absolute_day": 11,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Taking inventory of kitchen and living room items and stating quantities and locations.",
+    "one_sentence_goal": "Describe what furniture and essentials exist in a kitchen and living room using det finns and common Swedish plural forms.",
+    "real_life_context": "Checking off furniture and essentials with a roommate or partner when setting up a kitchen and living room."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+",
+    "scenario": "Roommates Lina and David check what furniture and everyday essentials are already in their kitchen and living room and note one item they do not have yet."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in simple main clauses",
+      "en and ett nouns in singular indefinite and definite forms",
+      "common plural noun forms",
+      "det finns and det är",
+      "basic place prepositions: i, på, bredvid, nära",
+      "simple questions and negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses",
+      "complex adjective inflection",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Using det finns with common Swedish indefinite plurals (stolar, lampor, soffor, skåp, fönster) and referring back to them with definite plurals (stolarna, lamporna, skåpen, fönstren).",
+      "desired_presence": "Multiple natural examples of both indefinite plural counts and definite plural references across kitchen and living room items.",
+      "model_examples": [
+        "I köket finns det ett bord och fyra stolar.",
+        "Stolarna står bredvid bordet, och lamporna står i fönstren.",
+        "I vardagsrummet finns det två skåp, men vi har inte två soffor."
+      ],
+      "name": "det finns with common indefinite and definite plural nouns"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "kök",
+      "vardagsrum",
+      "bord",
+      "stol",
+      "soffa",
+      "skåp",
+      "fönster",
+      "lampa",
+      "kylskåp"
+    ],
+    "desired_presence": "Use plural forms of stol, lampa, skåp, and fönster naturally alongside singular köket, vardagsrummet, bordet, and kylskåpet.",
+    "theme": "Kitchen and living room essentials",
+    "useful_chunks": [
+      "Vad finns det i köket?",
+      "Det finns ett bord och fyra stolar.",
+      "Stolarna står bredvid bordet.",
+      "Lamporna står i fönstren.",
+      "Det finns tre skåp bredvid kylskåpet."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Lina and David agree on the one or two items they still need for the kitchen or living room and finish their quick check.",
+    "middle": "They check off what is in the kitchen and living room using det finns with plural counts, then refer back to those items in the definite plural (stolarna, lamporna, fönstren, skåpen).",
+    "opening": "Lina and David stand in their kitchen and start checking what furniture and essentials they already have in the kitchen and living room.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Contrast indefinite plurals after numbers (fyra stolar, två lampor, tre skåp) with definite plurals (stolarna, lamporna, fönstren) in short main clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which items are already in the kitchen, including the exact number of chairs and cabinets mentioned.",
+      "Where the lamps are placed and what is already in the living room.",
+      "What furniture item Lina and David do not have enough of yet."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking what there is in the kitchen with det finns (Vad finns det i köket?).",
+      "Stating that there is a table and four chairs in the kitchen (I köket finns det ett bord och fyra stolar.).",
+      "Referring to the chairs in the definite plural with bredvid (Stolarna står bredvid bordet.).",
+      "Using definite plurals for lamps and windows (Lamporna står i fönstren.).",
+      "Using negation with inte and a plural noun (Vi har inte två soffor.)."
+    ]
+  }
+}

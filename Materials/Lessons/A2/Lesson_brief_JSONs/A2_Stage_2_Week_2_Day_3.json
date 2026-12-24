@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_2_day_3",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 3,
+    "absolute_day": 38,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Identifying and adding concrete descriptive detail about people, places, food, and things.",
+    "one_sentence_goal": "Add detail to people, places, and things using Swedish relative clauses with som.",
+    "real_life_context": "Catching up with a friend at a café and describing new people, tasty food, and local recommendations."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Maria and Johan meet at a café after work to catch up. Maria tells Johan about a colleague who lives in Lund and a small café where she tried a cake that tasted wonderful; Johan talks about a book he read and a nearby spot he likes."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum (regular and high-frequency irregular verbs)",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Use the relative subordinator som ('who', 'which', 'that') to add specific detail to people, places, and things. Keep som unchanged across genders and plurals, combining it with both present tense (en kollega som bor i Lund) and preteritum (en kaka som smakade jättegott).",
+      "desired_presence": "At least 5 to 6 natural som-clauses spread across both speakers, modifying both people and objects or places.",
+      "model_examples": [
+        "Förra veckan träffade jag en kollega som bor i Lund.",
+        "Vi köpte en kaka som smakade jättegott.",
+        "Vi gick till ett kafé som ligger nära stationen."
+      ],
+      "name": "Relative subordinator som (bisatsinledare som)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "kollega",
+      "kaka",
+      "smakade",
+      "kafé",
+      "bok",
+      "mysig",
+      "nära",
+      "jättegott",
+      "vän"
+    ],
+    "desired_presence": "Descriptive words for people, cafés, food, and recommendations paired repeatedly with som-clauses.",
+    "theme": "Describing people, cafés, food, and recommendations",
+    "useful_chunks": [
+      "Jag träffade en kollega som bor i Lund.",
+      "Vi åt en kaka som smakade jättegott.",
+      "Det är ett kafé som ligger nära stationen.",
+      "Jag läste en bok som var väldigt spännande.",
+      "Han är en trevlig person som hjälper alla."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They decide to visit the cozy café together next week.",
+    "middle": "Both speakers describe people they met, a cozy café, a delicious cake, and a good book using som-clauses in both present tense and preteritum.",
+    "opening": "Maria and Johan sit down for coffee after work and Maria mentions a friendly colleague she met last week.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Frequent noun + som + verb structures describing people, food, and places."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Who Maria met last week and where that colleague lives",
+      "What Maria ate at the café and how it tasted",
+      "What book or local place Johan recommends using a som-clause"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Describing a person with a present-tense som-clause (e.g., 'en kollega som bor i Lund')",
+      "Describing food in the past with a som-clause using 'smakade'",
+      "Giving the location of a café or place with 'som ligger nära...'",
+      "Describing a book or film you experienced in the past with 'som var...'",
+      "Combining a preteritum main verb with a som-clause about a helpful friend or colleague"
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_1_week_4_day_5",
+  "course_position": {
+    "stage": 1,
+    "week": 4,
+    "day": 5,
+    "absolute_day": 26,
+    "level": "A2",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Discussing weekend hobbies, suggesting options, and planning visits with friends.",
+    "one_sentence_goal": "Talk about weekend hobbies and visiting friends by connecting two activities cleanly with 'och', 'eller', 'men', and 'så'.",
+    "real_life_context": "Making casual weekend plans with a friend in Sweden for fika, walks, films, or home visits."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Two friends, Hanna and Filip, catch up about their weekend hobbies, visiting friends, and relaxing. They connect pairs of weekend activities and simple options cleanly with 'och', 'eller', 'men', and 'så'."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "substantiv (en/ett, definite, plural)",
+      "indefinite adjectives and possessive pronouns",
+      "simple questions and main-clause inte"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "V2 inversion after fronted adverbials as main target",
+      "passive voice"
+    ],
+    "main_focus": {
+      "description": "Connecting two weekend activities, options, or outcomes cleanly across two main clauses using 'och', 'eller', 'men', and 'så' without disrupting SVO word order.",
+      "desired_presence": "Use a balanced mix of 'och', 'eller', 'men', and 'så' across the dialogue to link pairs of free-time activities.",
+      "model_examples": [
+        "Jag träffar mina vänner på lördag och vi fikar tillsammans.",
+        "Vi kan titta på film eller vi kan ta en promenad.",
+        "Jag lagar mat hemma, så mina vänner kommer på besök."
+      ],
+      "name": "Connecting two weekend activities cleanly (huvudsats + huvudsats)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "helg",
+      "besök",
+      "träffa",
+      "vän",
+      "fika",
+      "promenad",
+      "film",
+      "vila",
+      "gilla"
+    ],
+    "desired_presence": "Integrate the social visit, fika, and hobby vocabulary naturally throughout the conversation.",
+    "theme": "Weekend hobbies, fika, and visiting friends",
+    "useful_chunks": [
+      "Vad gör du i helgen?",
+      "Jag hälsar på en vän och vi fikar tillsammans.",
+      "Vi kan titta på film eller vi kan ta en promenad.",
+      "Jag gillar besök, men jag vilar på söndag.",
+      "Vädret är fint, så vi tar en promenad i parken."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They decide on a simple plan to meet up for a walk and fika and leave Sunday free for resting.",
+    "middle": "Hanna and Filip describe visiting friends, having fika, watching films, and going for walks by joining pairs of activities with 'och', 'eller', 'men', and 'så'.",
+    "opening": "Hanna and Filip greet each other on Friday and ask about each other's weekend plans and hobbies.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 1,
+      "repetition": "Keep each turn to one or two short linked main clauses with steady SVO word order."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Who Hanna and Filip plan to visit or meet during the weekend",
+      "Which two activity options they compare using 'eller'",
+      "How they balance seeing friends with resting on Sunday"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking a friend what they are doing this weekend ('Vad gör du i helgen?')",
+      "Connecting visiting a friend and having fika with 'och' ('Jag hälsar på en vän och vi fikar tillsammans.')",
+      "Offering two weekend options using 'kan' and 'eller' ('Vi kan titta på film eller vi kan ta en promenad.')",
+      "Contrasting enjoying visits with resting on Sunday using 'men' ('Jag gillar besök, men jag vilar på söndag.')",
+      "Linking good weather to taking a walk in the park using 'så' with SVO order ('Vädret är fint, så vi tar en promenad i parken.')"
+    ]
+  }
+}

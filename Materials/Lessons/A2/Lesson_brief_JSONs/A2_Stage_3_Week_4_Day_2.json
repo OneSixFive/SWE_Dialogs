@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_2",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 2,
+    "absolute_day": 79,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Narrating past work and study timelines and summarizing accumulated work experience.",
+    "one_sentence_goal": "Talk about past work and study history using fronted När-clauses with V2 inversion alongside preteritum and perfekt.",
+    "real_life_context": "Two adults meeting at a local job workshop in Sweden and exchanging stories about their earlier studies, jobs, and internships."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Karim and Maria chat over coffee at a municipal job workshop about their previous jobs and studies. They share what they worked as in their home countries, what happened when they arrived in Sweden, and what employment or internship experience they have gained so far."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted När-clauses with main-clause V2 inversion",
+      "preteritum for finished past periods and perfekt for accumulated work experience",
+      "variera fundamentet with time expressions (Tidigare..., Efter utbildningen...)",
+      "hjälpverb + infinitiv and past modals (ville, kunde, måste)"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Begin a sentence with a past-time När-clause to frame an earlier period of work or study, immediately inverting the verb and subject in the main clause, and contrast finished past periods (preteritum) with accumulated experience (perfekt).",
+      "desired_presence": "Frequent and clear across both speakers, combining at least 4 fronted När-clauses in preteritum with perfekt statements about work and internship experience.",
+      "model_examples": [
+        "När jag bodde i mitt hemland, jobbade jag som apotekare.",
+        "När jag kom till Sverige, började jag studera svenska på SFI.",
+        "Jag har haft en anställning i butik och har mycket erfarenhet av kundservice."
+      ],
+      "name": "Fronted När-clauses with V2 inversion + preteritum and perfekt"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "erfarenhet",
+      "utbildning",
+      "anställning",
+      "hemland",
+      "studera",
+      "jobba som",
+      "praktik",
+      "tidigare",
+      "arbeta"
+    ],
+    "desired_presence": "Include all active words naturally as Karim and Maria compare their past studies, employment, and internships.",
+    "theme": "Past work experience, education, and employment history",
+    "useful_chunks": [
+      "När jag bodde i mitt hemland, jobbade jag som...",
+      "När jag kom till Sverige, började jag studera svenska.",
+      "Jag har en utbildning inom...",
+      "Tidigare har jag också haft praktik på...",
+      "Jag har flera års erfarenhet av att arbeta med..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They comment positively on each other's background and head back into the workshop together.",
+    "middle": "Each shares a brief work-and-study timeline using fronted När-clauses for earlier periods (in their home country and upon arriving in Sweden) and perfekt for accumulated work and internship experience.",
+    "opening": "Karim and Maria introduce themselves at the workshop and ask what the other worked with before moving to Sweden.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Repeat the fronted 'När jag..., [verb] jag...' frame across multiple life stages and pair it with perfekt forms like 'har haft' and 'har arbetat'."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Karim and Maria studied and worked as in their home countries",
+      "What steps they took right after moving to Sweden",
+      "What Swedish work or internship experience they mention having gained so far"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Fronted När-clause with V2 inversion describing a former profession (När jag bodde i mitt hemland, jobbade jag som...)",
+      "Fronted När-clause describing what happened upon arriving in Sweden (När jag kom till Sverige, började jag...)",
+      "Stating one's field of study using 'en utbildning inom'",
+      "Using perfekt with a fronted time adverb to describe a previous internship or job (Tidigare har jag haft...)",
+      "Expressing years of work experience using 'erfarenhet av att arbeta'"
+    ]
+  }
+}

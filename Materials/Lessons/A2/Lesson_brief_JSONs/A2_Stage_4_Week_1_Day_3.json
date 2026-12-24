@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_3",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 3,
+    "absolute_day": 87,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Comparing community listings and deciding on local activities or courses",
+    "one_sentence_goal": "Compare free local events and community courses by checking schedules, age limits, fees, and sign-up rules.",
+    "real_life_context": "Reading municipal or kulturhus listings in Sweden with a friend to choose a weekend activity or evening course."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Sara and Johan browse local community listings from their municipality and kulturhus to pick a free weekend concert and check details like age rules and course fees for an evening course."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "presens and future with ska/vill/tänker",
+      "som-clauses and impersonal man",
+      "V2 inversion and variera fundamentet",
+      "hjälpverb (kan, måste, brukar) and reflexives (anmäla sig)"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Recycle relative clauses with som, general rules with impersonal man, reflexive verbs like anmäla sig, and varied sentence openings when comparing local events and courses.",
+      "desired_presence": "At least three natural som-clauses and multiple impersonal man sentences describing schedules, fees, and registration.",
+      "model_examples": [
+        "På lördag finns det en gratis konsert i parken som börjar klockan fyra.",
+        "De har också en kurs i keramik som har en låg avgift för vuxna.",
+        "För den kursen måste man anmäla sig senast på torsdag."
+      ],
+      "name": "Som-clauses, impersonal man, and varied openings for local info"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "gratis",
+      "konsert",
+      "kurs",
+      "avgift",
+      "kursavgift",
+      "ålder",
+      "anmäla sig",
+      "kulturhus",
+      "aktivitet"
+    ],
+    "desired_presence": "Use the event, fee, and sign-up vocabulary organically while evaluating listings.",
+    "theme": "Local activities, concerts, and courses",
+    "useful_chunks": [
+      "Det finns en gratis konsert som...",
+      "Är den för alla åldrar?",
+      "Hur hög är kursavgiften?",
+      "Man måste anmäla sig i förväg.",
+      "På söndag tänker jag gå på..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sara and Johan agree to go to the free weekend concert and decide whether to sign up for the course before the deadline.",
+    "middle": "They compare a free concert at the community center with a paid local course, checking the course fee, age rules, and how to register.",
+    "opening": "Sara and Johan look through local municipal listings together to find something fun and affordable to do this weekend.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Reuse som-clauses and fee/registration phrases while comparing two concrete local options."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which free weekend concert Sara and Johan find and when and where it takes place",
+      "What local course they consider, its course fee, and who can join based on age",
+      "How registration works and which activity or course they decide on together"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Describing a free local concert with a 'som'-clause ('Det finns en gratis konsert som börjar...')",
+      "Asking about course fees and age suitability ('Hur hög är kursavgiften?' / 'Är den för alla åldrar?')",
+      "Stating a sign-up requirement using impersonal 'man' and reflexive 'anmäla sig' ('Man måste anmäla sig i förväg')",
+      "Using a fronted time expression with V2 word order to share weekend plans ('På söndag tänker jag gå på...')",
+      "Comparing a free event and a paid course using 'avgift' and 'gratis'"
+    ]
+  }
+}

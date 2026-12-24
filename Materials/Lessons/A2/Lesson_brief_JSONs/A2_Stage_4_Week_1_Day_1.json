@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_1_day_1",
+  "course_position": {
+    "stage": 4,
+    "week": 1,
+    "day": 1,
+    "absolute_day": 85,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Inquiring about prices, availability, and what is included in a service",
+    "one_sentence_goal": "Check room options, prices, and included amenities at a Swedish hostel clearly and politely.",
+    "real_life_context": "Calling a Swedish vandrarhem before a weekend stay to compare room options and practical costs."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Anna calls a Swedish hostel in Uppsala and speaks with receptionist Erik to check availability, room prices for two adults, breakfast inclusion, and bed linen rules for a weekend stay."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "presens and future with ska/vill/tänker",
+      "V2 inversion and variera fundamentet",
+      "hjälpverb (present & past) + infinitive",
+      "impersonal man and simple bisatser (om, att)"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional with vore"
+    ],
+    "main_focus": {
+      "description": "Recycle V2 word order after fronted time or place expressions and combine modal verbs (kan, vill, måste) with infinitives when checking hostel prices, room options, and house rules.",
+      "desired_presence": "Frequent and natural throughout the call, with at least three V2 fronted openings and three hjälpverb constructions.",
+      "model_examples": [
+        "Nästa helg vill jag boka ett dubbelrum för två vuxna.",
+        "För 950 kronor per natt ingår både frukost och wifi.",
+        "På vandrarhemmet måste man ta med egna lakan, eller så kan man hyra dem."
+      ],
+      "name": "V2 inversion and hjälpverb in price and room inquiries"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "vandrarhem",
+      "dubbelrum",
+      "pris",
+      "vuxen",
+      "ingå",
+      "boka",
+      "frukost",
+      "per natt",
+      "lakan"
+    ],
+    "desired_presence": "Integrate most active words naturally as Anna and Erik compare room details and fees.",
+    "theme": "Hostel prices and room options",
+    "useful_chunks": [
+      "Vad kostar ett dubbelrum per natt?",
+      "Ingår frukost i priset?",
+      "Nästa helg vill vi boka...",
+      "Måste man ta med egna lakan?",
+      "Har ni något ledigt rum?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Anna confirms the total cost, decides whether to rent sheets, and says she will finalize the booking.",
+    "middle": "Anna asks about the price per night, checks whether breakfast is included, and asks about practical rules such as bringing bed linen.",
+    "opening": "Anna greets receptionist Erik and explains when she wants to stay and what room type she needs.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "High natural recycling of room, price, and inclusion phrases across both speakers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "The room type Anna wants to book and how many adults are staying",
+      "The price per night and whether breakfast is included in the price",
+      "Practical hostel rules regarding bed linen or renting sheets at reception"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking the price per night for a double room for two adults using 'Vad kostar ett dubbelrum...?'",
+      "Checking whether breakfast is included in the price using 'ingår'",
+      "Using V2 inversion after a fronted time phrase to state a booking wish ('Nästa helg vill vi boka...')",
+      "Asking about hostel rules with impersonal 'man' and 'måste' ('Måste man ta med egna lakan?')",
+      "Stating a practical alternative with 'kan' ('Annars kan man hyra lakan i receptionen')"
+    ]
+  }
+}

@@ -112,6 +112,9 @@ fun TabShell(container: AppContainer, auth: AuthViewModel, session: SessionState
                             onRetakePlacement = {
                                 nav.navigate("more/placement") { launchSingleTop = true }
                             },
+                            onResetCompleted = {
+                                container.progress.resetCompleted()
+                            },
                         )
                     }
                     composable("more/placement") {

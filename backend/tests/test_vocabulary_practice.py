@@ -14,11 +14,12 @@ from app.learning_service import build_translation_lookup_evaluation_snapshot, s
 from app.main import app
 
 
-def test_catalog_loads_both_levels_and_stable_target_types():
+def test_catalog_loads_all_levels_and_stable_target_types():
     catalog = LearningCatalog.load()
 
-    assert len(catalog.lessons) == 224
-    assert catalog.lessons[0].course_level == "B1"
+    assert len(catalog.lessons) == 336
+    assert catalog.lessons[0].course_level == "A2"
+    assert catalog.lessons[112].course_level == "B1"
     assert catalog.lessons[-1].course_level == "B2"
     assert vocabulary_target_key("word", " Hej ") == "vocabulary:word:hej"
     assert vocabulary_target_key("expression", "Hej") == "vocabulary:expression:hej"

@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_1_day_7",
+  "course_position": {
+    "stage": 2,
+    "week": 1,
+    "day": 7,
+    "absolute_day": 35,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Comparing and contrasting two cultural holidays and summarizing similarities and differences across cultures.",
+    "one_sentence_goal": "Compare two Swedish holidays (Midsommar and Jul) and connect them to another culture using impersonal man and definite/indefinite adjectives.",
+    "real_life_context": "Having a relaxed cultural comparison conversation with a Swedish language-café partner at a public library."
+  },
+  "dialogue_task": {
+    "difficulty": "A2 review",
+    "scenario": "Anders and Samira are adult conversation partners at a public library language café. They compare two major Swedish holidays—Midsommar and Jul—talking about how people celebrate them, what they have in common, and how they compare with holidays in Samira's home country."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense in main clauses",
+      "impersonal pronoun man",
+      "indefinite and definite adjective forms (den/det/de + -a)",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "possessive pronouns and noun forms",
+      "main-clause negation with inte"
+    ],
+    "avoid_grammar": [
+      "preteritum narration",
+      "present perfect",
+      "subordinate clauses (eftersom, när, om, som)",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Weekly review integrating impersonal man (statements, questions, negation with inte) with indefinite and definite adjective forms (den/det/de + -a + definite noun) to compare two holidays clearly in present-tense main clauses.",
+      "desired_presence": "Balanced mastery: weave man statements, V2 time/place openers, negation with inte, and all three definite adjective patterns naturally throughout the comparison.",
+      "model_examples": [
+        "På midsommar firar man den ljusa sommaren ute, men på jul firar man den mörka vintern inne.",
+        "Man äter god mat på båda högtiderna, och man träffar familj och vänner.",
+        "De svenska traditionerna är fina, men högtiderna i mitt hemland är också viktiga."
+      ],
+      "name": "Weekly review: comparing holidays with man and definite/indefinite adjectives"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "högtid",
+      "tradition",
+      "midsommar",
+      "jul",
+      "fira",
+      "kultur",
+      "hemland",
+      "skillnad",
+      "vanligt",
+      "typiskt"
+    ],
+    "desired_presence": "Recycle core vocabulary from the whole week naturally across the two-holiday comparison.",
+    "theme": "Comparing Swedish holidays and cultural traditions (weekly review)",
+    "useful_chunks": [
+      "Vad är skillnaden mellan midsommar och jul?",
+      "På midsommar firar man ute, men på jul är man inne.",
+      "Båda högtiderna har gamla och fina traditioner.",
+      "Den svenska kulturen har många mysiga högtider.",
+      "I mitt hemland firar man inte midsommar, men man har andra stora fester."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Both agree that every culture has meaningful ways to gather with family and friends, and they look forward to the next holiday season.",
+    "middle": "Anders and Samira compare Midsommar and Jul point by point—season, indoor vs. outdoor setting, food, and social customs—then connect Swedish traditions with celebrations in Samira's home country using man and definite/indefinite adjectives.",
+    "opening": "At a local library language café, Samira asks Anders about the difference between Sweden's two biggest holidays, Midsommar and Jul.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Consolidate the full week's structures—impersonal man (positive, negative, questions), V2 inversion, coordinating conjunctions, and indefinite/definite adjectives—without introducing any new grammar."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "The main seasonal and practical differences between Midsommar and Jul discussed by Anders and Samira.",
+      "What Midsommar and Jul have in common in Swedish culture.",
+      "How Samira compares Swedish holidays with celebrations in her own home country."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Ask about the difference between Midsommar and Christmas using Vad är skillnaden mellan ... och ...?",
+      "Contrast celebrating the bright summer outdoors with celebrating the dark winter indoors using man, definite adjectives, and men.",
+      "State that both holidays have old and nice traditions using indefinite plural adjectives.",
+      "Say that people do not celebrate Midsommar in your home country using I mitt hemland and man + inte.",
+      "Describe Swedish traditions as nice while noting that holidays in your home country are also important using De svenska traditionerna and men."
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_3",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 3,
+    "absolute_day": 80,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Giving reasons for career decisions, stating practical conditions, and offering advice about job applications and interviews.",
+    "one_sentence_goal": "Explain reasons and real conditions around applying for a job or changing careers using fronted Eftersom- and Om-clauses with V2 inversion.",
+    "real_life_context": "Two friends talking over fika while one prepares a job application and gets ready for a possible interview."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Lina meets her friend Johan at a café because she wants to change jobs and is writing a new application. Johan asks why she wants to switch, looks at the job ad with her, and gives practical tips on how to prepare for a job interview."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted Eftersom- and Om-clauses with V2 inversion",
+      "subordinate-clause inte placed before the finite verb",
+      "variera fundamentet (subject, time, place, subordinate clause)",
+      "hjälpverb + infinitiv (vill, kan, ska, måste) and reflexive verbs (förbereda sig)"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Start sentences with Eftersom (reason) or Om (real condition) and invert verb and subject in the following main clause, placing 'inte' before the finite verb inside the subordinate clause.",
+      "desired_presence": "Central to the conversation, with at least 5 fronted Eftersom- and Om-clauses, including at least one with subordinate 'inte'.",
+      "model_examples": [
+        "Eftersom jag vill byta jobb, skriver jag en ny ansökan i kväll.",
+        "Om jag får gå på intervju, ska jag berätta om min erfarenhet.",
+        "Eftersom jag inte har jobbat där tidigare, måste jag förbereda mig noga."
+      ],
+      "name": "Fronted Eftersom- and Om-clauses with V2 inversion"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "ansökan",
+      "intervju",
+      "byta jobb",
+      "cv",
+      "personligt brev",
+      "söka jobb",
+      "annons",
+      "förbereda sig",
+      "erfarenhet"
+    ],
+    "desired_presence": "Use the job-search vocabulary naturally as Lina and Johan go over the ad, the application, and interview prep.",
+    "theme": "Job applications, interviews, and changing jobs",
+    "useful_chunks": [
+      "Eftersom jag vill byta jobb, tittar jag på nya annonser nu.",
+      "Om du skickar din ansökan i dag, får du kanske svar nästa vecka.",
+      "Eftersom jag inte känner till företaget, ska jag läsa om dem först.",
+      "Om du får komma på intervju, kan vi träna tillsammans.",
+      "I mitt personliga brev skriver jag varför jag passar för jobbet."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Johan offers to read through her application and practice interview questions with her before she sends it.",
+    "middle": "They discuss what to write in her CV and cover letter, using fronted Eftersom- and Om-clauses to give reasons, weigh real conditions, and plan how to prepare for an interview.",
+    "opening": "Lina tells Johan she found an interesting job ad and explains why she wants to change jobs.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Alternate fronted Eftersom- and Om-clauses across both speakers while reinforcing V2 inversion and subordinate-clause 'inte'."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Why Lina wants to change jobs and what kind of job ad caught her attention",
+      "What Lina plans to include in her CV and cover letter",
+      "How Johan offers to help her prepare if she gets an interview"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Fronted Eftersom-clause with V2 inversion explaining why you are writing a new application (Eftersom jag vill byta jobb, skriver jag...)",
+      "Fronted Om-clause with V2 inversion about getting an interview (Om jag får komma på intervju, ska jag...)",
+      "Fronted Eftersom-clause with subordinate 'inte' (Eftersom jag inte känner till...)",
+      "Fronted document/place phrase with V2 inversion referring to a cover letter (I mitt personliga brev skriver jag...)",
+      "Using the reflexive verb 'förbereda sig' with a modal verb to talk about preparing for an interview"
+    ]
+  }
+}

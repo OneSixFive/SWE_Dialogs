@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_1_day_6",
+  "course_position": {
+    "stage": 3,
+    "week": 1,
+    "day": 6,
+    "absolute_day": 62,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Checking in on a sick colleague or friend, giving simple care advice, and wishing them a good recovery.",
+    "one_sentence_goal": "Check on a sick friend and give supportive care suggestions using modals, opinion verbs, and huvudsats + bisats.",
+    "real_life_context": "Calling or messaging an unwell friend or coworker in Sweden to offer support and simple recovery advice."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Nora calls her sick colleague and friend Filip in the afternoon to check in on his recovery, suggest simple home care like resting and drinking warm tea, and offer help with shopping if he is too tired to go out."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom, för att, när, om, att",
+      "subordinate-clause inte placement (BIFF order in simple bisatser)",
+      "present tense and preteritum",
+      "basic modal verbs in present (kan, måste, vill, ska)",
+      "V2 inversion and main-clause satsadverbial",
+      "tycka, tänka, tro, veta and som-clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supine)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "pluskvamperfekt",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Combine opinion verbs (tycker att, hoppas att) and present-tense modals (kan, måste, ska) with subordinate clauses (eftersom, när, om + BIFF inte) to check on someone and give simple, friendly care suggestions.",
+      "desired_presence": "Use 4-5 huvudsats + bisats sentences across caring advice, health reminders, and conditional offers of help.",
+      "model_examples": [
+        "Jag tycker att du ska vila mycket och dricka varmt te i dag.",
+        "Jag kan handla mat åt dig om du inte orkar gå ut.",
+        "Du måste vila i dag eftersom din hälsa är viktig."
+      ],
+      "name": "Giving simple care suggestions with modals and bisatser (att, eftersom, om, när)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "hälsa",
+      "vila",
+      "dricka te",
+      "krya på dig",
+      "må bättre",
+      "må dåligt",
+      "sjuk",
+      "magen",
+      "halsen"
+    ],
+    "desired_presence": "Include hälsa, vila, dricka te, and krya på dig naturally alongside warm check-in expressions.",
+    "theme": "Checking in on a sick friend and giving care suggestions",
+    "useful_chunks": [
+      "Hej, jag ringer eftersom jag undrar hur du mår i dag.",
+      "Jag tycker att du ska vila och dricka varmt te.",
+      "Jag kan handla mat åt dig om du inte orkar gå ut.",
+      "Din hälsa är viktig, så du måste vila när du är sjuk.",
+      "Jag hoppas att du mår bättre i morgon — krya på dig!"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Filip thanks Nora for calling and offering help, and Nora wishes him a good recovery with krya på dig.",
+    "middle": "Filip describes his lingering symptoms; Nora suggests resting and drinking warm tea using tycker att + modal and offers to pick up groceries if he cannot go out (om + inte).",
+    "opening": "Nora calls her sick friend and colleague Filip in the afternoon to check how he is feeling today.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle care expressions (hälsa, vila, dricka te, krya på dig) with att-, eftersom-, när-, and om-clauses throughout the supportive call."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Describe how Filip is feeling today and which symptoms still bother him.",
+      "Identify the simple home-care suggestions Nora gives Filip to look after his health (vila, dricka te).",
+      "State what practical help Nora offers if Filip does not have the energy to go out (om + subordinate inte)."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Say why you are calling to check on someone using eftersom (Jag ringer eftersom jag undrar hur du mår i dag.).",
+      "Suggest resting and drinking warm tea using tycker att and ska (Jag tycker att du ska vila och dricka varmt te.).",
+      "Offer to shop for someone using kan and om + subordinate inte (Jag kan handla mat åt dig om du inte orkar gå ut.).",
+      "Emphasize taking care of health when sick using när (Du måste vila ordentligt när du är sjuk.).",
+      "Wish a speedy recovery using hoppas att and krya på dig (Jag hoppas att du mår bättre i morgon — krya på dig!)."
+    ]
+  }
+}

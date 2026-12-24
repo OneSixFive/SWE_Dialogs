@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_3_day_2",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 2,
+    "absolute_day": 44,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reading, checking, and confirming practical instructions from a school note or SMS",
+    "one_sentence_goal": "Understand and discuss practical information from a Swedish school note or SMS using fronted time expressions and V2 inversion.",
+    "real_life_context": "Two parents going over a paper note (lapp) and a teacher's SMS about an upcoming school field trip, bus time, and packed lunch."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "At home on Wednesday evening, parents Sara and Erik read a paper note (en lapp) from their child's school and a follow-up SMS from the teacher about Thursday's class field trip (utflykt), checking departure times and what lunch and clothes to pack."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and preteritum",
+      "coordinating conjunctions and impersonal man",
+      "relative clause with som",
+      "noun, adjective, and possessive forms",
+      "main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Use fronted days, clock times, and time adverbs (På torsdag, Klockan halv nio, Då, På morgonen) with V2 inversion (Time + Verb + Subject) to relay schedule details from school notes and text messages.",
+      "desired_presence": "6-8 natural uses of fronted time or note-reference phrases (På torsdag, Klockan halv nio, På lappen, I morgon bitti) with clear Verb + Subject order.",
+      "model_examples": [
+        "På torsdag åker klassen på utflykt till skogen.",
+        "Klockan halv nio går bussen från skolan.",
+        "På morgonen packar vi en enkel matsäck och regnkläder."
+      ],
+      "name": "Fronted time expressions with V2 inversion for schedules and instructions"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "lapp",
+      "meddelande",
+      "sms",
+      "utflykt",
+      "matsäck",
+      "lärare",
+      "tid",
+      "ryggsäck",
+      "kläder efter väder"
+    ],
+    "desired_presence": "Use all core school-communication words (lapp, meddelande, sms, utflykt, matsäck) naturally while checking the trip details.",
+    "theme": "School notes, text messages, and field trips",
+    "useful_chunks": [
+      "Jag fick ett meddelande från läraren i dag.",
+      "På lappen står det vilken tid bussen går.",
+      "På torsdag åker klassen på utflykt.",
+      "Då tar barnen med matsäck och en vattenflaska.",
+      "I morgon bitti skickar jag ett sms till läraren."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sara and Erik divide the morning preparations and agree to send a quick SMS to the teacher before departure.",
+    "middle": "They read through the schedule, bus time, and packing instructions together, using fronted day and clock-time phrases with V2 inversion to confirm every detail.",
+    "opening": "At home in the evening, Sara shows Erik a paper note from their child's school and mentions a new SMS from the teacher.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle fronted time expressions (På torsdag, Klockan halv nio, Då, På morgonen, I morgon bitti) to reinforce automatic V2 inversion."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What details were on the paper note (lapp) compared with the teacher's SMS",
+      "What time the class departs for and returns from the field trip",
+      "Which food and weather-appropriate items Sara and Erik decide to pack"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a sentence starting with a weekday about a school field trip (e.g., På torsdag åker klassen på utflykt)",
+      "Translate a sentence starting with a clock time stating when the bus leaves (e.g., Klockan halv nio går bussen från skolan)",
+      "Translate a past-tense sentence stating you received a message from the teacher today using preteritum fick",
+      "Translate a sentence starting with Då or På morgonen about packing lunch (matsäck) and clothes",
+      "Translate a sentence starting with I morgon bitti about sending an SMS to the teacher"
+    ]
+  }
+}

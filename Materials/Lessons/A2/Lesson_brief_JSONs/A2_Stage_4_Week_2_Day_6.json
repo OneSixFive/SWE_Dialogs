@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_6",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 6,
+    "absolute_day": 97,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Retelling a real-life human-interest story, highlighting courage and friendship, and sharing an emotional reaction.",
+    "one_sentence_goal": "Discuss a moving real-life human-interest story by retelling key moments in preteritum and explaining what touched or inspired you.",
+    "real_life_context": "Informal walk-home conversation with a friend about a Swedish radio feature or magazine story on everyday courage and community."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Nora and Filip are walking home together and discussing a real-life human-interest story from a Swedish radio feature about a newcomer and an elderly neighbor who built a close friendship and helped each other overcome difficulties."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling preteritum, att- and eftersom-clauses, fronted adverbials, and adjective agreement while retelling a personal real-life story and expressing reactions.",
+      "desired_presence": "Include 3-4 preteritum retelling sentences with subordinate clauses (att, eftersom, när), accurate BIFF placement, and correct adjective agreement (e.g., stort mod, stora svårigheter).",
+      "model_examples": [
+        "Hon märkte att hennes äldre granne ofta var ensam, så hon bjöd in honom på fika.",
+        "Trots stora svårigheter i början visade han stort mod och gav aldrig upp.",
+        "Jag tyckte att berättelsen var väldigt rörande, eftersom grannen blev så förtjust i deras vänskap."
+      ],
+      "name": "Recycling preteritum and bisatser for human-interest storytelling"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "berättelse",
+      "mod",
+      "vänskap",
+      "svårighet",
+      "rörande",
+      "förtjust i",
+      "märka",
+      "reagera",
+      "granne"
+    ],
+    "desired_presence": "Use at least 7 active words (including märka conjugated as märkte) and 4 useful chunks naturally throughout the story retelling and reaction.",
+    "theme": "Real-life human-interest stories: friendship, courage, and overcoming difficulties",
+    "useful_chunks": [
+      "Det var en otroligt rörande berättelse.",
+      "Hon märkte att han inte hade någon att prata med.",
+      "Han var verkligen förtjust i att...",
+      "Det kräver stort mod att...",
+      "Hur reagerade du när du hörde slutet?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Filip says the story inspired him to say hello more often to neighbors in his own building, and Nora offers to share the podcast episode with him tonight.",
+    "middle": "Nora retells how the neighbor noticed someone's loneliness, how both people showed courage through difficulties, and how their friendship grew, while Filip reacts and asks questions.",
+    "opening": "On the walk home, Nora tells Filip about a moving real-life human-interest story she heard on Swedish radio about an unexpected friendship between two neighbors.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle preteritum narrative clauses alongside märkte, förtjust i, mod, and rörande to connect real-life events with personal reactions."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What the main person in the story noticed (märkte) about their elderly neighbor.",
+      "What difficulties the people in the story faced and how they showed courage (mod).",
+      "Why Nora and Filip found the human-interest story moving (rörande) and how they reacted to the ending."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Describing what someone noticed in preteritum using märkte att with subordinate-clause negation (inte before the finite verb).",
+      "Expressing genuine fondness or delight using förtjust i in preteritum.",
+      "Talking about courage (stort mod) and overcoming difficulties (svårigheter) with a fronted trots-phrase and V2 inversion.",
+      "Evaluating a real-life story as moving using tyckte att and rörande.",
+      "Asking about someone's reaction to a story using Hur reagerade du när...?."
+    ]
+  }
+}

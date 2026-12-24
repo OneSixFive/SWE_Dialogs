@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_3_day_1",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 1,
+    "absolute_day": 43,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Explaining and asking about how educational stages and adult courses work",
+    "one_sentence_goal": "Describe how the Swedish school and adult education system works using fronted place and time expressions with V2 inversion.",
+    "real_life_context": "Talking with a neighbor or friend in Sweden about school options for children and adults (förskola, grundskola, gymnasium, sfi, vuxenutbildning)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Over coffee at a community center, Karim—who recently moved to Sweden—asks his neighbor Anna how the Swedish school system works for children and adults, from förskola and grundskola to gymnasium, sfi, and vuxenutbildning."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense and preteritum",
+      "coordinating conjunctions and impersonal man",
+      "relative clause with som",
+      "noun, adjective, and possessive forms",
+      "main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "When a main clause starts with a place or time expression, Swedish requires V2 inverted word order: the finite verb stays in second position and the subject immediately follows it (Place/Time + Verb + Subject).",
+      "desired_presence": "5-7 clear examples across the dialogue, mostly fronted place expressions (I Sverige, I förskolan, På vuxenutbildningen) and simple time transitions (Efter grundskolan).",
+      "model_examples": [
+        "I Sverige börjar barnen i förskolan tidigt.",
+        "Efter grundskolan går många ungdomar på gymnasiet.",
+        "På vuxenutbildningen läser man ofta sfi eller andra kurser."
+      ],
+      "name": "V2 inverted word order after fronted place and time expressions (omvänd ordföljd)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "skola",
+      "utbildning",
+      "förskola",
+      "grundskola",
+      "gymnasium",
+      "vuxenutbildning",
+      "sfi",
+      "kurs",
+      "elev"
+    ],
+    "desired_presence": "Weave at least 7 active words and 4 useful chunks naturally into the conversation without sounding like a textbook list.",
+    "theme": "The Swedish school and education system",
+    "useful_chunks": [
+      "I Sverige går barnen i grundskolan i nio år.",
+      "Efter grundskolan börjar många på gymnasiet.",
+      "För vuxna finns det vuxenutbildning och sfi.",
+      "På min kurs är vi både unga och äldre elever.",
+      "I förskolan leker barnen och lär sig svenska."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Karim summarizes the Swedish education path that fits his family and his own study plans, and Anna encourages him to apply.",
+    "middle": "Anna explains how förskola, grundskola, gymnasium, and vuxenutbildning work using fronted place and time expressions with V2 inversion, while Karim asks practical follow-up questions.",
+    "opening": "Anna and Karim chat over coffee at a local community center, where Karim asks how school and adult education work in Sweden.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reuse fronted place and time phrases (I Sverige, I förskolan, Efter grundskolan, På vuxenutbildningen) across turns so V2 verb-subject inversion feels natural."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "The progression from förskola to grundskola and gymnasium in Sweden",
+      "Which study options exist for adults such as sfi and vuxenutbildning",
+      "What Karim plans to study next and why it fits his goals"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate a sentence with a fronted place expression describing Swedish compulsory school (e.g., I Sverige går barnen i grundskolan i nio år)",
+      "Translate a sentence with a fronted time phrase about continuing to upper secondary school (e.g., Efter grundskolan börjar många på gymnasiet)",
+      "Translate a sentence combining fronted place inversion with impersonal man (e.g., På vuxenutbildningen läser man ofta sfi eller andra kurser)",
+      "Translate a statement explaining what children do in förskola using fronted place V2 inversion",
+      "Translate a practical question asking which adult courses exist at vuxenutbildning"
+    ]
+  }
+}

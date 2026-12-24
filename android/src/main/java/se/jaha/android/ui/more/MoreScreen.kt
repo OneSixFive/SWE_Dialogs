@@ -28,7 +28,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
@@ -62,10 +64,20 @@ import se.jaha.android.ui.theme.retroRecess
 
 /** Mer tab (iOS `MoreView`, without the legacy custom-TTS and history screens). */
 @Composable
-fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () -> Unit, onRetakePlacement: () -> Unit) {
+fun MoreScreen(
+    user: UserSummary,
+    auth: AuthViewModel,
+    onReplayIntroduction: () -> Unit,
+    onRetakePlacement: () -> Unit,
+    onResetCompleted: suspend () -> Unit,
+) {
     val activity = LocalContext.current as Activity
+    val scope = rememberCoroutineScope()
     var guardOpen by remember { mutableStateOf(false) }
     var confirm by remember { mutableStateOf(false) }
+    var confirmReset by remember { mutableStateOf(false) }
+    var resetting by remember { mutableStateOf(false) }
+    var resetMessage by remember { mutableStateOf<String?>(null) }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 24.dp),
@@ -84,6 +96,21 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () 
             height = 52.dp,
             titleSize = 14.sp,
         )
+        RetroKey(
+            if (resetting) "Nollställer …" else "Nollställ klara lektioner",
+            onClick = { confirmReset = true },
+            modifier = Modifier.fillMaxWidth(),
+            tint = RetroKeyTint.Bone,
+            enabled = !resetting,
+            height = 52.dp,
+            titleSize = 14.sp,
+        )
+        if (resetMessage != null) {
+            BasicText(
+                resetMessage.orEmpty(),
+                style = RetroFont.label(11.sp, weight = androidx.compose.ui.text.font.FontWeight.Medium, color = Retro.amber),
+            )
+        }
         // A guest has no other way back to its progress, so it cannot sign out.
         if (!user.isGuest) {
             SignOutSwitch(
@@ -112,6 +139,28 @@ fun MoreScreen(user: UserSummary, auth: AuthViewModel, onReplayIntroduction: () 
                 }) { Text("Logga ut") }
             },
             dismissButton = { TextButton({ confirm = false; guardOpen = false }) { Text("Avbryt") } },
+        )
+    }
+
+    if (confirmReset) {
+        AlertDialog(
+            onDismissRequest = { confirmReset = false },
+            title = { Text("Nollställ klara lektioner?") },
+            text = { Text("Alla klara lektioner avmarkeras så du kan börja om. Skapade dialoger och chattar finns kvar.") },
+            confirmButton = {
+                TextButton({
+                    confirmReset = false
+                    resetting = true
+                    resetMessage = null
+                    scope.launch {
+                        runCatching { onResetCompleted() }
+                            .onSuccess { resetMessage = "Klara lektioner har nollställts." }
+                            .onFailure { resetMessage = "Kunde inte nollställa. Kontrollera anslutningen." }
+                        resetting = false
+                    }
+                }) { Text("Nollställ") }
+            },
+            dismissButton = { TextButton({ confirmReset = false }) { Text("Avbryt") } },
         )
     }
 }

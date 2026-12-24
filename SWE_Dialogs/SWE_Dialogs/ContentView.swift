@@ -1,6 +1,10 @@
 import AuthenticationServices
 import SwiftUI
 
+extension Notification.Name {
+    static let lessonCompletionsDidReset = Notification.Name("lessonCompletionsDidReset")
+}
+
 struct ContentView: View {
     @StateObject private var sessionStore = AppSessionStore()
     @State private var selectedTab: RetroTab = .lessons
@@ -40,6 +44,9 @@ private struct MoreView: View {
     @State private var showSignOutConfirmation = false
     @State private var isSignOutGuardOpen = false
     @State private var showPlacementRetake = false
+    @State private var showResetCompletedConfirmation = false
+    @State private var isResettingCompleted = false
+    @State private var resetCompletedMessage: String?
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @Environment(\.retroTabSelection) private var tabSelection
 
@@ -63,6 +70,25 @@ private struct MoreView: View {
                     }
                     .buttonStyle(RetroKeyStyle(tint: .bone))
                     .frame(height: 52)
+
+                    Button {
+                        showResetCompletedConfirmation = true
+                    } label: {
+                        RetroKeyLabel(
+                            title: isResettingCompleted ? "Nollställer …" : "Nollställ klara lektioner",
+                            titleSize: 14
+                        )
+                    }
+                    .buttonStyle(RetroKeyStyle(tint: .bone))
+                    .frame(height: 52)
+                    .disabled(isResettingCompleted)
+
+                    if let resetCompletedMessage {
+                        Text(resetCompletedMessage)
+                            .font(RetroFont.label(11, weight: .medium))
+                            .foregroundStyle(Retro.amber)
+                            .multilineTextAlignment(.center)
+                    }
 
                     // A guest has no other way back to its progress, so it cannot sign out.
                     if !sessionStore.isGuest {
@@ -92,6 +118,18 @@ private struct MoreView: View {
                     isSignOutGuardOpen = false
                 }
             }
+            .confirmationDialog(
+                "Nollställ klara lektioner?",
+                isPresented: $showResetCompletedConfirmation,
+                titleVisibility: .visible
+            ) {
+                Button("Nollställ", role: .destructive) {
+                    Task { await resetCompletedLessons() }
+                }
+                Button("Avbryt", role: .cancel) {}
+            } message: {
+                Text("Alla klara lektioner avmarkeras så du kan börja om. Skapade dialoger och chattar finns kvar.")
+            }
         }
     }
 
@@ -119,6 +157,20 @@ private struct MoreView: View {
             .accessibilityLabel("Visa introduktionen igen")
         }
         .retroPanel(padding: 12)
+    }
+
+    private func resetCompletedLessons() async {
+        guard !isResettingCompleted else { return }
+        isResettingCompleted = true
+        resetCompletedMessage = nil
+        defer { isResettingCompleted = false }
+        do {
+            _ = try await BackendClient.shared.resetCompletedLessons()
+            NotificationCenter.default.post(name: .lessonCompletionsDidReset, object: nil)
+            resetCompletedMessage = "Klara lektioner har nollställts."
+        } catch {
+            resetCompletedMessage = "Kunde inte nollställa. Kontrollera anslutningen."
+        }
     }
 
     private var accountPlate: some View {

@@ -1,0 +1,96 @@
+{
+  "id": "a2_stage_2_week_3_day_7",
+  "course_position": {
+    "stage": 2,
+    "week": 3,
+    "day": 7,
+    "absolute_day": 49,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Discussing school messages, schedule solutions, and past school memories in one natural conversation",
+    "one_sentence_goal": "Review the week's school vocabulary, past school memories, and confident V2 inversion with satsadverbial across present and preteritum.",
+    "real_life_context": "Relaxed Friday afternoon café conversation between two adult friends living and studying in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2 review",
+    "scenario": "At a café on Friday afternoon, friends Sofia and Daniel catch up on the week—discussing a teacher's SMS about next week's school field trip, a minor schedule problem they resolved, how Swedish school communication compares with their own school days (skoltid), and how they plan to rest this weekend."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "V2 inverted word order after fronted time/place expressions",
+      "main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig)",
+      "present tense and preteritum",
+      "relative clause with som",
+      "coordinating conjunctions and impersonal man",
+      "noun, adjective, and possessive forms"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement (BIFF rule)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "modal verbs in past tense"
+    ],
+    "main_focus": {
+      "description": "Consolidate straight and inverted main-clause word order (rak och omvänd ordföljd) and main-clause satsadverbial placement (inte, alltid, ofta, ibland, aldrig) fluidly across both present-tense school life and preteritum school memories.",
+      "desired_presence": "7-9 confident uses of V2 inversion and main-clause satsadverbial spread naturally across present tense and preteritum without introducing any new grammar.",
+      "model_examples": [
+        "I dag fick jag ett sms från skolan om nästa veckas utflykt.",
+        "I Sverige får eleverna inte betyg i förskolan, utan senare i grundskolan.",
+        "Förr hade jag ibland problem med matten, men nu förstår jag mer."
+      ],
+      "name": "Weekly review: confident V2 inversion (omvänd ordföljd) and main-clause satsadverbial"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "skola",
+      "utbildning",
+      "lärare",
+      "meddelande",
+      "sms",
+      "schema",
+      "utflykt",
+      "problem",
+      "betyg",
+      "skoltid"
+    ],
+    "desired_presence": "Recycle vocabulary from across the full week naturally, hitting at least 8 active words and 4 useful chunks.",
+    "theme": "Weekly review: Swedish school life, messages, and past school memories",
+    "useful_chunks": [
+      "I morse läste jag ett viktigt meddelande från läraren.",
+      "Nästa vecka ändrar vi vårt schema, för vi har ett prov.",
+      "På min skoltid pratade vi aldrig med läraren via sms.",
+      "I Sverige skickar skolan ofta en lapp eller ett sms hem.",
+      "På helgen gör jag inte läxor, utan jag vilar."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sofia and Daniel wish each other a restful weekend without homework and agree to catch up again after next week's exam.",
+    "middle": "They move naturally across the week's topics: reading a teacher's SMS about an upcoming field trip, solving a schedule change, comparing Swedish schools with their own school days in preteritum, and planning the weekend.",
+    "opening": "On Friday afternoon at a neighborhood café, adult friends Sofia and Daniel unwind after a busy week of work, sfi classes, and family school routines.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Blend present tense and preteritum with confident V2 inversion and satsadverbial across varied fronted time and place expressions, introducing no new grammar concepts."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What school message or schedule change Sofia or Daniel dealt with this week",
+      "How they compare modern Swedish school communication with their own past school days",
+      "What their plans are for the weekend and next week's study or school activities"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Translate an inverted preteritum sentence starting with I morse or I dag about reading or receiving a school SMS",
+      "Translate an inverted present-tense sentence with ofta describing how Swedish schools send notes or SMS messages home",
+      "Translate an inverted sentence with inte contrasting weekend rest with doing homework (e.g., På helgen gör jag inte läxor, utan jag vilar)",
+      "Translate a preteritum memory starting with På min skoltid or Förr using aldrig or ibland in inverted order",
+      "Translate a coordinated sentence explaining a schedule change next week and giving a reason with för"
+    ]
+  }
+}

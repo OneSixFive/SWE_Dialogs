@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_4_week_2_day_7",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 7,
+    "absolute_day": 98,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Integrating story retelling, short news summarization, and motivated personal reactions in an extended SFI C-level exchange.",
+    "one_sentence_goal": "Retell a short story or local news item smoothly and give a clear, motivated personal reaction using recycled SFI C grammar.",
+    "real_life_context": "Language café practice session preparing for an SFI Kurs C oral boksamtal and news/society reflection task."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation review",
+    "scenario": "Sofia and Henrik meet at a Swedish language café (språkcafé) to practice for their SFI Kurs C speaking assessment: Sofia briefly retells a short story and its message, Henrik summarizes a short local news item about society, and both give motivated personal reactions."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Integrated weekly review combining preteritum, som-clauses, tycka/tänka/tro/veta, bisatser, and fronted clauses across story retelling, news summary, and motivated personal reactions.",
+      "desired_presence": "Demonstrate balanced mastery of all five recycled structures across the conversation—at least 2 fronted clauses, 2 som-clauses, 3 opinion/reflection verbs, and natural preteritum narration.",
+      "model_examples": [
+        "Om jag sammanfattar berättelsen kort, handlar den om en huvudperson som vågar säga sin åsikt.",
+        "När jag läste nyheten i går, reagerade jag direkt eftersom frågan påverkar hela samhället.",
+        "Jag håller med om att budskapet är viktigt, men jag tror också att man behöver tänka på olika lösningar."
+      ],
+      "name": "Weekly consolidation: mixed recycling across story, news, and reaction"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bok",
+      "berättelse",
+      "huvudperson",
+      "handling",
+      "budskap",
+      "nyhet",
+      "sammanfatta",
+      "samhälle",
+      "reagera",
+      "hålla med"
+    ],
+    "desired_presence": "Recycle at least 8 of the 10 active words and all 5 useful chunks naturally across the two mini-retellings and reactions.",
+    "theme": "Weekly review: stories, local news, and motivated personal reactions",
+    "useful_chunks": [
+      "Om jag sammanfattar det kort, handlar den om...",
+      "Det jag tyckte bäst om var...",
+      "Jag tror att budskapet är att...",
+      "När jag läste den nyheten, reagerade jag på att...",
+      "Jag håller med dig, men jag undrar också om..."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Sofia and Henrik give each other encouraging feedback on their clear summaries and personal reactions, feeling ready for their upcoming SFI Kurs C oral discussion.",
+    "middle": "Sofia summarizes a short story (character, plot, and message) and Henrik summarizes a short local news item about society; after each summary, the partner reacts, agrees or asks a follow-up question, and explains their own view.",
+    "opening": "At a Swedish språkcafé, Sofia and Henrik agree to practice for their SFI Kurs C speaking task by taking turns retelling one short story and one short news item.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Blend all five recycled weekly grammar patterns and both boksamtal and nyhet/samhälle vocabulary seamlessly across connected turns with zero new grammar."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Who the main character is, what happens in the plot, and what message (budskap) Sofia identifies in her story.",
+      "What local news item Henrik summarizes and why he thinks it matters for samhället.",
+      "How Sofia and Henrik motivate their personal reactions and respond to each other's viewpoints."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Summarizing a story with a fronted om-clause (Om jag sammanfattar...) and a som-clause describing the huvudperson.",
+      "Describing a reaction to a news item in preteritum with a fronted när-clause and an eftersom-clause.",
+      "Expressing what you believe a story's message is using tro, budskap, and an att-clause.",
+      "Agreeing with someone (hålla med) while adding a personal thought or follow-up question with tycka, tänka, or undra om.",
+      "Making a society-related reflection using impersonal man and accurate V2 and subordinate-clause word order."
+    ]
+  }
+}

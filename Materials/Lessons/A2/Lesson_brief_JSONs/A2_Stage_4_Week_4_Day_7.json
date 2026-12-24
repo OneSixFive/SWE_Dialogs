@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_7",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 7,
+    "absolute_day": 112,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Integrated capstone reflection combining past narration, present evaluation, reciprocal follow-up questions, and future goal-setting.",
+    "one_sentence_goal": "Reflect naturally on your Swedish learning journey so far—comparing where you started, what you have learned, and your concrete next steps toward SFI Kurs D and B1.",
+    "real_life_context": "Having an end-of-course reflection conversation with a classmate or teacher upon completing SFI Kurs C."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone review",
+    "scenario": "After their final SFI Kurs C lesson, Emma and Tariq celebrate over fika and reflect on their Swedish journey so far. They recall how hard speaking felt at the start, share the progress that makes them proud and satisfied today, discuss what still feels like a challenge, and outline their concrete next steps toward SFI Kurs D and B1."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "full SFI Kurs C tense control: presens, preteritum, perfekt, and future plans (ska, tänker, kommer att)",
+      "V2 inversion, varied sentence openers, and fronted bisatser",
+      "huvudsats + bisats (när, eftersom, att, om, som) with BIFF word order",
+      "modal verbs (present and past, brukar), reflexives, and impersonal man",
+      "opinion, agreement, and clarification frames"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI Kurs C",
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences"
+    ],
+    "main_focus": {
+      "description": "Integrating all SFI Kurs C grammar automatically in one reflective conversation: preteritum for early experiences, perfekt for achieved progress, presens and opinion frames for present evaluation, follow-up questions, and future markers for next steps toward B1.",
+      "desired_presence": "Balanced, automatic integration throughout the dialogue, combining past-to-present contrast, personal reflection, reciprocal questions, and clear future plans.",
+      "model_examples": [
+        "När jag började på SFI vågade jag nästan inte prata, men nu känner jag mig mycket tryggare.",
+        "Jag har lärt mig att berätta om mina erfarenheter och förstå mer i vardagen, så jag är verkligen stolt över min utveckling.",
+        "Nu ska jag fortsätta till kurs D, och mitt nästa mål är att läsa längre texter och prata ännu mer svenska varje dag."
+      ],
+      "name": "Full SFI Kurs C synthesis: past-to-present reflection, balanced discussion, and future plans"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "utveckling",
+      "stolt",
+      "nöjd",
+      "framsteg",
+      "självförtroende",
+      "fortsätta",
+      "öva",
+      "nästa steg",
+      "utmaning"
+    ],
+    "desired_presence": "Distribute reflection, pride, challenge, and next-step vocabulary naturally across both Emma and Tariq to cap off SFI Kurs C.",
+    "theme": "Reflecting on language progress and preparing for B1 / SFI D",
+    "useful_chunks": [
+      "När jag började på SFI var det svårt att...",
+      "Jag är stolt över att jag har lärt mig...",
+      "Min största utmaning är fortfarande att...",
+      "Mitt nästa steg är att börja på kurs D.",
+      "Hur tänker du fortsätta öva svenska i vardagen?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Each speaker states concrete next steps for SFI Kurs D and everyday Swedish practice toward B1, and they close on a confident, encouraging note.",
+    "middle": "They share specific progress that makes them proud and satisfied, ask follow-up questions to compare remaining challenges, and discuss daily habits that helped them grow.",
+    "opening": "Emma and Tariq congratulate each other on finishing SFI Kurs C and recall how nervous or hesitant they felt when they first started learning Swedish.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle reflection contrasts (i början vs. nu, har lärt mig, nästa steg) and key SFI C discourse frames naturally across both speakers."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "How Emma and Tariq felt about speaking Swedish at the beginning compared to now",
+      "What specific progress each speaker feels proud of and what still feels challenging",
+      "What concrete next steps they plan to take toward SFI Kurs D and B1"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Contrasting the start of the journey with today using a fronted när-clause and V2 inversion (e.g., När jag började kursen var jag osäker, men nu pratar jag mycket mer.)",
+      "Expressing pride in achieved progress with perfekt (e.g., Jag är stolt över att jag har gjort stora framsteg i år.)",
+      "Describing a remaining challenge clearly in presens (e.g., Min största utmaning är fortfarande att förstå när folk pratar snabbt.)",
+      "Stating a concrete next step toward SFI Kurs D / B1 (e.g., Mitt nästa steg är att fortsätta till kurs D och öva varje dag.)",
+      "Asking a classmate how they plan to keep practicing Swedish (e.g., Hur tänker du fortsätta öva svenska efter kurs C?)"
+    ]
+  }
+}

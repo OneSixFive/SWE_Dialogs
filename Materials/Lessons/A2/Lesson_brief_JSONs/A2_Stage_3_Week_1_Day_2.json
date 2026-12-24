@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_3_week_1_day_2",
+  "course_position": {
+    "stage": 3,
+    "week": 1,
+    "day": 2,
+    "absolute_day": 58,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Calling in sick to a manager and confirming when and how to send a workplace sick message.",
+    "one_sentence_goal": "Report sick leave to work and explain illness routines using huvudsats + bisats with eftersom and när.",
+    "real_life_context": "Contacting a Swedish workplace by phone or text message when staying home sick (SFI C: Hemma från jobbet / Skriva meddelande när man är sjuk)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Karim calls his manager Anna early in the morning to call in sick, explain why he must stay home from work, and confirm what message to send when reporting illness."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "huvudsats + bisats with eftersom and när",
+      "present tense and preteritum",
+      "basic modal verbs in present (kan, måste, vill, ska)",
+      "V2 inversion and main-clause satsadverbial",
+      "tycka, tänka, tro, veta and som-clauses"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supine)",
+      "fronted subordinate clauses",
+      "passive voice",
+      "pluskvamperfekt",
+      "conditional with skulle",
+      "subordinate-clause inte placement (introduced on Day 3)"
+    ],
+    "main_focus": {
+      "description": "Combine a main clause with a subordinate clause introduced by eftersom (to give the reason for staying home) or när (to state when you report illness or send an update), keeping subject before verb in the bisats.",
+      "desired_presence": "Include at least 2 eftersom-clauses and 3 när-clauses across the call, always with the main clause first.",
+      "model_examples": [
+        "Jag måste vara hemma från jobbet i dag eftersom jag är sjuk.",
+        "Jag skickar alltid ett meddelande till chefen när jag är sjuk.",
+        "Jag skickar ett sms i morgon bitti när jag vaknar."
+      ],
+      "name": "Huvudsats + bisats with eftersom and när (calling and messaging work)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "sjukanmäla sig",
+      "hemma från jobbet",
+      "sjuk",
+      "feber",
+      "meddelande",
+      "chef",
+      "jobba",
+      "stanna hemma",
+      "sjukdom"
+    ],
+    "desired_presence": "Use sjukanmäla sig, hemma från jobbet, and meddelande naturally in context alongside sickness vocabulary.",
+    "theme": "Calling in sick and messaging work",
+    "useful_chunks": [
+      "Hej, jag måste sjukanmäla mig i dag.",
+      "Jag är hemma från jobbet eftersom jag har feber.",
+      "Jag skickar ett meddelande när jag sjukanmäler mig.",
+      "Jag vet inte ännu när jag kommer tillbaka.",
+      "Du kan skicka ett sms i morgon när du vaknar."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Anna notes Karim's sick day, reminds him to text tomorrow morning when he wakes up, and wishes him rest.",
+    "middle": "Karim explains his symptoms with eftersom, and Anna clarifies the company routine for messaging when calling in sick using när.",
+    "opening": "Karim calls his manager Anna early in the morning to report that he needs to call in sick today.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Reuse sjukanmäla sig, hemma från jobbet, and main-clause + eftersom/när frames several times in both spoken and message-style phrasing."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify why Karim needs to stay home from work today (eftersom-clause).",
+      "Explain what workplace routine Anna asks employees to follow when they call in sick (när-clause).",
+      "State when and how Karim will send his next update to Anna."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Call in sick using måste and sjukanmäla sig (Jag måste sjukanmäla mig i dag.).",
+      "Explain staying home from work with eftersom and fever (Jag är hemma från jobbet eftersom jag har feber.).",
+      "State a general workplace rule with när (Man skickar ett meddelande till chefen när man är sjuk.).",
+      "Promise a morning update using när (Jag skickar ett sms i morgon när jag vaknar.).",
+      "Express uncertainty about returning to work using när (Jag vet inte när jag kan jobba igen.)."
+    ]
+  }
+}

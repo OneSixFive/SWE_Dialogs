@@ -13,7 +13,7 @@ struct SignInView: View {
 
             VStack(spacing: 6) {
                 SvenskaWordmark(size: 54)
-                Text("SVENSK KONVERSATION · B1–B2")
+                Text("SVENSK KONVERSATION · A2–B2")
                     .font(RetroFont.label(10))
                     .tracking(1.4)
                     .foregroundStyle(Retro.brass)

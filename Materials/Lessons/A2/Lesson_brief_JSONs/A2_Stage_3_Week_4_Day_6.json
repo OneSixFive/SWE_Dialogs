@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_3_week_4_day_6",
+  "course_position": {
+    "stage": 3,
+    "week": 4,
+    "day": 6,
+    "absolute_day": 83,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Expressing future intentions, linking study milestones to career goals, and discussing realistic next steps.",
+    "one_sentence_goal": "Talk about future work and study plans in Sweden by combining fronted Om- and När-clauses with ska, vill, tänker, and planerar att.",
+    "real_life_context": "Two SFI Kurs C classmates talking after class about their goals for further courses, internships, and future jobs in Sweden."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+",
+    "scenario": "Filip and Anna walk out of their SFI Kurs C class together and talk about their future work and study plans. They discuss what they plan to do when they pass Kurs C, whether they want to apply for a vocational course or change jobs, and what next steps feel realistic."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "fronted Om-, När-, and Eftersom-clauses with V2 inversion",
+      "future plans with ska, vill, tänker + infinitiv and planerar att + infinitiv",
+      "perfekt in a När-clause for a completed milestone (När jag har avslutat utbildningen...)",
+      "variera fundamentet with future time expressions (Nästa termin..., I höst...)"
+    ],
+    "avoid_grammar": [
+      "passive voice",
+      "pluskvamperfekt",
+      "hypothetical second conditional (om jag vore... skulle jag...)",
+      "academic or corporate jargon"
+    ],
+    "main_focus": {
+      "description": "Combine a fronted Om- or När-clause (real condition or future milestone) with a future-plan verb (ska, vill, tänker, planerar att) placed directly after the subordinate clause before the subject.",
+      "desired_presence": "Featured prominently across both speakers as they lay out concrete next steps for Swedish studies, training, and jobs.",
+      "model_examples": [
+        "Om jag klarar kurs C i vår, tänker jag söka en yrkesutbildning.",
+        "När jag har avslutat utbildningen, vill jag byta jobb.",
+        "Eftersom jag gillar praktiskt arbete, planerar jag att hitta en praktikplats först."
+      ],
+      "name": "Fronted Om- and När-clauses + future plans (ska, vill, tänker, planerar att)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "framtidsplaner",
+      "utbildning",
+      "byta jobb",
+      "yrke",
+      "kurs",
+      "klara provet",
+      "praktikplats",
+      "spara",
+      "mål"
+    ],
+    "desired_presence": "Distribute the future-plan expressions (ska, vill, tänker, planerar att) and all active words naturally across Filip's and Anna's conversation.",
+    "theme": "Future work and study plans",
+    "useful_chunks": [
+      "Vad har du för framtidsplaner efter kurs C?",
+      "Om jag klarar provet, ska jag fortsätta på kurs D.",
+      "När jag är klar med kursen, tänker jag söka en utbildning.",
+      "Jag planerar att byta jobb om ett år.",
+      "Mitt mål är att få ett fast arbete inom mitt yrke."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They encourage each other about the upcoming exam and agree to review together before the test.",
+    "middle": "Both explain their future study and work plans step by step using fronted Om- and När-clauses paired with ska, vill, tänker, and planerar att, including a realistic alternative if things take longer.",
+    "opening": "Anna asks Filip how he feels about the upcoming Kurs C test and what future plans he has afterward.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Cycle through ska, vill, tänker, and planerar att in V2-inverted main clauses after fronted Om- and När-clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What Filip plans to do if he passes Kurs C this term",
+      "What Anna's main study or career goal is and why she wants that path",
+      "What practical step or backup option one of them mentions if plans take longer"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Asking a classmate about their future plans after Kurs C (Vad har du för framtidsplaner...?)",
+      "Fronted Om-clause with V2 inversion and 'tänker' (Om jag klarar kurs C, tänker jag...)",
+      "Fronted När-clause with V2 inversion and 'ska' or 'vill' (När jag är klar med kursen, vill jag...)",
+      "Stating a plan to change jobs using 'planerar att byta jobb'",
+      "Fronted future time phrase with V2 inversion (Nästa termin ska jag...)"
+    ]
+  }
+}

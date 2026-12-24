@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_4_week_4_day_6",
+  "course_position": {
+    "stage": 4,
+    "week": 4,
+    "day": 6,
+    "absolute_day": 111,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Explaining practical errands, rescheduling plans politely, agreeing on a workable solution, and expressing a concise opinion.",
+    "one_sentence_goal": "Handle a realistic everyday phone call by explaining a practical errand, negotiating a changed plan politely, and exchanging a brief opinion.",
+    "real_life_context": "Calling a friend or colleague in Sweden to reschedule plans due to a practical errand or moved appointment."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ SFI C capstone",
+    "scenario": "Hanna calls Johan on a weekday afternoon because her dentist moved her appointment and she also needs to pick up a package before the shop closes. She explains why their original plan does not work, negotiates a new time to meet, and once they agree on a solution, they briefly share their opinions about busy weekday schedules and online rebooking."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "modal verbs (måste, kan, behöver, vill, ska) for obligations and possibilities",
+      "common particle verbs (boka om, hämta ut)",
+      "V2 inversion after sentence adverbs (tyvärr, kanske, då) and fronted bisatser",
+      "subordinate clauses with eftersom, om, innan, and när",
+      "opinion frames (jag tycker att, jag håller med)"
+    ],
+    "avoid_grammar": [
+      "pluskvamperfekt (hade + supinum)",
+      "passive voice (-s passive or bli + participle)",
+      "hypothetical second conditionals",
+      "overloaded multi-clause sentences",
+      "new heavy grammar beyond SFI Kurs C"
+    ],
+    "main_focus": {
+      "description": "Combining practical modals (måste, kan, behöver), polite rescheduling frames, causal/time clauses (eftersom, innan), and a brief personal opinion within a single realistic everyday interaction.",
+      "desired_presence": "Clear shift from practical problem-solving (explaining the errand and negotiating a new time) to a short evaluative opinion exchange at the end.",
+      "model_examples": [
+        "Tyvärr måste vi ändra vår plan i kväll, eftersom tandläkaren flyttade min tid.",
+        "Passar det bättre om vi träffas på torsdag i stället, eller har du ett fullt schema då?",
+        "Jag tycker att det är smidigt när man kan boka om tider direkt i mobilen."
+      ],
+      "name": "Integrating practical modals, polite rescheduling, and brief opinions in one conversation"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "planera",
+      "ärende",
+      "ändra",
+      "schema",
+      "boka om",
+      "tyvärr",
+      "lösning",
+      "passa",
+      "fungera"
+    ],
+    "desired_presence": "Use the errand and rescheduling vocabulary naturally during the negotiation, then close with planning and opinion expressions.",
+    "theme": "Practical errands, changed plans, and everyday opinions",
+    "useful_chunks": [
+      "Tyvärr måste jag ändra våra planer.",
+      "Jag har ett viktigt ärende innan de stänger.",
+      "Passar det bättre för dig på torsdag?",
+      "Det fungerar bra för mig, det är en bra lösning.",
+      "Jag tycker att det är skönt när man kan planera i förväg."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Once the new plan is confirmed, they briefly share their opinions on busy weekday afternoons and how convenient digital rebooking is, then say goodbye.",
+    "middle": "Johan responds calmly, checks his schedule, and the two negotiate an alternative day and time until they find a solution that works for both.",
+    "opening": "Hanna greets Johan on the phone, apologizes briefly, and explains that she has to change their evening plan because of a moved appointment and an errand before closing time.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Re-use practical scheduling verbs (ändra, passa, fungera, boka om, planera) across proposal, negotiation, and confirmation turns."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which two practical obligations force Hanna to change the original evening plan",
+      "What new day and time Hanna and Johan agree on instead",
+      "What short opinion Hanna and Johan share about planning or rebooking appointments"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Apologizing and stating a changed plan with fronted tyvärr and V2 inversion (e.g., Tyvärr måste vi ändra vår plan i kväll.)",
+      "Explaining a time-sensitive errand with an innan-clause (e.g., Jag måste göra ett ärende innan affären stänger.)",
+      "Proposing an alternative time with passa and an om-clause (e.g., Passar det bättre om vi träffas på torsdag i stället?)",
+      "Confirming that a proposed plan works well (e.g., Det fungerar bra för mig, det är en bra lösning.)",
+      "Giving a short opinion about everyday planning with impersonal man (e.g., Jag tycker att det är lättare när man kan boka om i mobilen.)"
+    ]
+  }
+}

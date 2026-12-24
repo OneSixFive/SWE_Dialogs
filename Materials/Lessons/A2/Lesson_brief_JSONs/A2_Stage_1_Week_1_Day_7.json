@@ -1,0 +1,97 @@
+{
+  "id": "a2_stage_1_week_1_day_7",
+  "course_position": {
+    "stage": 1,
+    "week": 1,
+    "day": 7,
+    "absolute_day": 7,
+    "level": "A1+",
+    "stage_name": "Foundations: Everyday Life, Family, and Home"
+  },
+  "lesson_intent": {
+    "communicative_function": "Holding a complete first-meeting conversation covering personal background, dates, and daily routines.",
+    "one_sentence_goal": "Combine Week 1 grammar and vocabulary to introduce yourself, confirm dates, and describe your full daily routine in presens.",
+    "real_life_context": "Meeting a new adult acquaintance at a local Swedish language café (språkcafé)."
+  },
+  "dialogue_task": {
+    "difficulty": "A1+ review",
+    "scenario": "Sofia and Amir meet for the first time at a community language café (språkcafé) in Örebro. Over tea and fika, they hold a complete A1+ getting-to-know-you conversation combining personal background, family and work, an upcoming course or birthday date, and their full daily routine from waking up to going to bed."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "present tense (presens) in simple main clauses",
+      "basic SVO main-clause word order",
+      "simple yes/no questions and wh-questions",
+      "personal pronouns: jag, du, han, hon, vi, ni, de",
+      "basic main-clause negation with inte",
+      "ordinal numbers and dates"
+    ],
+    "avoid_grammar": [
+      "preteritum / past tense narration",
+      "present perfect (har + supinum)",
+      "subordinate clauses (att, som, eftersom, när, om)",
+      "passive voice",
+      "conditional with skulle",
+      "definite adjective forms"
+    ],
+    "main_focus": {
+      "description": "Integrating all Week 1 structures in one natural conversation: presens in simple SVO main clauses, yes/no and wh-questions, personal pronouns (jag, du, han, hon, vi, ni, de), main-clause negation with inte after the verb, and ordinal dates.",
+      "desired_presence": "Balanced across the whole conversation so every Week 1 structure appears naturally without feeling forced.",
+      "model_examples": [
+        "Jag heter Amir, jag bor i Örebro och jag jobbar inte på måndagar.",
+        "Kursen börjar den första september och vi pluggar på förmiddagen.",
+        "Jag vaknar klockan sju, äter frukost och lägger mig klockan tio."
+      ],
+      "name": "Weekly review: presens, questions, personal pronouns, inte, and ordinal dates"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "heta",
+      "komma från",
+      "bo",
+      "jobba",
+      "plugga",
+      "datum",
+      "första",
+      "vakna",
+      "laga mat",
+      "lägga sig"
+    ],
+    "desired_presence": "Recap high-frequency vocabulary from Days 1–6 smoothly inside one natural language-café conversation.",
+    "theme": "Full personal introduction, key dates, and everyday routine (weekly review)",
+    "useful_chunks": [
+      "Hej! Varifrån kommer du och var bor du?",
+      "Jag är gift och vi bor i Örebro.",
+      "Jag jobbar inte heltid, jag pluggar svenska också.",
+      "Kursen börjar den första mars.",
+      "Jag vaknar klockan sju och lägger mig klockan elva."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They thank each other for the pleasant conversation and say goodbye.",
+    "middle": "They talk about family status and work or study using personal pronouns and inte, check an upcoming course or birthday date with an ordinal number, and walk through their morning, daytime, and evening routines.",
+    "opening": "Sofia and Amir greet each other at the language café and exchange names, home countries, languages, and where they live.",
+    "target_complexity": {
+      "average_sentence_length": "short",
+      "max_new_concepts": 0,
+      "repetition": "moderate — recycle all Week 1 sentence patterns naturally across both speakers without introducing new grammar"
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Summarize each speaker's personal background, languages, family status, and occupation.",
+      "Identify the specific calendar date mentioned in the conversation and what event it marks.",
+      "Outline each speaker's daily routine from morning through evening, including one thing they do not do."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Introducing name, origin, and residence in presens (Jag heter ..., kommer från ..., bor i ...).",
+      "Describing family status and work or study with personal pronouns (är gift/sambo/singel, jobbar, pluggar).",
+      "Negating a fact with inte directly after the verb (Jag jobbar inte ..., Jag talar inte ...).",
+      "Stating a course or event date using an ordinal number and month (den första/andra/tredje ...).",
+      "Combining morning and evening routine verbs in presens (vaknar, äter frukost, lagar mat, lägger mig)."
+    ]
+  }
+}

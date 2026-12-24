@@ -1194,6 +1194,88 @@ class Database:
             connection.commit()
         return changed
 
+    def reset_completed_lessons(self, *, user_id: int) -> int:
+        """Clears completion status on all completed lessons for `user_id` without erasing content.
+
+        Generated dialogues, chat messages, audio, and speaking turns are preserved; only
+        `is_completed`, `completed_at`, `status`, and `state_json.{is_completed,phase}` are reset.
+        """
+        now = _now_iso()
+        reset_count = 0
+        with self._connect() as connection:
+            connection.execute("BEGIN IMMEDIATE")
+            session_rows = connection.execute(
+                """
+                SELECT lesson_id, generated_lesson_json, lesson_artifact_id
+                FROM lesson_sessions
+                WHERE user_id = ? AND deleted_at IS NULL AND (is_completed = 1 OR status = 'completed')
+                """,
+                (user_id,),
+            ).fetchall()
+            reset_ids: set[str] = set()
+            for row in session_rows:
+                lesson_id = str(row["lesson_id"])
+                has_content = row["generated_lesson_json"] is not None or row["lesson_artifact_id"] is not None
+                new_phase = "generated" if has_content else "notStarted"
+                new_status = "generated" if has_content else "not_started"
+                connection.execute(
+                    """
+                    UPDATE lesson_sessions
+                    SET state_json = json_set(
+                            state_json,
+                            '$.phase', ?,
+                            '$.is_completed', json('false'),
+                            '$.updated_at', ?
+                        ),
+                        status = ?,
+                        is_completed = 0,
+                        completed_at = NULL,
+                        client_updated_at = ?,
+                        server_updated_at = ?
+                    WHERE user_id = ? AND lesson_id = ?
+                    """,
+                    (new_phase, now, new_status, now, now, user_id, lesson_id),
+                )
+                self._upsert_lesson_progress(
+                    connection,
+                    user_id=user_id,
+                    lesson_id=lesson_id,
+                    status=new_status,
+                    is_completed=False,
+                    completed_at=None,
+                    client_updated_at=now,
+                    server_updated_at=now,
+                )
+                reset_ids.add(lesson_id)
+                reset_count += 1
+
+            progress_rows = connection.execute(
+                """
+                SELECT lesson_id
+                FROM lesson_progress
+                WHERE user_id = ? AND is_completed = 1
+                """,
+                (user_id,),
+            ).fetchall()
+            for row in progress_rows:
+                lesson_id = str(row["lesson_id"])
+                if lesson_id in reset_ids:
+                    continue
+                self._upsert_lesson_progress(
+                    connection,
+                    user_id=user_id,
+                    lesson_id=lesson_id,
+                    status="not_started",
+                    is_completed=False,
+                    completed_at=None,
+                    client_updated_at=now,
+                    server_updated_at=now,
+                )
+                reset_count += 1
+
+            connection.commit()
+        return reset_count
+
     def user_identity_subjects(self, user_id: int) -> list[str]:
         with self._connect() as connection:
             rows = connection.execute(

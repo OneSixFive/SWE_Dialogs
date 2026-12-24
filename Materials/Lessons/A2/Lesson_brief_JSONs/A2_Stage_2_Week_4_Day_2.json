@@ -1,0 +1,93 @@
+{
+  "id": "a2_stage_2_week_4_day_2",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 2,
+    "absolute_day": 51,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Clarifying certainty, uncertainty, and personal opinions about practical information",
+    "one_sentence_goal": "Choose accurately between tycka, tro, and veta when discussing course facts, guesses, and opinions.",
+    "real_life_context": "Checking class times, exam dates, and impressions of a Swedish course with a classmate"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Sara and Johan are adult SFI students talking in the hallway before class about their new course schedule, the upcoming test, and their teacher. They clarify what they know as facts (veta), what they only guess or believe (tro), and what they personally think as opinions (tycka)."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tro, and veta with simple att-clauses",
+      "present tense and preteritum",
+      "V2 inverted word order and main-clause satsadverbial (inte, alltid, kanske)",
+      "relative clause with som"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Distinguishing veta (known fact/certainty), tro (belief/guess without certainty), and tycka (personal opinion/value judgment) followed by simple affirmative att-clauses.",
+      "desired_presence": "Include at least two clear uses each of veta, tro, and tycka in contrasting contexts so the learner sees why each verb is chosen.",
+      "model_examples": [
+        "Jag vet att kursen börjar klockan nio.",
+        "Jag tror att provet ligger på fredag, men jag är inte säker.",
+        "Jag tycker att läraren förklarar tydligt."
+      ],
+      "name": "Contrasting tycka, tro, and veta with simple att-clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "tycka",
+      "tro",
+      "veta",
+      "åsikt",
+      "kurs",
+      "schema",
+      "prov",
+      "säker",
+      "gissa"
+    ],
+    "desired_presence": "Use at least 7 of the active words naturally while checking course facts, guesses, and opinions.",
+    "theme": "Course schedules, exams, facts, and opinions",
+    "useful_chunks": [
+      "Jag vet att...",
+      "Jag tror att..., men jag är inte säker.",
+      "Jag tycker att det verkar bra.",
+      "Jag vet inte exakt, men jag gissar att...",
+      "Är du säker på det?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They decide to check the official schedule on the school board and ask the teacher before class starts.",
+    "middle": "They compare facts they know for certain (veta), guesses about the exam date and room (tro), and personal opinions about the teacher and course materials (tycka).",
+    "opening": "Sara and Johan meet outside their SFI classroom before morning class and check their schedules for the week.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Contrast veta, tro, and tycka explicitly across several back-and-forth exchanges so the semantic boundary is unmistakable."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Distinguish which course details Sara knows for certain versus which ones she is only guessing.",
+      "Identify Johan's personal opinion about the teacher and the course pace.",
+      "Check how the two classmates plan to confirm the exact exam date and classroom number."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Stating a confirmed schedule fact with veta + att-clause (Jag vet att kursen börjar klockan nio.)",
+      "Expressing an uncertain guess with tro + att-clause and main-clause negation (Jag tror att provet ligger på fredag, men jag är inte säker.)",
+      "Giving a personal opinion about the teacher with tycka + att-clause (Jag tycker att läraren förklarar tydligt.)",
+      "Admitting uncertainty in a main clause and offering a guess (Jag vet inte exakt, men jag gissar att...)",
+      "Asking someone whether they are sure about a detail (Är du säker på det?)"
+    ]
+  }
+}

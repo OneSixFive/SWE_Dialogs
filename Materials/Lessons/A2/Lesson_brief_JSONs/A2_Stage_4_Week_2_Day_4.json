@@ -1,0 +1,92 @@
+{
+  "id": "a2_stage_4_week_2_day_4",
+  "course_position": {
+    "stage": 4,
+    "week": 2,
+    "day": 4,
+    "absolute_day": 95,
+    "level": "A2+",
+    "stage_name": "Consolidation, Fluency, and SFI C Readiness"
+  },
+  "lesson_intent": {
+    "communicative_function": "Summarizing a short everyday news item in active voice, explaining its background, and answering factual follow-up questions.",
+    "one_sentence_goal": "Retell a short local news article in your own words by naming the headline, summarizing what happened, and explaining why it matters locally.",
+    "real_life_context": "Morning coffee chat with a colleague in Sweden about a practical local news item from a newspaper or news app (SFI C Modul 7)."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ consolidation",
+    "scenario": "Lina and Omar are talking over morning coffee at work about a short local news article Lina read about the municipality launching a new early-morning bus line to the hospital after residents asked for better connections."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "all SFI C grammar: presens, preteritum, perfekt, future",
+      "huvudsats + bisats and fronted bisatser",
+      "tycka, tänka, tro, veta and som-clauses",
+      "impersonal man and adjective agreement"
+    ],
+    "avoid_grammar": [
+      "new heavy grammar beyond SFI C",
+      "passive voice as main focus",
+      "pluskvamperfekt",
+      "academic literary analysis terminology"
+    ],
+    "main_focus": {
+      "description": "Recycling preteritum, perfekt, fronted time/reason clauses, and active-voice summary structures to retell a short news article in your own words.",
+      "desired_presence": "Include 2-3 fronted time or reason clauses with V2 inversion, active-voice reporting of events, and at least 2 som- or att-clauses.",
+      "model_examples": [
+        "I morse läste jag en kort artikel som hade en tydlig rubrik.",
+        "Nyheten handlade om att kommunen startar en ny morgonbuss till sjukhuset.",
+        "Eftersom många invånare har frågat efter fler avgångar, ändrade de tidtabellen redan i maj."
+      ],
+      "name": "Recycling preteritum, perfekt, and fronted clauses for news retelling"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "nyhet",
+      "artikel",
+      "rubrik",
+      "sammanfatta",
+      "händelse",
+      "handla om",
+      "lokaltidning",
+      "kommun",
+      "invånare"
+    ],
+    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally across Lina's summary and Omar's follow-up questions.",
+    "theme": "Everyday local news and summarizing an article",
+    "useful_chunks": [
+      "Såg du nyheten om...?",
+      "Jag läste en kort artikel med rubriken...",
+      "Om jag ska sammanfatta den kort...",
+      "Vad hände egentligen?",
+      "Vet du när det nya beslutet börjar gälla?"
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Omar says the new early bus will make his morning commute much easier, and Lina promises to send him the link to the full article after their coffee break.",
+    "middle": "Lina summarizes the main event and background in active preteritum and present perfect while Omar asks clarifying questions about what happened and when the change starts.",
+    "opening": "Over morning coffee in the workplace kitchen, Lina asks Omar if he saw a local news item in the morning paper and mentions its headline.",
+    "target_complexity": {
+      "average_sentence_length": "medium",
+      "max_new_concepts": 0,
+      "repetition": "Recycle nyhet, artikel, rubrik, sammanfatta, and handla om naturally while keeping all news retelling in clear active voice."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What the headline (rubrik) and main subject of the local news article are.",
+      "What happened earlier that led the municipality (kommunen) to make the change.",
+      "When the change takes effect and how it will help local residents in everyday life."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Starting a news retelling with a fronted time phrase (I morse...) and V2 word order in preteritum.",
+      "Asking what happened (Vad hände...?) and explaining what an article is about using handla om and an att-clause.",
+      "Framing a brief summary with sammanfatta in a fronted conditional clause (Om jag ska sammanfatta...).",
+      "Connecting background and outcome using a fronted eftersom-clause with present perfect (har frågat) and preteritum.",
+      "Asking a factual follow-up question with veta (Vet du när...?) using subordinate-clause word order."
+    ]
+  }
+}

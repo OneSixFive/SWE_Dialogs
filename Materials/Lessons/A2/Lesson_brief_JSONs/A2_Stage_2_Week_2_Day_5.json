@@ -1,0 +1,95 @@
+{
+  "id": "a2_stage_2_week_2_day_5",
+  "course_position": {
+    "stage": 2,
+    "week": 2,
+    "day": 5,
+    "absolute_day": 40,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Recounting a recent shopping errand, discussing prices and receipts, and reporting a chance encounter.",
+    "one_sentence_goal": "Recount a grocery shopping errand from yesterday with preteritum verbs, receipt and price details, and a som-clause.",
+    "real_life_context": "Telling a partner or housemate about a trip to a Swedish supermarket, what things cost, and who you ran into."
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Joakim and Hanna talk in their kitchen about Joakim's grocery shopping trip yesterday afternoon. Joakim recounts which items he found in the supermarket, checks the receipt because one price surprised him, and describes running into a friend who lives nearby."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "preteritum (regular and high-frequency irregular verbs)",
+      "relative clause with som",
+      "present tense and impersonal man",
+      "coordinating conjunctions: och, men, eller, så, för",
+      "noun and adjective forms",
+      "simple time expressions for the past (igår, förra veckan, i lördags)"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "pluskvamperfekt",
+      "subordinate clauses with eftersom, när, om",
+      "passive voice",
+      "complex fronted-clause inversion"
+    ],
+    "main_focus": {
+      "description": "Narrate a practical past shopping errand using regular and irregular preteritum verbs (handlade, hittade, betalade, tittade, träffade, fick) combined with som-clauses to specify a person or item from the trip and 'för' to give simple reasons.",
+      "desired_presence": "Consistent preteritum throughout the errand report, anchored by 2 to 3 natural som-clauses.",
+      "model_examples": [
+        "Igår handlade jag mat i affären och hittade nästan alla varor.",
+        "Jag tittade på kvittot, för ett pris var ganska högt.",
+        "Vid kassan träffade jag en gammal vän som jobbar i närheten."
+      ],
+      "name": "Past-tense errand narration with preteritum and som-clauses"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "igår",
+      "handla mat",
+      "träffa",
+      "kvitto",
+      "pris",
+      "varor",
+      "affär",
+      "kassa",
+      "betala"
+    ],
+    "desired_presence": "Practical supermarket, checkout, and pricing vocabulary woven naturally into everyday conversation.",
+    "theme": "Grocery shopping, receipts, and prices",
+    "useful_chunks": [
+      "Igår handlade jag mat i den stora affären.",
+      "Jag hittade nästan alla varor på listan.",
+      "Jag tittade på kvittot efteråt.",
+      "Det var ett bra pris på grönsaker.",
+      "Jag träffade en vän som bor i närheten."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "Hanna checks what they still need for dinner and thanks Joakim for taking care of the shopping.",
+    "middle": "Joakim explains what items he found, mentions checking a high price on the receipt, and tells about bumping into a friend at the checkout who lives nearby.",
+    "opening": "Hanna asks Joakim over morning coffee how his grocery shopping errand went yesterday.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Consistent recycling of grocery shopping verbs in preteritum alongside descriptive som-clauses."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Which items Joakim found or missed during his shopping trip yesterday",
+      "What Joakim noticed when checking a price on the receipt",
+      "Who Joakim met at the store and what detail he shared about that person"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Saying you went grocery shopping yesterday with 'igår' and 'handlade mat'",
+      "Saying you found items in the store using 'hittade' and 'varor'",
+      "Talking about checking a receipt and noticing a price with 'kvitto' and 'pris'",
+      "Reporting an encounter using 'träffade en vän som...'",
+      "Giving a simple reason in the past using the coordinating conjunction 'för'"
+    ]
+  }
+}

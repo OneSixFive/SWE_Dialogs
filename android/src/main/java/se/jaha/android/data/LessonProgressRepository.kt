@@ -47,58 +47,33 @@ class LessonProgressRepository(private val backend: BackendClient) {
     }
 
     /**
-     * Marks lessons done (iOS `LessonSessionStore.markCompleted`). The upsert
-     * replaces messages and the generated lesson, so an existing session is
-     * fetched and sent back whole with only its state changed.
+     * Marks one or many lessons done atomically on the server (preserves existing
+     * generated dialogues and chat history; no evaluator jobs).
      */
     suspend fun markCompleted(lessonIds: List<String>) {
+        if (lessonIds.isEmpty()) return
         _progress.update { current ->
             current + lessonIds.associateWith { LessonProgress(true, current[it]?.speakingComplete == true) }
         }
         try {
-            lessonIds.forEach { markCompleted(it) }
+            val body = buildJsonObject {
+                put("completed_lesson_ids", JsonArray(lessonIds.map(::JsonPrimitive)))
+            }
+            backend.post<JsonObject, JsonObject>("/me/lesson-progress/mark-completed", body)
         } finally {
             runCatching { refresh() }
         }
     }
 
-    private suspend fun markCompleted(lessonId: String) {
-        val now = Instant.now().truncatedTo(ChronoUnit.SECONDS).toString()
-        val existing: JsonObject? = try {
-            backend.get("/me/lesson-sessions/$lessonId")
-        } catch (error: BackendError.Api) {
-            if (error.status == 404) null else throw error
+    /**
+     * Resets completion status on all completed lessons without erasing generated
+     * dialogues, chat history, audio, or speaking turns.
+     */
+    suspend fun resetCompleted() {
+        backend.post<JsonObject, JsonObject>("/me/lesson-progress/reset-completed", buildJsonObject {})
+        _progress.update { current ->
+            current.mapValues { (_, value) -> value.copy(isCompleted = false) }
         }
-        val baseState = existing?.get("state") as? JsonObject ?: freshState(lessonId)
-        val state = JsonObject(
-            baseState + mapOf(
-                "phase" to JsonPrimitive("completed"),
-                "is_completed" to JsonPrimitive(true),
-                "updated_at" to JsonPrimitive(now),
-            ),
-        )
-        val body = buildJsonObject {
-            put("state", state)
-            put("generated_lesson", existing?.get("generated_lesson") ?: JsonNull)
-            put("messages", existing?.get("messages") ?: JsonArray(emptyList()))
-            existing?.get("chat_summary")?.let { put("chat_summary", it) }
-            put("client_updated_at", now)
-            put("base_server_updated_at", existing?.get("server_updated_at") ?: JsonNull)
-            put("reset_generation", false)
-            existing?.get("lesson_artifact_id")?.let { put("lesson_artifact_id", it) }
-        }
-        backend.put<JsonObject, JsonObject>("/me/lesson-sessions/$lessonId", body)
-    }
-
-    private fun freshState(lessonId: String) = buildJsonObject {
-        put("lesson_id", lessonId)
-        put("phase", "notStarted")
-        put("current_question_id", JsonNull)
-        put("translation_quiz", JsonNull)
-        put("current_translation_index", JsonNull)
-        put("translation_attempts", JsonArray(emptyList()))
-        put("mistake_notes", JsonArray(emptyList()))
-        put("audio_file_name", JsonNull)
-        put("is_completed", false)
+        runCatching { refresh() }
     }
 }

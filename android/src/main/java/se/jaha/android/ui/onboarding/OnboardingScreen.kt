@@ -221,7 +221,7 @@ private fun Result(vm: OnboardingViewModel, result: PlacementResult) {
         )
         if (!vm.recommendationOnly) {
             BasicText(result.message, style = RetroFont.reading(16.sp))
-            if (result.level != "B1" || result.lessonNumber > 1) {
+            if (result.level != "A2" || result.lessonNumber > 1) {
                 BasicText(
                     "Lektionerna före den markeras som klara. Du kan alltid gå tillbaka till dem.",
                     style = RetroFont.reading(13.sp, color = Retro.inkSoft),
@@ -252,6 +252,6 @@ private fun Result(vm: OnboardingViewModel, result: PlacementResult) {
 
 /** The welcome text, typed out on the computer's screen (same lines as iOS `OnboardingView.welcomePages`). */
 private val WELCOME_PAGES = listOf(
-    listOf("> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> B1–B2 MED KORTA", "> DIALOGER."),
+    listOf("> HEJ! VÄLKOMMEN", "> TILL JAHA.", "> VARDAGSSVENSKA", "> A2–B2 MED KORTA", "> DIALOGER."),
     listOf("> GÖR ETT NIVÅTEST:", "> ÖVERSÄTT HÖGST", "> 5 MENINGAR, SÅ", "> BÖRJAR DU PÅ", "> RÄTT STÄLLE."),
 )

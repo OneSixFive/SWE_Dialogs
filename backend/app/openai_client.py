@@ -86,10 +86,20 @@ def scoped_prompt_cache_key(base_key: str, scope_id: str | None) -> str:
     return f"{base_key}:{short_sha256(normalized)}" if normalized else base_key
 
 
+def explanation_swedish_level(course_level: str) -> str:
+    if course_level == "B2":
+        return "B1"
+    if course_level == "A2":
+        return "A1"
+    return "A2"
+
+
 def course_context_object(payload: dict[str, Any]) -> dict[str, str]:
     lesson_id = str(payload.get("id", "")).lower()
     if lesson_id.startswith("b2_"):
         return {"course_level": "B2", "explanation_swedish_level": "B1"}
+    if lesson_id.startswith("a2_"):
+        return {"course_level": "A2", "explanation_swedish_level": "A1"}
     return {"course_level": "B1", "explanation_swedish_level": "A2"}
 
 
@@ -1344,7 +1354,7 @@ async def generate_vocabulary_quiz(
             json_string(
                 {
                     **progression,
-                    "explanation_swedish_level": "B1" if progression.get("course_level") == "B2" else "A2",
+                    "explanation_swedish_level": explanation_swedish_level(str(progression.get("course_level") or "")),
                 }
             ),
         ),
@@ -1386,7 +1396,7 @@ async def send_vocabulary_message(
     )
     uses_explicit_cache = supports_explicit_prompt_cache(model)
     progression = dict(context["progression"])
-    progression["explanation_swedish_level"] = "B1" if progression.get("course_level") == "B2" else "A2"
+    progression["explanation_swedish_level"] = explanation_swedish_level(str(progression.get("course_level") or ""))
     input_value = [
         response_input_item("course_and_progression_context_json", json_string(progression)),
         response_input_item("selected_target_definitions_json", json_string(context["selected_targets"])),

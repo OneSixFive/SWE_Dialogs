@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_2_week_4_day_5",
+  "course_position": {
+    "stage": 2,
+    "week": 4,
+    "day": 5,
+    "absolute_day": 54,
+    "level": "A2",
+    "stage_name": "Past Experiences, Swedish Culture, and School Life"
+  },
+  "lesson_intent": {
+    "communicative_function": "Discussing everyday statistics, comparing quantities, and reacting to surprising survey facts",
+    "one_sentence_goal": "Discuss simple survey facts about languages and summer habits using everyday quantity and comparison words.",
+    "real_life_context": "Reading and commenting on a simple infographic about world languages and summer vacation habits with a friend or colleague"
+  },
+  "dialogue_task": {
+    "difficulty": "A2",
+    "scenario": "Hanna and Filip are adult learners chatting in the break room over a short article with two infographics: the ten largest languages in the world and a survey on summer vacation habits. They compare what they guessed with the actual numbers using de flesta, procent, många, få, fler, flest, vanligast, and minst in active voice."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "tycka, tro, and veta with simple att-clauses",
+      "present tense and preteritum (e.g., trodde)",
+      "V2 inverted word order and main-clause satsadverbial",
+      "relative clause with som"
+    ],
+    "avoid_grammar": [
+      "present perfect (har + supinum)",
+      "subordinate-clause inte placement",
+      "eftersom / om / när subordinate clauses",
+      "passive voice",
+      "conditional with skulle"
+    ],
+    "main_focus": {
+      "description": "Reporting everyday survey facts and simple comparisons in active voice using quantity words (de flesta, många, få, procent) and comparative/superlative forms (fler, flest, vanligast, minst).",
+      "desired_presence": "Include de flesta, procent, vanligast, minst, and at least one comparison with fler or flest in natural active-voice sentences.",
+      "model_examples": [
+        "De flesta stannar i Sverige på sommaren, och få reser långt bort.",
+        "Jag trodde att fler reste utomlands, men bara tjugo procent gör det.",
+        "Att vila är vanligast på sommarlovet, och att studera är minst vanligt."
+      ],
+      "name": "Everyday survey comparisons (de flesta, fler, flest, vanligast, minst)"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "statistik",
+      "procent",
+      "de flesta",
+      "många",
+      "få",
+      "vanligast",
+      "minst",
+      "flest",
+      "sommarlov",
+      "språk"
+    ],
+    "desired_presence": "Use at least 8 of the active words naturally when reacting to the language and summer vacation statistics.",
+    "theme": "Everyday statistics, world languages, and summer habits",
+    "useful_chunks": [
+      "De flesta stannar i Sverige på sommaren.",
+      "Bara tio procent svarar ja.",
+      "Vad är vanligast i statistiken?",
+      "Det är minst vanligt i gruppen.",
+      "Många talar engelska, men flest talar kinesiska."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They laugh about how typical their own summer plans are and return to work or class.",
+    "middle": "They react to numbers from two everyday surveys—world languages and summer vacation habits—contrasting what they guessed (trodde) with the actual facts using de flesta, många, få, procent, flest, vanligast, and minst.",
+    "opening": "Hanna and Filip sit in a break room looking at a short newspaper infographic about the world's largest languages and Swedish summer habits.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 1,
+      "repetition": "Recycle everyday quantity and superlative expressions (de flesta, procent, flest, vanligast, minst) in active-voice statements across the dialogue."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "Identify which languages the survey highlights as having the most speakers and which fact surprises Filip.",
+      "Check what the statistics say most people do during summer vacation versus what is least common.",
+      "Note how Hanna's and Filip's own summer habits compare with the survey results."
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Stating what most people do in summer using de flesta in active voice (De flesta stannar i Sverige på sommaren.)",
+      "Reporting a small percentage clearly (Bara tio procent svarar ja.)",
+      "Contrasting a past guess in preteritum with a present-tense fact using fler (Jag trodde att fler reste utomlands, men bara tjugo procent gör det.)",
+      "Asking what is most common in the statistics using vanligast (Vad är vanligast i statistiken?)",
+      "Comparing language speaker numbers using många and flest in active voice (Många talar engelska, men flest talar kinesiska.)"
+    ]
+  }
+}

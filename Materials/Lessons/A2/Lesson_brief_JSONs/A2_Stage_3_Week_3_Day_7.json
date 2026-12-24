@@ -1,0 +1,94 @@
+{
+  "id": "a2_stage_3_week_3_day_7",
+  "course_position": {
+    "stage": 3,
+    "week": 3,
+    "day": 7,
+    "absolute_day": 77,
+    "level": "A2+",
+    "stage_name": "Health, Consumer Life, and Work in Sweden"
+  },
+  "lesson_intent": {
+    "communicative_function": "Reviewing recent consumer decisions, past setbacks, lessons learned, and everyday advice",
+    "one_sentence_goal": "Combine everyday reflexive verbs with perfekt vs. preteritum and modals to talk fluently about consumer errands and personal habits.",
+    "real_life_context": "Catching up with a friend in Sweden about personal finances, subscriptions, consumer lessons learned, and everyday routines."
+  },
+  "dialogue_task": {
+    "difficulty": "A2+ review",
+    "scenario": "Sofia and Amir catch up over lunch to review a busy week of consumer errands—cancelling an old gym subscription, paying bills, keeping receipts, recovering from a minor workout injury, and sharing advice on what they have learned and decided to do next."
+  },
+  "grammar_target": {
+    "allowed_supporting_grammar": [
+      "perfekt (har + supinum) and perfekt vs. preteritum contrast",
+      "hjälpverb + infinitiv (kan, ska, vill, måste, får, borde, brukar)",
+      "hjälpverb i preteritum (kunde, skulle, ville, måste)",
+      "everyday reflexive verbs/pronouns (lära sig, röra på sig, skada sig, bestämma sig)",
+      "huvudsats + bisats and V2 inversion"
+    ],
+    "avoid_grammar": [
+      "fronted subordinate clauses as main target",
+      "passive voice",
+      "pluskvamperfekt",
+      "formal relative pronouns (vilken/vars)"
+    ],
+    "main_focus": {
+      "description": "Consolidate the week's grammar by pairing everyday reflexive verbs (bestämma sig, lära sig, röra på sig, skada sig — matching mig/dig/sig/oss to the subject) with perfekt vs. preteritum and present/past modals across consumer-life errands.",
+      "desired_presence": "Balanced review featuring at least 4 reflexive verb forms, clear perfekt vs. preteritum contrasts, and 4-5 present/past modal constructions.",
+      "model_examples": [
+        "Jag har äntligen bestämt mig för att avsluta mitt gamla gymabonnemang.",
+        "Förra månaden skadade jag mig när jag tränade, så jag kunde inte röra på mig så mycket.",
+        "Jag har lärt mig mycket om kundens rättigheter, och nu borde jag spara kvittot varje gång."
+      ],
+      "name": "Weekly review: everyday reflexive verbs integrated with perfekt vs. preteritum and hjälpverb"
+    }
+  },
+  "vocabulary_target": {
+    "active_words": [
+      "bestämma sig",
+      "lära sig",
+      "röra på sig",
+      "skada sig",
+      "konsument",
+      "abonnemang",
+      "kvitto",
+      "spara",
+      "räkning",
+      "tips"
+    ],
+    "desired_presence": "Recycle key consumer terms from Days 1-6 naturally alongside all four everyday reflexive verbs.",
+    "theme": "Weekly review: consumer errands, decisions, and everyday habits",
+    "useful_chunks": [
+      "Jag har bestämt mig för att ...",
+      "Jag har lärt mig att man alltid borde ...",
+      "Förra veckan kunde jag inte ...",
+      "Har du hunnit betala ... än?",
+      "Jag brukar försöka röra på mig varje dag."
+    ]
+  },
+  "dialogue_shape": {
+    "ending": "They agree on a practical plan for the weekend and wrap up with encouraging tips for sticking to their budgets and moving a little every day.",
+    "middle": "Sofia and Amir trade stories about cancelling an old gym subscription, dealing with a receipt, recovering from a minor injury, and learning their rights as consumers, shifting smoothly between perfekt, preteritum, modals, and reflexive verbs.",
+    "opening": "Sofia and Amir meet for lunch and ask each other how their busy week of bills, errands, and decisions has gone.",
+    "target_complexity": {
+      "average_sentence_length": "short to medium",
+      "max_new_concepts": 0,
+      "repetition": "Integrate everyday reflexive verbs (bestämma sig, lära sig, röra på sig, skada sig) smoothly with recycled perfekt/preteritum and modal patterns from Days 1-6."
+    }
+  },
+  "comprehension_questions": {
+    "focus": [
+      "What consumer decision Sofia has made this week and how she handled her subscription or bill",
+      "How Amir injured himself last month, how it affected his ability to exercise, and what he has learned as a consumer",
+      "What practical advice Sofia and Amir share with each other about receipts, budgets, and staying active"
+    ]
+  },
+  "translation_quiz": {
+    "sentence_focus": [
+      "Perfekt reflexive sentence about deciding to cancel an old subscription (har bestämt mig för att avsluta)",
+      "Preteritum reflexive sentence with a past time marker and past modal kunde inte (skadade jag mig ... kunde inte röra på mig)",
+      "Perfekt reflexive statement about learning something useful about consumer rights (har lärt mig mycket om kundens rättigheter)",
+      "Perfekt vs. preteritum check-in about whether someone has had time to pay a bill yet (Har du hunnit betala ... än?)",
+      "Habitual or advice sentence combining brukar or borde with saving receipts or staying active every day"
+    ]
+  }
+}

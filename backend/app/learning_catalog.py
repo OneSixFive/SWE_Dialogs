@@ -12,6 +12,8 @@ from .config import REPO_ROOT
 
 
 MATERIALS_DIR = REPO_ROOT / "Materials"
+COURSE_LEVELS = ("A2", "B1", "B2")
+COURSE_LEVEL_RANK = {level: index for index, level in enumerate(COURSE_LEVELS)}
 
 
 def normalize_vocabulary_text(value: str) -> str:
@@ -92,7 +94,7 @@ class LearningCatalog:
     def load(cls, materials_dir: Path = MATERIALS_DIR) -> LearningCatalog:
         vocabulary_by_lesson: dict[str, dict[str, Any]] = {}
         vocabulary_levels: dict[str, str] = {}
-        for course_level in ("B1", "B2"):
+        for course_level in COURSE_LEVELS:
             path = materials_dir / "Vocabulary" / course_level / f"{course_level}_Vocabulary.json"
             document = json.loads(path.read_text(encoding="utf-8"))
             for stage in document.get("stages", []):
@@ -195,7 +197,7 @@ def get_learning_catalog() -> LearningCatalog:
 
 def _lesson_sort_key(lesson: CatalogLesson) -> tuple[int, int, int, int, int]:
     return (
-        0 if lesson.course_level == "B1" else 1,
+        COURSE_LEVEL_RANK.get(lesson.course_level, len(COURSE_LEVELS)),
         lesson.stage_number,
         lesson.week_number,
         lesson.day_number,
