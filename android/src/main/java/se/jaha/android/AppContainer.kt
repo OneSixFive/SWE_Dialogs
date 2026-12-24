@@ -63,7 +63,7 @@ class AppContainer(context: Context) {
 
     val readyLessons = ReadyLessonsRepository(context.filesDir, backend)
 
-    val progress = LessonProgressRepository(backend)
+    val progress = LessonProgressRepository(context.filesDir, backend)
 
     val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
 
@@ -89,6 +89,8 @@ class AppContainer(context: Context) {
                         curriculum.refresh()
                         readyLessons.refresh()
                     }
+                    // Before the refreshes start, so an offline start already shows the learner's marks.
+                    progress.load(state.user.id)
                     launch { runCatching { progress.refresh() } }
                     launch { runCatching { vocabulary.refresh() } }
                 } else if (state == SessionState.SignedOut) {
