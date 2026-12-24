@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "Sofia and Henrik are adult SFI Kurs C classmates catching up over fika at the end of the month. They look back on past study habits and class experiences in preteritum, share what they now know works best, give opinions on their progress with pronunciation and motivation, and state concrete study plans for next week using V2 inversion and tycka/tänka/tro/veta."
+    "scenario": "Anna and Erik are adult SFI Kurs C classmates catching up over fika at the end of the month. They look back on past study habits and class experiences in preteritum, share what they now know works best, give opinions on their progress with pronunciation and motivation, and state concrete study plans for next week using V2 inversion and tycka/tänka/tro/veta."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -70,7 +70,7 @@
   "dialogue_shape": {
     "ending": "Both classmates express optimism about finishing Kurs C well, exchange one final piece of advice, and say see you on Monday.",
     "middle": "They contrast past study habits and school experiences (preteritum + V2 inversion) with what they now know (veta), think (tycka), believe about the upcoming exam (tro), and plan to do next week (tänka + bare infinitive).",
-    "opening": "Sofia and Henrik chat at a café at the end of the month, reflecting on their first weeks in SFI Kurs C and how their study habits changed.",
+    "opening": "Anna and Erik chat at a café at the end of the month, reflecting on their first weeks in SFI Kurs C and how their study habits changed.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -79,8 +79,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Compare how Sofia studied last month (past habits in preteritum) with what she knows and plans to do now.",
-      "Identify what Henrik thinks has improved most in his Swedish and what he plans to practice next week.",
+      "Compare how Anna studied last month (past habits in preteritum) with what she knows and plans to do now.",
+      "Identify what Erik thinks has improved most in his Swedish and what he plans to practice next week.",
       "Distinguish each speaker's known facts (veta), personal opinions (tycka), plans (tänka), and expectations for the course (tro)."
     ]
   },

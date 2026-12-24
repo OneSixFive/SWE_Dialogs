@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Karim and Maria chat over coffee at a municipal job workshop about their previous jobs and studies. They share what they worked as in their home countries, what happened when they arrived in Sweden, and what employment or internship experience they have gained so far."
+    "scenario": "Erik and Anna chat over coffee at a municipal job workshop about their previous jobs and studies. They share what they worked as in their home countries, what happened when they arrived in Sweden, and what employment or internship experience they have gained so far."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "tidigare",
       "arbeta"
     ],
-    "desired_presence": "Include all active words naturally as Karim and Maria compare their past studies, employment, and internships.",
+    "desired_presence": "Include all active words naturally as Erik and Anna compare their past studies, employment, and internships.",
     "theme": "Past work experience, education, and employment history",
     "useful_chunks": [
       "När jag bodde i mitt hemland, jobbade jag som...",
@@ -66,7 +66,7 @@
   "dialogue_shape": {
     "ending": "They comment positively on each other's background and head back into the workshop together.",
     "middle": "Each shares a brief work-and-study timeline using fronted När-clauses for earlier periods (in their home country and upon arriving in Sweden) and perfekt for accumulated work and internship experience.",
-    "opening": "Karim and Maria introduce themselves at the workshop and ask what the other worked with before moving to Sweden.",
+    "opening": "Erik and Anna introduce themselves at the workshop and ask what the other worked with before moving to Sweden.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,7 +75,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What Karim and Maria studied and worked as in their home countries",
+      "What Erik and Anna studied and worked as in their home countries",
       "What steps they took right after moving to Sweden",
       "What Swedish work or internship experience they mention having gained so far"
     ]

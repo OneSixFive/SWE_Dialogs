@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation review",
-    "scenario": "Erik and Nora finalize plans for a weekend trip together: Erik briefly recaps a recent trip where he had a short train delay, they confirm their hostel booking and opening hours, pick a free local concert, and agree on a day-trip packing list and delay backup plan."
+    "scenario": "Erik and Anna finalize plans for a weekend trip together: Erik briefly recaps a recent trip where he had a short train delay, they confirm their hostel booking and opening hours, pick a free local concert, and agree on a day-trip packing list and delay backup plan."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Erik and Nora confirm their train departure, agree on what to pack for a short excursion, and wrap up their weekend plan.",
+    "ending": "Erik and Anna confirm their train departure, agree on what to pack for a short excursion, and wrap up their weekend plan.",
     "middle": "They review the hostel booking and opening hours, mention a free local concert they found, and make a calm backup plan in case of a train delay.",
-    "opening": "Erik briefly tells Nora about a recent train trip he enjoyed and transitions into finalizing their shared weekend getaway.",
+    "opening": "Erik briefly tells Anna about a recent train trip he enjoyed and transitions into finalizing their shared weekend getaway.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,

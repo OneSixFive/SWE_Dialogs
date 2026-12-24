@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Johan and Nora are colleagues having afternoon fika at work on December 10. Nora notices news about Nobeldagen and asks Johan what the day celebrates, what happens at the formal dinner, and how people in Sweden usually follow it."
+    "scenario": "Erik and Anna are colleagues having afternoon fika at work on December 10. Anna notices news about Nobeldagen and asks Erik what the day celebrates, what happens at the formal dinner, and how people in Sweden usually follow it."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Nora says she wants to watch part of the broadcast that evening, and they finish their fika before returning to their desks.",
-    "middle": "Johan gives clear, factual explanations of the Nobel Prize ceremony, the formal dinner, and the speeches using impersonal man and definite adjective phrases, while Nora asks curious questions.",
-    "opening": "During afternoon fika at work on December 10, Nora sees news about Stockholm City Hall on her phone and asks Johan what people do on Nobeldagen.",
+    "ending": "Anna says she wants to watch part of the broadcast that evening, and they finish their fika before returning to their desks.",
+    "middle": "Erik gives clear, factual explanations of the Nobel Prize ceremony, the formal dinner, and the speeches using impersonal man and definite adjective phrases, while Anna asks curious questions.",
+    "opening": "During afternoon fika at work on December 10, Anna sees news about Stockholm City Hall on her phone and asks Erik what people do on Nobeldagen.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -81,7 +81,7 @@
     "focus": [
       "When Nobeldagen takes place and what happens at the official ceremony and banquet.",
       "How ordinary people in Sweden typically follow Nobeldagen at home.",
-      "Why Johan considers Nobeldagen a typical part of Swedish public culture."
+      "Why Erik considers Nobeldagen a typical part of Swedish public culture."
     ]
   },
   "translation_quiz": {

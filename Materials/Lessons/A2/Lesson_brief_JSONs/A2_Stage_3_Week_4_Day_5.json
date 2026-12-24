@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "David shows his first Swedish payslip to his colleague Nora in the workplace break room. Nora helps him understand the main lines—salary, tax, overtime, and vacation—and explains how pay differs when working full-time compared to part-time."
+    "scenario": "Erik shows his first Swedish payslip to his colleague Anna in the workplace break room. Anna helps him understand the main lines—salary, tax, overtime, and vacation—and explains how pay differs when working full-time compared to part-time."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -32,7 +32,7 @@
     ],
     "main_focus": {
       "description": "Alternate between fronted place/document phrases (På lönespecifikationen..., I Sverige...) and fronted Om-, När-, and Eftersom-clauses with V2 inversion when explaining everyday workplace terms in active voice.",
-      "desired_presence": "Consistent across Nora's explanations and David's clarifying questions, pairing impersonal 'man' with clean V2 inversion.",
+      "desired_presence": "Consistent across Anna's explanations and Erik's clarifying questions, pairing impersonal 'man' with clean V2 inversion.",
       "model_examples": [
         "På lönespecifikationen ser man både lön och skatt.",
         "Eftersom jag jobbar heltid, får jag en fast månadslön.",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "David feels relieved now that the payslip makes sense and notes that he can always check with their manager if a question comes up later.",
-    "middle": "Nora walks him through monthly pay, tax, full-time versus part-time hours, overtime, and vacation rights using varied sentence fronts and impersonal 'man'.",
-    "opening": "David asks his colleague Nora during a break if she has a few minutes to look at his first Swedish payslip with him.",
+    "ending": "Erik feels relieved now that the payslip makes sense and notes that he can always check with their manager if a question comes up later.",
+    "middle": "Anna walks him through monthly pay, tax, full-time versus part-time hours, overtime, and vacation rights using varied sentence fronts and impersonal 'man'.",
+    "opening": "Erik asks his colleague Anna during a break if she has a few minutes to look at his first Swedish payslip with him.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which items on David's payslip he asks Nora to explain",
-      "What Nora explains about working full-time versus part-time and working overtime",
-      "What Nora advises David to do if something on the payslip looks unclear or wrong"
+      "Which items on Erik's payslip he asks Anna to explain",
+      "What Anna explains about working full-time versus part-time and working overtime",
+      "What Anna advises Erik to do if something on the payslip looks unclear or wrong"
     ]
   },
   "translation_quiz": {

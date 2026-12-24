@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Over fika, Hanna tells her friend David about a recent weekend trip to Gothenburg—where she went, where she stayed, what she did, what she was happy with, and what disappointed her."
+    "scenario": "Over fika, Anna tells her friend Erik about a recent weekend trip to Gothenburg—where she went, where she stayed, what she did, what she was happy with, and what disappointed her."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna sums up whether she would visit again and asks David about his own past trips or upcoming travel plans.",
-    "middle": "Hanna walks through what she did day by day, shares the highlights she was happy with, and honestly mentions what disappointed her.",
-    "opening": "David asks Hanna how her recent weekend trip to Gothenburg went, and Hanna sets the scene.",
+    "ending": "Anna sums up whether she would visit again and asks Erik about his own past trips or upcoming travel plans.",
+    "middle": "Anna walks through what she did day by day, shares the highlights she was happy with, and honestly mentions what disappointed her.",
+    "opening": "Erik asks Anna how her recent weekend trip to Gothenburg went, and Anna sets the scene.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Where Hanna traveled, where she stayed overnight, and what activities she did during the weekend",
-      "What Hanna liked best about the trip and why she felt satisfied overall",
-      "What disappointed her during the trip and how David responds to her story"
+      "Where Anna traveled, where she stayed overnight, and what activities she did during the weekend",
+      "What Anna liked best about the trip and why she felt satisfied overall",
+      "What disappointed her during the trip and how Erik responds to her story"
     ]
   },
   "translation_quiz": {

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Anna and her colleague Karim chat during an afternoon fika at work about whether Anna should stay in a big Swedish city or move to a smaller town nearby. They compare housing costs, commuting, peace and quiet, and everyday convenience from both sides."
+    "scenario": "Anna and her colleague Erik chat during an afternoon fika at work about whether Anna should stay in a big Swedish city or move to a smaller town nearby. They compare housing costs, commuting, peace and quiet, and everyday convenience from both sides."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,7 +67,7 @@
   "dialogue_shape": {
     "ending": "Anna summarizes the two sides and says she will visit the smaller town on the weekend to compare commuting times and local neighborhoods before deciding.",
     "middle": "Both speakers weigh housing costs, job options, quiet surroundings, and access to services using balanced two-sided contrasts and added supporting points.",
-    "opening": "Anna mentions over fika that she is considering moving from the city to a smaller town and asks Karim for his thoughts.",
+    "opening": "Anna mentions over fika that she is considering moving from the city to a smaller town and asks Erik for his thoughts.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,7 +77,7 @@
   "comprehension_questions": {
     "focus": [
       "Identify the main advantages and disadvantages Anna mentions about staying in the big city versus moving to a smaller town.",
-      "Explain why Karim thinks commuting distance and local services matter for everyday trivsel.",
+      "Explain why Erik thinks commuting distance and local services matter for everyday trivsel.",
       "Determine what Anna decides to check or compare next before making her final moving decision."
     ]
   },

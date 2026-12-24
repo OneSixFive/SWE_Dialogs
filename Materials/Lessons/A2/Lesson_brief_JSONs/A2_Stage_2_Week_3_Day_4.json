@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "After class, adult sfi student Lina talks to her teacher Johan about missing yesterday's lesson and a schedule clash with her work shift next Tuesday, working out how to report absence and stay on track."
+    "scenario": "After class, adult sfi student Anna talks to her teacher Erik about missing yesterday's lesson and a schedule clash with her work shift next Tuesday, working out how to report absence and stay on track."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Lina confirms her plan to complete the exercises at home and thanks Johan for the clear solution.",
-    "middle": "Lina explains yesterday's absence and next week's work clash using fronted time expressions and main-clause inte, and Johan explains practical options and school routines.",
-    "opening": "After class, Lina speaks with her sfi teacher Johan to apologize for missing yesterday's lesson and raise a schedule problem for next week.",
+    "ending": "Anna confirms her plan to complete the exercises at home and thanks Erik for the clear solution.",
+    "middle": "Anna explains yesterday's absence and next week's work clash using fronted time expressions and main-clause inte, and Erik explains practical options and school routines.",
+    "opening": "After class, Anna speaks with her sfi teacher Erik to apologize for missing yesterday's lesson and raise a schedule problem for next week.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,8 +77,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Lina missed yesterday's lesson and what clashes with her schedule next week",
-      "How Johan helps her catch up on the missed classwork or adjust her attendance",
+      "Why Anna missed yesterday's lesson and what clashes with her schedule next week",
+      "How Erik helps her catch up on the missed classwork or adjust her attendance",
       "What routine students should follow when a schedule problem or absence comes up"
     ]
   },

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Nora and Johan are coworkers eating lunch together at work. They discuss everyday family logistics and different modern family structures in Sweden—living with a sambo, parents who live separately, children staying every other week, and visiting relatives on weekends."
+    "scenario": "Anna and Erik are coworkers eating lunch together at work. They discuss everyday family logistics and different modern family structures in Sweden—living with a sambo, parents who live separately, children staying every other week, and visiting relatives on weekends."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Nora and Johan wish each other a nice weekend with their families and finish lunch.",
-    "middle": "Nora and Johan talk about living with a sambo, parents who do not live together, children living in two homes every other week, and practical weekend plans for visiting relatives.",
-    "opening": "Nora and Johan sit together during lunch at work and ask about each other's weekend family plans.",
+    "ending": "Anna and Erik wish each other a nice weekend with their families and finish lunch.",
+    "middle": "Anna and Erik talk about living with a sambo, parents who do not live together, children living in two homes every other week, and practical weekend plans for visiting relatives.",
+    "opening": "Anna and Erik sit together during lunch at work and ask about each other's weekend family plans.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Roommates Lina and David check what furniture and everyday essentials are already in their kitchen and living room and note one item they do not have yet."
+    "scenario": "Roommates Anna and Erik check what furniture and everyday essentials are already in their kitchen and living room and note one item they do not have yet."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Lina and David agree on the one or two items they still need for the kitchen or living room and finish their quick check.",
+    "ending": "Anna and Erik agree on the one or two items they still need for the kitchen or living room and finish their quick check.",
     "middle": "They check off what is in the kitchen and living room using det finns with plural counts, then refer back to those items in the definite plural (stolarna, lamporna, fönstren, skåpen).",
-    "opening": "Lina and David stand in their kitchen and start checking what furniture and essentials they already have in the kitchen and living room.",
+    "opening": "Anna and Erik stand in their kitchen and start checking what furniture and essentials they already have in the kitchen and living room.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -81,7 +81,7 @@
     "focus": [
       "Which items are already in the kitchen, including the exact number of chairs and cabinets mentioned.",
       "Where the lamps are placed and what is already in the living room.",
-      "What furniture item Lina and David do not have enough of yet."
+      "What furniture item Anna and Erik do not have enough of yet."
     ]
   },
   "translation_quiz": {

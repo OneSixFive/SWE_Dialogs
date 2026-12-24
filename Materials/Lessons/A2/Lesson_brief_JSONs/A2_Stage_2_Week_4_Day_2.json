@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Sara and Johan are adult SFI students talking in the hallway before class about their new course schedule, the upcoming test, and their teacher. They clarify what they know as facts (veta), what they only guess or believe (tro), and what they personally think as opinions (tycka)."
+    "scenario": "Anna and Erik are adult SFI students talking in the hallway before class about their new course schedule, the upcoming test, and their teacher. They clarify what they know as facts (veta), what they only guess or believe (tro), and what they personally think as opinions (tycka)."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,7 +67,7 @@
   "dialogue_shape": {
     "ending": "They decide to check the official schedule on the school board and ask the teacher before class starts.",
     "middle": "They compare facts they know for certain (veta), guesses about the exam date and room (tro), and personal opinions about the teacher and course materials (tycka).",
-    "opening": "Sara and Johan meet outside their SFI classroom before morning class and check their schedules for the week.",
+    "opening": "Anna and Erik meet outside their SFI classroom before morning class and check their schedules for the week.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -76,8 +76,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Distinguish which course details Sara knows for certain versus which ones she is only guessing.",
-      "Identify Johan's personal opinion about the teacher and the course pace.",
+      "Distinguish which course details Anna knows for certain versus which ones she is only guessing.",
+      "Identify Erik's personal opinion about the teacher and the course pace.",
       "Check how the two classmates plan to confirm the exact exam date and classroom number."
     ]
   },

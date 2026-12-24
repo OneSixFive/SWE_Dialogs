@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Sara and Erik are coworkers having fika in the workplace break room. Sara shows Erik photos of her grandfather (farfar) and cousins on her phone, describing their appearance (utseende) and the homes they live in, and Erik asks about them and shares a brief description of his own family."
+    "scenario": "Anna and Erik are coworkers having fika in the workplace break room. Anna shows Erik photos of her grandfather (farfar) and cousins on her phone, describing their appearance (utseende) and the homes they live in, and Erik asks about them and shares a brief description of his own family."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sara and Erik comment warmly on the family photos and head back to work after fika.",
-    "middle": "Sara describes her grandfather and cousins in the photos—covering height, hair, eyes, and glasses—and mentions their homes, while Erik asks follow-up questions and describes a relative of his own.",
-    "opening": "Sara and Erik sit down for fika at work and Sara pulls up family photos on her phone.",
+    "ending": "Anna and Erik comment warmly on the family photos and head back to work after fika.",
+    "middle": "Anna describes her grandfather and cousins in the photos—covering height, hair, eyes, and glasses—and mentions their homes, while Erik asks follow-up questions and describes a relative of his own.",
+    "opening": "Anna and Erik sit down for fika at work and Anna pulls up family photos on her phone.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,

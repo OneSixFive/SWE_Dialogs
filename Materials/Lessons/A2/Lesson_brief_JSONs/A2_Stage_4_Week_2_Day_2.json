@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Erik and Sara are chatting during a lunch break at work about a Swedish family drama novel Sara just finished, focusing on the plot, the central conflict, and the main event that changed everything."
+    "scenario": "Erik and Anna are chatting during a lunch break at work about a Swedish family drama novel Anna just finished, focusing on the plot, the central conflict, and the main event that changed everything."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sara refuses to spoil the ending and promises to lend Erik the book tomorrow so he can read how the conflict ends himself.",
-    "middle": "Sara explains the main conflict and a key turning event in preteritum using när- and eftersom-clauses, while Erik asks clarifying questions about the characters' choices.",
-    "opening": "During a lunch break at work, Erik notices Sara finished her novel and asks what the plot is about and whether the story kept her hooked.",
+    "ending": "Anna refuses to spoil the ending and promises to lend Erik the book tomorrow so he can read how the conflict ends himself.",
+    "middle": "Anna explains the main conflict and a key turning event in preteritum using när- and eftersom-clauses, while Erik asks clarifying questions about the characters' choices.",
+    "opening": "During a lunch break at work, Erik notices Anna finished her novel and asks what the plot is about and whether the story kept her hooked.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,

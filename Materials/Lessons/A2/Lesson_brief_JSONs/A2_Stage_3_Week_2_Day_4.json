@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Lina and Omar are adult SFI Kurs C classmates talking in the corridor before class about whether students should keep mobile phones off during lessons or be allowed to use dictionary apps."
+    "scenario": "Anna and Erik are adult SFI Kurs C classmates talking in the corridor before class about whether students should keep mobile phones off during lessons or be allowed to use dictionary apps."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree that keeping phones on silent during class and using study apps only when the teacher permits it is the fairest rule.",
-    "middle": "Omar states a firm opinion with Jag anser att about turning off sound to show respect, while Lina nuances the issue with Det beror på, describing dictionary apps for looking up words and family emergencies.",
-    "opening": "Lina mentions that their SFI teacher reminded the group yesterday to put mobile phones away, and asks Omar what he thinks about the classroom rule.",
+    "middle": "Erik states a firm opinion with Jag anser att about turning off sound to show respect, while Anna nuances the issue with Det beror på, describing dictionary apps for looking up words and family emergencies.",
+    "opening": "Anna mentions that their SFI teacher reminded the group yesterday to put mobile phones away, and asks Erik what he thinks about the classroom rule.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Omar argues (Jag anser att) that phones disrupt teaching (undervisning) and classroom respect (visa respekt).",
-      "In what learning situation Lina thinks a phone app or dictionary (ordbok) is useful during class.",
+      "Why Erik argues (Jag anser att) that phones disrupt teaching (undervisning) and classroom respect (visa respekt).",
+      "In what learning situation Anna thinks a phone app or dictionary (ordbok) is useful during class.",
       "Under what specific condition (nödsituation) both classmates agree it is acceptable to turn on (sätta på) the phone."
     ]
   },

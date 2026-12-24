@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Anna and Karim are colleagues chatting during a coffee break at their workplace in Sweden after Anna read a newspaper letter about why everyday exercise matters. They talk about how they fit movement into a busy week and explain its effects on health."
+    "scenario": "Anna and Erik are colleagues chatting during a coffee break at their workplace in Sweden after Anna read a newspaper letter about why everyday exercise matters. They talk about how they fit movement into a busy week and explain its effects on health."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -37,7 +37,7 @@
       "model_examples": [
         "Jag tar alltid trappan eftersom vardagsmotion är viktigt för hjärtat.",
         "Många blir trötta på jobbet eftersom de inte motionerar regelbundet.",
-        "Karim går på gym två gånger i veckan eftersom han vill få en stark kropp."
+        "Erik går på gym två gånger i veckan eftersom han vill få en stark kropp."
       ],
       "name": "Causal subordinate clauses with eftersom and subordinate inte"
     }
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They decide to take a brisk walk together during lunch tomorrow so they can fit simple everyday exercise into their workday.",
     "middle": "They compare going to the gym, jogging, and everyday movement, using eftersom-clauses (including subordinate inte) to explain how exercise strengthens the body, heart, brain, and immune system and why busy people sometimes skip it.",
-    "opening": "Anna notices Karim took the stairs instead of the elevator and brings up a short newspaper letter to the editor (en insändare) she read about everyday exercise.",
+    "opening": "Anna notices Erik took the stairs instead of the elevator and brings up a short newspaper letter to the editor (en insändare) she read about everyday exercise.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   "comprehension_questions": {
     "focus": [
       "Why Anna thinks everyday exercise (vardagsmotion) matters even without going to a gym.",
-      "Which benefits for the heart, brain, and immune system Karim mentions when talking about regular exercise.",
-      "Why Karim sometimes skips jogging and what plan the two colleagues make for the next day."
+      "Which benefits for the heart, brain, and immune system Erik mentions when talking about regular exercise.",
+      "Why Erik sometimes skips jogging and what plan the two colleagues make for the next day."
     ]
   },
   "translation_quiz": {

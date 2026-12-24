@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Nora lives in Malmö and shares warm, informal email-style travel tips with her friend Filip before his weekend visit, recommending sights, a neighborhood walk, and cozy fika spots."
+    "scenario": "Anna lives in Malmö and shares warm, informal email-style travel tips with her friend Erik before his weekend visit, recommending sights, a neighborhood walk, and cozy fika spots."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Filip thanks Nora for all the great tips, and Nora tells him to get in touch as soon as he arrives so they can meet for fika.",
-    "middle": "Nora shares concrete recommendations in warm, informal message-like style using borde, kan, rekommenderar att, and ett bra tips är att, mentioning sights, walks, and cozy spots in Malmö.",
-    "opening": "Filip tells Nora that he has just booked a weekend trip to Malmö and asks for her best local tips on what to see and do.",
+    "ending": "Erik thanks Anna for all the great tips, and Anna tells him to get in touch as soon as he arrives so they can meet for fika.",
+    "middle": "Anna shares concrete recommendations in warm, informal message-like style using borde, kan, rekommenderar att, and ett bra tips är att, mentioning sights, walks, and cozy spots in Malmö.",
+    "opening": "Erik tells Anna that he has just booked a weekend trip to Malmö and asks for her best local tips on what to see and do.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which sights or neighborhoods in Malmö Nora specifically recommends that Filip should visit",
-      "What practical advice Nora gives about getting around the city or finding a cozy place for fika",
-      "What Nora and Filip plan to do together once Filip arrives in town"
+      "Which sights or neighborhoods in Malmö Anna specifically recommends that Erik should visit",
+      "What practical advice Anna gives about getting around the city or finding a cozy place for fika",
+      "What Anna and Erik plan to do together once Erik arrives in town"
     ]
   },
   "translation_quiz": {

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Sara meets her friend Omar, who recently moved to Sweden, at a neighborhood café. Omar asks for practical advice on navigating housing queues, getting the most out of SFI classes, and keeping his monthly budget under control."
+    "scenario": "Anna meets her friend Erik, who recently moved to Sweden, at a neighborhood café. Erik asks for practical advice on navigating housing queues, getting the most out of SFI classes, and keeping his monthly budget under control."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar thanks Sara for the concrete suggestions and decides to join the local housing queue and set up a simple monthly budget right away.",
-    "middle": "Sara gives step-by-step advice on joining housing queues, practicing Swedish outside SFI, and managing everyday finances, justifying each tip clearly.",
-    "opening": "Omar tells Sara over coffee that he recently moved to Sweden and feels a bit overwhelmed by housing, SFI, and everyday costs.",
+    "ending": "Erik thanks Anna for the concrete suggestions and decides to join the local housing queue and set up a simple monthly budget right away.",
+    "middle": "Anna gives step-by-step advice on joining housing queues, practicing Swedish outside SFI, and managing everyday finances, justifying each tip clearly.",
+    "opening": "Erik tells Anna over coffee that he recently moved to Sweden and feels a bit overwhelmed by housing, SFI, and everyday costs.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -76,9 +76,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "List the specific housing and SFI tips Sara gives Omar during the conversation.",
-      "Explain the reason Sara gives for tracking monthly expenses early after moving to Sweden.",
-      "Identify which piece of advice Omar plans to act on first this week."
+      "List the specific housing and SFI tips Anna gives Erik during the conversation.",
+      "Explain the reason Anna gives for tracking monthly expenses early after moving to Sweden.",
+      "Identify which piece of advice Erik plans to act on first this week."
     ]
   },
   "translation_quiz": {

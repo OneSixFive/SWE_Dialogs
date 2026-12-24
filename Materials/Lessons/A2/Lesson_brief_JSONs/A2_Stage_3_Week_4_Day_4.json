@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Omar calls his manager Hanna on his way to work to let her know that his bus is delayed and he will arrive late. After telling her when he expects to arrive, he also asks if he can leave early tomorrow afternoon to pick up his child and go to the health clinic."
+    "scenario": "Erik calls his manager Anna on his way to work to let her know that his bus is delayed and he will arrive late. After telling her when he expects to arrive, he also asks if he can leave early tomorrow afternoon to pick up his child and go to the health clinic."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -32,7 +32,7 @@
     ],
     "main_focus": {
       "description": "Use fronted Eftersom-, Om-, and När-clauses with V2 inversion to explain why you are late, politely check whether leaving early is possible, and state what you will do once you arrive.",
-      "desired_presence": "Used clearly in Omar's explanations and requests as well as Hanna's practical responses, with consistent V2 inversion in every main clause.",
+      "desired_presence": "Used clearly in Erik's explanations and requests as well as Anna's practical responses, with consistent V2 inversion in every main clause.",
       "model_examples": [
         "Eftersom bussen är försenad, kommer jag tyvärr tjugo minuter sent i dag.",
         "Om det går bra, måste jag gå hem tidigt i morgon eftermiddag.",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna approves the request, confirms what to note for the schedule, and Omar thanks her before ending the call.",
-    "middle": "Hanna thanks him for calling quickly and checks on his morning tasks; Omar confirms he will catch up and also asks if he can leave early the next day for his child's clinic visit.",
-    "opening": "Omar greets his manager Hanna, apologizes, and immediately explains why he is running late and when he expects to arrive.",
+    "ending": "Anna approves the request, confirms what to note for the schedule, and Erik thanks her before ending the call.",
+    "middle": "Anna thanks him for calling quickly and checks on his morning tasks; Erik confirms he will catch up and also asks if he can leave early the next day for his child's clinic visit.",
+    "opening": "Erik greets his manager Anna, apologizes, and immediately explains why he is running late and when he expects to arrive.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Omar is arriving late today and how much later he expects to get to work",
-      "Why Omar asks to leave early tomorrow and what time he needs to leave",
-      "How Hanna responds and what practical follow-up they agree on"
+      "Why Erik is arriving late today and how much later he expects to get to work",
+      "Why Erik asks to leave early tomorrow and what time he needs to leave",
+      "How Anna responds and what practical follow-up they agree on"
     ]
   },
   "translation_quiz": {

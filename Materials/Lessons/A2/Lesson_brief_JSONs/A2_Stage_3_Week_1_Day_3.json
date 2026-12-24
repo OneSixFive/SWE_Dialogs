@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Johan calls his sick colleague Maria from the office to check in on her, coordinate around a meeting she cannot attend, and plan what to do if she does not feel better tomorrow."
+    "scenario": "Erik calls his sick colleague Anna from the office to check in on her, coordinate around a meeting she cannot attend, and plan what to do if she does not feel better tomorrow."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Johan tells Maria to rest and text if she does not have the energy to talk later, and they end the call warmly.",
-    "middle": "Maria explains why she cannot attend today's meeting using eftersom + inte + verb, and they make a backup plan with om + inte + verb.",
-    "opening": "Johan calls Maria from the office to check how she is doing and ask about a shared afternoon meeting.",
+    "ending": "Erik tells Anna to rest and text if she does not have the energy to talk later, and they end the call warmly.",
+    "middle": "Anna explains why she cannot attend today's meeting using eftersom + inte + verb, and they make a backup plan with om + inte + verb.",
+    "opening": "Erik calls Anna from the office to check how she is doing and ask about a shared afternoon meeting.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify why Johan calls Maria from work and which meeting or task is affected.",
-      "Explain why Maria cannot come to work or join the meeting today (eftersom + subordinate inte).",
-      "State what Johan and Maria agree to do if Maria does not feel better tomorrow (om + subordinate inte)."
+      "Identify why Erik calls Anna from work and which meeting or task is affected.",
+      "Explain why Anna cannot come to work or join the meeting today (eftersom + subordinate inte).",
+      "State what Erik and Anna agree to do if Anna does not feel better tomorrow (om + subordinate inte)."
     ]
   },
   "translation_quiz": {

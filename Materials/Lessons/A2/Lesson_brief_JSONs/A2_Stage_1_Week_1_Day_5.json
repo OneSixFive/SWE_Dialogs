@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Sara and Johan are SFI classmates chatting during a coffee break at school in Linköping. They compare their typical weekday mornings and daytime schedules: waking up, eating breakfast, taking the bus, studying Swedish, eating lunch, and working."
+    "scenario": "Anna and Erik are SFI classmates chatting during a coffee break at school in Linköping. They compare their typical weekday mornings and daytime schedules: waking up, eating breakfast, taking the bus, studying Swedish, eating lunch, and working."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -71,7 +71,7 @@
   "dialogue_shape": {
     "ending": "They notice the break is ending and head back into class together.",
     "middle": "They walk chronologically through their morning and daytime schedules — waking up, breakfast, taking the bus, studying Swedish, lunch, and afternoon work or study — noting one thing they do not do in the morning.",
-    "opening": "Sara and Johan chat during a break at school and Sara asks how Johan's morning starts on a typical weekday.",
+    "opening": "Anna and Erik chat during a break at school and Anna asks how Erik's morning starts on a typical weekday.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -80,7 +80,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Compare what time Sara and Johan wake up and what they do for breakfast.",
+      "Compare what time Anna and Erik wake up and what they do for breakfast.",
       "Identify how each speaker commutes to school or work.",
       "Summarize what each speaker does around lunch and during the afternoon."
     ]

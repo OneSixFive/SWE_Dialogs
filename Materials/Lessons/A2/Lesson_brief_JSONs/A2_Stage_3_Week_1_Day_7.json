@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ review",
-    "scenario": "Sofia calls her manager Daniel after visiting vårdcentralen and apotek to update him on her symptoms, explain what the doctor recommended, extend her sick leave, and agree on when she will message or return to work."
+    "scenario": "Anna calls her manager Erik after visiting vårdcentralen and apotek to update him on her symptoms, explain what the doctor recommended, extend her sick leave, and agree on when she will message or return to work."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Daniel reminds Sofia to focus on her health, confirms she can text tomorrow evening if needed, and wishes her krya på dig.",
-    "middle": "Sofia recounts her visit to vårdcentralen and apotek in preteritum and present using att-, eftersom-, and för att-clauses, and they agree on her return-to-work condition using om + subordinate inte.",
-    "opening": "Sofia calls her manager Daniel after her clinic appointment to extend her sick leave by one more day and give a full health update.",
+    "ending": "Erik reminds Anna to focus on her health, confirms she can text tomorrow evening if needed, and wishes her krya på dig.",
+    "middle": "Anna recounts her visit to vårdcentralen and apotek in preteritum and present using att-, eftersom-, and för att-clauses, and they agree on her return-to-work condition using om + subordinate inte.",
+    "opening": "Anna calls her manager Erik after her clinic appointment to extend her sick leave by one more day and give a full health update.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -79,9 +79,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Summarize what the doctor at vårdcentralen told Sofia and what she got at apotek.",
-      "Explain why Sofia needs to stay home from work one more day (eftersom/för att + subordinate inte).",
-      "State under what condition Sofia will return to work or send another update message (om + subordinate inte)."
+      "Summarize what the doctor at vårdcentralen told Anna and what she got at apotek.",
+      "Explain why Anna needs to stay home from work one more day (eftersom/för att + subordinate inte).",
+      "State under what condition Anna will return to work or send another update message (om + subordinate inte)."
     ]
   },
   "translation_quiz": {

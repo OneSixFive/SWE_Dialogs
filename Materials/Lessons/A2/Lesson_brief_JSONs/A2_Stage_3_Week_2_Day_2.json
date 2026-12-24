@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Sara and Erik are friends having lunch at a café in Sweden and talking about what good health really means in everyday adult life, including food, sleep, stress, and moving regularly."
+    "scenario": "Anna and Erik are friends having lunch at a café in Sweden and talking about what good health really means in everyday adult life, including food, sleep, stress, and moving regularly."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,7 +69,7 @@
   "dialogue_shape": {
     "ending": "They agree that good health is about realistic balance between movement, healthy food, and enough rest rather than strict perfection.",
     "middle": "Both speakers share personal definitions of good health using Enligt min mening + V2 inversion, contrasting healthy and unhealthy habits around food, sleep, stress, moving regularly, and avoiding injury.",
-    "opening": "Sara asks Erik what good health means to him after he mentions that he slept poorly the night before and chose a lighter lunch.",
+    "opening": "Anna asks Erik what good health means to him after he mentions that he slept poorly the night before and chose a lighter lunch.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
   "comprehension_questions": {
     "focus": [
       "What Erik considers most important for good health when he gives his view with Enligt min mening.",
-      "How Sara describes what happens to the body when someone does not sleep enough or lives with too much stress.",
+      "How Anna describes what happens to the body when someone does not sleep enough or lives with too much stress.",
       "Why both friends mention resting and warming up so they do not injure themselves (skada sig)."
     ]
   },

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "On Sunday evening at the kitchen table, Nora and Filip coordinate a busy study week—balancing Nora's sfi exam (prov) on Wednesday, their children's school schedule (schema) and homework (läxor), and everyday family routines."
+    "scenario": "On Sunday evening at the kitchen table, Anna and Erik coordinate a busy study week—balancing Anna's sfi exam (prov) on Wednesday, their children's school schedule (schema) and homework (läxor), and everyday family routines."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -56,7 +56,7 @@
       "förbereda",
       "lugn och ro"
     ],
-    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally as Nora and Filip step through the days of the week.",
+    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally as Anna and Erik step through the days of the week.",
     "theme": "Planning the study week, homework, and exams",
     "useful_chunks": [
       "På måndag tittar vi tillsammans på veckans schema.",
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Nora and Filip feel organized for the week ahead and write down the final plan on the kitchen calendar.",
+    "ending": "Anna and Erik feel organized for the week ahead and write down the final plan on the kitchen calendar.",
     "middle": "They walk through Monday to Friday, matching school schedules, homework time, exam preparation, and chores using fronted weekdays and satsadverbial.",
-    "opening": "On Sunday evening at the kitchen table, partners Nora and Filip sit down with the family calendar to plan a busy study week.",
+    "opening": "On Sunday evening at the kitchen table, partners Anna and Erik sit down with the family calendar to plan a busy study week.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which days include homework sessions, classes, and Nora's upcoming exam (prov)",
-      "How Nora and Filip share household tasks so there is quiet time to study",
+      "Which days include homework sessions, classes, and Anna's upcoming exam (prov)",
+      "How Anna and Erik share household tasks so there is quiet time to study",
       "Which evening activities they skip or move to another day during the study week"
     ]
   },

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Filip wants to take a weekend day-trip in Sweden and asks his friend Nora for ideas; Nora recommends a ferry excursion to the archipelago and gives practical advice on timing, packing, and what to see."
+    "scenario": "Erik wants to take a weekend day-trip in Sweden and asks his friend Anna for ideas; Anna recommends a ferry excursion to the archipelago and gives practical advice on timing, packing, and what to see."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "tidig",
       "tipsa"
     ],
-    "desired_presence": "Incorporate day-trip, packing, and recommendation words smoothly across Nora's advice and Filip's follow-ups.",
+    "desired_presence": "Incorporate day-trip, packing, and recommendation words smoothly across Anna's advice and Erik's follow-ups.",
     "theme": "Recommending a weekend day-trip in Sweden",
     "useful_chunks": [
       "Jag kan verkligen rekommendera en utflykt till...",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Filip thanks Nora for the tips, repeats what he plans to pack, and says he is looking forward to the day-trip.",
-    "middle": "Nora suggests an archipelago day-trip, explains how long the ferry takes, recommends what to pack, and shares what she usually does there.",
-    "opening": "Filip mentions that he wants to make a day-trip this weekend and asks Nora for a good recommendation in Sweden.",
+    "ending": "Erik thanks Anna for the tips, repeats what he plans to pack, and says he is looking forward to the day-trip.",
+    "middle": "Anna suggests an archipelago day-trip, explains how long the ferry takes, recommends what to pack, and shares what she usually does there.",
+    "opening": "Erik mentions that he wants to make a day-trip this weekend and asks Anna for a good recommendation in Sweden.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which Swedish day-trip destination Nora recommends and how long it takes to get there",
-      "What practical items Nora advises Filip to pack and her reasons for each item",
-      "What Nora usually does on that trip and what timing tip she gives to avoid crowds"
+      "Which Swedish day-trip destination Anna recommends and how long it takes to get there",
+      "What practical items Anna advises Erik to pack and her reasons for each item",
+      "What Anna usually does on that trip and what timing tip she gives to avoid crowds"
     ]
   },
   "translation_quiz": {

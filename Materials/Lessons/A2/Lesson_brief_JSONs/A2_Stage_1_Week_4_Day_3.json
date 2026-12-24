@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Two adult friends, Maria and Omar, talk on the phone on a rainy afternoon about taking a walk, grocery shopping, and resting. They give simple reasons with 'för' and practice keeping SVO word order and 'inte' after the verb in main clauses."
+    "scenario": "Two adult friends, Anna and Erik, talk on the phone on a rainy afternoon about taking a walk, grocery shopping, and resting. They give simple reasons with 'för' and practice keeping SVO word order and 'inte' after the verb in main clauses."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -38,7 +38,7 @@
       "model_examples": [
         "Jag stannar hemma, för jag är trött.",
         "Jag går inte på promenad, för det regnar.",
-        "Maria handlar mat, men hon lagar inte middag."
+        "Anna handlar mat, men hon lagar inte middag."
       ],
       "name": "Main-clause word order with 'för', 'men', and 'och'"
     }
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They agree to rest now and check in again later for a simple coffee or chat.",
     "middle": "Both explain why they are skipping a walk or staying home using 'för' and 'inte' in clear SVO clauses, while contrasting what they still need to do with 'men'.",
-    "opening": "Maria calls Omar in the afternoon to ask if he wants to go for a walk or grab coffee.",
+    "opening": "Anna calls Erik in the afternoon to ask if he wants to go for a walk or grab coffee.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,7 +78,7 @@
   "comprehension_questions": {
     "focus": [
       "Why one friend decides not to go for a walk today",
-      "What everyday errands or rest plans Maria and Omar each explain with 'för'",
+      "What everyday errands or rest plans Anna and Erik each explain with 'för'",
       "What alternative plan they settle on for later in the day"
     ]
   },

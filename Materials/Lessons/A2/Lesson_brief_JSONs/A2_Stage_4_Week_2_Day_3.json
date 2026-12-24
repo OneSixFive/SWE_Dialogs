@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Maria and Johan are preparing their reflections in an SFI boksamtal discussion group, sharing their favorite part of a short novel they read together, interpreting what is shown between the lines, and discussing the story's message."
+    "scenario": "Anna and Erik are preparing their reflections in an SFI boksamtal discussion group, sharing their favorite part of a short novel they read together, interpreting what is shown between the lines, and discussing the story's message."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "förstå",
       "känsla"
     ],
-    "desired_presence": "Integrate at least 7 active words and 4 useful chunks smoothly as Maria and Johan compare personal impressions and interpretations.",
+    "desired_presence": "Integrate at least 7 active words and 4 useful chunks smoothly as Anna and Erik compare personal impressions and interpretations.",
     "theme": "Favorite parts, reading between the lines, and a story's message",
     "useful_chunks": [
       "Min favoritdel var när...",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Maria and Johan agree that discussing the book together helped them notice more details, and they note down two key thoughts to share with the rest of the SFI group.",
+    "ending": "Anna and Erik agree that discussing the book together helped them notice more details, and they note down two key thoughts to share with the rest of the SFI group.",
     "middle": "They compare their favorite chapters, discuss subtle clues between the lines using impersonal man and fronted om-clauses, and share what they think the message is.",
-    "opening": "At an SFI boksamtal session, Maria asks Johan which part of their shared class book he liked best and shares her own favorite chapter.",
+    "opening": "At an SFI boksamtal session, Anna asks Erik which part of their shared class book he liked best and shares her own favorite chapter.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,

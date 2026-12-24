@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation review",
-    "scenario": "Sofia and Henrik meet at a Swedish language café (språkcafé) to practice for their SFI Kurs C speaking assessment: Sofia briefly retells a short story and its message, Henrik summarizes a short local news item about society, and both give motivated personal reactions."
+    "scenario": "Anna and Erik meet at a Swedish language café (språkcafé) to practice for their SFI Kurs C speaking assessment: Anna briefly retells a short story and its message, Erik summarizes a short local news item about society, and both give motivated personal reactions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sofia and Henrik give each other encouraging feedback on their clear summaries and personal reactions, feeling ready for their upcoming SFI Kurs C oral discussion.",
-    "middle": "Sofia summarizes a short story (character, plot, and message) and Henrik summarizes a short local news item about society; after each summary, the partner reacts, agrees or asks a follow-up question, and explains their own view.",
-    "opening": "At a Swedish språkcafé, Sofia and Henrik agree to practice for their SFI Kurs C speaking task by taking turns retelling one short story and one short news item.",
+    "ending": "Anna and Erik give each other encouraging feedback on their clear summaries and personal reactions, feeling ready for their upcoming SFI Kurs C oral discussion.",
+    "middle": "Anna summarizes a short story (character, plot, and message) and Erik summarizes a short local news item about society; after each summary, the partner reacts, agrees or asks a follow-up question, and explains their own view.",
+    "opening": "At a Swedish språkcafé, Anna and Erik agree to practice for their SFI Kurs C speaking task by taking turns retelling one short story and one short news item.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -76,9 +76,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Who the main character is, what happens in the plot, and what message (budskap) Sofia identifies in her story.",
-      "What local news item Henrik summarizes and why he thinks it matters for samhället.",
-      "How Sofia and Henrik motivate their personal reactions and respond to each other's viewpoints."
+      "Who the main character is, what happens in the plot, and what message (budskap) Anna identifies in her story.",
+      "What local news item Erik summarizes and why he thinks it matters for samhället.",
+      "How Anna and Erik motivate their personal reactions and respond to each other's viewpoints."
     ]
   },
   "translation_quiz": {

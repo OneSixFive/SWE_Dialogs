@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Two adult coworkers, Anna and Karim, chat over coffee in the office break room on Friday afternoon. Anna explains what 'fredagsmys' means in Sweden, and they compare their simple Friday evening plans using 'och' and 'men'."
+    "scenario": "Two adult coworkers, Anna and Erik, chat over coffee in the office break room on Friday afternoon. Anna explains what 'fredagsmys' means in Sweden, and they compare their simple Friday evening plans using 'och' and 'men'."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,8 +66,8 @@
   },
   "dialogue_shape": {
     "ending": "They wish each other a nice weekend and look forward to relaxing at home that evening.",
-    "middle": "Anna describes her typical Friday evening routine using 'och' and 'men', and Karim shares what he likes to eat and do to unwind.",
-    "opening": "Anna and Karim chat in the office break room on Friday afternoon and ask about each other's plans for the evening.",
+    "middle": "Anna describes her typical Friday evening routine using 'och' and 'men', and Erik shares what he likes to eat and do to unwind.",
+    "opening": "Anna and Erik chat in the office break room on Friday afternoon and ask about each other's plans for the evening.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -76,9 +76,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How Anna explains the Swedish tradition of fredagsmys to Karim",
-      "What specific Friday evening plans Anna and Karim each mention",
-      "The contrast Karim expresses between feeling tired after work and enjoying the weekend"
+      "How Anna explains the Swedish tradition of fredagsmys to Erik",
+      "What specific Friday evening plans Anna and Erik each mention",
+      "The contrast Erik expresses between feeling tired after work and enjoying the weekend"
     ]
   },
   "translation_quiz": {

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "During a lunch break at work, friends and colleagues Hanna and David reminisce about their own school days (min skoltid), talking about teachers, subjects, grades (betyg), exams (prov), and how school in the past (förr) differed from today."
+    "scenario": "During a lunch break at work, friends and colleagues Anna and Erik reminisce about their own school days (min skoltid), talking about teachers, subjects, grades (betyg), exams (prov), and how school in the past (förr) differed from today."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna and David note how much school life has changed compared with today and wrap up their lunch break.",
+    "ending": "Anna and Erik note how much school life has changed compared with today and wrap up their lunch break.",
     "middle": "They trade stories about teachers, favorite subjects, exams, grades, and after-school routines using fronted past-time expressions with preteritum verbs and satsadverbial.",
-    "opening": "Over lunch at work, colleagues Hanna and David start comparing what their own school days (min skoltid) were like when they grew up.",
+    "opening": "Over lunch at work, colleagues Anna and Erik start comparing what their own school days (min skoltid) were like when they grew up.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What Hanna's and David's schools and teachers were like during their childhood school days",
+      "What Anna's and Erik's schools and teachers were like during their childhood school days",
       "Which subjects they liked and how tests (prov) and grades (betyg) worked back then",
       "One clear difference between their past school days and schools in Sweden today"
     ]

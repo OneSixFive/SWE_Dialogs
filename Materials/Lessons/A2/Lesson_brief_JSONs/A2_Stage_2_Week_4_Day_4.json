@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Lina and David are SFI C classmates walking to the bus stop after class. Lina felt frustrated during a speaking activity and talks about what makes Swedish tricky—pronunciation, word stress, patience, and daring to speak—using simple att-clauses with tycka, tro, and veta."
+    "scenario": "Anna and Erik are SFI C classmates walking to the bus stop after class. Anna felt frustrated during a speaking activity and talks about what makes Swedish tricky—pronunciation, word stress, patience, and daring to speak—using simple att-clauses with tycka, tro, and veta."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Lina feels encouraged, decides to practice speaking more openly in class tomorrow, and they say goodbye at the bus stop.",
-    "middle": "Lina describes why pronunciation and word stress feel tricky using simple att-clauses and a som-clause, while David reassures her about patience, making mistakes, and daring to speak.",
-    "opening": "Lina and David walk toward the bus stop after Swedish class, and Lina sighs about a difficult speaking exercise from today's lesson.",
+    "ending": "Anna feels encouraged, decides to practice speaking more openly in class tomorrow, and they say goodbye at the bus stop.",
+    "middle": "Anna describes why pronunciation and word stress feel tricky using simple att-clauses and a som-clause, while Erik reassures her about patience, making mistakes, and daring to speak.",
+    "opening": "Anna and Erik walk toward the bus stop after Swedish class, and Anna sighs about a difficult speaking exercise from today's lesson.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,8 +77,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify which two aspects of spoken Swedish Lina finds trickiest right now.",
-      "Explain what advice David gives about making mistakes and daring to speak Swedish every day.",
+      "Identify which two aspects of spoken Swedish Anna finds trickiest right now.",
+      "Explain what advice Erik gives about making mistakes and daring to speak Swedish every day.",
       "Recognize what both speakers know or believe is necessary to improve pronunciation over time."
     ]
   },

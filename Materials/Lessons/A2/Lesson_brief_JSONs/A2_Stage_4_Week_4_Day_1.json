@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Karim and Anna meet at a café after their SFI class to practice telling personal stories for the speaking exam. Karim narrates his first time traveling alone by train to visit a friend in Gothenburg last autumn, explaining what went wrong at the station, who helped him, and how relieved and satisfied he felt afterward, while Anna reacts and asks follow-up questions."
+    "scenario": "Erik and Anna meet at a café after their SFI class to practice telling personal stories for the speaking exam. Erik narrates his first time traveling alone by train to visit a friend in Gothenburg last autumn, explaining what went wrong at the station, who helped him, and how relieved and satisfied he felt afterward, while Anna reacts and asks follow-up questions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -55,7 +55,7 @@
       "nervös",
       "nöjd"
     ],
-    "desired_presence": "Weave most active words and all key storytelling frames organically into Karim's narrative and Anna's follow-up questions.",
+    "desired_presence": "Weave most active words and all key storytelling frames organically into Erik's narrative and Anna's follow-up questions.",
     "theme": "Personal experiences and storytelling in Sweden",
     "useful_chunks": [
       "Jag vill berätta om en gång när...",
@@ -66,20 +66,20 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim reflects on how the experience felt and what he learned from it, and Anna responds warmly before suggesting it is her turn to tell a story next.",
-    "middle": "Karim narrates the events in chronological order using time connectors (först, sedan, till slut), explains a small problem at the station and how someone helped him, and answers Anna's follow-up questions.",
-    "opening": "Anna asks Karim to share a memorable experience from his time in Sweden, and Karim sets the scene by explaining when it happened, where he was, and who was involved.",
+    "ending": "Erik reflects on how the experience felt and what he learned from it, and Anna responds warmly before suggesting it is her turn to tell a story next.",
+    "middle": "Erik narrates the events in chronological order using time connectors (först, sedan, till slut), explains a small problem at the station and how someone helped him, and answers Anna's follow-up questions.",
+    "opening": "Anna asks Erik to share a memorable experience from his time in Sweden, and Erik sets the scene by explaining when it happened, where he was, and who was involved.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
-      "repetition": "Recycle core narrative connectors (först, sedan, efteråt) and feeling expressions naturally through Anna's follow-up questions and Karim's wrap-up."
+      "repetition": "Recycle core narrative connectors (först, sedan, efteråt) and feeling expressions naturally through Anna's follow-up questions and Erik's wrap-up."
     }
   },
   "comprehension_questions": {
     "focus": [
-      "When and where Karim's experience took place and why he was traveling",
-      "What problem happened at the station and who helped Karim solve it",
-      "How Karim felt at the beginning compared to how he felt afterward"
+      "When and where Erik's experience took place and why he was traveling",
+      "What problem happened at the station and who helped Erik solve it",
+      "How Erik felt at the beginning compared to how he felt afterward"
     ]
   },
   "translation_quiz": {

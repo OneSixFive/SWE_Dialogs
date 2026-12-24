@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Nora and Filip talk during a break at SFI about work, education, and learning Swedish for the future. Nora describes her previous office work before moving to Sweden and her plan to start a vocational course next term, while Filip shares what he has learned during an internship (praktik) and how he plans to apply for jobs once his Swedish improves."
+    "scenario": "Anna and Erik talk during a break at SFI about work, education, and learning Swedish for the future. Anna describes her previous office work before moving to Sweden and her plan to start a vocational course next term, while Erik shares what he has learned during an internship (praktik) and how he plans to apply for jobs once his Swedish improves."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -55,7 +55,7 @@
       "möjlighet",
       "söka jobb"
     ],
-    "desired_presence": "Distribute work, study, and future-goal vocabulary naturally across both Nora and Filip so both paths feel grounded and realistic.",
+    "desired_presence": "Distribute work, study, and future-goal vocabulary naturally across both Anna and Erik so both paths feel grounded and realistic.",
     "theme": "Work, education, and learning Swedish for the future",
     "useful_chunks": [
       "Tidigare arbetade jag som...",
@@ -67,8 +67,8 @@
   },
   "dialogue_shape": {
     "ending": "Both encourage each other about their plans and mention one small step they will take this month toward their work or study goal.",
-    "middle": "Nora shares her previous work experience and explains why she wants to combine Swedish with a vocational education, and they discuss how language skills open doors in Sweden.",
-    "opening": "Nora asks Filip about his plans after SFI Kurs C, and Filip connects his recent internship experience to his job goals.",
+    "middle": "Anna shares her previous work experience and explains why she wants to combine Swedish with a vocational education, and they discuss how language skills open doors in Sweden.",
+    "opening": "Anna asks Erik about his plans after SFI Kurs C, and Erik connects his recent internship experience to his job goals.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What previous work or internship experience Nora and Filip each describe",
+      "What previous work or internship experience Anna and Erik each describe",
       "What concrete education or job plans each speaker has for the near future",
       "Why both speakers think stronger Swedish skills are important for their goals"
     ]

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "At a Swedish train station, Lina's train is delayed and she risks missing her connection, so she calmly speaks with customer service agent Omar to ask for help, check if she can change her ticket, and find the next departure."
+    "scenario": "At a Swedish train station, Anna's train is delayed and she risks missing her connection, so she calmly speaks with customer service agent Erik to ask for help, check if she can change her ticket, and find the next departure."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Lina confirms the new departure time and platform number, thanks Omar for his help, and heads to the track.",
-    "middle": "Lina explains when she bought her ticket and asks if she can change it or take the next departure; Omar checks the system and explains her options calmly.",
-    "opening": "Lina politely asks station customer service agent Omar for help because her train has a major delay.",
+    "ending": "Anna confirms the new departure time and platform number, thanks Erik for his help, and heads to the track.",
+    "middle": "Anna explains when she bought her ticket and asks if she can change it or take the next departure; Erik checks the system and explains her options calmly.",
+    "opening": "Anna politely asks station customer service agent Erik for help because her train has a major delay.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Lina approaches station staff and how the delay affects her journey",
+      "Why Anna approaches station staff and how the delay affects her journey",
       "Whether she can exchange her ticket or board the next train without paying extra",
-      "Which new departure time and track number Omar gives her"
+      "Which new departure time and track number Erik gives her"
     ]
   },
   "translation_quiz": {

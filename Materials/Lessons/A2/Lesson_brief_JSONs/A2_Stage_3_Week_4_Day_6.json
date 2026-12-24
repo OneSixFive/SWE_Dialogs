@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Filip and Anna walk out of their SFI Kurs C class together and talk about their future work and study plans. They discuss what they plan to do when they pass Kurs C, whether they want to apply for a vocational course or change jobs, and what next steps feel realistic."
+    "scenario": "Erik and Anna walk out of their SFI Kurs C class together and talk about their future work and study plans. They discuss what they plan to do when they pass Kurs C, whether they want to apply for a vocational course or change jobs, and what next steps feel realistic."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "spara",
       "mål"
     ],
-    "desired_presence": "Distribute the future-plan expressions (ska, vill, tänker, planerar att) and all active words naturally across Filip's and Anna's conversation.",
+    "desired_presence": "Distribute the future-plan expressions (ska, vill, tänker, planerar att) and all active words naturally across Erik's and Anna's conversation.",
     "theme": "Future work and study plans",
     "useful_chunks": [
       "Vad har du för framtidsplaner efter kurs C?",
@@ -66,7 +66,7 @@
   "dialogue_shape": {
     "ending": "They encourage each other about the upcoming exam and agree to review together before the test.",
     "middle": "Both explain their future study and work plans step by step using fronted Om- and När-clauses paired with ska, vill, tänker, and planerar att, including a realistic alternative if things take longer.",
-    "opening": "Anna asks Filip how he feels about the upcoming Kurs C test and what future plans he has afterward.",
+    "opening": "Anna asks Erik how he feels about the upcoming Kurs C test and what future plans he has afterward.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,7 +75,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What Filip plans to do if he passes Kurs C this term",
+      "What Erik plans to do if he passes Kurs C this term",
       "What Anna's main study or career goal is and why she wants that path",
       "What practical step or backup option one of them mentions if plans take longer"
     ]

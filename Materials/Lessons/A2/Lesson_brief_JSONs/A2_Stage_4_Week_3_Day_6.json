@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Nora helps her friend Erik prepare for an upcoming job interview in Sweden. Drawing on her own recent interview experience, Nora gives structured, step-by-step advice on researching the employer, talking about past experience, asking about the work environment, and practicing answers in advance."
+    "scenario": "Anna helps her friend Erik prepare for an upcoming job interview in Sweden. Drawing on her own recent interview experience, Anna gives structured, step-by-step advice on researching the employer, talking about past experience, asking about the work environment, and practicing answers in advance."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Erik feels more confident and asks Nora if they can practice two short interview questions together tomorrow evening.",
-    "middle": "Nora gives structured, ordered advice using varied sentence openings ('Innan intervjun...', 'För det första...', 'När de frågar...', 'Om du...', 'Dessutom...') while sharing what worked in her own past interview.",
-    "opening": "Erik tells his friend Nora that he has been invited to a job interview next week and feels nervous about how to prepare.",
+    "ending": "Erik feels more confident and asks Anna if they can practice two short interview questions together tomorrow evening.",
+    "middle": "Anna gives structured, ordered advice using varied sentence openings ('Innan intervjun...', 'För det första...', 'När de frågar...', 'Om du...', 'Dessutom...') while sharing what worked in her own past interview.",
+    "opening": "Erik tells his friend Anna that he has been invited to a job interview next week and feels nervous about how to prepare.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -76,8 +76,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "List the three main preparation steps Nora advises Erik to take before his job interview.",
-      "Explain what Nora says Erik should do if the interviewer asks about his past experience or questions about the workplace.",
+      "List the three main preparation steps Anna advises Erik to take before his job interview.",
+      "Explain what Anna says Erik should do if the interviewer asks about his past experience or questions about the workplace.",
       "Identify how Erik plans to practice his self-introduction before the interview day."
     ]
   },

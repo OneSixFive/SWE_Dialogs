@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Maria and Omar are friends taking the same SFI course, having fika on Friday afternoon. They talk about what they plan to do over the weekend—balancing studying at the library with resting—and what is on their minds regarding motivation, contrasting tänka (plans and thoughts) with tycka and tro."
+    "scenario": "Anna and Erik are friends taking the same SFI course, having fika on Friday afternoon. They talk about what they plan to do over the weekend—balancing studying at the library with resting—and what is on their minds regarding motivation, contrasting tänka (plans and thoughts) with tycka and tro."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,8 +66,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree to meet briefly at the library on Saturday morning and wish each other a restful weekend.",
-    "middle": "Maria and Omar discuss their study and rest plans using tänka + bare infinitive, mention what is on their minds with tänka på, and share guesses (tro) and opinions (tycka) about the library and weekend weather.",
-    "opening": "Maria and Omar sit at a neighborhood café on Friday afternoon after class and ask about each other's weekend plans.",
+    "middle": "Anna and Erik discuss their study and rest plans using tänka + bare infinitive, mention what is on their minds with tänka på, and share guesses (tro) and opinions (tycka) about the library and weekend weather.",
+    "opening": "Anna and Erik sit at a neighborhood café on Friday afternoon after class and ask about each other's weekend plans.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -76,8 +76,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify what Maria plans to do this weekend to study and rest.",
-      "Determine what Omar has been thinking about lately regarding his study motivation and upcoming exam.",
+      "Identify what Anna plans to do this weekend to study and rest.",
+      "Determine what Erik has been thinking about lately regarding his study motivation and upcoming exam.",
       "Distinguish between the speakers' concrete weekend plans (tänka) and their predictions or opinions (tro/tycka)."
     ]
   },

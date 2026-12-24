@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "At a café on Friday afternoon, friends Sofia and Daniel catch up on the week—discussing a teacher's SMS about next week's school field trip, a minor schedule problem they resolved, how Swedish school communication compares with their own school days (skoltid), and how they plan to rest this weekend."
+    "scenario": "At a café on Friday afternoon, friends Anna and Erik catch up on the week—discussing a teacher's SMS about next week's school field trip, a minor schedule problem they resolved, how Swedish school communication compares with their own school days (skoltid), and how they plan to rest this weekend."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sofia and Daniel wish each other a restful weekend without homework and agree to catch up again after next week's exam.",
+    "ending": "Anna and Erik wish each other a restful weekend without homework and agree to catch up again after next week's exam.",
     "middle": "They move naturally across the week's topics: reading a teacher's SMS about an upcoming field trip, solving a schedule change, comparing Swedish schools with their own school days in preteritum, and planning the weekend.",
-    "opening": "On Friday afternoon at a neighborhood café, adult friends Sofia and Daniel unwind after a busy week of work, sfi classes, and family school routines.",
+    "opening": "On Friday afternoon at a neighborhood café, adult friends Anna and Erik unwind after a busy week of work, sfi classes, and family school routines.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -79,7 +79,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What school message or schedule change Sofia or Daniel dealt with this week",
+      "What school message or schedule change Anna or Erik dealt with this week",
       "How they compare modern Swedish school communication with their own past school days",
       "What their plans are for the weekend and next week's study or school activities"
     ]

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Lina and Hanna are neighbors chatting in their apartment courtyard. Lina invites Hanna to a seasonal holiday meal on Saturday, and Hanna asks about Swedish guest etiquette—what to bring, when to arrive, and what people usually do at a dinner invitation."
+    "scenario": "Anna and Erik are neighbors chatting in their apartment courtyard. Anna invites Erik to a seasonal holiday meal on Saturday, and Erik asks about Swedish guest etiquette—what to bring, when to arrive, and what people usually do at a dinner invitation."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna confirms the time, thanks Lina again for the invitation, and says she looks forward to the dinner on Saturday.",
-    "middle": "Hanna happily accepts and asks whether she should bring anything; Lina explains everyday Swedish guest customs—bringing flowers or a small gift, arriving on time, and keeping gifts simple—using impersonal man.",
-    "opening": "Lina meets her neighbor Hanna in the apartment courtyard and invites her to a small holiday dinner with a few friends and neighbors on Saturday evening.",
+    "ending": "Erik confirms the time, thanks Anna again for the invitation, and says he looks forward to the dinner on Saturday.",
+    "middle": "Erik happily accepts and asks whether he should bring anything; Anna explains everyday Swedish guest customs—bringing flowers or a small gift, arriving on time, and keeping gifts simple—using impersonal man.",
+    "opening": "Anna meets her neighbor Erik in the apartment courtyard and invites him to a small holiday dinner with a few friends and neighbors on Saturday evening.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What holiday dinner Lina invites Hanna to and when it takes place.",
-      "What Hanna asks about bringing something and what Lina suggests.",
-      "Which everyday Swedish guest expectations Lina explains with impersonal man."
+      "What holiday dinner Anna invites Erik to and when it takes place.",
+      "What Erik asks about bringing something and what Anna suggests.",
+      "Which everyday Swedish guest expectations Anna explains with impersonal man."
     ]
   },
   "translation_quiz": {

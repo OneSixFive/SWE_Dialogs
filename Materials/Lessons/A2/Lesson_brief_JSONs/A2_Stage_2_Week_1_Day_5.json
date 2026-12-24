@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Sara and Filip are friends meeting at a café after Sara receives an invitation to a coworker's wedding in Sweden. Filip explains typical Swedish wedding customs (vigsel, speeches, gifts), and Sara compares them with how people celebrate weddings in her home country."
+    "scenario": "Anna and Erik are friends meeting at a café after Anna receives an invitation to a coworker's wedding in Sweden. Erik explains typical Swedish wedding customs (vigsel, speeches, gifts), and Anna compares them with how people celebrate weddings in her home country."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -35,7 +35,7 @@
     ],
     "main_focus": {
       "description": "Compare wedding customs across countries using impersonal man with V2 inversion (I Sverige ..., I mitt hemland ...), possessive pronouns, coordinating conjunctions (och, men, eller), and definite/indefinite adjectives.",
-      "desired_presence": "High: include balanced comparisons between Sweden and Sara's home country using man, possessives (mitt/ditt hemland), and both indefinite and definite noun phrases.",
+      "desired_presence": "High: include balanced comparisons between Sweden and Anna's home country using man, possessives (mitt/ditt hemland), and both indefinite and definite noun phrases.",
       "model_examples": [
         "I Sverige har man ofta en kort vigsel i kyrkan eller i stadshuset.",
         "I mitt hemland bjuder man in många gäster till det stora bröllopet.",
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Filip says he looks forward to attending a wedding in Sara's culture someday, and they finish their coffee while talking about gift ideas.",
-    "middle": "Filip describes typical Swedish wedding customs with man, and Sara compares them with weddings in her home country using I mitt hemland, men, and och.",
-    "opening": "Sara and Filip meet at a café; Sara mentions that she has an invitation to her first Swedish wedding and asks Filip what a typical vigsel and bröllop are like.",
+    "ending": "Erik says he looks forward to attending a wedding in Anna's culture someday, and they finish their coffee while talking about gift ideas.",
+    "middle": "Erik describes typical Swedish wedding customs with man, and Anna compares them with weddings in her home country using I mitt hemland, men, and och.",
+    "opening": "Anna and Erik meet at a café; Anna mentions that she has an invitation to her first Swedish wedding and asks Erik what a typical vigsel and bröllop are like.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
   "comprehension_questions": {
     "focus": [
       "How a typical Swedish wedding ceremony (vigsel) and party are structured.",
-      "The main differences between weddings in Sweden and weddings in Sara's home country.",
+      "The main differences between weddings in Sweden and weddings in Anna's home country.",
       "What guests typically give and do during the wedding dinner."
     ]
   },

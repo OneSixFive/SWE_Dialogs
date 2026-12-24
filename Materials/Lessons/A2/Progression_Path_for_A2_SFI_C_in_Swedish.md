@@ -188,6 +188,7 @@ Follow the exact JSON schema and 7-day weekly spiral used in `Materials/Lessons/
   - Stage 2: `"A2"`
   - Stage 3: `"A2+"`
   - Stage 4: `"A2+"`
+- **Speakers:** Every dialogue is between Anna and Erik only, as in B1 and B2; the Generator and lesson audio accept no other speakers.
 - **Recommended 7-day weekly arc:**
   - **Day 1:** Core dialogue introducing the week's main situation, active vocabulary, and target grammar naturally.
   - **Day 2:** Second dialogue in the same theme from a fresh angle (different setting or speaker role) reinforcing the grammar.

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Joakim and Hanna talk in their kitchen about Joakim's grocery shopping trip yesterday afternoon. Joakim recounts which items he found in the supermarket, checks the receipt because one price surprised him, and describes running into a friend who lives nearby."
+    "scenario": "Erik and Anna talk in their kitchen about Erik's grocery shopping trip yesterday afternoon. Erik recounts which items he found in the supermarket, checks the receipt because one price surprised him, and describes running into a friend who lives nearby."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna checks what they still need for dinner and thanks Joakim for taking care of the shopping.",
-    "middle": "Joakim explains what items he found, mentions checking a high price on the receipt, and tells about bumping into a friend at the checkout who lives nearby.",
-    "opening": "Hanna asks Joakim over morning coffee how his grocery shopping errand went yesterday.",
+    "ending": "Anna checks what they still need for dinner and thanks Erik for taking care of the shopping.",
+    "middle": "Erik explains what items he found, mentions checking a high price on the receipt, and tells about bumping into a friend at the checkout who lives nearby.",
+    "opening": "Anna asks Erik over morning coffee how his grocery shopping errand went yesterday.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which items Joakim found or missed during his shopping trip yesterday",
-      "What Joakim noticed when checking a price on the receipt",
-      "Who Joakim met at the store and what detail he shared about that person"
+      "Which items Erik found or missed during his shopping trip yesterday",
+      "What Erik noticed when checking a price on the receipt",
+      "Who Erik met at the store and what detail he shared about that person"
     ]
   },
   "translation_quiz": {

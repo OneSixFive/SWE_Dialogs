@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Hanna and David are talking at a neighborhood café after a local community meeting about equal opportunities in Swedish schools and working life, sharing their reactions and discussing what equal rights and freedom mean in practice."
+    "scenario": "Anna and Erik are talking at a neighborhood café after a local community meeting about equal opportunities in Swedish schools and working life, sharing their reactions and discussing what equal rights and freedom mean in practice."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "arbetsliv",
       "åsikt"
     ],
-    "desired_presence": "Use at least 7 active words and 4 useful chunks organically as Hanna and David agree, add nuance, and reflect on everyday life in Sweden.",
+    "desired_presence": "Use at least 7 active words and 4 useful chunks organically as Anna and Erik agree, add nuance, and reflect on everyday life in Sweden.",
     "theme": "Swedish society, equal rights, freedom, and personal reactions",
     "useful_chunks": [
       "Jag håller helt med dig om att...",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna and David agree that open local discussions are valuable even when people hold different opinions, and they head home feeling more informed about the topic.",
+    "ending": "Anna and Erik agree that open local discussions are valuable even when people hold different opinions, and they head home feeling more informed about the topic.",
     "middle": "They exchange viewpoints using tycka, tro, hålla med, and impersonal man, supporting their reactions with everyday examples from school and working life.",
-    "opening": "At a neighborhood café after a local community meeting, Hanna shares how she reacted to a debate about equal opportunities in schools and workplaces.",
+    "opening": "At a neighborhood café after a local community meeting, Anna shares how she reacted to a debate about equal opportunities in schools and workplaces.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -75,7 +75,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What local society topic involving school or working life prompted Hanna and David's discussion.",
+      "What local society topic involving school or working life prompted Anna and Erik's discussion.",
       "Which core points about lika rättigheter and frihet both speakers agree on (hålla med).",
       "What practical challenge or nuance one speaker adds to balance the discussion."
     ]

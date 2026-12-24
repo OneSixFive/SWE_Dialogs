@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Maria and Omar are adult neighbors chatting over coffee in the courtyard of their apartment building in Uppsala. They talk about their family status, whether they have children, and what they and their family members do for work or study."
+    "scenario": "Anna and Erik are adult neighbors chatting over coffee in the courtyard of their apartment building in Uppsala. They talk about their family status, whether they have children, and what they and their family members do for work or study."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They wrap up their coffee break warmly and wish each other a good day.",
     "middle": "They ask about family status (gift, sambo, singel), children, and each person's occupation or studies, referring to partners and children with han, hon, vi, and de.",
-    "opening": "Maria and Omar greet each other in the courtyard and start friendly small talk over coffee.",
+    "opening": "Anna and Erik greet each other in the courtyard and start friendly small talk over coffee.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,

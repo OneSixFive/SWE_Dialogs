@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Anna and Karim meet in the SFI school break room on Monday morning before class. They catch up about yesterday, last Saturday, and last week, sharing everyday activities such as cooking, going into town, shopping, walking, and calling family."
+    "scenario": "Anna and Erik meet in the SFI school break room on Monday morning before class. They catch up about yesterday, last Saturday, and last week, sharing everyday activities such as cooking, going into town, shopping, walking, and calling family."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They notice that class is about to start and agree to continue chatting during the break.",
     "middle": "Both describe what they did on Saturday, yesterday, and last week using regular -ade, -te, and -de verbs, reacting warmly to each other's stories.",
-    "opening": "Anna greets Karim in the SFI school break room before class and asks whether he stayed home over the weekend.",
+    "opening": "Anna greets Erik in the SFI school break room before class and asks whether he stayed home over the weekend.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What Karim did on Saturday and who he met",
+      "What Erik did on Saturday and who he met",
       "What Anna cooked or bought yesterday",
       "Who one of the speakers called in the evening or last week"
     ]

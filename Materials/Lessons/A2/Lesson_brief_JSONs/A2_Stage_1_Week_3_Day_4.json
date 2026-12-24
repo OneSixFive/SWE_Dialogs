@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Maria and David are neighbors chatting over coffee in their courtyard. They ask about each other's partners (sambo, man, fru), children, and relatives, contrasting possessive pronouns and using simple s-genitives to clarify who is related to whom."
+    "scenario": "Anna and Erik are neighbors chatting over coffee in their courtyard. They ask about each other's partners (sambo, man, fru), children, and relatives, contrasting possessive pronouns and using simple s-genitives to clarify who is related to whom."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -35,12 +35,12 @@
       "passive voice"
     ],
     "main_focus": {
-      "description": "Contrast possessive pronouns across persons (min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras) and express family links with basic s-genitive (Marias bror, min systers man), placing hans/hennes/deras only where Swedish does not require reflexive sin/sitt/sina.",
+      "description": "Contrast possessive pronouns across persons (min/mitt/mina, din/ditt/dina, hans, hennes, vår/vårt/våra, deras) and express family links with basic s-genitive (Annas bror, min systers man), placing hans/hennes/deras only where Swedish does not require reflexive sin/sitt/sina.",
       "desired_presence": "Include clear question-and-answer contrasts between min/din, at least two third-person possessives (hans/hennes/deras) in grammatically safe subject or distinct-subject positions, vår/vårt/våra, and at least two basic s-genitives.",
       "model_examples": [
         "Bor din syster nära, eller bor hon långt bort?",
         "Hennes sambo heter Jonas, och deras barn är glada.",
-        "Vår granne känner Marias bror och min systers man."
+        "Vår granne känner Annas bror och min systers man."
       ],
       "name": "Possessive pronouns contrast and basic s-genitive"
     }
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Maria and David say goodbye in the courtyard and mention seeing each other and their families again soon.",
-    "middle": "Maria and David ask about each other's partners, siblings, and relatives, naturally alternating between min/din/vår, third-person hans/hennes/deras in subject or non-reflexive positions, and s-genitives like Marias bror and min systers man.",
-    "opening": "Maria and David run into each other in their courtyard and start a friendly conversation about their households and families.",
+    "ending": "Anna and Erik say goodbye in the courtyard and mention seeing each other and their families again soon.",
+    "middle": "Anna and Erik ask about each other's partners, siblings, and relatives, naturally alternating between min/din/vår, third-person hans/hennes/deras in subject or non-reflexive positions, and s-genitives like Annas bror and min systers man.",
+    "opening": "Anna and Erik run into each other in their courtyard and start a friendly conversation about their households and families.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -90,7 +90,7 @@
       "Referring to someone else's sibling in subject position with hans or hennes (Hennes bror bor i Malmö.).",
       "Describing a shared home using vårt with an ett-noun (Vårt hus ligger nära parken.).",
       "Describing another household's home using deras (Deras lägenhet är ljus och stor.).",
-      "Expressing a family relationship with a basic s-genitive (Min systers man jobbar här. / Marias bror är snäll.)."
+      "Expressing a family relationship with a basic s-genitive (Min systers man jobbar här. / Annas bror är snäll.)."
     ]
   }
 }

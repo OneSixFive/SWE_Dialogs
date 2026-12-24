@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Sara and Erik talk during a break at their SFI school about what it is like to work in Sweden and which jobs match their personalities. They compare traits such as being thorough, sociable, flexible, and able to handle stress across different everyday professions."
+    "scenario": "Anna and Erik talk during a break at their SFI school about what it is like to work in Sweden and which jobs match their personalities. They compare traits such as being thorough, sociable, flexible, and able to handle stress across different everyday professions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "flexibel",
       "samarbeta"
     ],
-    "desired_presence": "Weave the active words and trait adjectives naturally into Sara and Erik's comparison of everyday professions in Sweden.",
+    "desired_presence": "Weave the active words and trait adjectives naturally into Anna and Erik's comparison of everyday professions in Sweden.",
     "theme": "Working in Sweden, professions, and personal traits",
     "useful_chunks": [
       "På en svensk arbetsplats måste man ofta samarbeta.",
@@ -66,7 +66,7 @@
   "dialogue_shape": {
     "ending": "They summarize their own strongest traits and agree to practice describing them before the next SFI lesson.",
     "middle": "They compare two or three concrete professions (such as childcare, café work, and office or warehouse work), matching each role to personal traits using fronted place phrases and Om-clauses.",
-    "opening": "Sara brings up a recent class topic about working in Sweden and asks Erik what kind of profession interests him.",
+    "opening": "Anna brings up a recent class topic about working in Sweden and asks Erik what kind of profession interests him.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,8 +75,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which professions Sara and Erik discuss and which personal traits each job requires",
-      "How Sara and Erik describe their own personal strengths for a Swedish workplace",
+      "Which professions Anna and Erik discuss and which personal traits each job requires",
+      "How Anna and Erik describe their own personal strengths for a Swedish workplace",
       "What they say is important when working on a Swedish workplace, such as cooperating with others"
     ]
   },

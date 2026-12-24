@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "Anders and Samira are adult conversation partners at a public library language café. They compare two major Swedish holidays—Midsommar and Jul—talking about how people celebrate them, what they have in common, and how they compare with holidays in Samira's home country."
+    "scenario": "Erik and Anna are adult conversation partners at a public library language café. They compare two major Swedish holidays—Midsommar and Jul—talking about how people celebrate them, what they have in common, and how they compare with holidays in Anna's home country."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,8 +69,8 @@
   },
   "dialogue_shape": {
     "ending": "Both agree that every culture has meaningful ways to gather with family and friends, and they look forward to the next holiday season.",
-    "middle": "Anders and Samira compare Midsommar and Jul point by point—season, indoor vs. outdoor setting, food, and social customs—then connect Swedish traditions with celebrations in Samira's home country using man and definite/indefinite adjectives.",
-    "opening": "At a local library language café, Samira asks Anders about the difference between Sweden's two biggest holidays, Midsommar and Jul.",
+    "middle": "Erik and Anna compare Midsommar and Jul point by point—season, indoor vs. outdoor setting, food, and social customs—then connect Swedish traditions with celebrations in Anna's home country using man and definite/indefinite adjectives.",
+    "opening": "At a local library language café, Anna asks Erik about the difference between Sweden's two biggest holidays, Midsommar and Jul.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -79,9 +79,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "The main seasonal and practical differences between Midsommar and Jul discussed by Anders and Samira.",
+      "The main seasonal and practical differences between Midsommar and Jul discussed by Erik and Anna.",
       "What Midsommar and Jul have in common in Swedish culture.",
-      "How Samira compares Swedish holidays with celebrations in her own home country."
+      "How Anna compares Swedish holidays with celebrations in her own home country."
     ]
   },
   "translation_quiz": {

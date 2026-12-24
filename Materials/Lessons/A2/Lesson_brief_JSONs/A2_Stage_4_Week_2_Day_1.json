@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Anna and Karim are having fika after an SFI class and talking about a Swedish book Anna is reading and a TV series Karim recently started, focusing on who the main character is and where each story takes place."
+    "scenario": "Anna and Erik are having fika after an SFI class and talking about a Swedish book Anna is reading and a TV series Erik recently started, focusing on who the main character is and where each story takes place."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "spännande",
       "författare"
     ],
-    "desired_presence": "Weave at least 7 active words and 4 useful chunks organically into the dialogue as Anna and Karim compare their book and series.",
+    "desired_presence": "Weave at least 7 active words and 4 useful chunks organically into the dialogue as Anna and Erik compare their book and series.",
     "theme": "Introducing a book or series: main character and setting",
     "useful_chunks": [
       "Boken handlar om en person som...",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim decides to borrow the book from the library, and Anna recommends starting with the first two chapters before they compare impressions next week.",
-    "middle": "Anna describes the main character and the setting using som-clauses and fronted place phrases, while Karim asks follow-up questions about the chapters and whether the book is easy to follow.",
-    "opening": "Over fika after SFI class, Karim asks Anna what book or series she is currently reading, and Anna introduces a Swedish novel she started this week.",
+    "ending": "Erik decides to borrow the book from the library, and Anna recommends starting with the first two chapters before they compare impressions next week.",
+    "middle": "Anna describes the main character and the setting using som-clauses and fronted place phrases, while Erik asks follow-up questions about the chapters and whether the book is easy to follow.",
+    "opening": "Over fika after SFI class, Erik asks Anna what book or series she is currently reading, and Anna introduces a Swedish novel she started this week.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Hanna explains the practical basics of the apartment and building to Omar, who is moving in: the bedroom and bathroom, the monthly rent, the neighbors on the floor, and where the shared laundry room is."
+    "scenario": "Anna explains the practical basics of the apartment and building to Erik, who is moving in: the bedroom and bathroom, the monthly rent, the neighbors on the floor, and where the shared laundry room is."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar thanks Hanna for the practical information and says he feels ready to settle into the building.",
-    "middle": "Omar asks practical questions about the rent, the bedroom and bathroom setup, and the laundry room; Hanna answers clearly with definite singular nouns and i, på, bredvid, and nära.",
-    "opening": "Hanna greets Omar, who is moving into the apartment building, and offers to answer practical questions about the apartment and the building.",
+    "ending": "Erik thanks Anna for the practical information and says he feels ready to settle into the building.",
+    "middle": "Erik asks practical questions about the rent, the bedroom and bathroom setup, and the laundry room; Anna answers clearly with definite singular nouns and i, på, bredvid, and nära.",
+    "opening": "Anna greets Erik, who is moving into the apartment building, and offers to answer practical questions about the apartment and the building.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -79,9 +79,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Where the shared laundry room is located in the building and which floor Omar or the neighbor lives on.",
-      "How much the monthly rent is and what Hanna says about the bedroom and bathroom layout.",
-      "Which space in the apartment or building Omar specifically asks about for daily practical use."
+      "Where the shared laundry room is located in the building and which floor Erik or the neighbor lives on.",
+      "How much the monthly rent is and what Anna says about the bedroom and bathroom layout.",
+      "Which space in the apartment or building Erik specifically asks about for daily practical use."
     ]
   },
   "translation_quiz": {

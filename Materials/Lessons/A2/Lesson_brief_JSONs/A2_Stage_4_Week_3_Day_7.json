@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation review",
-    "scenario": "Friends Sofia and Lukas meet at a local library café for a relaxed catch-up about balancing everyday life in Sweden—work, study, budget, commuting, and evening screen habits. They share nuanced opinions, weigh pros and cons, and exchange practical, realistic advice."
+    "scenario": "Friends Anna and Erik meet at a local library café for a relaxed catch-up about balancing everyday life in Sweden—work, study, budget, commuting, and evening screen habits. They share nuanced opinions, weigh pros and cons, and exchange practical, realistic advice."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,7 +67,7 @@
   "dialogue_shape": {
     "ending": "Both friends summarize one small, realistic adjustment they will test in the coming week and agree to check in again over coffee.",
     "middle": "They move smoothly across familiar adult topics—budgeting, commuting, evening screen habits, and daily routines—balancing two-sided arguments with practical recommendations and varied sentence openings.",
-    "opening": "Friends Sofia and Lukas meet at a library café to catch up and talk about how to make everyday life in Sweden smoother, healthier, and more affordable.",
+    "opening": "Friends Anna and Erik meet at a library café to catch up and talk about how to make everyday life in Sweden smoother, healthier, and more affordable.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -76,8 +76,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Summarize the two-sided pros and cons Sofia and Lukas discuss regarding saving time versus protecting health and finances in everyday life.",
-      "Identify the practical advice Lukas gives Sofia about commuting and cutting down evening screen time.",
+      "Summarize the two-sided pros and cons Anna and Erik discuss regarding saving time versus protecting health and finances in everyday life.",
+      "Identify the practical advice Erik gives Anna about commuting and cutting down evening screen time.",
       "Explain how both speakers qualify their views using personal priorities rather than giving one rigid rule for everyone."
     ]
   },

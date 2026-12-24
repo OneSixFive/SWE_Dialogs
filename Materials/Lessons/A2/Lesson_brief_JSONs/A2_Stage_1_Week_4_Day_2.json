@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Partners Sara and Johan go grocery shopping in a busy Swedish 'mataffär' before the weekend. They choose snacks with 'eller' and react to a long checkout line and a tight budget using 'så'."
+    "scenario": "Partners Anna and Erik go grocery shopping in a busy Swedish 'mataffär' before the weekend. They choose snacks with 'eller' and react to a long checkout line and a tight budget using 'så'."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -55,7 +55,7 @@
       "chips",
       "kassa"
     ],
-    "desired_presence": "Use the grocery store, queue, and budget words naturally as Sara and Johan shop and check out.",
+    "desired_presence": "Use the grocery store, queue, and budget words naturally as Anna and Erik shop and check out.",
     "theme": "Weekend grocery shopping and budgeting",
     "useful_chunks": [
       "Vi handlar i en stor mataffär före helgen.",
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They finish paying for the essentials and head home ready for the weekend.",
     "middle": "They choose between fruit and chips using 'eller', notice the long checkout line, and adjust their basket with 'så' when their budget is tight.",
-    "opening": "Sara and Johan meet outside a big Swedish grocery store before the weekend to plan what they need to buy.",
+    "opening": "Anna and Erik meet outside a big Swedish grocery store before the weekend to plan what they need to buy.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What weekend snack or grocery choices Sara and Johan weigh with 'eller'",
+      "What weekend snack or grocery choices Anna and Erik weigh with 'eller'",
       "Why they have to wait in the grocery store and what they do as a result",
       "What adjustment they make because their money is not enough"
     ]

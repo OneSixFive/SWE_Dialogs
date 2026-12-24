@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Lina and David talk over coffee about what matters most for good health, comfortable housing, and feeling at home in Sweden. Lina focuses on living in a calm neighborhood with friendly neighbors and a strong sense of safety (trygghet), while David highlights regular exercise, good sleep, and closeness to nature; they compare experiences and exchange practical ideas."
+    "scenario": "Anna and Erik talk over coffee about what matters most for good health, comfortable housing, and feeling at home in Sweden. Anna focuses on living in a calm neighborhood with friendly neighbors and a strong sense of safety (trygghet), while Erik highlights regular exercise, good sleep, and closeness to nature; they compare experiences and exchange practical ideas."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "Both summarize one everyday habit or detail they appreciate about living in Sweden and agree to go for a walk together later in the week.",
     "middle": "They broaden the discussion to what makes people feel at home and stay healthy in Sweden, comparing housing factors (calm area, neighbors, safety) with personal health habits (sleep, exercise, nature).",
-    "opening": "David asks Lina how she likes her apartment and neighborhood, and Lina explains why she feels settled and safe there.",
+    "opening": "Erik asks Anna how she likes her apartment and neighborhood, and Anna explains why she feels settled and safe there.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Lina feels comfortable and safe in her current neighborhood",
-      "Which everyday habits David considers most important for his health",
-      "What Lina and David agree to do together later in the week"
+      "Why Anna feels comfortable and safe in her current neighborhood",
+      "Which everyday habits Erik considers most important for his health",
+      "What Anna and Erik agree to do together later in the week"
     ]
   },
   "translation_quiz": {

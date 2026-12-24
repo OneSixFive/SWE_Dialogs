@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+ review",
-    "scenario": "Sofia and Amir meet for the first time at a community language café (språkcafé) in Örebro. Over tea and fika, they hold a complete A1+ getting-to-know-you conversation combining personal background, family and work, an upcoming course or birthday date, and their full daily routine from waking up to going to bed."
+    "scenario": "Anna and Erik meet for the first time at a community language café (språkcafé) in Örebro. Over tea and fika, they hold a complete A1+ getting-to-know-you conversation combining personal background, family and work, an upcoming course or birthday date, and their full daily routine from waking up to going to bed."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -38,7 +38,7 @@
       "description": "Integrating all Week 1 structures in one natural conversation: presens in simple SVO main clauses, yes/no and wh-questions, personal pronouns (jag, du, han, hon, vi, ni, de), main-clause negation with inte after the verb, and ordinal dates.",
       "desired_presence": "Balanced across the whole conversation so every Week 1 structure appears naturally without feeling forced.",
       "model_examples": [
-        "Jag heter Amir, jag bor i Örebro och jag jobbar inte på måndagar.",
+        "Jag heter Erik, jag bor i Örebro och jag jobbar inte på måndagar.",
         "Kursen börjar den första september och vi pluggar på förmiddagen.",
         "Jag vaknar klockan sju, äter frukost och lägger mig klockan tio."
       ],
@@ -71,7 +71,7 @@
   "dialogue_shape": {
     "ending": "They thank each other for the pleasant conversation and say goodbye.",
     "middle": "They talk about family status and work or study using personal pronouns and inte, check an upcoming course or birthday date with an ordinal number, and walk through their morning, daytime, and evening routines.",
-    "opening": "Sofia and Amir greet each other at the language café and exchange names, home countries, languages, and where they live.",
+    "opening": "Anna and Erik greet each other at the language café and exchange names, home countries, languages, and where they live.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 0,

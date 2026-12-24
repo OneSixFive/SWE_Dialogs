@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Friends Nora and Filip compare two everyday housing options—a two-room apartment in centrum with a balcony and a four-room house near the bus—looking at rooms, rent, and distance to shops and transit."
+    "scenario": "Friends Anna and Erik compare two everyday housing options—a two-room apartment in centrum with a balcony and a four-room house near the bus—looking at rooms, rent, and distance to shops and transit."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -58,7 +58,7 @@
       "centrum",
       "nära"
     ],
-    "desired_presence": "Use the housing, rent, and location words naturally as Nora and Filip weigh the two listings side by side.",
+    "desired_presence": "Use the housing, rent, and location words naturally as Anna and Erik weigh the two listings side by side.",
     "theme": "Comparing two everyday housing options",
     "useful_chunks": [
       "Lägenheten ligger i centrum, nära affären.",
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Nora and Filip summarize the main trade-off between location and rent and say which option they like best.",
+    "ending": "Anna and Erik summarize the main trade-off between location and rent and say which option they like best.",
     "middle": "They go point by point through size, number of rooms, balcony, rent, and distance to centrum, the shop, and the bus using short contrasting main clauses with men and inte.",
-    "opening": "Nora and Filip look at two housing options together—an apartment in the city center and a house outside centrum—and start comparing the basic facts.",
+    "opening": "Anna and Erik look at two housing options together—an apartment in the city center and a house outside centrum—and start comparing the basic facts.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -82,7 +82,7 @@
     "focus": [
       "How the two housing options differ in number of rooms and balcony access.",
       "How the two options compare in rent and location relative to centrum, a shop, and the bus.",
-      "Which housing option Nora or Filip prefers at the end and the simple reason they give."
+      "Which housing option Anna or Erik prefers at the end and the simple reason they give."
     ]
   },
   "translation_quiz": {

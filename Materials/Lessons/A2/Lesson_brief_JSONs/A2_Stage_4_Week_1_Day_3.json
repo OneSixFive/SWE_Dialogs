@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Sara and Johan browse local community listings from their municipality and kulturhus to pick a free weekend concert and check details like age rules and course fees for an evening course."
+    "scenario": "Anna and Erik browse local community listings from their municipality and kulturhus to pick a free weekend concert and check details like age rules and course fees for an evening course."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sara and Johan agree to go to the free weekend concert and decide whether to sign up for the course before the deadline.",
+    "ending": "Anna and Erik agree to go to the free weekend concert and decide whether to sign up for the course before the deadline.",
     "middle": "They compare a free concert at the community center with a paid local course, checking the course fee, age rules, and how to register.",
-    "opening": "Sara and Johan look through local municipal listings together to find something fun and affordable to do this weekend.",
+    "opening": "Anna and Erik look through local municipal listings together to find something fun and affordable to do this weekend.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -75,7 +75,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which free weekend concert Sara and Johan find and when and where it takes place",
+      "Which free weekend concert Anna and Erik find and when and where it takes place",
       "What local course they consider, its course fee, and who can join based on age",
       "How registration works and which activity or course they decide on together"
     ]

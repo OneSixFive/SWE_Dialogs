@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone review",
-    "scenario": "After their final SFI Kurs C lesson, Emma and Tariq celebrate over fika and reflect on their Swedish journey so far. They recall how hard speaking felt at the start, share the progress that makes them proud and satisfied today, discuss what still feels like a challenge, and outline their concrete next steps toward SFI Kurs D and B1."
+    "scenario": "After their final SFI Kurs C lesson, Anna and Erik celebrate over fika and reflect on their Swedish journey so far. They recall how hard speaking felt at the start, share the progress that makes them proud and satisfied today, discuss what still feels like a challenge, and outline their concrete next steps toward SFI Kurs D and B1."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -55,7 +55,7 @@
       "nästa steg",
       "utmaning"
     ],
-    "desired_presence": "Distribute reflection, pride, challenge, and next-step vocabulary naturally across both Emma and Tariq to cap off SFI Kurs C.",
+    "desired_presence": "Distribute reflection, pride, challenge, and next-step vocabulary naturally across both Anna and Erik to cap off SFI Kurs C.",
     "theme": "Reflecting on language progress and preparing for B1 / SFI D",
     "useful_chunks": [
       "När jag började på SFI var det svårt att...",
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "Each speaker states concrete next steps for SFI Kurs D and everyday Swedish practice toward B1, and they close on a confident, encouraging note.",
     "middle": "They share specific progress that makes them proud and satisfied, ask follow-up questions to compare remaining challenges, and discuss daily habits that helped them grow.",
-    "opening": "Emma and Tariq congratulate each other on finishing SFI Kurs C and recall how nervous or hesitant they felt when they first started learning Swedish.",
+    "opening": "Anna and Erik congratulate each other on finishing SFI Kurs C and recall how nervous or hesitant they felt when they first started learning Swedish.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How Emma and Tariq felt about speaking Swedish at the beginning compared to now",
+      "How Anna and Erik felt about speaking Swedish at the beginning compared to now",
       "What specific progress each speaker feels proud of and what still feels challenging",
       "What concrete next steps they plan to take toward SFI Kurs D and B1"
     ]

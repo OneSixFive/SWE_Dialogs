@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "SFI classmates Hanna and Filip talk after class about mobile phone etiquette during lessons and screen-time habits at home with family. They debate the benefits of digital tools versus distraction, concentration, and showing respect for others."
+    "scenario": "SFI classmates Anna and Erik talk after class about mobile phone etiquette during lessons and screen-time habits at home with family. They debate the benefits of digital tools versus distraction, concentration, and showing respect for others."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna and Filip agree that phones are useful study tools when used intentionally, and they decide to try keeping phones on silent during class and family meals.",
+    "ending": "Anna and Erik agree that phones are useful study tools when used intentionally, and they decide to try keeping phones on silent during class and family meals.",
     "middle": "They exchange clear opinions and counterarguments about screen time, distraction, and respect in both the classroom and at home with family.",
-    "opening": "After an SFI lesson, classmates Hanna and Filip talk in the school corridor because several students were checking their phones during group work.",
+    "opening": "After an SFI lesson, classmates Anna and Erik talk in the school corridor because several students were checking their phones during group work.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -76,8 +76,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify the main advantages and disadvantages of mobile phones in the classroom that Hanna and Filip discuss.",
-      "Explain why Hanna feels putting phones away at dinner improves family comfort ('trivsel') and respect.",
+      "Identify the main advantages and disadvantages of mobile phones in the classroom that Anna and Erik discuss.",
+      "Explain why Anna feels putting phones away at dinner improves family comfort ('trivsel') and respect.",
       "Describe the practical compromise they agree works well for using phones while studying Swedish."
     ]
   },

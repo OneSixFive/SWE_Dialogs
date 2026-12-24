@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Maria and Johan are neighbors chatting over coffee at home about the pros and cons of mobile phones in daily life, from staying in touch to dealing with constant screen distractions."
+    "scenario": "Anna and Erik are neighbors chatting over coffee at home about the pros and cons of mobile phones in daily life, from staying in touch to dealing with constant screen distractions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Johan shares his habit of leaving his phone in another room during dinner, and Maria decides to try reducing her screen time this week.",
+    "ending": "Erik shares his habit of leaving his phone in another room during dinner, and Anna decides to try reducing her screen time this week.",
     "middle": "They weigh the pros and cons of smartphones using Å ena sidan... å andra sidan with V2 inversion, contrasting easy communication and searching for information with constant distraction and losing focus during conversations.",
-    "opening": "Maria admits she spent too long scrolling on her phone yesterday evening and asks Johan how he views smartphone use in everyday life.",
+    "opening": "Anna admits she spent too long scrolling on her phone yesterday evening and asks Erik how he views smartphone use in everyday life.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which two everyday advantages (fördelar) of mobile phones Maria and Johan agree on.",
+      "Which two everyday advantages (fördelar) of mobile phones Anna and Erik agree on.",
       "What kind of distraction (distraktion) annoys them most when spending time with family or friends.",
-      "What simple household habit Johan uses to cut down his screen time (skärmtid)."
+      "What simple household habit Erik uses to cut down his screen time (skärmtid)."
     ]
   },
   "translation_quiz": {

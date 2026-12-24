@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Nora and Erik are adult SFI classmates meeting for fika. Erik missed today's reading about Studera bättre, so Nora summarizes the three best study tips in clear present tense—taking short notes, taking regular breaks and repeating words, and getting enough sleep—while sharing which tip she thinks is best."
+    "scenario": "Anna and Erik are adult SFI classmates meeting for fika. Erik missed today's reading about Studera bättre, so Anna summarizes the three best study tips in clear present tense—taking short notes, taking regular breaks and repeating words, and getting enough sleep—while sharing which tip she thinks is best."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Erik recaps the three tips quickly in his own words, thanks Nora for the clear summary, and decides to start taking better notes tomorrow.",
-    "middle": "Nora summarizes the three main points in present tense using först, sedan, and till sist with V2 inversion, while Erik asks brief follow-up questions and reacts with his own opinions.",
-    "opening": "Nora and Erik meet for fika after school; Erik missed the lesson on the text Studera bättre and asks Nora to summarize the main advice.",
+    "ending": "Erik recaps the three tips quickly in his own words, thanks Anna for the clear summary, and decides to start taking better notes tomorrow.",
+    "middle": "Anna summarizes the three main points in present tense using först, sedan, and till sist with V2 inversion, while Erik asks brief follow-up questions and reacts with his own opinions.",
+    "opening": "Anna and Erik meet for fika after school; Erik missed the lesson on the text Studera bättre and asks Anna to summarize the main advice.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "List the three study tips Nora summarizes from the text in the order she presents them.",
+      "List the three study tips Anna summarizes from the text in the order she presents them.",
       "Identify which of the three tips Erik already uses and which one he finds hardest to follow.",
-      "Recognize which study tip Nora personally thinks is the very best advice."
+      "Recognize which study tip Anna personally thinks is the very best advice."
     ]
   },
   "translation_quiz": {

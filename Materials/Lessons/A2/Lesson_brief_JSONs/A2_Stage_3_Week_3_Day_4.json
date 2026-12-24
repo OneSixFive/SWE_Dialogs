@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Lina calls telecom customer service and speaks with representative Omar to cancel her mobile subscription after failing to cancel it online, discussing her earlier attempt, her customer number, the notice period, and email confirmation."
+    "scenario": "Anna calls telecom customer service and speaks with representative Erik to cancel her mobile subscription after failing to cancel it online, discussing her earlier attempt, her customer number, the notice period, and email confirmation."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar confirms that the cancellation is registered, explains the final billing month, and promises to send a written confirmation by email.",
-    "middle": "Lina explains what she tried to do earlier using past modals (ville, kunde, skulle, måste), gives her customer number, states how long she has had the subscription in perfekt, and asks about the notice period.",
-    "opening": "Lina calls mobile customer service, greets Omar politely, and states that she is calling to cancel her subscription.",
+    "ending": "Erik confirms that the cancellation is registered, explains the final billing month, and promises to send a written confirmation by email.",
+    "middle": "Anna explains what she tried to do earlier using past modals (ville, kunde, skulle, måste), gives her customer number, states how long she has had the subscription in perfekt, and asks about the notice period.",
+    "opening": "Anna calls mobile customer service, greets Erik politely, and states that she is calling to cancel her subscription.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Lina is calling customer service and what prevented her from cancelling her subscription online earlier",
+      "Why Anna is calling customer service and what prevented her from cancelling her subscription online earlier",
       "How long the notice period (uppsägningstid) is and when her subscription will officially end",
-      "What confirmation Omar agrees to send Lina to complete the cancellation"
+      "What confirmation Erik agrees to send Anna to complete the cancellation"
     ]
   },
   "translation_quiz": {

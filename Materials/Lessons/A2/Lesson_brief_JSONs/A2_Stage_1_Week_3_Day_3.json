@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Hanna and Karim are friends meeting at a neighborhood café. They talk about an important friend or family member in each of their lives, describing their personality traits (egenskaper) and explaining in simple present-tense sentences why they appreciate them."
+    "scenario": "Anna and Erik are friends meeting at a neighborhood café. They talk about an important friend or family member in each of their lives, describing their personality traits (egenskaper) and explaining in simple present-tense sentences why they appreciate them."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna and Karim agree on how valuable good friends and family are and wrap up their café chat.",
-    "middle": "Hanna describes an important person in her life using clear personality adjectives, Karim asks follow-up questions about their traits, and then Karim describes an important friend or relative in his life.",
-    "opening": "Hanna and Karim settle in at a café and start talking about people who matter a lot in their everyday lives.",
+    "ending": "Anna and Erik agree on how valuable good friends and family are and wrap up their café chat.",
+    "middle": "Anna describes an important person in her life using clear personality adjectives, Erik asks follow-up questions about their traits, and then Erik describes an important friend or relative in his life.",
+    "opening": "Anna and Erik settle in at a café and start talking about people who matter a lot in their everyday lives.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify who the important person is for Hanna and who it is for Karim.",
+      "Identify who the important person is for Anna and who it is for Erik.",
       "List the specific personality traits (egenskaper) each speaker uses to describe that person.",
       "Recognize everyday details that illustrate how each person is helpful, kind, or fun to be with."
     ]

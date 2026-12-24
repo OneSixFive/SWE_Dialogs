@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "David and Astrid go for a Sunday afternoon walk in a park and recap their eventful week. David tells the story of grocery shopping and hosting a special Saturday dinner party, and Astrid describes going to a restaurant with a friend who lives in Malmö."
+    "scenario": "Erik and Anna go for a Sunday afternoon walk in a park and recap their eventful week. Erik tells the story of grocery shopping and hosting a special Saturday dinner party, and Anna describes going to a restaurant with a friend who lives in Malmö."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,8 +69,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree it was an unforgettable week and decide to stop for a warm fika before heading home.",
-    "middle": "David narrates shopping, cooking, and hosting a special Saturday party in sequence, while Astrid recounts a restaurant evening with a friend who lives in Malmö, both weaving together preteritum verbs and som-clauses.",
-    "opening": "David and Astrid meet at the entrance of a local park for a Sunday afternoon walk and ask how the past week went.",
+    "middle": "Erik narrates shopping, cooking, and hosting a special Saturday party in sequence, while Anna recounts a restaurant evening with a friend who lives in Malmö, both weaving together preteritum verbs and som-clauses.",
+    "opening": "Erik and Anna meet at the entrance of a local park for a Sunday afternoon walk and ask how the past week went.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -79,8 +79,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How David prepared for and hosted his Saturday gathering in chronological order",
-      "Who Astrid met at the restaurant and what detail she added with a som-clause",
+      "How Erik prepared for and hosted his Saturday gathering in chronological order",
+      "Who Anna met at the restaurant and what detail she added with a som-clause",
       "How both friends evaluated the food, company, and atmosphere of their weekend"
     ]
   },

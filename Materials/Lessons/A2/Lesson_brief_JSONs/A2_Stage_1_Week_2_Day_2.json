@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "New neighbors Karim and Anna meet in the stairwell and talk about the different rooms in their apartments, including how many rooms they have and which rooms have windows."
+    "scenario": "New neighbors Erik and Anna meet in the stairwell and talk about the different rooms in their apartments, including how many rooms they have and which rooms have windows."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,8 +69,8 @@
   },
   "dialogue_shape": {
     "ending": "They wish each other a good day and agree to say hello again in the building soon.",
-    "middle": "Karim lists the rooms in his apartment with en/ett nouns and det finns; Anna asks follow-up questions about the number of rooms and compares her own rooms simply.",
-    "opening": "Karim and Anna meet in the stairwell of their apartment building, introduce themselves as neighbors, and start talking about their apartments.",
+    "middle": "Erik lists the rooms in his apartment with en/ett nouns and det finns; Anna asks follow-up questions about the number of rooms and compares her own rooms simply.",
+    "opening": "Erik and Anna meet in the stairwell of their apartment building, introduce themselves as neighbors, and start talking about their apartments.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -79,8 +79,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How many rooms Karim's apartment has and which specific rooms he mentions.",
-      "How Anna's apartment layout differs from Karim's (for example, number of bedrooms or presence of a window).",
+      "How many rooms Erik's apartment has and which specific rooms he mentions.",
+      "How Anna's apartment layout differs from Erik's (for example, number of bedrooms or presence of a window).",
       "Which room both neighbors mention when talking about windows or everyday space."
     ]
   },

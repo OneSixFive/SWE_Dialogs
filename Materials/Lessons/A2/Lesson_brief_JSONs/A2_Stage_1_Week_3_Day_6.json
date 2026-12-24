@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Anna and Filip are friends taking an evening walk in a park. Each chooses one important person in their life (such as a grandmother or close relative) and gives a warm, natural description covering who they are, what they look like, their personality traits, and what they enjoy doing together."
+    "scenario": "Anna and Erik are friends taking an evening walk in a park. Each chooses one important person in their life (such as a grandmother or close relative) and gives a warm, natural description covering who they are, what they look like, their personality traits, and what they enjoy doing together."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Anna and Filip express appreciation for the important people in their lives and continue their walk home.",
-    "middle": "Anna gives a warm mini-presentation about her grandmother (role, appearance, personality traits, and shared routines), Filip responds with questions, and then Filip presents an important person in his life.",
-    "opening": "Anna and Filip greet each other on an evening walk in the park and begin chatting about someone who means a lot to them.",
+    "ending": "Anna and Erik express appreciation for the important people in their lives and continue their walk home.",
+    "middle": "Anna gives a warm mini-presentation about her grandmother (role, appearance, personality traits, and shared routines), Erik responds with questions, and then Erik presents an important person in his life.",
+    "opening": "Anna and Erik greet each other on an evening walk in the park and begin chatting about someone who means a lot to them.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,

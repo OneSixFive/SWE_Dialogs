@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Anna and Omar are neighbors chatting by the mailboxes in their apartment building in December. Omar asks Anna about Lucia, jul, and nyår in Sweden, and wants to know the right polite greetings to say to neighbors and coworkers."
+    "scenario": "Anna and Erik are neighbors chatting by the mailboxes in their apartment building in December. Erik asks Anna about Lucia, jul, and nyår in Sweden, and wants to know the right polite greetings to say to neighbors and coworkers."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar practices the seasonal greeting with Anna, Anna replies warmly, and they wish each other a pleasant December week.",
-    "middle": "Anna explains what people do on Lucia, julafton, and nyår using impersonal man, and she teaches Omar which greetings fit neighbors and colleagues.",
-    "opening": "Anna and Omar meet in the lobby of their apartment building in early December; Omar notices candles in the windows and asks about the upcoming winter holidays.",
+    "ending": "Erik practices the seasonal greeting with Anna, Anna replies warmly, and they wish each other a pleasant December week.",
+    "middle": "Anna explains what people do on Lucia, julafton, and nyår using impersonal man, and she teaches Erik which greetings fit neighbors and colleagues.",
+    "opening": "Anna and Erik meet in the lobby of their apartment building in early December; Erik notices candles in the windows and asks about the upcoming winter holidays.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ review",
-    "scenario": "Sofia and Amir catch up over lunch to review a busy week of consumer errands—cancelling an old gym subscription, paying bills, keeping receipts, recovering from a minor workout injury, and sharing advice on what they have learned and decided to do next."
+    "scenario": "Anna and Erik catch up over lunch to review a busy week of consumer errands—cancelling an old gym subscription, paying bills, keeping receipts, recovering from a minor workout injury, and sharing advice on what they have learned and decided to do next."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,8 +67,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree on a practical plan for the weekend and wrap up with encouraging tips for sticking to their budgets and moving a little every day.",
-    "middle": "Sofia and Amir trade stories about cancelling an old gym subscription, dealing with a receipt, recovering from a minor injury, and learning their rights as consumers, shifting smoothly between perfekt, preteritum, modals, and reflexive verbs.",
-    "opening": "Sofia and Amir meet for lunch and ask each other how their busy week of bills, errands, and decisions has gone.",
+    "middle": "Anna and Erik trade stories about cancelling an old gym subscription, dealing with a receipt, recovering from a minor injury, and learning their rights as consumers, shifting smoothly between perfekt, preteritum, modals, and reflexive verbs.",
+    "opening": "Anna and Erik meet for lunch and ask each other how their busy week of bills, errands, and decisions has gone.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What consumer decision Sofia has made this week and how she handled her subscription or bill",
-      "How Amir injured himself last month, how it affected his ability to exercise, and what he has learned as a consumer",
-      "What practical advice Sofia and Amir share with each other about receipts, budgets, and staying active"
+      "What consumer decision Anna has made this week and how she handled her subscription or bill",
+      "How Erik injured himself last month, how it affected his ability to exercise, and what he has learned as a consumer",
+      "What practical advice Anna and Erik share with each other about receipts, budgets, and staying active"
     ]
   },
   "translation_quiz": {

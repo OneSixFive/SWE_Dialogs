@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Maria and Johan meet at a café after work to catch up. Maria tells Johan about a colleague who lives in Lund and a small café where she tried a cake that tasted wonderful; Johan talks about a book he read and a nearby spot he likes."
+    "scenario": "Anna and Erik meet at a café after work to catch up. Anna tells Erik about a colleague who lives in Lund and a small café where she tried a cake that tasted wonderful; Erik talks about a book he read and a nearby spot he likes."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They decide to visit the cozy café together next week.",
     "middle": "Both speakers describe people they met, a cozy café, a delicious cake, and a good book using som-clauses in both present tense and preteritum.",
-    "opening": "Maria and Johan sit down for coffee after work and Maria mentions a friendly colleague she met last week.",
+    "opening": "Anna and Erik sit down for coffee after work and Anna mentions a friendly colleague she met last week.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Who Maria met last week and where that colleague lives",
-      "What Maria ate at the café and how it tasted",
-      "What book or local place Johan recommends using a som-clause"
+      "Who Anna met last week and where that colleague lives",
+      "What Anna ate at the café and how it tasted",
+      "What book or local place Erik recommends using a som-clause"
     ]
   },
   "translation_quiz": {

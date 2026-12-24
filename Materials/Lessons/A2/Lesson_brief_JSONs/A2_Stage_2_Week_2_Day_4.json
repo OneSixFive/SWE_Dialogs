@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Lina and Omar run into each other in the courtyard of their apartment building. Omar asks about a special birthday party Lina attended on Saturday—when and where it happened, who came, what the host served, and how the guests celebrated."
+    "scenario": "Anna and Erik run into each other in the courtyard of their apartment building. Erik asks about a special birthday party Anna attended on Saturday—when and where it happened, who came, what the host served, and how the guests celebrated."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -35,7 +35,7 @@
     ],
     "main_focus": {
       "description": "Ask and answer structured questions about a past celebration using question words (När, Var, Vilka, Vad gjorde ni) with regular and irregular preteritum verbs (firade, dansade, sjöng, skrattade, bjöd på) and simple som-clauses.",
-      "desired_presence": "Balanced alternation between Omar's direct wh-questions in preteritum and Lina's rich past-tense answers.",
+      "desired_presence": "Balanced alternation between Erik's direct wh-questions in preteritum and Anna's rich past-tense answers.",
       "model_examples": [
         "I lördags firade vi min systers födelsedag på en speciell fest.",
         "Det kom många gäster, och hon bjöd på god mat och tårta.",
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar says it sounds like a wonderful celebration and Lina agrees everyone had a great time.",
-    "middle": "Omar asks when and where the party was, who came, and what they did; Lina answers with preteritum celebration verbs and brief som-clauses describing the guests and atmosphere.",
-    "opening": "Omar greets Lina in the courtyard of their apartment building and asks about the special party she attended on Saturday.",
+    "ending": "Erik says it sounds like a wonderful celebration and Anna agrees everyone had a great time.",
+    "middle": "Erik asks when and where the party was, who came, and what they did; Anna answers with preteritum celebration verbs and brief som-clauses describing the guests and atmosphere.",
+    "opening": "Erik greets Anna in the courtyard of their apartment building and asks about the special party she attended on Saturday.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,

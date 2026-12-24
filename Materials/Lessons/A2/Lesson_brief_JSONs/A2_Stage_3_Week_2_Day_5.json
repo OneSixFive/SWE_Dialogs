@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Hanna and David are adult Swedish learners chatting at a library språkcafé in Sweden, having a friendly debate about whether Swedish is easy or hard to learn."
+    "scenario": "Anna and Erik are adult Swedish learners chatting at a library språkcafé in Sweden, having a friendly debate about whether Swedish is easy or hard to learn."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They agree that Swedish becomes easier when you practice with real people and accept mistakes, and they decide to return to the language café next week.",
     "middle": "They debate both sides with Å ena sidan... å andra sidan, Jag anser att, and Enligt min mening, discussing tricky pronunciation and stress versus familiar vocabulary, and stressing patience, motivation, and daring to make mistakes.",
-    "opening": "At a local library language café, Hanna asks David whether he thinks Swedish is an easy or difficult language to learn.",
+    "opening": "At a local library language café, Anna asks Erik whether he thinks Swedish is an easy or difficult language to learn.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,8 +77,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which aspects of Swedish David describes as tricky (krångligt), specifically pronunciation (uttal) and word stress (betoning).",
-      "Why Hanna argues (Jag anser att) that motivation and daring to speak (våga) matter more than perfect grammar.",
+      "Which aspects of Swedish Erik describes as tricky (krångligt), specifically pronunciation (uttal) and word stress (betoning).",
+      "Why Anna argues (Jag anser att) that motivation and daring to speak (våga) matter more than perfect grammar.",
       "What both learners agree helps most over time (tålamod and regular practice) when learning Swedish."
     ]
   },

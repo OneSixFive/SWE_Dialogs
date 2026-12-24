@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Hanna and Filip are adult learners chatting in the break room over a short article with two infographics: the ten largest languages in the world and a survey on summer vacation habits. They compare what they guessed with the actual numbers using de flesta, procent, många, få, fler, flest, vanligast, and minst in active voice."
+    "scenario": "Anna and Erik are adult learners chatting in the break room over a short article with two infographics: the ten largest languages in the world and a survey on summer vacation habits. They compare what they guessed with the actual numbers using de flesta, procent, många, få, fler, flest, vanligast, and minst in active voice."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "They laugh about how typical their own summer plans are and return to work or class.",
     "middle": "They react to numbers from two everyday surveys—world languages and summer vacation habits—contrasting what they guessed (trodde) with the actual facts using de flesta, många, få, procent, flest, vanligast, and minst.",
-    "opening": "Hanna and Filip sit in a break room looking at a short newspaper infographic about the world's largest languages and Swedish summer habits.",
+    "opening": "Anna and Erik sit in a break room looking at a short newspaper infographic about the world's largest languages and Swedish summer habits.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify which languages the survey highlights as having the most speakers and which fact surprises Filip.",
+      "Identify which languages the survey highlights as having the most speakers and which fact surprises Erik.",
       "Check what the statistics say most people do during summer vacation versus what is least common.",
-      "Note how Hanna's and Filip's own summer habits compare with the survey results."
+      "Note how Anna's and Erik's own summer habits compare with the survey results."
     ]
   },
   "translation_quiz": {

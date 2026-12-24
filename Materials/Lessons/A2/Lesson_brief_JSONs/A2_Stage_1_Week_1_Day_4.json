@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Hanna visits the SFI reception desk in Stockholm to check her calendar with David, a school administrator. They verify today's and tomorrow's dates, the start date of her next course module, an upcoming meeting date, and Hanna's birthday on her registration form."
+    "scenario": "Anna visits the SFI reception desk in Stockholm to check her calendar with Erik, a school administrator. They verify today's and tomorrow's dates, the start date of her next course module, an upcoming meeting date, and Anna's birthday on her registration form."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -58,7 +58,7 @@
       "möte",
       "börja"
     ],
-    "desired_presence": "Use ordinal numbers, months, idag, and imorgon naturally as Hanna and David verify calendar entries.",
+    "desired_presence": "Use ordinal numbers, months, idag, and imorgon naturally as Anna and Erik verify calendar entries.",
     "theme": "Calendar dates, ordinal numbers, months, and appointments",
     "useful_chunks": [
       "Vilket datum är det idag?",
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna writes down the confirmed dates, thanks David, and says goodbye.",
-    "middle": "They confirm today's and tomorrow's dates, check when the course starts and when her meeting is, and verify Hanna's birthday on the form, including one correction using inte.",
-    "opening": "Hanna greets David at the SFI reception desk and asks to check her upcoming dates on the calendar.",
+    "ending": "Anna writes down the confirmed dates, thanks Erik, and says goodbye.",
+    "middle": "They confirm today's and tomorrow's dates, check when the course starts and when her meeting is, and verify Anna's birthday on the form, including one correction using inte.",
+    "opening": "Anna greets Erik at the SFI reception desk and asks to check her upcoming dates on the calendar.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -81,8 +81,8 @@
   "comprehension_questions": {
     "focus": [
       "Identify today's date and tomorrow's date as confirmed at the reception desk.",
-      "Recall the exact start date of the course and the date of Hanna's scheduled meeting.",
-      "Catch the date correction regarding Hanna's birthday on her registration form."
+      "Recall the exact start date of the course and the date of Anna's scheduled meeting.",
+      "Catch the date correction regarding Anna's birthday on her registration form."
     ]
   },
   "translation_quiz": {

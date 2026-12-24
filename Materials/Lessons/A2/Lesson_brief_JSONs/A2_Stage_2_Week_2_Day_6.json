@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Nora and Filip chat at a local library språkcafé (language café). Filip asks about a memorable celebration from last year, and Nora narrates a midsummer family gathering step by step using först, sedan, and till slut, describing the food, guests, songs, and atmosphere."
+    "scenario": "Anna and Erik chat at a local library språkcafé (language café). Erik asks about a memorable celebration from last year, and Anna narrates a midsummer family gathering step by step using först, sedan, and till slut, describing the food, guests, songs, and atmosphere."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "Both reflect on how meaningful it is to celebrate traditions with family and friends.",
-    "middle": "Nora narrates the celebration chronologically using först, sedan, and till slut with preteritum verbs and som-clauses, while Filip asks short follow-up questions and shares a brief memory of his own.",
-    "opening": "Filip asks Nora at a library language café about a holiday or family celebration from last year that she remembers well.",
+    "middle": "Anna narrates the celebration chronologically using först, sedan, and till slut with preteritum verbs and som-clauses, while Erik asks short follow-up questions and shares a brief memory of his own.",
+    "opening": "Erik asks Anna at a library language café about a holiday or family celebration from last year that she remembers well.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which holiday or family celebration Nora describes and when it took place",
+      "Which holiday or family celebration Anna describes and when it took place",
       "The chronological sequence of the day—what happened first, next, and in the end",
-      "Why Nora describes the celebration as unforgettable"
+      "Why Anna describes the celebration as unforgettable"
     ]
   },
   "translation_quiz": {

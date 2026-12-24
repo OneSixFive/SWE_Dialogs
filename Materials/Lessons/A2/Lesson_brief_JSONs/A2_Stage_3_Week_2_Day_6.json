@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Nora and Filip are study-group partners taking a break and comparing opinions on two everyday lifestyle topics in Sweden: exercising outdoors versus at a gym, and turning off screens in the evening."
+    "scenario": "Anna and Erik are study-group partners taking a break and comparing opinions on two everyday lifestyle topics in Sweden: exercising outdoors versus at a gym, and turning off screens in the evening."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,7 +69,7 @@
   "dialogue_shape": {
     "ending": "They conclude that even though their daily routines differ, they share the same goals of better energy and calm relaxation after work.",
     "middle": "Each speaker states a preference on the two topics and responds to Varför? or Varför tycker du det? with full eftersom- and för att-clauses (including subordinate inte) as well as Det beror på.",
-    "opening": "Nora and Filip sit down during a break and compare two everyday lifestyle choices: exercising outdoors versus indoors, and keeping evenings screen-free.",
+    "opening": "Anna and Erik sit down during a break and compare two everyday lifestyle choices: exercising outdoors versus indoors, and keeping evenings screen-free.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Nora prefers exercising outdoors (utomhus) instead of indoors (inomhus) when Filip asks Varför?.",
-      "What reason Filip gives using för att for keeping part of his evening screen-free (skärmfri).",
+      "Why Anna prefers exercising outdoors (utomhus) instead of indoors (inomhus) when Erik asks Varför?.",
+      "What reason Erik gives using för att for keeping part of his evening screen-free (skärmfri).",
       "On which topic one speaker uses Det beror på to show that their choice depends on the day or weather."
     ]
   },

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "SFI classmates Nora and Erik chat at a café about a short, easy-to-read Swedish book. They describe the main character ('huvudperson'), setting ('miljö'), and plot ('handling') in present tense and explain what they like with 'för'."
+    "scenario": "SFI classmates Anna and Erik chat at a café about a short, easy-to-read Swedish book. They describe the main character ('huvudperson'), setting ('miljö'), and plot ('handling') in present tense and explain what they like with 'för'."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Erik recommends trying the book, and Nora agrees to borrow or read it over the weekend.",
+    "ending": "Erik recommends trying the book, and Anna agrees to borrow or read it over the weekend.",
     "middle": "Erik describes the main character ('huvudperson'), setting ('miljö'), and plot ('handling') in present tense, and both say what they like and why using 'för' and 'men'.",
-    "opening": "Nora and Erik sit in a café after SFI class and Nora asks about the short Swedish book Erik is reading.",
+    "opening": "Anna and Erik sit in a café after SFI class and Anna asks about the short Swedish book Erik is reading.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
     "focus": [
       "Who the main character (huvudperson) is and where the story is set (miljö)",
       "What the short book or TV story is about (handling) in simple present tense",
-      "Why Nora or Erik likes the story, based on the reasons given with 'för'"
+      "Why Anna or Erik likes the story, based on the reasons given with 'för'"
     ]
   },
   "translation_quiz": {

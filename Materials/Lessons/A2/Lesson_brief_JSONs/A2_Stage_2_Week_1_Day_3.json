@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Maria and David are friends preparing Maria's apartment for a festive dinner with friends. While setting the table and putting out food, they talk about the party, the large table, the new guests, and favorite Swedish traditions."
+    "scenario": "Anna and Erik are friends preparing Anna's apartment for a festive dinner with friends. While setting the table and putting out food, they talk about the party, the large table, the new guests, and favorite Swedish traditions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "They check the finished table, agree that everything looks festive, and get ready to welcome the arriving guests.",
-    "middle": "While setting out dishes and candles, Maria and David refer to specific items and well-known customs using den/det/de + -a + definite noun forms alongside familiar indefinite descriptions.",
-    "opening": "Maria and David are getting Maria's apartment ready for a festive dinner on Saturday afternoon and talk about the table setup and upcoming party.",
+    "middle": "While setting out dishes and candles, Anna and Erik refer to specific items and well-known customs using den/det/de + -a + definite noun forms alongside familiar indefinite descriptions.",
+    "opening": "Anna and Erik are getting Anna's apartment ready for a festive dinner on Saturday afternoon and talk about the table setup and upcoming party.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,7 +78,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How Maria and David arrange the room and the large table for the gathering.",
+      "How Anna and Erik arrange the room and the large table for the gathering.",
       "Which specific Swedish traditions, seasons, or foods they describe with definite adjective phrases.",
       "When the party begins and who is arriving soon."
     ]

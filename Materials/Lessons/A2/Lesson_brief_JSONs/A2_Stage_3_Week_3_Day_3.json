@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Maria and Johan are friends talking over coffee about rising prices in Sweden, sharing their regular shopping habits, comparing prices online, using sales and discounts wisely, and giving practical budgeting advice."
+    "scenario": "Anna and Erik are friends talking over coffee about rising prices in Sweden, sharing their regular shopping habits, comparing prices online, using sales and discounts wisely, and giving practical budgeting advice."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Johan agrees that making a shopping list and comparing prices online makes sense, and he plans to wait for the upcoming sale before buying new shoes.",
-    "middle": "Maria explains her everyday shopping routines using brukar and gives Johan friendly budgeting advice using borde, måste, and kan while discussing price comparisons, sales, and discounts.",
-    "opening": "Over coffee, Johan complains that food and everyday shopping have become expensive lately and asks Maria how she manages to stick to her budget.",
+    "ending": "Erik agrees that making a shopping list and comparing prices online makes sense, and he plans to wait for the upcoming sale before buying new shoes.",
+    "middle": "Anna explains her everyday shopping routines using brukar and gives Erik friendly budgeting advice using borde, måste, and kan while discussing price comparisons, sales, and discounts.",
+    "opening": "Over coffee, Erik complains that food and everyday shopping have become expensive lately and asks Anna how she manages to stick to her budget.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -76,9 +76,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What regular shopping habits Maria uses to save money on groceries and clothes",
-      "What budgeting and price-comparison advice Maria gives Johan about sales and discounts",
-      "Which new habit Johan decides to try before his next purchase"
+      "What regular shopping habits Anna uses to save money on groceries and clothes",
+      "What budgeting and price-comparison advice Anna gives Erik about sales and discounts",
+      "Which new habit Erik decides to try before his next purchase"
     ]
   },
   "translation_quiz": {

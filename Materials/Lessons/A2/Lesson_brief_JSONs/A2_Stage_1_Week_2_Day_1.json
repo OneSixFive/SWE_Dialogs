@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Coworkers Sara and Erik chat during fika at work about where they live, what kind of home they have, which floor they are on, and what their neighborhood is like."
+    "scenario": "Coworkers Anna and Erik chat during fika at work about where they live, what kind of home they have, which floor they are on, and what their neighborhood is like."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -56,7 +56,7 @@
       "centrum",
       "nära"
     ],
-    "desired_presence": "Weave at least 7 of the active words naturally across Sara and Erik's turns without turning the exchange into a word list.",
+    "desired_presence": "Weave at least 7 of the active words naturally across Anna and Erik's turns without turning the exchange into a word list.",
     "theme": "Home types and neighborhoods",
     "useful_chunks": [
       "Bor du i hus eller lägenhet?",
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree that both neighborhoods sound pleasant and wrap up their coffee break before returning to work.",
-    "middle": "Sara describes her apartment, floor, balcony, and bus access; Erik describes his house/villa, quiet area, and distance to centrum, with a simple negation using inte.",
-    "opening": "Sara and Erik greet each other during a short coffee break at work and ask what kind of home the other lives in.",
+    "middle": "Anna describes her apartment, floor, balcony, and bus access; Erik describes his house/villa, quiet area, and distance to centrum, with a simple negation using inte.",
+    "opening": "Anna and Erik greet each other during a short coffee break at work and ask what kind of home the other lives in.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which type of housing each speaker lives in (lägenhet vs. villa/hus) and what floor Sara lives on.",
-      "Whether Sara's apartment has a balcony and how she describes her neighborhood.",
+      "Which type of housing each speaker lives in (lägenhet vs. villa/hus) and what floor Anna lives on.",
+      "Whether Anna's apartment has a balcony and how she describes her neighborhood.",
       "How close each home is to the city center and to the bus."
     ]
   },

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Neighbors Lina and David chat at the bus stop about Swedish seasons ('årstider') and weather. They share their favorite seasons, describe each season with simple adjectives, and explain why using 'men' and 'för'."
+    "scenario": "Neighbors Anna and Erik chat at the bus stop about Swedish seasons ('årstider') and weather. They share their favorite seasons, describe each season with simple adjectives, and explain why using 'men' and 'för'."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "They agree that every season in Sweden has something nice despite the shifting weather.",
-    "middle": "Lina and David compare spring, summer, autumn, and winter using predicate and indefinite adjectives, linking preferences with 'för' and contrasts with 'men'.",
-    "opening": "Lina and David chat while waiting at the bus stop and comment on the day's weather and which season they prefer.",
+    "middle": "Anna and Erik compare spring, summer, autumn, and winter using predicate and indefinite adjectives, linking preferences with 'för' and contrasts with 'men'.",
+    "opening": "Anna and Erik chat while waiting at the bus stop and comment on the day's weather and which season they prefer.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which Swedish season is Lina's favorite and the reason she gives with 'för'",
-      "What David likes and dislikes about the other seasons using 'men'",
+      "Which Swedish season is Anna's favorite and the reason she gives with 'för'",
+      "What Erik likes and dislikes about the other seasons using 'men'",
       "How the weather influences when they enjoy taking walks outdoors"
     ]
   },

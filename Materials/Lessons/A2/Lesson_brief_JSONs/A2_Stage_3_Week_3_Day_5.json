@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Hanna visits a Swedish clothing store and talks to store clerk David about returning or exchanging a sweater she bought on sale, discussing receipts, öppet köp, store credit, and consumer rights."
+    "scenario": "Anna visits a Swedish clothing store and talks to store clerk Erik about returning or exchanging a sweater she bought on sale, discussing receipts, öppet köp, store credit, and consumer rights."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna decides between exchanging for a different size or taking store credit, thanks David for explaining the store policy clearly, and leaves satisfied.",
-    "middle": "David checks whether Hanna still has the receipt, explains the difference between öppet köp, bytesrätt, and tillgodokvitto using får, kan, and måste, and clarifies a consumer's right to complain about a faulty item.",
-    "opening": "Hanna approaches the counter at a clothing store in Sweden, greets David, and explains that she bought a sweater there last week and would like to exchange or return it.",
+    "ending": "Anna decides between exchanging for a different size or taking store credit, thanks Erik for explaining the store policy clearly, and leaves satisfied.",
+    "middle": "Erik checks whether Anna still has the receipt, explains the difference between öppet köp, bytesrätt, and tillgodokvitto using får, kan, and måste, and clarifies a consumer's right to complain about a faulty item.",
+    "opening": "Anna approaches the counter at a clothing store in Sweden, greets Erik, and explains that she bought a sweater there last week and would like to exchange or return it.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -76,9 +76,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Hanna wants to return or exchange the sweater she bought last week",
-      "What store rules David explains about receipts (kvitto), öppet köp, and store credit (tillgodokvitto)",
-      "What Hanna decides to do in the end after hearing her options as a consumer"
+      "Why Anna wants to return or exchange the sweater she bought last week",
+      "What store rules Erik explains about receipts (kvitto), öppet köp, and store credit (tillgodokvitto)",
+      "What Anna decides to do in the end after hearing her options as a consumer"
     ]
   },
   "translation_quiz": {

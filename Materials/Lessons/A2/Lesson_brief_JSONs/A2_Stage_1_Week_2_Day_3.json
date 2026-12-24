@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Maria shows her friend Johan around her apartment for the first time, pointing out the sofa, table, chair, bed, and cabinet and explaining where each piece of furniture stands."
+    "scenario": "Anna shows her friend Erik around her apartment for the first time, pointing out the sofa, table, chair, bed, and cabinet and explaining where each piece of furniture stands."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Johan compliments the apartment and Maria invites him to sit down in the kitchen or living room.",
-    "middle": "Maria walks Johan through the living room and bedroom, introducing each item in the indefinite form and then referring to it in the definite form with i, på, or bredvid.",
-    "opening": "Maria welcomes her friend Johan at the door and starts showing him around her apartment.",
+    "ending": "Erik compliments the apartment and Anna invites him to sit down in the kitchen or living room.",
+    "middle": "Anna walks Erik through the living room and bedroom, introducing each item in the indefinite form and then referring to it in the definite form with i, på, or bredvid.",
+    "opening": "Anna welcomes her friend Erik at the door and starts showing him around her apartment.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which furniture items Maria points out in the living room and where each one stands.",
+      "Which furniture items Anna points out in the living room and where each one stands.",
       "Where the bed and the cabinet are placed inside the bedroom.",
-      "Which item Johan asks about that is located in a different room than expected."
+      "Which item Erik asks about that is located in a different room than expected."
     ]
   },
   "translation_quiz": {

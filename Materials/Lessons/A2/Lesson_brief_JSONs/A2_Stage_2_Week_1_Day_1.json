@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Erik and Karim are coworkers taking a coffee break in the office kitchen in June. Karim is spending his first summer in Sweden and asks Erik what people normally do on Midsommar, what food they eat, and what greeting to use with colleagues."
+    "scenario": "Erik and Anna are coworkers taking a coffee break in the office kitchen in June. Anna is spending her first summer in Sweden and asks Erik what people normally do on Midsommar, what food they eat, and what greeting to use with colleagues."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,9 +68,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim thanks Erik for the clear explanation, shares his own weekend plan, and they exchange warm Midsummer greetings before heading back to work.",
-    "middle": "Erik describes typical Midsommar customs step by step with impersonal man—picking flowers, dancing, singing traditional songs, and eating classic summer foods—while Karim asks brief follow-up questions.",
-    "opening": "In the office break room in mid-June, Karim notices everyone talking about the upcoming Friday and asks Erik how people in Sweden celebrate Midsommar.",
+    "ending": "Anna thanks Erik for the clear explanation, shares her own weekend plan, and they exchange warm Midsummer greetings before heading back to work.",
+    "middle": "Erik describes typical Midsommar customs step by step with impersonal man—picking flowers, dancing, singing traditional songs, and eating classic summer foods—while Anna asks brief follow-up questions.",
+    "opening": "In the office break room in mid-June, Anna notices everyone talking about the upcoming Friday and asks Erik how people in Sweden celebrate Midsommar.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,

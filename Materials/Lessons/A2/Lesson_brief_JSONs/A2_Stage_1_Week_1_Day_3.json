@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Erik and Lina chat in the break room during Lina's first week at a workplace in Göteborg. Erik checks basic facts about where Lina lives, which languages she speaks, and whether she works full time, and Lina confirms or politely corrects him using inte."
+    "scenario": "Erik and Anna chat in the break room during Anna's first week at a workplace in Göteborg. Erik checks basic facts about where Anna lives, which languages she speaks, and whether she works full time, and Anna confirms or politely corrects him using inte."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Erik confirms what he now knows about Lina's schedule and they head back to work.",
-    "middle": "Erik checks her languages, native language, and work schedule; Lina uses inte after the verb to correct wrong guesses and clarify that she works part time and studies Swedish.",
-    "opening": "Erik welcomes Lina in the break room and asks a couple of friendly yes/no questions about where she lives.",
+    "ending": "Erik confirms what he now knows about Anna's schedule and they head back to work.",
+    "middle": "Erik checks her languages, native language, and work schedule; Anna uses inte after the verb to correct wrong guesses and clarify that she works part time and studies Swedish.",
+    "opening": "Erik welcomes Anna in the break room and asks a couple of friendly yes/no questions about where she lives.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify which city Lina actually lives in versus the city Erik assumes.",
-      "Determine which languages Lina speaks and which language she does not speak.",
-      "Clarify Lina's work schedule and what else she does during the week."
+      "Identify which city Anna actually lives in versus the city Erik assumes.",
+      "Determine which languages Anna speaks and which language she does not speak.",
+      "Clarify Anna's work schedule and what else she does during the week."
     ]
   },
   "translation_quiz": {

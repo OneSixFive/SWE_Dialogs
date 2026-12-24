@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Nora calls her sick colleague and friend Filip in the afternoon to check in on his recovery, suggest simple home care like resting and drinking warm tea, and offer help with shopping if he is too tired to go out."
+    "scenario": "Anna calls her sick colleague and friend Erik in the afternoon to check in on his recovery, suggest simple home care like resting and drinking warm tea, and offer help with shopping if he is too tired to go out."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Filip thanks Nora for calling and offering help, and Nora wishes him a good recovery with krya på dig.",
-    "middle": "Filip describes his lingering symptoms; Nora suggests resting and drinking warm tea using tycker att + modal and offers to pick up groceries if he cannot go out (om + inte).",
-    "opening": "Nora calls her sick friend and colleague Filip in the afternoon to check how he is feeling today.",
+    "ending": "Erik thanks Anna for calling and offering help, and Anna wishes him a good recovery with krya på dig.",
+    "middle": "Erik describes his lingering symptoms; Anna suggests resting and drinking warm tea using tycker att + modal and offers to pick up groceries if he cannot go out (om + inte).",
+    "opening": "Anna calls her sick friend and colleague Erik in the afternoon to check how he is feeling today.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Describe how Filip is feeling today and which symptoms still bother him.",
-      "Identify the simple home-care suggestions Nora gives Filip to look after his health (vila, dricka te).",
-      "State what practical help Nora offers if Filip does not have the energy to go out (om + subordinate inte)."
+      "Describe how Erik is feeling today and which symptoms still bother him.",
+      "Identify the simple home-care suggestions Anna gives Erik to look after his health (vila, dricka te).",
+      "State what practical help Anna offers if Erik does not have the energy to go out (om + subordinate inte)."
     ]
   },
   "translation_quiz": {

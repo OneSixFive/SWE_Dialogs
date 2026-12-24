@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Nora and Filip are walking home together and discussing a real-life human-interest story from a Swedish radio feature about a newcomer and an elderly neighbor who built a close friendship and helped each other overcome difficulties."
+    "scenario": "Anna and Erik are walking home together and discussing a real-life human-interest story from a Swedish radio feature about a newcomer and an elderly neighbor who built a close friendship and helped each other overcome difficulties."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Filip says the story inspired him to say hello more often to neighbors in his own building, and Nora offers to share the podcast episode with him tonight.",
-    "middle": "Nora retells how the neighbor noticed someone's loneliness, how both people showed courage through difficulties, and how their friendship grew, while Filip reacts and asks questions.",
-    "opening": "On the walk home, Nora tells Filip about a moving real-life human-interest story she heard on Swedish radio about an unexpected friendship between two neighbors.",
+    "ending": "Erik says the story inspired him to say hello more often to neighbors in his own building, and Anna offers to share the podcast episode with him tonight.",
+    "middle": "Anna retells how the neighbor noticed someone's loneliness, how both people showed courage through difficulties, and how their friendship grew, while Erik reacts and asks questions.",
+    "opening": "On the walk home, Anna tells Erik about a moving real-life human-interest story she heard on Swedish radio about an unexpected friendship between two neighbors.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,7 +77,7 @@
     "focus": [
       "What the main person in the story noticed (märkte) about their elderly neighbor.",
       "What difficulties the people in the story faced and how they showed courage (mod).",
-      "Why Nora and Filip found the human-interest story moving (rörande) and how they reacted to the ending."
+      "Why Anna and Erik found the human-interest story moving (rörande) and how they reacted to the ending."
     ]
   },
   "translation_quiz": {

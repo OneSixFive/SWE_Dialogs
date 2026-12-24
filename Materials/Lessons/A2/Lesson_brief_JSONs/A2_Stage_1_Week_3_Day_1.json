@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Lina and Omar are adult SFI classmates taking a short coffee break together. They look at a simple family tree worksheet (ett familjeträd) and tell each other about their parents, siblings, and relatives, including their names and where they live."
+    "scenario": "Anna and Erik are adult SFI classmates taking a short coffee break together. They look at a simple family tree worksheet (ett familjeträd) and tell each other about their parents, siblings, and relatives, including their names and where they live."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -68,8 +68,8 @@
   },
   "dialogue_shape": {
     "ending": "Both speakers briefly summarize how nice it is to know about each other's families and wrap up before class resumes.",
-    "middle": "Lina and Omar take turns pointing to relatives on their family trees, naming parents, siblings, and grandparents, stating where they live, and asking simple follow-up questions.",
-    "opening": "Lina and Omar greet each other during an SFI break and introduce their family tree worksheets.",
+    "middle": "Anna and Erik take turns pointing to relatives on their family trees, naming parents, siblings, and grandparents, stating where they live, and asking simple follow-up questions.",
+    "opening": "Anna and Erik greet each other during an SFI break and introduce their family tree worksheets.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -78,7 +78,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify which family members and relatives appear in Lina's and Omar's family trees.",
+      "Identify which family members and relatives appear in Anna's and Erik's family trees.",
       "Determine where specific parents, siblings, or grandparents live.",
       "Confirm how many siblings or relatives each speaker has."
     ]

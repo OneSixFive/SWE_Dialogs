@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "Neighbors Erik and Sara chat in their apartment courtyard on Friday afternoon, reviewing Stage 1 themes: daily routines, family, home, and 'fredagsmys' habits using 'och', 'men', 'eller', 'så', and 'för'."
+    "scenario": "Neighbors Erik and Anna chat in their apartment courtyard on Friday afternoon, reviewing Stage 1 themes: daily routines, family, home, and 'fredagsmys' habits using 'och', 'men', 'eller', 'så', and 'för'."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,7 +69,7 @@
   "dialogue_shape": {
     "ending": "They wrap up their chat by wishing each other a cozy, restful Friday evening at home.",
     "middle": "They compare weekday work, family life, apartments, and Friday habits by combining 'och', 'men', 'eller', 'så', and 'för' with Stage 1 possessives and adjectives.",
-    "opening": "Erik and Sara meet in the courtyard of their apartment building on Friday afternoon and talk about their week and home life.",
+    "opening": "Erik and Anna meet in the courtyard of their apartment building on Friday afternoon and talk about their week and home life.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 0,
@@ -78,7 +78,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How Erik and Sara describe their families and homes using Stage 1 nouns, possessives, and adjectives",
+      "How Erik and Anna describe their families and homes using Stage 1 nouns, possessives, and adjectives",
       "How their weekday routines contrast with their Friday and weekend habits",
       "What consequences and reasons they give with 'så' and 'för' about their fredagsmys routines"
     ]

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "During a morning coffee break at their office, Sara and Erik talk about how they feel today and why two of their coworkers are home sick with different symptoms."
+    "scenario": "During a morning coffee break at their office, Anna and Erik talk about how they feel today and why two of their coworkers are home sick with different symptoms."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sara wishes Erik a smooth rest of the workday and hopes their sick coworkers feel better soon.",
+    "ending": "Anna wishes Erik a smooth rest of the workday and hopes their sick coworkers feel better soon.",
     "middle": "They compare symptoms across themselves and two absent colleagues, giving clear reasons with eftersom for how each person feels.",
-    "opening": "Sara and Erik greet each other during a morning coffee break and ask how everyone in the office is feeling today.",
+    "opening": "Anna and Erik greet each other during a morning coffee break and ask how everyone in the office is feeling today.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,

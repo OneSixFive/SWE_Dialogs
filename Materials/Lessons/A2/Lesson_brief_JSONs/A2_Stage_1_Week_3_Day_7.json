@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2 review",
-    "scenario": "Emma and Amir are friends catching up over coffee. They introduce several family members—covering relationships, personality traits, and appearance—and describe each relative's apartment or house and favorite rooms, recycling Week 2 housing vocabulary alongside all Week 3 grammar."
+    "scenario": "Anna and Erik are friends catching up over coffee. They introduce several family members—covering relationships, personality traits, and appearance—and describe each relative's apartment or house and favorite rooms, recycling Week 2 housing vocabulary alongside all Week 3 grammar."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Emma and Amir wrap up their coffee chat by mentioning an upcoming family visit and agreeing to meet again soon.",
-    "middle": "Emma and Amir take turns introducing several relatives, describing their traits and homes (kitchen, living room, balcony), asking questions with din/dina, and comparing living situations with hans, hennes, vår, deras, and s-genitives.",
-    "opening": "Emma and Amir meet for coffee and start catching up on their families and relatives' homes.",
+    "ending": "Anna and Erik wrap up their coffee chat by mentioning an upcoming family visit and agreeing to meet again soon.",
+    "middle": "Anna and Erik take turns introducing several relatives, describing their traits and homes (kitchen, living room, balcony), asking questions with din/dina, and comparing living situations with hans, hennes, vår, deras, and s-genitives.",
+    "opening": "Anna and Erik meet for coffee and start catching up on their families and relatives' homes.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 0,

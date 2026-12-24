@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ review",
-    "scenario": "Elin and Samir are SFI Kurs C classmates rehearsing a structured speaking discussion after class, taking turns arguing pros and cons about everyday exercise for good health and mobile phone rules in daily life and school."
+    "scenario": "Anna and Erik are SFI Kurs C classmates rehearsing a structured speaking discussion after class, taking turns arguing pros and cons about everyday exercise for good health and mobile phone rules in daily life and school."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,7 +69,7 @@
   "dialogue_shape": {
     "ending": "They give each other encouraging feedback on presenting clear arguments with patience and feel confident about next week's SFI class discussion.",
     "middle": "They take turns building structured arguments on exercise/health and mobile phones, weaving together Enligt min mening, Jag anser att, Å ena sidan... å andra sidan, Det beror på, and bisatser (eftersom, för att, när, om, att) with subordinate inte.",
-    "opening": "Elin and Samir meet after school to rehearse for an SFI C speaking discussion (en argumentation), choosing everyday exercise and mobile phone rules as their two practice topics.",
+    "opening": "Anna and Erik meet after school to rehearse for an SFI C speaking discussion (en argumentation), choosing everyday exercise and mobile phone rules as their two practice topics.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -78,8 +78,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What main argument (argument) Elin gives for combining everyday exercise (vardagsmotion) with healthy daily habits (hälsosam).",
-      "How Samir uses Å ena sidan... å andra sidan and Det beror på to evaluate mobile phones in daily life and teaching (undervisning).",
+      "What main argument (argument) Anna gives for combining everyday exercise (vardagsmotion) with healthy daily habits (hälsosam).",
+      "How Erik uses Å ena sidan... å andra sidan and Det beror på to evaluate mobile phones in daily life and teaching (undervisning).",
       "What both classmates agree helps make a spoken argumentation in Swedish clear and calm (tålamod and concrete reasons)."
     ]
   },

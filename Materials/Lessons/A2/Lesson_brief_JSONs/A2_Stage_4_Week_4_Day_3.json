@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Maria and Omar sit in a study room practicing the paired discussion for the SFI Kurs C speaking test on what matters most in everyday life: family, friends, and free time. Maria highlights family support and quiet evening rest, while Omar emphasizes close friends and active free time; they react to each other's points, agree partly, and ask follow-up questions."
+    "scenario": "Anna and Erik sit in a study room practicing the paired discussion for the SFI Kurs C speaking test on what matters most in everyday life: family, friends, and free time. Anna highlights family support and quiet evening rest, while Erik emphasizes close friends and active free time; they react to each other's points, agree partly, and ask follow-up questions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Maria and Omar reach a shared conclusion that a healthy balance between social time and personal rest matters most, and wrap up their practice discussion positively.",
-    "middle": "Maria agrees partly, adds her own view on family and quiet rest, and both compare how they make room for family, friends, and free time during a busy week.",
-    "opening": "Maria opens the discussion by asking Omar what he thinks is most important in everyday life, and Omar shares his first priority with a short reason.",
+    "ending": "Anna and Erik reach a shared conclusion that a healthy balance between social time and personal rest matters most, and wrap up their practice discussion positively.",
+    "middle": "Anna agrees partly, adds her own view on family and quiet rest, and both compare how they make room for family, friends, and free time during a busy week.",
+    "opening": "Anna opens the discussion by asking Erik what he thinks is most important in everyday life, and Erik shares his first priority with a short reason.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What Maria says is most important in her everyday life and why",
-      "What Omar values most about close friends and active free time",
-      "What shared conclusion Maria and Omar reach about everyday priorities"
+      "What Anna says is most important in her everyday life and why",
+      "What Erik values most about close friends and active free time",
+      "What shared conclusion Anna and Erik reach about everyday priorities"
     ]
   },
   "translation_quiz": {

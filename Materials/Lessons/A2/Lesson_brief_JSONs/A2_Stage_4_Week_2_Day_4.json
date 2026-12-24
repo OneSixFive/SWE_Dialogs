@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "Lina and Omar are talking over morning coffee at work about a short local news article Lina read about the municipality launching a new early-morning bus line to the hospital after residents asked for better connections."
+    "scenario": "Anna and Erik are talking over morning coffee at work about a short local news article Anna read about the municipality launching a new early-morning bus line to the hospital after residents asked for better connections."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "kommun",
       "invånare"
     ],
-    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally across Lina's summary and Omar's follow-up questions.",
+    "desired_presence": "Use at least 7 active words and 4 useful chunks naturally across Anna's summary and Erik's follow-up questions.",
     "theme": "Everyday local news and summarizing an article",
     "useful_chunks": [
       "Såg du nyheten om...?",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Omar says the new early bus will make his morning commute much easier, and Lina promises to send him the link to the full article after their coffee break.",
-    "middle": "Lina summarizes the main event and background in active preteritum and present perfect while Omar asks clarifying questions about what happened and when the change starts.",
-    "opening": "Over morning coffee in the workplace kitchen, Lina asks Omar if he saw a local news item in the morning paper and mentions its headline.",
+    "ending": "Erik says the new early bus will make his morning commute much easier, and Anna promises to send him the link to the full article after their coffee break.",
+    "middle": "Anna summarizes the main event and background in active preteritum and present perfect while Erik asks clarifying questions about what happened and when the change starts.",
+    "opening": "Over morning coffee in the workplace kitchen, Anna asks Erik if he saw a local news item in the morning paper and mentions its headline.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,

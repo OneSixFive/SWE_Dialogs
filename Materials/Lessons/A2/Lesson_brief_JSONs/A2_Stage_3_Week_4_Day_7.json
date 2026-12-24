@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ review",
-    "scenario": "Nadia meets with a study and career counselor, Henrik, at the adult education center. She summarizes her past education and work experience, describes her personal traits and why she wants to change jobs, and plans concrete next steps for her studies, job applications, and future employment in Sweden."
+    "scenario": "Anna meets with a study and career counselor, Erik, at the adult education center. She summarizes her past education and work experience, describes her personal traits and why she wants to change jobs, and plans concrete next steps for her studies, job applications, and future employment in Sweden."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "framtidsplaner",
       "byta jobb"
     ],
-    "desired_presence": "Recycle key work, study, and career vocabulary from across the week as Nadia moves smoothly from past background to future plans.",
+    "desired_presence": "Recycle key work, study, and career vocabulary from across the week as Anna moves smoothly from past background to future plans.",
     "theme": "Career counseling capstone: work history, traits, applications, and future plans",
     "useful_chunks": [
       "När jag bodde i mitt hemland, jobbade jag med...",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "They agree on a concrete two-step plan for the coming term and set a follow-up meeting after Nadia sends her next application.",
-    "middle": "Nadia links her past work history (preteritum/perfekt) and personal strengths to her reasons for changing jobs, while Henrik offers realistic advice on applications, interviews, and internships using fronted Om- and Eftersom-clauses.",
-    "opening": "Henrik welcomes Nadia to the career counseling meeting and asks her to summarize her past education and work experience.",
+    "ending": "They agree on a concrete two-step plan for the coming term and set a follow-up meeting after Anna sends her next application.",
+    "middle": "Anna links her past work history (preteritum/perfekt) and personal strengths to her reasons for changing jobs, while Erik offers realistic advice on applications, interviews, and internships using fronted Om- and Eftersom-clauses.",
+    "opening": "Erik welcomes Anna to the career counseling meeting and asks her to summarize her past education and work experience.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 0,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "What past education and work experience Nadia brings from her home country and Sweden",
-      "Which personal traits and reasons Nadia gives for wanting to change jobs",
-      "What concrete next steps Henrik and Nadia agree on for her studies and job applications"
+      "What past education and work experience Anna brings from her home country and Sweden",
+      "Which personal traits and reasons Anna gives for wanting to change jobs",
+      "What concrete next steps Erik and Anna agree on for her studies and job applications"
     ]
   },
   "translation_quiz": {

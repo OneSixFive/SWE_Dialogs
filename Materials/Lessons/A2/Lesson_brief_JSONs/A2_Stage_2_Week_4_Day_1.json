@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Anna and Karim are adult SFI Kurs C classmates chatting over coffee during a break at school. Karim studied late last night and still forgot several words, so Anna shares practical study tips about taking short breaks, repeating words, taking notes, and sleeping well, using tycka to express her opinions."
+    "scenario": "Anna and Erik are adult SFI Kurs C classmates chatting over coffee during a break at school. Erik studied late last night and still forgot several words, so Anna shares practical study tips about taking short breaks, repeating words, taking notes, and sleeping well, using tycka to express her opinions."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -65,9 +65,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim thanks Anna for the practical advice, picks one tip to try tonight, and they head back to class.",
-    "middle": "Anna shares her opinions on effective study habits—taking short breaks, repeating words daily, and getting enough sleep—while Karim reacts and compares them with his own routine.",
-    "opening": "Anna and Karim meet during a coffee break at SFI and Karim mentions that he feels tired after studying late last night.",
+    "ending": "Erik thanks Anna for the practical advice, picks one tip to try tonight, and they head back to class.",
+    "middle": "Anna shares her opinions on effective study habits—taking short breaks, repeating words daily, and getting enough sleep—while Erik reacts and compares them with his own routine.",
+    "opening": "Anna and Erik meet during a coffee break at SFI and Erik mentions that he feels tired after studying late last night.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   "comprehension_questions": {
     "focus": [
       "Identify which specific study habits Anna recommends to help remember new Swedish words.",
-      "Check what Karim finds difficult about studying late in the evening and what he decides to test next.",
+      "Check what Erik finds difficult about studying late in the evening and what he decides to test next.",
       "Recognize why both speakers agree that short breaks and good sleep make studying more effective."
     ]
   },

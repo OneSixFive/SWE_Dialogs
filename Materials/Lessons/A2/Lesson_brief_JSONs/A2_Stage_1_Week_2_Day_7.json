@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+ review",
-    "scenario": "New SFI classmates Sofia and Ali chat during a break about where and how they live, describing their homes, rooms, basic furniture, nearby bus stop, and everyday routines at home."
+    "scenario": "New SFI classmates Anna and Erik chat during a break about where and how they live, describing their homes, rooms, basic furniture, nearby bus stop, and everyday routines at home."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -69,9 +69,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Sofia and Ali note something they have in common about their homes or routines and head back to class together.",
-    "middle": "Sofia and Ali take turns describing their homes, rooms, furniture, nearby bus/shop, and everyday routines in the kitchen, living room, and laundry room using short present-tense main clauses.",
-    "opening": "New SFI classmates Sofia and Ali sit down together during a class break and ask each other where and how they live.",
+    "ending": "Anna and Erik note something they have in common about their homes or routines and head back to class together.",
+    "middle": "Anna and Erik take turns describing their homes, rooms, furniture, nearby bus/shop, and everyday routines in the kitchen, living room, and laundry room using short present-tense main clauses.",
+    "opening": "New SFI classmates Anna and Erik sit down together during a class break and ask each other where and how they live.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 0,

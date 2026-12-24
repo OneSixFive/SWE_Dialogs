@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Sara and Erik chat in the workplace kitchen about an upcoming team day and a small change in their weekly schedule. When Erik speaks quickly and uses an expression Sara does not catch, Sara politely asks him to repeat and clarify what he means, checks that she understood correctly, and asks for Erik's opinion to keep the conversation moving naturally."
+    "scenario": "Anna and Erik chat in the workplace kitchen about an upcoming team day and a small change in their weekly schedule. When Erik speaks quickly and uses an expression Anna does not catch, Anna politely asks him to repeat and clarify what he means, checks that she understood correctly, and asks for Erik's opinion to keep the conversation moving naturally."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Both agree that the plan is clear and sounds positive, and Sara thanks Erik for explaining clearly before they return to work.",
-    "middle": "Sara politely asks Erik to repeat and explain what he means, paraphrases his explanation to check understanding, and asks follow-up questions about his opinion to keep the dialogue balanced.",
-    "opening": "Erik tells Sara in the break room about an upcoming team activity and a small schedule change, speaking quickly enough that Sara misses an important part.",
+    "ending": "Both agree that the plan is clear and sounds positive, and Anna thanks Erik for explaining clearly before they return to work.",
+    "middle": "Anna politely asks Erik to repeat and explain what he means, paraphrases his explanation to check understanding, and asks follow-up questions about his opinion to keep the dialogue balanced.",
+    "opening": "Erik tells Anna in the break room about an upcoming team activity and a small schedule change, speaking quickly enough that Anna misses an important part.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,8 +77,8 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which detail or phrase Sara did not catch at first during Erik's update",
-      "How Erik explained his point more clearly and how Sara confirmed she understood",
+      "Which detail or phrase Anna did not catch at first during Erik's update",
+      "How Erik explained his point more clearly and how Anna confirmed she understood",
       "What Erik thinks about the planned team day and routine change"
     ]
   },

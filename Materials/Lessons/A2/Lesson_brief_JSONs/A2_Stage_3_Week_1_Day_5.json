@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Hanna visits her local apotek after seeing a doctor and speaks with pharmacist David to pick up prescription medicine, buy painkillers and nasal spray, and clarify how to take them."
+    "scenario": "Anna visits her local apotek after seeing a doctor and speaks with pharmacist Erik to pick up prescription medicine, buy painkillers and nasal spray, and clarify how to take them."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,9 +67,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Hanna confirms she understands the dosage instructions, pays for her items, and thanks David.",
-    "middle": "David checks Hanna's legitimation for the prescription, Hanna asks for värktabletter and nässpray using för att-clauses, and David gives clear dosage and follow-up advice with om.",
-    "opening": "Hanna greets pharmacist David at the apotek counter and explains that she is there because she has a prescription from her doctor.",
+    "ending": "Anna confirms she understands the dosage instructions, pays for her items, and thanks Erik.",
+    "middle": "Erik checks Anna's legitimation for the prescription, Anna asks for värktabletter and nässpray using för att-clauses, and Erik gives clear dosage and follow-up advice with om.",
+    "opening": "Anna greets pharmacist Erik at the apotek counter and explains that she is there because she has a prescription from her doctor.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -78,9 +78,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify what Hanna picks up on prescription and what document pharmacist David asks to see.",
-      "Explain which over-the-counter items Hanna buys and why she needs them (för att-clauses).",
-      "State how Hanna should take the medicine and when she must contact vårdcentralen (om + subordinate inte)."
+      "Identify what Anna picks up on prescription and what document pharmacist Erik asks to see.",
+      "Explain which over-the-counter items Anna buys and why she needs them (för att-clauses).",
+      "State how Anna should take the medicine and when she must contact vårdcentralen (om + subordinate inte)."
     ]
   },
   "translation_quiz": {

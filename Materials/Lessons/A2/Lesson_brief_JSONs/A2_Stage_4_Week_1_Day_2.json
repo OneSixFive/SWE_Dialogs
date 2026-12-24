@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ consolidation",
-    "scenario": "After listening to a hostel's answering machine message, Karim speaks with staff member Maria to confirm his booking, double-check reception opening hours and the address, ask about the door code, and clarify the cancellation rules."
+    "scenario": "After listening to a hostel's answering machine message, Erik speaks with staff member Anna to confirm his booking, double-check reception opening hours and the address, ask about the door code, and clarify the cancellation rules."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -64,18 +64,18 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim repeats the key details to make sure everything is right and thanks Maria for confirming the booking.",
-    "middle": "Karim checks reception opening hours, confirms the street address and door code, and asks how free cancellation works if plans change.",
-    "opening": "Karim greets receptionist Maria and explains that he listened to the answering machine and wants to confirm a few booking details.",
+    "ending": "Erik repeats the key details to make sure everything is right and thanks Anna for confirming the booking.",
+    "middle": "Erik checks reception opening hours, confirms the street address and door code, and asks how free cancellation works if plans change.",
+    "opening": "Erik greets receptionist Anna and explains that he listened to the answering machine and wants to confirm a few booking details.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
-      "repetition": "Reinforce practical service details (times, address, cancellation deadline) by having Karim verify Maria's answers."
+      "repetition": "Reinforce practical service details (times, address, cancellation deadline) by having Erik verify Anna's answers."
     }
   },
   "comprehension_questions": {
     "focus": [
-      "What Karim already heard on the hostel's answering machine and which code he needs to enter",
+      "What Erik already heard on the hostel's answering machine and which code he needs to enter",
       "The reception opening hours and what guests must do if they arrive late",
       "The exact street address and the rules for cancelling a booking free of charge"
     ]

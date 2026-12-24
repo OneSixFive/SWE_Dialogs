@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+",
-    "scenario": "Lina meets her friend Johan at a café because she wants to change jobs and is writing a new application. Johan asks why she wants to switch, looks at the job ad with her, and gives practical tips on how to prepare for a job interview."
+    "scenario": "Anna meets her friend Erik at a café because she wants to change jobs and is writing a new application. Erik asks why she wants to switch, looks at the job ad with her, and gives practical tips on how to prepare for a job interview."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -53,7 +53,7 @@
       "förbereda sig",
       "erfarenhet"
     ],
-    "desired_presence": "Use the job-search vocabulary naturally as Lina and Johan go over the ad, the application, and interview prep.",
+    "desired_presence": "Use the job-search vocabulary naturally as Anna and Erik go over the ad, the application, and interview prep.",
     "theme": "Job applications, interviews, and changing jobs",
     "useful_chunks": [
       "Eftersom jag vill byta jobb, tittar jag på nya annonser nu.",
@@ -64,9 +64,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Johan offers to read through her application and practice interview questions with her before she sends it.",
+    "ending": "Erik offers to read through her application and practice interview questions with her before she sends it.",
     "middle": "They discuss what to write in her CV and cover letter, using fronted Eftersom- and Om-clauses to give reasons, weigh real conditions, and plan how to prepare for an interview.",
-    "opening": "Lina tells Johan she found an interesting job ad and explains why she wants to change jobs.",
+    "opening": "Anna tells Erik she found an interesting job ad and explains why she wants to change jobs.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -75,9 +75,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Why Lina wants to change jobs and what kind of job ad caught her attention",
-      "What Lina plans to include in her CV and cover letter",
-      "How Johan offers to help her prepare if she gets an interview"
+      "Why Anna wants to change jobs and what kind of job ad caught her attention",
+      "What Anna plans to include in her CV and cover letter",
+      "How Erik offers to help her prepare if she gets an interview"
     ]
   },
   "translation_quiz": {

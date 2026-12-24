@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "Over coffee at a community center, Karim—who recently moved to Sweden—asks his neighbor Anna how the Swedish school system works for children and adults, from förskola and grundskola to gymnasium, sfi, and vuxenutbildning."
+    "scenario": "Over coffee at a community center, Erik—who recently moved to Sweden—asks his neighbor Anna how the Swedish school system works for children and adults, from förskola and grundskola to gymnasium, sfi, and vuxenutbildning."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Karim summarizes the Swedish education path that fits his family and his own study plans, and Anna encourages him to apply.",
-    "middle": "Anna explains how förskola, grundskola, gymnasium, and vuxenutbildning work using fronted place and time expressions with V2 inversion, while Karim asks practical follow-up questions.",
-    "opening": "Anna and Karim chat over coffee at a local community center, where Karim asks how school and adult education work in Sweden.",
+    "ending": "Erik summarizes the Swedish education path that fits his family and his own study plans, and Anna encourages him to apply.",
+    "middle": "Anna explains how förskola, grundskola, gymnasium, and vuxenutbildning work using fronted place and time expressions with V2 inversion, while Erik asks practical follow-up questions.",
+    "opening": "Anna and Erik chat over coffee at a local community center, where Erik asks how school and adult education work in Sweden.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
     "focus": [
       "The progression from förskola to grundskola and gymnasium in Sweden",
       "Which study options exist for adults such as sfi and vuxenutbildning",
-      "What Karim plans to study next and why it fits his goals"
+      "What Erik plans to study next and why it fits his goals"
     ]
   },
   "translation_quiz": {

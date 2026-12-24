@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2+ SFI C capstone",
-    "scenario": "Hanna calls Johan on a weekday afternoon because her dentist moved her appointment and she also needs to pick up a package before the shop closes. She explains why their original plan does not work, negotiates a new time to meet, and once they agree on a solution, they briefly share their opinions about busy weekday schedules and online rebooking."
+    "scenario": "Anna calls Erik on a weekday afternoon because her dentist moved her appointment and she also needs to pick up a package before the shop closes. She explains why their original plan does not work, negotiates a new time to meet, and once they agree on a solution, they briefly share their opinions about busy weekday schedules and online rebooking."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -67,8 +67,8 @@
   },
   "dialogue_shape": {
     "ending": "Once the new plan is confirmed, they briefly share their opinions on busy weekday afternoons and how convenient digital rebooking is, then say goodbye.",
-    "middle": "Johan responds calmly, checks his schedule, and the two negotiate an alternative day and time until they find a solution that works for both.",
-    "opening": "Hanna greets Johan on the phone, apologizes briefly, and explains that she has to change their evening plan because of a moved appointment and an errand before closing time.",
+    "middle": "Erik responds calmly, checks his schedule, and the two negotiate an alternative day and time until they find a solution that works for both.",
+    "opening": "Anna greets Erik on the phone, apologizes briefly, and explains that she has to change their evening plan because of a moved appointment and an errand before closing time.",
     "target_complexity": {
       "average_sentence_length": "medium",
       "max_new_concepts": 0,
@@ -77,9 +77,9 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Which two practical obligations force Hanna to change the original evening plan",
-      "What new day and time Hanna and Johan agree on instead",
-      "What short opinion Hanna and Johan share about planning or rebooking appointments"
+      "Which two practical obligations force Anna to change the original evening plan",
+      "What new day and time Anna and Erik agree on instead",
+      "What short opinion Anna and Erik share about planning or rebooking appointments"
     ]
   },
   "translation_quiz": {

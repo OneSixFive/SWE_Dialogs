@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Nora and Filip are adult friends taking an afternoon walk in a park in Lund. They talk about their typical evening routines at home: cooking dinner, resting, calling family, reading, what they avoid doing at night, when they go to bed, and a simple plan for tomorrow evening."
+    "scenario": "Anna and Erik are adult friends taking an afternoon walk in a park in Lund. They talk about their typical evening routines at home: cooking dinner, resting, calling family, reading, what they avoid doing at night, when they go to bed, and a simple plan for tomorrow evening."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -57,7 +57,7 @@
       "hemma",
       "läsa"
     ],
-    "desired_presence": "Use all core evening routine expressions naturally as Nora and Filip compare how they unwind at home.",
+    "desired_presence": "Use all core evening routine expressions naturally as Anna and Erik compare how they unwind at home.",
     "theme": "Evening routines, dinner, and relaxing at home",
     "useful_chunks": [
       "Vad gör du på kvällen?",
@@ -70,7 +70,7 @@
   "dialogue_shape": {
     "ending": "They say goodbye as they head home to cook dinner.",
     "middle": "They compare cooking dinner, resting, reading or calling family, mention one activity they do not do in the evening, ask when they go to bed (lägger sig), and briefly mention tomorrow evening (imorgon kväll).",
-    "opening": "Nora and Filip chat during their park walk and ask what each other normally does after getting home.",
+    "opening": "Anna and Erik chat during their park walk and ask what each other normally does after getting home.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -79,7 +79,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify what Nora and Filip do for dinner and who cooks at home.",
+      "Identify what Anna and Erik do for dinner and who cooks at home.",
       "Recall how each speaker relaxes in the evening and what they do not do at night.",
       "Compare what time each speaker goes to bed and what is mentioned for tomorrow evening."
     ]

@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A1+",
-    "scenario": "Anna and Karim meet for the first time in the corridor before their SFI Kurs C class in Malmö. They introduce themselves and share their names, ages, home countries, native languages, other languages they speak, and where they live."
+    "scenario": "Anna and Erik meet for the first time in the corridor before their SFI Kurs C class in Malmö. They introduce themselves and share their names, ages, home countries, native languages, other languages they speak, and where they live."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -36,7 +36,7 @@
       "description": "Using high-frequency presens verbs (heter, är, kommer från, bor, talar) in simple SVO statements alongside core wh-questions (Vad, Varifrån, Var, Hur, Vilka) and personal pronouns jag and du.",
       "desired_presence": "Natural and frequent across the greeting and mutual introduction; both speakers ask and answer core wh-questions in presens.",
       "model_examples": [
-        "Jag heter Karim och jag kommer från Jordanien.",
+        "Jag heter Erik och jag kommer från Jordanien.",
         "Varifrån kommer du och var bor du nu?",
         "Jag är trettio år och jag talar arabiska och lite svenska."
       ],
@@ -68,7 +68,7 @@
   "dialogue_shape": {
     "ending": "Both welcome each other to the course and walk into the classroom together.",
     "middle": "They exchange information about age, home countries, native languages, and which languages they speak.",
-    "opening": "Anna greets Karim outside the classroom and introduces herself with her name and where she lives.",
+    "opening": "Anna greets Erik outside the classroom and introduces herself with her name and where she lives.",
     "target_complexity": {
       "average_sentence_length": "short",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "Identify where Karim comes from and where he currently lives.",
+      "Identify where Erik comes from and where he currently lives.",
       "Recognize which languages and native language each speaker mentions.",
       "Recall the age and basic background details Anna shares about herself."
     ]

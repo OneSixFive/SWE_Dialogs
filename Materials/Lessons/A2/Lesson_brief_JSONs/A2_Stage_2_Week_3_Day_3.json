@@ -15,7 +15,7 @@
   },
   "dialogue_task": {
     "difficulty": "A2",
-    "scenario": "During a morning break at sfi, adult classmates Maria and Omar compare their classroom routines and home study habits, talking about what they always, often, sometimes, or never do when learning Swedish."
+    "scenario": "During a morning break at sfi, adult classmates Anna and Erik compare their classroom routines and home study habits, talking about what they always, often, sometimes, or never do when learning Swedish."
   },
   "grammar_target": {
     "allowed_supporting_grammar": [
@@ -66,9 +66,9 @@
     ]
   },
   "dialogue_shape": {
-    "ending": "Maria and Omar agree on a simple study habit to practice together after class and head back into the classroom.",
+    "ending": "Anna and Erik agree on a simple study habit to practice together after class and head back into the classroom.",
     "middle": "They compare classroom habits and home study routines, alternating straight word order (Subject + Verb + Adverb) and inverted word order (Place/Time + Verb + Subject + Adverb).",
-    "opening": "During a break at sfi, classmates Maria and Omar grab coffee and talk about how they practice Swedish during lessons and at home.",
+    "opening": "During a break at sfi, classmates Anna and Erik grab coffee and talk about how they practice Swedish during lessons and at home.",
     "target_complexity": {
       "average_sentence_length": "short to medium",
       "max_new_concepts": 1,
@@ -77,7 +77,7 @@
   },
   "comprehension_questions": {
     "focus": [
-      "How Maria and Omar practice Swedish during lessons versus during school breaks",
+      "How Anna and Erik practice Swedish during lessons versus during school breaks",
       "Which study habits they do always, often, sometimes, or never",
       "What study routine they agree to try together next week"
     ]
