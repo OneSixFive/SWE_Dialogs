@@ -23,6 +23,7 @@ struct SpeakingPracticeView: View {
         payload: LessonPayload,
         lessonNumber: Int? = nil,
         generatedLesson: GeneratedLesson,
+        isPlanReady: Bool = false,
         sessionStore: LessonSessionStore
     ) {
         self.payload = payload
@@ -31,7 +32,8 @@ struct SpeakingPracticeView: View {
                 lessonID: payload.id,
                 lessonNumber: lessonNumber,
                 generatedLesson: generatedLesson,
-                lessonSynchronizer: sessionStore
+                lessonSynchronizer: sessionStore,
+                isPlanReady: isPlanReady
             )
         )
     }

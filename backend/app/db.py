@@ -1449,6 +1449,19 @@ class Database:
             ).fetchone()
         return json.loads(row["plan_json"]) if row is not None else None
 
+    def lesson_ids_with_speaking_plan(self, recipes: dict[str, str]) -> list[str]:
+        """The lessons of `{lesson_id: recipe_fingerprint}` that have a stored plan, in that order."""
+        with self._connect() as connection:
+            return [
+                lesson_id
+                for lesson_id, recipe_fingerprint in recipes.items()
+                if connection.execute(
+                    "SELECT 1 FROM speaking_plans WHERE lesson_id = ? AND recipe_fingerprint = ?",
+                    (lesson_id, recipe_fingerprint),
+                ).fetchone()
+                is not None
+            ]
+
     def latest_speaking_plan(self, *, lesson_id: str) -> dict[str, Any] | None:
         """The lesson's newest plan from any recipe."""
         with self._connect() as connection:
@@ -1889,6 +1902,23 @@ class Database:
                 (lesson_id, recipe_fingerprint),
             ).fetchone()
         return self._lesson_artifact_from_row(row) if row is not None else None
+
+    def shared_lesson_artifacts_for_recipes(self, recipes: dict[str, str]) -> list[LessonArtifact]:
+        """The shared artifacts matching `{lesson_id: recipe_fingerprint}`, in that order."""
+        artifacts = []
+        with self._connect() as connection:
+            for lesson_id, recipe_fingerprint in recipes.items():
+                row = connection.execute(
+                    """
+                    SELECT * FROM lesson_artifacts
+                    WHERE lesson_id = ? AND recipe_fingerprint = ? AND scope = 'shared'
+                        AND invalidated_at IS NULL
+                    """,
+                    (lesson_id, recipe_fingerprint),
+                ).fetchone()
+                if row is not None:
+                    artifacts.append(self._lesson_artifact_from_row(row))
+        return artifacts
 
     def get_lesson_artifact(self, artifact_id: str) -> LessonArtifact | None:
         with self._connect() as connection:

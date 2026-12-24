@@ -17,7 +17,8 @@ import kotlinx.serialization.json.put
 import java.time.Instant
 import java.time.temporal.ChronoUnit
 
-data class LessonProgress(val isCompleted: Boolean, val speakingComplete: Boolean)
+/** [hasOwnLesson] is false when the lesson was only marked done, so its session has no dialogue. */
+data class LessonProgress(val isCompleted: Boolean, val speakingComplete: Boolean, val hasOwnLesson: Boolean)
 
 /**
  * Per-lesson progress from the server's lesson-session summaries. Server-first:
@@ -26,6 +27,19 @@ data class LessonProgress(val isCompleted: Boolean, val speakingComplete: Boolea
 class LessonProgressRepository(private val backend: BackendClient) {
     private val _progress = MutableStateFlow<Map<String, LessonProgress>>(emptyMap())
     val progress: StateFlow<Map<String, LessonProgress>> = _progress.asStateFlow()
+
+    private var isLoaded = false
+
+    /** Whether the learner has an own version of the lesson on the server; null until that is known. */
+    fun hasOwnLesson(lessonId: String): Boolean? =
+        if (isLoaded) _progress.value[lessonId]?.hasOwnLesson == true else null
+
+    fun markHasOwnLesson(lessonId: String) {
+        _progress.update { current ->
+            val known = current[lessonId] ?: LessonProgress(isCompleted = false, speakingComplete = false, hasOwnLesson = true)
+            current + (lessonId to known.copy(hasOwnLesson = true))
+        }
+    }
 
     suspend fun refresh() {
         val response: JsonObject = backend.get(
@@ -38,11 +52,14 @@ class LessonProgressRepository(private val backend: BackendClient) {
                 isCompleted = session["is_completed"]?.jsonPrimitive?.booleanOrNull == true ||
                     session["status"]?.jsonPrimitive?.content == "completed",
                 speakingComplete = session["has_speaking_complete"]?.jsonPrimitive?.booleanOrNull == true,
+                hasOwnLesson = session["has_generated_lesson"]?.jsonPrimitive?.booleanOrNull ?: true,
             )
         }
+        isLoaded = true
     }
 
     fun clear() {
+        isLoaded = false
         _progress.value = emptyMap()
     }
 
@@ -53,7 +70,9 @@ class LessonProgressRepository(private val backend: BackendClient) {
     suspend fun markCompleted(lessonIds: List<String>) {
         if (lessonIds.isEmpty()) return
         _progress.update { current ->
-            current + lessonIds.associateWith { LessonProgress(true, current[it]?.speakingComplete == true) }
+            current + lessonIds.associateWith {
+                LessonProgress(true, current[it]?.speakingComplete == true, current[it]?.hasOwnLesson == true)
+            }
         }
         try {
             val body = buildJsonObject {

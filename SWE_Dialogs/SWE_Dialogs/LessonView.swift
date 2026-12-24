@@ -8,6 +8,7 @@ struct LessonsHomeView: View {
     @StateObject private var curriculumStore = CurriculumStore()
     @StateObject private var generationStore = LessonGenerationStore()
     @StateObject private var sessionStore = LessonSessionStore()
+    @StateObject private var readyLessonStore = ReadyLessonStore()
     /// Held without observing: playback progress ticks several times a
     /// second and the path never shows it.
     @State private var lessonAudioPlayer = AudioPlayerController()
@@ -221,6 +222,11 @@ struct LessonsHomeView: View {
                 Task {
                     await sessionStore.uploadDirtySessions()
                 }
+                if appSessionStore.user != nil {
+                    Task {
+                        await readyLessonStore.refresh()
+                    }
+                }
             }
             .onReceive(NotificationCenter.default.publisher(for: .lessonCompletionsDidReset)) { _ in
                 sessionStore.clearCompletedFlagsLocally { lessonID in
@@ -237,6 +243,7 @@ struct LessonsHomeView: View {
                         lessonNumber: curriculumStore.lessonNumbers[lesson.id],
                         generationStore: generationStore,
                         sessionStore: sessionStore,
+                        readyLessonStore: readyLessonStore,
                         audioPlayer: lessonAudioPlayer
                     )
                 } else {
@@ -361,14 +368,17 @@ struct LessonsHomeView: View {
     private func configureStoresForCurrentUser() {
         let userID = appSessionStore.user?.id
         generationStore.configure(userID: userID)
-        sessionStore.configure(userID: userID) { lessonID in
-            generationStore.generatedLesson(for: lessonID)
-        }
+        sessionStore.configure(
+            userID: userID,
+            generatedLessonSaver: { generationStore.save($0) },
+            generatedLessonProvider: { generationStore.generatedLesson(for: $0) }
+        )
 
         guard let userID, userID != syncedUserID else { return }
         syncedUserID = userID
         Task {
             await curriculumStore.refresh()
+            await readyLessonStore.refresh()
         }
         Task {
             await sessionStore.syncFromBackend(generationStore: generationStore)
@@ -1084,6 +1094,7 @@ struct LessonDetailView: View {
     let lessonNumber: Int?
     @ObservedObject var generationStore: LessonGenerationStore
     @ObservedObject var sessionStore: LessonSessionStore
+    let readyLessonStore: ReadyLessonStore
     // Audio progress changes several times per second. The enclosing lesson view
     // does not render that progress itself, so observing it here needlessly
     // invalidates the chat and selectable dialogue text during playback.
@@ -1093,8 +1104,10 @@ struct LessonDetailView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var isGeneratingLesson = false
-    /// First visit: checking for a shared copy someone already generated.
-    @State private var isOpeningSharedLesson = false
+    /// First visit: checking for the learner's own version and a shared copy.
+    @State private var isOpeningLesson = false
+    /// The server did not answer, so it is unknown whether the lesson already exists.
+    @State private var didLessonOpeningFail = false
     @State private var chatVisibleHeight: CGFloat = 0
     @State private var pendingKeyboardDismissScroll = false
     @State private var isSending = false
@@ -1116,7 +1129,7 @@ struct LessonDetailView: View {
     @State private var loadingEstimates = LoadingEstimates.fallback
     @State private var coachQueue: [CoachMark] = []
     @State private var wasBackgrounded = false
-    @State private var didCompleteSharedLessonCheck = false
+    @State private var didCompleteLessonCheck = false
     @State private var pendingRetryMessage: (text: String, lookup: TranslationLookupMetadata?)?
     @State private var pendingTranslationQuizRetry = false
     @FocusState private var isChatFocused: Bool
@@ -1190,16 +1203,19 @@ struct LessonDetailView: View {
         .coachMarks($coachQueue)
         .onAppear {
             draft = sessionStore.draft(for: payload.id)
+            let didOpenReadyLesson = openReadyLessonAtOnce()
             loadExistingAudio()
             Task {
-                if !isGeneratingLesson {
+                if didOpenReadyLesson {
+                    await sessionStore.loadSharedCopyAudio(lessonID: payload.id)
+                } else if !isGeneratingLesson {
                     if sessionStore.hasPendingRegeneration(for: payload.id) {
                         await generateLesson(replacingExisting: true)
                     } else if let requestAudio = sessionStore.pendingSharedGenerationRequestAudio(for: payload.id),
                               generatedLesson == nil {
                         await generateLesson(replacingExisting: false, requestAudio: requestAudio)
                     } else if generatedLesson == nil {
-                        await openSharedLessonIfCached()
+                        await openExistingLesson()
                     }
                 }
                 if generatedLesson != nil, Walkthrough.isPending(.listen) || Walkthrough.isPending(.audioMissing) {
@@ -1211,8 +1227,10 @@ struct LessonDetailView: View {
             if audioAvailability.isInFlight {
                 audioWaitStartedAt = Date()
             }
-            Task {
-                await sessionStore.reconcileLessonAudio(lessonID: payload.id)
+            if !didOpenReadyLesson {
+                Task {
+                    await sessionStore.reconcileLessonAudio(lessonID: payload.id)
+                }
             }
             Task {
                 if let estimates = try? await BackendClient.shared.loadingEstimates() {
@@ -1270,8 +1288,8 @@ struct LessonDetailView: View {
                         } else if let requestAudio = sessionStore.pendingSharedGenerationRequestAudio(for: payload.id),
                                   generatedLesson == nil {
                             await generateLesson(replacingExisting: false, requestAudio: requestAudio)
-                        } else if generatedLesson == nil, !didCompleteSharedLessonCheck {
-                            await openSharedLessonIfCached()
+                        } else if generatedLesson == nil, !didCompleteLessonCheck {
+                            await openExistingLesson()
                         }
                     }
                     if generatedLesson != nil {
@@ -1315,6 +1333,7 @@ struct LessonDetailView: View {
                     payload: payload,
                     lessonNumber: lessonNumber,
                     generatedLesson: generatedLesson,
+                    isPlanReady: readyLessonStore.hasSpeakingPlan(for: payload.id),
                     sessionStore: sessionStore
                 )
             }
@@ -1343,13 +1362,19 @@ struct LessonDetailView: View {
                     .padding(.vertical, 8)
 
                 AmberReadout(
-                    text: isGeneratingLesson ? "SPELAR IN…" : (isOpeningSharedLesson ? "HÄMTAR…" : "TOMT BAND"),
+                    text: preGenerationStatus,
                     size: 14
                 )
             }
 
-            lessonActionSection
-                .padding(.horizontal, 24)
+            Group {
+                if didLessonOpeningFail, !isGeneratingLesson, !isOpeningLesson {
+                    retryOpeningKey
+                } else {
+                    lessonActionSection
+                }
+            }
+            .padding(.horizontal, 24)
 
             if isGeneratingLesson, let lessonTextWaitStartedAt {
                 EstimatedLoadStrip(
@@ -1378,6 +1403,26 @@ struct LessonDetailView: View {
         .retroScreenBackground()
     }
 
+    private var preGenerationStatus: String {
+        if isGeneratingLesson { return "SPELAR IN…" }
+        if isOpeningLesson { return "HÄMTAR…" }
+        return didLessonOpeningFail ? "INGET SVAR" : "TOMT BAND"
+    }
+
+    /// Shown instead of the create keys: the lesson may already exist, and creating it needs the server too.
+    private var retryOpeningKey: some View {
+        Button {
+            Task {
+                await openExistingLesson()
+                presentOpeningWalkthrough()
+            }
+        } label: {
+            RetroKeyLabel(title: "Försök igen", systemImage: "arrow.clockwise", titleSize: 15)
+        }
+        .buttonStyle(RetroKeyStyle(tint: .accent))
+        .frame(height: 70)
+    }
+
     private var cassetteLabel: String {
         lessonNumber.map { "Lektion \($0)" } ?? "Jaha"
     }
@@ -1389,7 +1434,8 @@ struct LessonDetailView: View {
                     LessonTopControlBar(
                         selection: $expandedPanel,
                         shouldFlashDialogButton: shouldFlashDialogButton,
-                        areLessonControlsEnabled: isLessonAudioReady,
+                        // Without audio (e.g. offline) the dialogue can still be read.
+                        areLessonControlsEnabled: isLessonAudioReady || audioAvailability.isFailed,
                         isMenuEnabled: true,
                         isSpeakEnabled: !isGeneratingLesson,
                         onSpeak: openSpeakingPractice
@@ -1678,7 +1724,7 @@ struct LessonDetailView: View {
             .buttonStyle(RetroKeyStyle(tint: .accent))
             .frame(height: 70)
             .coachAnchor(.createLesson)
-            .disabled(isGeneratingLesson || isOpeningSharedLesson)
+            .disabled(isGeneratingLesson || isOpeningLesson)
 
             Button {
                 Task {
@@ -1690,7 +1736,7 @@ struct LessonDetailView: View {
             .buttonStyle(RetroKeyStyle(tint: .graphite))
             .frame(height: 58)
             .coachAnchor(.speechOnly)
-            .disabled(isGeneratingLesson || isOpeningSharedLesson)
+            .disabled(isGeneratingLesson || isOpeningLesson)
         }
     }
 
@@ -1699,15 +1745,12 @@ struct LessonDetailView: View {
         return fileURL
     }
 
-    /// First visit: if anyone already generated this lesson, open that shared copy
-    /// straight away (free) instead of waiting for Skapa lektion. Audio is only
-    /// loaded when it is already ready, so this never starts a paid generation.
     /// Onboarding walkthrough, first branch: a lesson someone already wrote opens
     /// at once and gets the lesson steps; one nobody has written yet gets the
     /// "new lesson" card, and the steps follow while it is being written.
     private func presentOpeningWalkthrough() {
         if generatedLesson == nil {
-            guard !isGeneratingLesson else { return }
+            guard !isGeneratingLesson, !didLessonOpeningFail else { return }
             $coachQueue.presentPending(Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds))
         } else if isLessonAudioReady {
             $coachQueue.presentPending(Walkthrough.lessonReady())
@@ -1716,33 +1759,80 @@ struct LessonDetailView: View {
         }
     }
 
-    private func openSharedLessonIfCached() async {
-        guard generatedLesson == nil, !isGeneratingLesson, !isOpeningSharedLesson else { return }
-        isOpeningSharedLesson = true
-        defer { isOpeningSharedLesson = false }
-        let bgToken = BackgroundTaskGuard.begin(named: "OpenSharedLesson")
+    /// First visit to a lesson on the phone's ready list: opens it without waiting for the server.
+    private func openReadyLessonAtOnce() -> Bool {
+        guard generatedLesson == nil, !isGeneratingLesson,
+              !sessionStore.hasPendingRegeneration(for: payload.id),
+              sessionStore.pendingSharedGenerationRequestAudio(for: payload.id) == nil,
+              sessionStore.canOpenSharedCopyAtOnce(lessonID: payload.id),
+              let ready = readyLessonStore.lesson(for: payload.id) else { return false }
+        startSharedCopy(ready.generatedLesson, isAudioReady: ready.audioReady)
+        return true
+    }
+
+    private func startSharedCopy(_ lesson: GeneratedLesson, isAudioReady: Bool) {
+        didCompleteLessonCheck = true
+        didLessonOpeningFail = false
+        generationStore.save(lesson)
+        sessionStore.startSharedCopy(lessonID: payload.id, isAudioReady: isAudioReady)
+        dialogueScrollOffsetY = 0
+        if !isAudioReady {
+            appendInitialQuestionMessageIfNeeded(for: lesson)
+        }
+    }
+
+    /// First visit: opens the learner's own version from another device, or the shared copy if
+    /// anyone already generated this lesson (free), instead of waiting for Skapa lektion. Audio
+    /// is only loaded when it is already ready, so this never starts a paid generation.
+    private func openExistingLesson() async {
+        guard generatedLesson == nil, !isGeneratingLesson, !isOpeningLesson else { return }
+        isOpeningLesson = true
+        didLessonOpeningFail = false
+        defer { isOpeningLesson = false }
+        let bgToken = BackgroundTaskGuard.begin(named: "OpenLesson")
         defer { bgToken.end() }
+
+        let ready = readyLessonStore.lesson(for: payload.id)
+        let ownCheck = Task { try await BackendClient.shared.lessonSessionForOpening(lessonID: payload.id) }
+        let sharedCheck = ready == nil
+            ? Task { try await BackendClient.shared.cachedSharedLesson(payload: payload) }
+            : nil
+        defer { sharedCheck?.cancel() }
+
+        let ownResult = await ownCheck.result
+        guard generatedLesson == nil, !isGeneratingLesson else { return }
+        switch ownResult {
+        case .success(let session):
+            if let session {
+                sessionStore.adoptOwnSession(session)
+                if generatedLesson != nil {
+                    didCompleteLessonCheck = true
+                    await sessionStore.reconcileLessonAudio(lessonID: payload.id, requestIfMissing: false)
+                    return
+                }
+                // Only marked done: there is no own dialogue, so the shared copy can open.
+            }
+        case .failure where ready == nil:
+            // The learner may have an own version, so a shared copy must not open in its place.
+            didLessonOpeningFail = true
+            return
+        case .failure:
+            // Offline or slow. If an own version turns up when the lesson syncs, that one wins.
+            break
+        }
+
         do {
-            // A server session (e.g. this learner's own Ny dialog variant) wins over the shared copy.
-            if (try? await BackendClient.shared.lessonSession(lessonID: payload.id)) != nil {
-                await sessionStore.syncFromBackend(generationStore: generationStore)
-                didCompleteSharedLessonCheck = true
-                return
+            var shared = ready.map { (lesson: $0.generatedLesson, audioReady: $0.audioReady) }
+            if let sharedCheck {
+                shared = try await sharedCheck.value
             }
             guard generatedLesson == nil, !isGeneratingLesson else { return }
-            let cached = try await BackendClient.shared.cachedSharedLesson(payload: payload)
-            didCompleteSharedLessonCheck = true
-            guard let cached else { return }
-            generationStore.save(cached.lesson)
-            sessionStore.markGenerated(lessonID: payload.id)
-            dialogueScrollOffsetY = 0
-            if cached.audioReady {
-                await generateAudio(for: cached.lesson)
-            } else {
-                appendInitialQuestionMessageIfNeeded(for: cached.lesson)
-            }
+            didCompleteLessonCheck = true
+            guard let shared else { return }
+            startSharedCopy(shared.lesson, isAudioReady: shared.audioReady)
+            await sessionStore.loadSharedCopyAudio(lessonID: payload.id)
         } catch {
-            // Leave `didCompleteSharedLessonCheck == false` on background drop so foreground return retries quietly.
+            didLessonOpeningFail = true
         }
     }
 

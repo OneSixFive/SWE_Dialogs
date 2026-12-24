@@ -105,6 +105,8 @@ class LessonSessionSummary(BaseModel):
     has_audio: bool = False
     audio_auto_generate: bool = True
     has_speaking_complete: bool = False
+    # False for a lesson that was only marked done, so the apps know they can open the shared copy.
+    has_generated_lesson: bool = False
     completed_at: str | None = None
     client_updated_at: str
     server_updated_at: str

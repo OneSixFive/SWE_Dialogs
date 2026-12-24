@@ -97,6 +97,7 @@ final class SpeakingPracticeViewModel: ObservableObject {
         lessonNumber: Int? = nil,
         generatedLesson: GeneratedLesson,
         lessonSynchronizer: any LessonSynchronizing,
+        isPlanReady: Bool = false,
         transportFactory: (@MainActor () -> any SpeakingTurnTransport)? = nil,
         microphonePermissionProvider: @escaping () async -> Bool = SpeakingMicrophonePermission.request,
         planStatusProvider: @escaping (String) async throws -> SpeakingPlanStatus = {
@@ -113,6 +114,8 @@ final class SpeakingPracticeViewModel: ObservableObject {
         self.microphonePermissionProvider = microphonePermissionProvider
         self.planStatusProvider = planStatusProvider
         self.planRegenerator = planRegenerator
+        // From the ready list, until `loadPlanStatus` has asked the server.
+        self.hasSpeakingPlan = isPlanReady
     }
 
     /// The recreate key shows only before Starta, once the creator model has written this lesson's plan.

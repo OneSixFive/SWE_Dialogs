@@ -73,7 +73,8 @@ class SpeakingViewModel(
         private set
     var countdown by mutableStateOf<Int?>(null)
         private set
-    var hasPlan by mutableStateOf(false)
+    /** From the ready list until the plan status call has answered. */
+    var hasPlan by mutableStateOf(container.readyLessons.hasSpeakingPlan(lessonId))
         private set
     /** The plan status call has answered (or failed); the walkthrough card waits for it. */
     var planChecked by mutableStateOf(false)

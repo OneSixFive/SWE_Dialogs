@@ -124,10 +124,45 @@ final class BackendClient {
         )
     }
 
+    /// How long opening a lesson waits for the server before offering "Försök igen".
+    private static let lessonOpenTimeout: TimeInterval = 8
+
+    /// The learner's own server session while opening a lesson; nil when there is none.
+    func lessonSessionForOpening(lessonID: String) async throws -> BackendLessonSession? {
+        do {
+            let data = try await sendData(
+                path: "/me/lesson-sessions/\(lessonID)",
+                method: "GET",
+                queryItems: [],
+                bodyData: nil,
+                requiresAuth: true,
+                timeout: Self.lessonOpenTimeout
+            )
+            return try decoder.decode(BackendLessonSession.self, from: data)
+        } catch BackendError.apiError(status: 404, message: _) {
+            return nil
+        }
+    }
+
     /// Returns nil when the server answers 304 for `etag`.
     func curriculum(etag: String?) async throws -> BackendCurriculumDownload? {
-        var request = URLRequest(url: baseURL.appending(path: "/curriculum"))
+        try await cachedDocument(path: "/curriculum", etag: etag)
+    }
+
+    /// Returns nil when the server answers 304 for `etag`.
+    func readyLessons(etag: String?) async throws -> BackendCurriculumDownload? {
+        try await cachedDocument(path: "/lessons/ready", etag: etag)
+    }
+
+    func decodeReadyLessons(from data: Data) throws -> ReadyLessonList {
+        try decoder.decode(ReadyLessonList.self, from: data)
+    }
+
+    private func cachedDocument(path: String, etag: String?) async throws -> BackendCurriculumDownload? {
+        var request = URLRequest(url: baseURL.appending(path: path))
         request.httpMethod = "GET"
+        // The app keeps the document and its ETag itself.
+        request.cachePolicy = .reloadIgnoringLocalCacheData
         if let etag {
             request.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
@@ -545,11 +580,13 @@ final class BackendClient {
     func cachedSharedLesson(payload: LessonPayload) async throws -> (lesson: GeneratedLesson, audioReady: Bool)? {
         var request = LessonArtifactResolveRequest(lessonID: payload.id, mode: "shared", requestAudio: false)
         request.onlyIfCached = true
-        let response: BackendLessonArtifactResolveResponse = try await sendJSON(
+        let data = try await sendData(
             path: "/lessons/artifacts/resolve",
             body: request,
-            requiresAuth: true
+            requiresAuth: true,
+            timeout: Self.lessonOpenTimeout
         )
+        let response = try decoder.decode(BackendLessonArtifactResolveResponse.self, from: data)
         guard let lesson = response.artifact?.generatedLesson else { return nil }
         return (lesson, response.audio?.status == "ready")
     }
@@ -728,7 +765,8 @@ final class BackendClient {
         method: String = "POST",
         queryItems: [URLQueryItem] = [],
         body: Body,
-        requiresAuth: Bool
+        requiresAuth: Bool,
+        timeout: TimeInterval? = nil
     ) async throws -> Data {
         let bodyData = try encoder.encode(body)
         return try await sendData(
@@ -737,7 +775,8 @@ final class BackendClient {
             queryItems: queryItems,
             bodyData: bodyData,
             contentType: "application/json",
-            requiresAuth: requiresAuth
+            requiresAuth: requiresAuth,
+            timeout: timeout
         )
     }
 
@@ -747,7 +786,8 @@ final class BackendClient {
         queryItems: [URLQueryItem],
         bodyData: Data?,
         contentType: String? = nil,
-        requiresAuth: Bool
+        requiresAuth: Bool,
+        timeout: TimeInterval? = nil
     ) async throws -> Data {
         var url = baseURL.appending(path: path)
         if !queryItems.isEmpty,
@@ -760,6 +800,9 @@ final class BackendClient {
 
         var request = URLRequest(url: url)
         request.httpMethod = method
+        if let timeout {
+            request.timeoutInterval = timeout
+        }
         if let bodyData {
             request.setValue(contentType ?? "application/octet-stream", forHTTPHeaderField: "Content-Type")
             request.httpBody = bodyData

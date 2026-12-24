@@ -2089,6 +2089,79 @@ async def regenerate_lesson_session(
     )
 
 
+@app.get("/lessons/ready")
+def get_ready_lessons(
+    if_none_match: str | None = Header(default=None, alias="If-None-Match"),
+    _: CurrentUser = Depends(require_user),
+    database: Database = Depends(get_database),
+    settings: Settings = Depends(get_settings),
+) -> Response:
+    """Everything that is already generated with the current setup, so the apps can open it without waiting.
+
+    Shared lesson texts are sent in full; audio and speaking plans only as "ready" flags. Computed from the
+    current recipe fingerprints on every call, so a changed prompt or model empties it by itself. Only reads:
+    never starts a generation, a translation or an audio job.
+    """
+    document = _ready_lessons_document(settings, database)
+    body = json.dumps(document, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    etag = f'"{hashlib.sha256(body).hexdigest()}"'
+    headers = {"ETag": etag, "Cache-Control": "no-cache"}
+    if if_none_match == etag:
+        return Response(status_code=status.HTTP_304_NOT_MODIFIED, headers=headers)
+    return Response(content=body, media_type="application/json", headers=headers)
+
+
+def _ready_lessons_document(settings: Settings, database: Database) -> dict[str, Any]:
+    catalog = get_learning_catalog()
+    artifacts: list[LessonArtifact] = []
+    if settings.shared_lesson_artifacts_enabled:
+        shared_prompt, generator_prompt = generator_prompt_sources()
+        artifacts = database.shared_lesson_artifacts_for_recipes(
+            {
+                lesson.lesson_id: lesson_recipe(
+                    settings,
+                    lesson_id=lesson.lesson_id,
+                    payload=lesson.payload,
+                    shared_base_prompt=shared_prompt,
+                    generator_prompt=generator_prompt,
+                ).fingerprint
+                for lesson in catalog.lessons
+            }
+        )
+    plan_lesson_ids: list[str] = []
+    if settings.speaker_mode in PLAN_SPEAKER_MODES:
+        plan_lesson_ids = database.lesson_ids_with_speaking_plan(
+            {lesson.lesson_id: speaking_plan_fingerprint(lesson, settings) for lesson in catalog.lessons}
+        )
+    return {
+        "schema_version": 1,
+        "lessons": [
+            {
+                "lesson_id": artifact.lesson_id,
+                "artifact_id": artifact.id,
+                "audio_ready": _artifact_has_audio_file(settings, database, artifact),
+                "generated_lesson": artifact.generated_lesson,
+            }
+            for artifact in artifacts
+        ],
+        "speaking_plan_lesson_ids": plan_lesson_ids,
+    }
+
+
+def _artifact_has_audio_file(settings: Settings, database: Database, artifact: LessonArtifact) -> bool:
+    for audio in database.list_artifact_audio(lesson_artifact_id=artifact.id):
+        try:
+            file_path = _artifact_audio_file_path(
+                settings, content_hash=audio.content_hash, relative_path=audio.relative_file_path
+            )
+        except HTTPException:
+            # One lesson's broken audio row must not take the whole list down.
+            continue
+        if file_path.is_file():
+            return True
+    return False
+
+
 @app.post("/lessons/artifacts/resolve", response_model=LessonArtifactResolveResponse)
 async def resolve_lesson_artifact(
     request: LessonArtifactResolveRequest,
@@ -2305,6 +2378,7 @@ def _lesson_session_summary(row: LessonSession) -> LessonSessionSummary:
         has_audio=row.has_audio,
         audio_auto_generate=row.audio_auto_generate,
         has_speaking_complete=row.has_speaking_complete,
+        has_generated_lesson=row.generated_lesson is not None,
         completed_at=row.completed_at,
         client_updated_at=row.client_updated_at,
         server_updated_at=row.server_updated_at,

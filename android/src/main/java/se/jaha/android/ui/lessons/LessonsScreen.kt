@@ -100,6 +100,7 @@ fun LessonsScreen(container: AppContainer, onOpenLesson: (String) -> Unit) {
 
     LifecycleResumeEffect(Unit) {
         scope.launch { runCatching { container.progress.refresh() } }
+        container.appScope.launch { container.readyLessons.refresh() }
         onPauseOrDispose { }
     }
 

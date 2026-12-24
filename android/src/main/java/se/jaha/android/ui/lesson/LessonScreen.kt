@@ -116,7 +116,7 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
     LaunchedEffect(vm.loading, vm.generated == null, vm.audio is AudioAvailability.Missing, lessonReady) {
         if (vm.loading) return@LaunchedEffect
         when {
-            vm.generated == null -> if (!vm.isGenerating) coachQueue.presentPending(Walkthrough.newLesson(vm.estimates.lessonTextSeconds))
+            vm.generated == null -> if (!vm.isGenerating && !vm.openingFailed) coachQueue.presentPending(Walkthrough.newLesson(vm.estimates.lessonTextSeconds))
             lessonReady -> coachQueue.presentPending(Walkthrough.lessonReady())
             vm.audio is AudioAvailability.Missing -> coachQueue.presentPending(Walkthrough.audioMissing(vm.estimates.lessonAudioSeconds))
         }
@@ -238,12 +238,24 @@ private fun PreGeneration(vm: LessonViewModel, lesson: CurriculumLesson, onBack:
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             CassetteView(isPlaying = vm.isGenerating, modifier = Modifier.width(250.dp), label = "Lektion ${lesson.number}")
-            AmberReadout(if (vm.isGenerating) "SPELAR IN…" else "TOMT BAND", size = 13.sp)
+            AmberReadout(
+                when {
+                    vm.isGenerating -> "SPELAR IN…"
+                    vm.openingFailed -> "INGET SVAR"
+                    else -> "TOMT BAND"
+                },
+                size = 13.sp,
+            )
         }
         if (vm.isGenerating) LoadingStrip("Skriver lektionen · ca ${vm.estimates.lessonTextSeconds} s")
         vm.error?.let { ErrorNote(it) }
-        RetroKey("Skapa lektion", { vm.createLesson(requestAudio = true) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.CreateLesson), RetroKeyTint.Accent, enabled = !vm.isGenerating, height = 70.dp, titleSize = 15.sp)
-        RetroKey("Bara tal", { vm.createLesson(requestAudio = false) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.SpeechOnly), RetroKeyTint.Graphite, enabled = !vm.isGenerating, height = 58.dp)
+        if (vm.openingFailed && !vm.isGenerating) {
+            // The lesson may already exist, and creating it needs the server too.
+            RetroKey("Försök igen", vm::retryOpening, Modifier.fillMaxWidth(), RetroKeyTint.Accent, height = 70.dp, titleSize = 15.sp)
+        } else {
+            RetroKey("Skapa lektion", { vm.createLesson(requestAudio = true) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.CreateLesson), RetroKeyTint.Accent, enabled = !vm.isGenerating, height = 70.dp, titleSize = 15.sp)
+            RetroKey("Bara tal", { vm.createLesson(requestAudio = false) }, Modifier.fillMaxWidth().coachAnchor(CoachAnchor.SpeechOnly), RetroKeyTint.Graphite, enabled = !vm.isGenerating, height = 58.dp)
+        }
     }
 }
 

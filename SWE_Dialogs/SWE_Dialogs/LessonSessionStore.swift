@@ -15,6 +15,11 @@ enum LessonAudioAvailability: Equatable {
         return false
     }
 
+    var isFailed: Bool {
+        if case .failed = self { return true }
+        return false
+    }
+
     var isInFlight: Bool {
         self == .queued || self == .generating
     }
@@ -33,6 +38,9 @@ struct LessonSessionRecord: Codable, Hashable {
     var draftText: String? = nil
     /// Marked done in bulk, but not yet confirmed by the server.
     var pendingBulkCompletion: Bool? = nil
+    /// Opened from the shared copy and not yet accepted by the server: if it turns out to
+    /// hold the learner's own version from another device, that version wins.
+    var isUnconfirmedSharedCopy: Bool? = nil
 
     enum CodingKeys: String, CodingKey {
         case state
@@ -46,6 +54,7 @@ struct LessonSessionRecord: Codable, Hashable {
         case pendingSharedGenerationRequestAudio = "pending_shared_generation_request_audio"
         case draftText = "draft_text"
         case pendingBulkCompletion = "pending_bulk_completion"
+        case isUnconfirmedSharedCopy = "is_unconfirmed_shared_copy"
     }
 }
 
@@ -115,6 +124,7 @@ final class LessonSessionStore: ObservableObject {
     private var sessionsURL: URL?
     private var configuredUserID: Int?
     private var generatedLessonProvider: ((String) -> GeneratedLesson?)?
+    private var generatedLessonSaver: ((GeneratedLesson) -> Void)?
     private let lessonSessionUploader: any LessonSessionUploading
     private var lessonSyncTasks: [String: Task<Void, Never>] = [:]
     private var queuedLessonSyncs: Set<String> = []
@@ -122,6 +132,9 @@ final class LessonSessionStore: ObservableObject {
     private var serverAudioLessonIDs: Set<String> = []
     private var audioReconciliationTasks: [String: Task<Void, Never>] = [:]
     private var audioReconciliationIDs: [String: UUID] = [:]
+    /// Lessons this phone changed on the server while a full download was under way;
+    /// the downloaded copy of those is already out of date.
+    private var lessonIDsUpdatedDuringDownload: Set<String> = []
 
     init() {
         self.lessonSessionUploader = BackendClient.shared
@@ -131,7 +144,12 @@ final class LessonSessionStore: ObservableObject {
         self.lessonSessionUploader = lessonSessionUploader
     }
 
-    func configure(userID: Int?, generatedLessonProvider: @escaping (String) -> GeneratedLesson?) {
+    func configure(
+        userID: Int?,
+        generatedLessonSaver: ((GeneratedLesson) -> Void)? = nil,
+        generatedLessonProvider: @escaping (String) -> GeneratedLesson?
+    ) {
+        self.generatedLessonSaver = generatedLessonSaver
         guard configuredUserID != userID else {
             self.generatedLessonProvider = generatedLessonProvider
             return
@@ -335,23 +353,29 @@ final class LessonSessionStore: ObservableObject {
 
     func syncFromBackend(generationStore: LessonGenerationStore) async {
         guard configuredUserID != nil else { return }
+        let userID = configuredUserID
         await uploadPendingBulkCompletions()
 
+        lessonIDsUpdatedDuringDownload = []
         var audioRestoreCandidates: [BackendLessonSession] = []
         do {
             let sessions = try await BackendClient.shared.lessonSessions(summaryOnly: false)
+            guard configuredUserID == userID else { return }
             // Each save rewrites the whole generated-lessons file, so the
             // downloaded lessons are saved together after the loop.
             var downloadedLessons: [GeneratedLesson] = []
             for session in sessions {
-                guard session.state != nil else { continue }
+                guard session.state != nil,
+                      !lessonIDsUpdatedDuringDownload.contains(session.lessonID) else { continue }
                 updateServerAudioTracking(from: session)
                 if records[session.lessonID]?.pendingBulkCompletion == true {
                     // The server does not know about the completion yet; do not undo it.
                     continue
                 }
                 if var local = records[session.lessonID], local.isDirty == true {
-                    if shouldAdoptRemote(session, over: local) {
+                    if let merged = keepingLocalLesson(local, overBareSession: session) {
+                        records[session.lessonID] = merged
+                    } else if shouldAdoptRemote(session, over: local) {
                         if let generatedLesson = session.generatedLesson {
                             downloadedLessons.append(generatedLesson)
                         }
@@ -379,6 +403,9 @@ final class LessonSessionStore: ObservableObject {
             }
             generationStore.save(downloadedLessons)
             persist()
+            if let userID {
+                UserDefaults.standard.set(true, forKey: Self.downloadedKey(userID: userID))
+            }
         } catch {
             // Local progress can still be reconciled if the session download fails.
         }
@@ -449,6 +476,80 @@ final class LessonSessionStore: ObservableObject {
         }
         record.state.updatedAt = Date()
         save(record, lessonID: lessonID)
+    }
+
+    /// Whether a shared copy may open without first asking the server for the learner's own
+    /// version: this phone has their sessions, and none of them has started this lesson.
+    func canOpenSharedCopyAtOnce(lessonID: String) -> Bool {
+        guard let configuredUserID,
+              UserDefaults.standard.bool(forKey: Self.downloadedKey(userID: configuredUserID)) else { return false }
+        return messages(for: lessonID).isEmpty
+    }
+
+    private static func downloadedKey(userID: Int) -> String {
+        "lesson_sessions_downloaded_\(userID)"
+    }
+
+    /// Starts the lesson on a shared copy that the caller has just saved.
+    func startSharedCopy(lessonID: String, isAudioReady: Bool) {
+        var record = ensuredRecord(for: lessonID)
+        record.isUnconfirmedSharedCopy = true
+        records[lessonID] = record
+        if isAudioReady {
+            // Shown as loading until `loadSharedCopyAudio` has it.
+            audioAvailabilityByLessonID[lessonID] = .queued
+        }
+        markGenerated(lessonID: lessonID)
+    }
+
+    /// Fetches audio that already exists; never starts a paid generation.
+    func loadSharedCopyAudio(lessonID: String) async {
+        cancelLessonAudioReconciliation(lessonID: lessonID)
+        await uploadDirtySessions()
+        await reconcileLessonAudio(lessonID: lessonID, requestIfMissing: false)
+    }
+
+    /// Takes over the learner's server session for one lesson that is not on this phone.
+    func adoptOwnSession(_ session: BackendLessonSession) {
+        let local = records[session.lessonID]
+        lessonIDsUpdatedDuringDownload.insert(session.lessonID)
+        adoptRemote(session, preservingAudioFrom: local)
+        guard let local, local.state.isCompleted, !session.isCompleted else { return }
+        // Marked done on this phone, which the server has not heard about yet.
+        records[session.lessonID]?.state.isCompleted = true
+        if session.generatedLesson == nil {
+            records[session.lessonID]?.state.phase = .completed
+        }
+        records[session.lessonID]?.isDirty = local.isDirty
+        persist()
+    }
+
+    private func adoptRemote(_ session: BackendLessonSession, preservingAudioFrom local: LessonSessionRecord? = nil) {
+        if let generatedLesson = session.generatedLesson {
+            generatedLessonSaver?(generatedLesson)
+        }
+        records[session.lessonID] = record(from: session, preservingAudioFrom: local)
+        updateServerAudioTracking(from: session)
+        persist()
+    }
+
+    /// A lesson that was only marked done has a server session without a dialogue. It must not
+    /// replace the dialogue and chat on this phone, so only its completion and token are taken.
+    private func keepingLocalLesson(
+        _ local: LessonSessionRecord,
+        overBareSession session: BackendLessonSession
+    ) -> LessonSessionRecord? {
+        guard session.generatedLesson == nil, generatedLessonProvider?(session.lessonID) != nil else { return nil }
+        var merged = local
+        merged.serverUpdatedAt = session.serverUpdatedAt
+        merged.isDirty = true
+        if session.isCompleted, !local.state.isCompleted {
+            merged.state.isCompleted = true
+            if !local.messages.contains(where: { $0.role == .user }) {
+                merged.state.phase = .completed
+            }
+        }
+        return merged
     }
 
     func setAudioFileName(_ fileName: String, lessonID: String) {
@@ -670,12 +771,14 @@ final class LessonSessionStore: ObservableObject {
                     resetGeneration: resetGeneration
                 )
                 conflictAttempts = 0
+                lessonIDsUpdatedDuringDownload.insert(lessonID)
 
                 updateServerAudioTracking(from: response)
                 if var currentRecord = records[lessonID] {
                     let hasNewerLocalContent = !sameLocalContent(currentRecord, uploadRecord)
                     currentRecord.serverUpdatedAt = response.serverUpdatedAt
                     currentRecord.isDirty = hasNewerLocalContent
+                    currentRecord.isUnconfirmedSharedCopy = nil
                     records[lessonID] = currentRecord
                     if resetGeneration && !hasNewerLocalContent {
                         resetGenerationLessonIDs.remove(lessonID)
@@ -688,17 +791,19 @@ final class LessonSessionStore: ObservableObject {
             } catch BackendError.lessonSessionConflict(let current) {
                 updateServerAudioTracking(from: current)
                 conflictAttempts += 1
-                if let local = records[lessonID], shouldAdoptRemote(current, over: local) {
-                    records[lessonID] = record(from: current)
-                    resetGenerationLessonIDs.remove(lessonID)
+                if let local = records[lessonID],
+                   let merged = keepingLocalLesson(local, overBareSession: current) {
+                    records[lessonID] = merged
                     persist()
+                } else if let local = records[lessonID], shouldAdoptRemote(current, over: local) {
+                    lessonIDsUpdatedDuringDownload.insert(lessonID)
+                    adoptRemote(current)
+                    resetGenerationLessonIDs.remove(lessonID)
                     if current.hasAudio == true {
                         await reconcileLessonAudio(lessonID: current.lessonID, requestIfMissing: false)
                     }
                     break
-                }
-
-                if var local = records[lessonID] {
+                } else if var local = records[lessonID] {
                     local.serverUpdatedAt = current.serverUpdatedAt
                     local.isDirty = true
                     records[lessonID] = local
@@ -969,6 +1074,9 @@ final class LessonSessionStore: ObservableObject {
     }
 
     private func shouldAdoptRemote(_ remote: BackendLessonSession, over local: LessonSessionRecord) -> Bool {
+        if local.isUnconfirmedSharedCopy == true, remote.generatedLesson != nil {
+            return true
+        }
         if remote.isCompleted && !local.state.isCompleted {
             return true
         }

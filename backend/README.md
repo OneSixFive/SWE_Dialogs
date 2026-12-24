@@ -57,6 +57,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8100
 - `GET /health`
 - `POST /auth/apple`
 - `POST /lessons/generate`
+- `GET /lessons/ready`
 - `POST /lessons/artifacts/resolve`
 - `GET /lessons/artifacts/jobs/{job_id}`
 - `POST /lessons/message`
@@ -77,6 +78,8 @@ uvicorn app.main:app --host 127.0.0.1 --port 8100
 `PUT /me/lesson-sessions/{id}/audio` is a compatibility path for older app builds. New lesson clients use durable audio jobs.
 
 `/lessons/artifacts/resolve` accepts only a canonical lesson ID and shared/private mode. The backend owns the curriculum payload and generator recipe. Shared artifacts are immutable and reused only for the exact current recipe fingerprint; private regeneration stays owner-scoped. Artifact audio is stored once as a content-addressed WAV under `SVENSKA_SHARED_AUDIO_DIRECTORY`.
+
+`/lessons/ready` (signed-in, ETag/304) lists what is already generated with the current setup: shared lesson texts in full, plus which of them have audio and which lessons have a speaking plan. It is computed from the current recipe fingerprints on each call and never starts any generation.
 
 Session regeneration is idempotent by a client-persisted operation key. Provider
 generation remains request-driven, while the resulting private artifact,

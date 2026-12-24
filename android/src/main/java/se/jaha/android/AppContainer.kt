@@ -13,6 +13,7 @@ import se.jaha.android.data.BackendClient
 import se.jaha.android.data.CurriculumRepository
 import se.jaha.android.data.LessonProgressRepository
 import se.jaha.android.data.LessonRepository
+import se.jaha.android.data.ReadyLessonsRepository
 import se.jaha.android.data.SessionState
 import se.jaha.android.data.SessionStorage
 import se.jaha.android.data.SessionStore
@@ -60,6 +61,8 @@ class AppContainer(context: Context) {
 
     val curriculum = CurriculumRepository(context.filesDir, backend)
 
+    val readyLessons = ReadyLessonsRepository(context.filesDir, backend)
+
     val progress = LessonProgressRepository(backend)
 
     val lessons = LessonRepository(backend, java.io.File(context.cacheDir, "lesson_audio"))
@@ -74,6 +77,7 @@ class AppContainer(context: Context) {
 
     init {
         appScope.launch { curriculum.loadCache() }
+        appScope.launch { readyLessons.loadCache() }
         appScope.launch { sessionStore.restore(backend) }
         // Refresh the curriculum once per signed-in user per process.
         appScope.launch {
@@ -81,7 +85,10 @@ class AppContainer(context: Context) {
             sessionStore.state.collect { state ->
                 if (state is SessionState.SignedIn && state.user.id != refreshedFor) {
                     refreshedFor = state.user.id
-                    launch { curriculum.refresh() }
+                    launch {
+                        curriculum.refresh()
+                        readyLessons.refresh()
+                    }
                     launch { runCatching { progress.refresh() } }
                     launch { runCatching { vocabulary.refresh() } }
                 } else if (state == SessionState.SignedOut) {
