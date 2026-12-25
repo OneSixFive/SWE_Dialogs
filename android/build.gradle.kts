@@ -13,8 +13,8 @@ android {
         applicationId = "se.jaha.android"
         minSdk = 28
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.4"
+        versionCode = 5
+        versionName = "0.5"
 
         val backendUrl = providers.gradleProperty("jahaBackendUrl")
             .orElse("https://svenska-api.dima-ib.xyz:8443").get()
