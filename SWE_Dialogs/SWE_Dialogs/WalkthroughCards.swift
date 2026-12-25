@@ -117,11 +117,12 @@ enum Walkthrough {
     }
 
     /// The lesson is ready on the lesson screen: how a lesson is done, in order.
-    static func lessonReady() -> [CoachMark] {
-        [
-            CoachMark(step: .listen, anchor: .tapeDeck,
-                      text: "Börja med att lyssna på dialogen.",
-                      textEN: "Start by listening to the dialogue."),
+    /// The listening tip waits for a lesson that has audio.
+    static func lessonReady(hasAudio: Bool) -> [CoachMark] {
+        let listen = CoachMark(step: .listen, anchor: .tapeDeck,
+                               text: "Börja med att lyssna på dialogen.",
+                               textEN: "Start by listening to the dialogue.")
+        return (hasAudio ? [listen] : []) + [
             CoachMark(step: .readDialogue, anchor: .dialogueKey,
                       text: "Här kan du läsa dialogen.",
                       textEN: "Here you can read the dialogue."),

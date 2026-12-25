@@ -124,6 +124,8 @@ class LessonViewModel(
     private var syncPending = false
     private var syncVersion = 0L
     private var audioJob: Job? = null
+    /** The learner asked for audio (Skapa lektion or Skapa ljud), but the server does not know yet. */
+    private var audioRequested = false
     private var inBackground = false
     private var pendingRetryMessage: Pair<String, TranslationLookup?>? = null
     private var pendingQuizRetry = false
@@ -151,12 +153,7 @@ class LessonViewModel(
         loading = false
         if (generated != null) {
             pendingSharedGenAudio = null
-            // A shared copy never starts a paid audio generation by being opened.
-            if (isShared) {
-                reconcileAudio(requestIfMissing = false, afterSync = true)
-            } else {
-                reconcileAudio(requestIfMissing = !audioOptional)
-            }
+            reconcileAudio(afterSync = isShared)
         } else if (!openingFailed) {
             val savedGenAudio = pendingSharedGenAudio
             if (savedGenAudio != null) createLesson(requestAudio = savedGenAudio)
@@ -247,7 +244,7 @@ class LessonViewModel(
             }
         }
         if (generated != null && audio !is AudioAvailability.Ready) {
-            reconcileAudio(requestIfMissing = !audioOptional, restartIfRunning = true)
+            reconcileAudio(restartIfRunning = true)
         }
         if (generated != null && !sending && !requestingQuiz) {
             val retry = pendingRetryMessage
@@ -352,7 +349,7 @@ class LessonViewModel(
                             syncPending = false
                             if (wasSharedCopy) {
                                 audio = AudioAvailability.Unknown
-                                reconcileAudio(requestIfMissing = false, restartIfRunning = true, afterSync = true)
+                                reconcileAudio(restartIfRunning = true, afterSync = true)
                             } else {
                                 error = "Lektionen ändrades på en annan enhet."
                             }
@@ -392,7 +389,12 @@ class LessonViewModel(
                 audioOptional = !requestAudio
                 val next = if (state.phase == Phase.NOT_STARTED) state.copy(phase = Phase.GENERATED) else state
                 save(next)
-                if (requestAudio) reconcileAudio(requestIfMissing = true) else appendOpeningIfNeeded()
+                if (requestAudio) {
+                    audioRequested = true
+                    reconcileAudio(afterSync = true)
+                } else {
+                    appendOpeningIfNeeded()
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -420,7 +422,7 @@ class LessonViewModel(
                 generated = lesson
                 prefetchDialogueTranslations(force = true)
                 audio = AudioAvailability.Unknown
-                reconcileAudio(requestIfMissing = false)
+                reconcileAudio()
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -431,15 +433,17 @@ class LessonViewModel(
         }
     }
 
-    fun requestAudioNow() = reconcileAudio(requestIfMissing = true, force = true)
+    fun requestAudioNow() {
+        audioRequested = true
+        reconcileAudio()
+    }
 
-    /** [afterSync] waits for a running session upload first, because the server needs the lesson to find its audio. */
-    fun reconcileAudio(
-        requestIfMissing: Boolean,
-        force: Boolean = false,
-        restartIfRunning: Boolean = false,
-        afterSync: Boolean = false,
-    ) {
+    /**
+     * Fetches audio that exists or is being made; starts a generation (paid) only when the
+     * learner asked for it. A lesson without audio stays usable.
+     * [afterSync] waits for a running session upload first, because the server needs the lesson to find its audio.
+     */
+    fun reconcileAudio(restartIfRunning: Boolean = false, afterSync: Boolean = false) {
         if (generated == null) return
         if (restartIfRunning && audioJob?.isActive == true && audio !is AudioAvailability.Ready) {
             audioJob?.cancel()
@@ -450,9 +454,11 @@ class LessonViewModel(
             try {
                 if (afterSync) syncMutex.withLock { }
                 var status = repo.audioStatus(lessonId)
-                if ((status.status == "missing" || (force && status.status == "failed")) && requestIfMissing && (!audioOptional || force)) {
+                if (audioRequested && (status.status == "missing" || status.status == "failed")) {
                     status = repo.requestAudio(lessonId)
                 }
+                audioRequested = false
+                if (status.status == "missing") audioOptional = true
                 var wait = 1000L
                 val started = System.currentTimeMillis()
                 while (status.status == "pending" || status.status == "running") {
@@ -474,7 +480,10 @@ class LessonViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                if (!inBackground && audio !is AudioAvailability.Ready) audio = AudioAvailability.Failed
+                if (!inBackground && audio !is AudioAvailability.Ready) {
+                    audioRequested = false
+                    audio = AudioAvailability.Failed
+                }
             }
         }
     }

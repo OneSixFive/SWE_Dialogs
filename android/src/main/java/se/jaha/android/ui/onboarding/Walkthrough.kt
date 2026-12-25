@@ -161,9 +161,10 @@ object Walkthrough {
     }
 
     /** The lesson is ready on the lesson screen: how a lesson is done, in order. */
-    fun lessonReady() = listOf(
+    /** The listening tip waits for a lesson that has audio. */
+    fun lessonReady(hasAudio: Boolean) = listOfNotNull(
         CoachMark(WalkthroughStep.Listen, CoachAnchor.TapeDeck,
-            "Börja med att lyssna på dialogen.", "Start by listening to the dialogue."),
+            "Börja med att lyssna på dialogen.", "Start by listening to the dialogue.").takeIf { hasAudio },
         CoachMark(WalkthroughStep.ReadDialogue, CoachAnchor.DialogueKey,
             "Här kan du läsa dialogen.", "Here you can read the dialogue."),
         CoachMark(WalkthroughStep.Answer, CoachAnchor.ChatInput,

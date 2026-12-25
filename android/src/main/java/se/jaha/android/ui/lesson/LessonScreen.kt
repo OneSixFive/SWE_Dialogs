@@ -117,7 +117,7 @@ fun LessonScreen(vm: LessonViewModel, lesson: CurriculumLesson, onBack: () -> Un
         if (vm.loading) return@LaunchedEffect
         when {
             vm.generated == null -> if (!vm.isGenerating && !vm.openingFailed) coachQueue.presentPending(Walkthrough.newLesson(vm.estimates.lessonTextSeconds))
-            lessonReady -> coachQueue.presentPending(Walkthrough.lessonReady())
+            lessonReady -> coachQueue.presentPending(Walkthrough.lessonReady(hasAudio = vm.audio is AudioAvailability.Ready))
             vm.audio is AudioAvailability.Missing -> coachQueue.presentPending(Walkthrough.audioMissing(vm.estimates.lessonAudioSeconds))
         }
     }

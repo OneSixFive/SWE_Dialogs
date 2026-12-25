@@ -1220,7 +1220,7 @@ struct LessonDetailView: View {
                 }
                 if generatedLesson != nil, Walkthrough.isPending(.listen) || Walkthrough.isPending(.audioMissing) {
                     // Know whether the audio exists before the card says what to do.
-                    await sessionStore.reconcileLessonAudio(lessonID: payload.id, requestIfMissing: false)
+                    await sessionStore.reconcileLessonAudio(lessonID: payload.id)
                 }
                 presentOpeningWalkthrough()
             }
@@ -1263,7 +1263,7 @@ struct LessonDetailView: View {
         .onChange(of: generatedLesson != nil && isLessonAudioReady) { _, isReady in
             // The tips for how a lesson is done wait until it is ready on this screen.
             guard isReady else { return }
-            $coachQueue.presentPending(Walkthrough.lessonReady())
+            $coachQueue.presentPending(Walkthrough.lessonReady(hasAudio: audioAvailability.isReady))
         }
         .onChange(of: lessonState.translationQuiz != nil) { _, hasQuiz in
             guard hasQuiz, !isLessonFlowFinished else { return }
@@ -1753,7 +1753,7 @@ struct LessonDetailView: View {
             guard !isGeneratingLesson, !didLessonOpeningFail else { return }
             $coachQueue.presentPending(Walkthrough.newLesson(textSeconds: loadingEstimates.lessonTextSeconds))
         } else if isLessonAudioReady {
-            $coachQueue.presentPending(Walkthrough.lessonReady())
+            $coachQueue.presentPending(Walkthrough.lessonReady(hasAudio: audioAvailability.isReady))
         } else if case .missing = audioAvailability {
             $coachQueue.presentPending(Walkthrough.audioMissing(audioSeconds: loadingEstimates.lessonAudioSeconds))
         }
@@ -1807,7 +1807,7 @@ struct LessonDetailView: View {
                 sessionStore.adoptOwnSession(session)
                 if generatedLesson != nil {
                     didCompleteLessonCheck = true
-                    await sessionStore.reconcileLessonAudio(lessonID: payload.id, requestIfMissing: false)
+                    await sessionStore.reconcileLessonAudio(lessonID: payload.id)
                     return
                 }
                 // Only marked done: there is no own dialogue, so the shared copy can open.
@@ -1871,10 +1871,7 @@ struct LessonDetailView: View {
                 generationStore.save(result.lesson)
                 sessionStore.adoptRegeneratedSession(result.session)
                 dialogueScrollOffsetY = 0
-                await sessionStore.reconcileLessonAudio(
-                    lessonID: result.lesson.lessonID,
-                    requestIfMissing: false
-                )
+                await sessionStore.reconcileLessonAudio(lessonID: result.lesson.lessonID)
                 if case .ready(let fileURL, _) = sessionStore.audioAvailability(for: result.lesson.lessonID) {
                     appendInitialQuestionMessageIfNeeded(for: result.lesson)
                     audioPlayer.load(url: fileURL, metadata: .lessonDialogue(lessonNumber: lessonNumber))
@@ -1930,7 +1927,6 @@ struct LessonDetailView: View {
 
     private func generateAudio(for lesson: GeneratedLesson) async {
         errorMessage = nil
-        await sessionStore.uploadDirtySessions()
         await sessionStore.requestLessonAudio(lessonID: lesson.lessonID)
         if case .ready(let fileURL, _) = sessionStore.audioAvailability(for: lesson.lessonID) {
             appendInitialQuestionMessageIfNeeded(for: lesson)

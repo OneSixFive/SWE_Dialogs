@@ -137,9 +137,11 @@ final class LessonSessionStore: ObservableObject {
     /// Lessons this phone changed on the server while a full download was under way;
     /// the downloaded copy of those is already out of date.
     private var lessonIDsUpdatedDuringDownload: Set<String> = []
-    /// Shared copies without audio opened since launch: usable as they are, and audio is
-    /// generated (paid) only when the learner asks for it.
-    @Published private var lessonIDsOpenedWithoutAudio: Set<String> = []
+    /// Lessons that have no audio on the server and none on the way: usable as they are.
+    @Published private var lessonIDsWithoutAudio: Set<String> = []
+    /// The learner asked for audio, but the request has not reached the server yet. Nothing
+    /// else may request it, because generating audio costs money.
+    private var requestedAudioLessonIDs: Set<String> = []
 
     init() {
         self.lessonSessionUploader = BackendClient.shared
@@ -172,7 +174,8 @@ final class LessonSessionStore: ObservableObject {
         audioReconciliationIDs = [:]
         audioAvailabilityByLessonID = [:]
         audioAutoGenerateByLessonID = [:]
-        lessonIDsOpenedWithoutAudio = []
+        lessonIDsWithoutAudio = []
+        requestedAudioLessonIDs = []
         speakingCompleteByLessonID = [:]
 
         guard let userID else {
@@ -261,7 +264,7 @@ final class LessonSessionStore: ObservableObject {
 
     func adoptRegeneratedSession(_ session: BackendLessonSession) {
         cancelLessonAudioReconciliation(lessonID: session.lessonID)
-        lessonIDsOpenedWithoutAudio.remove(session.lessonID)
+        lessonIDsWithoutAudio.remove(session.lessonID)
         records[session.lessonID] = record(from: session)
         updateServerAudioTracking(from: session)
         audioAvailabilityByLessonID[session.lessonID] = session.hasAudio == true ? .missing : .queued
@@ -291,9 +294,9 @@ final class LessonSessionStore: ObservableObject {
         return .ready(url, contentHash: contentHash)
     }
 
+    /// Fetches audio that exists or is being made; never starts a generation by itself.
     func reconcileLessonAudio(
         lessonID: String,
-        requestIfMissing: Bool = true,
         restartIfRunning: Bool = false
     ) async {
         if restartIfRunning, audioReconciliationTasks[lessonID] != nil, !audioAvailability(for: lessonID).isReady {
@@ -306,7 +309,7 @@ final class LessonSessionStore: ObservableObject {
         let reconciliationID = UUID()
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
-            await self.performAudioReconciliation(lessonID: lessonID, requestIfMissing: requestIfMissing)
+            await self.performAudioReconciliation(lessonID: lessonID)
         }
         audioReconciliationTasks[lessonID] = task
         audioReconciliationIDs[lessonID] = reconciliationID
@@ -317,15 +320,19 @@ final class LessonSessionStore: ObservableObject {
         }
     }
 
+    /// The learner asked for audio (Skapa lektion or Skapa ljud).
     func requestLessonAudio(lessonID: String) async {
+        requestedAudioLessonIDs.insert(lessonID)
         cancelLessonAudioReconciliation(lessonID: lessonID)
         audioAvailabilityByLessonID[lessonID] = .queued
         let bgToken = BackgroundTaskGuard.begin(named: "RequestLessonAudio")
         defer { bgToken.end() }
+        await uploadDirtySessions()
         do {
             let status = try await BackendClient.shared.requestLessonAudio(lessonID: lessonID)
+            requestedAudioLessonIDs.remove(lessonID)
             applyAudioStatus(status, lessonID: lessonID)
-            await reconcileLessonAudio(lessonID: lessonID, requestIfMissing: false)
+            await reconcileLessonAudio(lessonID: lessonID)
         } catch {
             let wasBackgrounded = UIApplication.shared.applicationState != .active
             if !BackgroundTaskGuard.isTransientSuspensionNetworkError(
@@ -333,6 +340,7 @@ final class LessonSessionStore: ObservableObject {
                 token: bgToken,
                 wasBackgrounded: wasBackgrounded
             ) {
+                requestedAudioLessonIDs.remove(lessonID)
                 audioAvailabilityByLessonID[lessonID] = .failed(retryable: true, errorCode: nil)
             }
         }
@@ -418,7 +426,7 @@ final class LessonSessionStore: ObservableObject {
         }
 
         for session in audioRestoreCandidates {
-            await reconcileLessonAudio(lessonID: session.lessonID, requestIfMissing: false)
+            await reconcileLessonAudio(lessonID: session.lessonID)
         }
         await syncCompletedLessonProgress()
         await uploadDirtySessions()
@@ -506,7 +514,7 @@ final class LessonSessionStore: ObservableObject {
             // Shown as loading until `loadSharedCopyAudio` has it.
             audioAvailabilityByLessonID[lessonID] = .downloading
         } else {
-            lessonIDsOpenedWithoutAudio.insert(lessonID)
+            lessonIDsWithoutAudio.insert(lessonID)
         }
         markGenerated(lessonID: lessonID)
     }
@@ -515,7 +523,7 @@ final class LessonSessionStore: ObservableObject {
     func loadSharedCopyAudio(lessonID: String) async {
         cancelLessonAudioReconciliation(lessonID: lessonID)
         await uploadDirtySessions()
-        await reconcileLessonAudio(lessonID: lessonID, requestIfMissing: false)
+        await reconcileLessonAudio(lessonID: lessonID)
     }
 
     /// Takes over the learner's server session for one lesson that is not on this phone.
@@ -809,7 +817,7 @@ final class LessonSessionStore: ObservableObject {
                     adoptRemote(current)
                     resetGenerationLessonIDs.remove(lessonID)
                     if current.hasAudio == true {
-                        await reconcileLessonAudio(lessonID: current.lessonID, requestIfMissing: false)
+                        await reconcileLessonAudio(lessonID: current.lessonID)
                     }
                     break
                 } else if var local = records[lessonID] {
@@ -840,7 +848,7 @@ final class LessonSessionStore: ObservableObject {
     }
 
     func isAudioOptional(for lessonID: String) -> Bool {
-        audioAutoGenerateByLessonID[lessonID] == false || lessonIDsOpenedWithoutAudio.contains(lessonID)
+        audioAutoGenerateByLessonID[lessonID] == false || lessonIDsWithoutAudio.contains(lessonID)
     }
 
     func isSpeakingComplete(for lessonID: String) -> Bool {
@@ -857,7 +865,7 @@ final class LessonSessionStore: ObservableObject {
         speakingCompleteByLessonID[session.lessonID] = session.hasSpeakingComplete ?? false
     }
 
-    private func performAudioReconciliation(lessonID: String, requestIfMissing: Bool) async {
+    private func performAudioReconciliation(lessonID: String) async {
         guard configuredUserID != nil,
               generatedLessonProvider?(lessonID) != nil else {
             audioAvailabilityByLessonID[lessonID] = .missing
@@ -869,9 +877,13 @@ final class LessonSessionStore: ObservableObject {
 
         do {
             var status = try await BackendClient.shared.lessonAudioStatus(lessonID: lessonID)
-            let autoGenerateAllowed = !isAudioOptional(for: lessonID)
-            if status.status == "missing" && requestIfMissing && autoGenerateAllowed {
-                status = try await BackendClient.shared.requestLessonAudio(lessonID: lessonID)
+            if status.status == "missing" {
+                if requestedAudioLessonIDs.contains(lessonID) {
+                    status = try await BackendClient.shared.requestLessonAudio(lessonID: lessonID)
+                    requestedAudioLessonIDs.remove(lessonID)
+                } else {
+                    lessonIDsWithoutAudio.insert(lessonID)
+                }
             }
 
             var pollDelay: UInt64 = 1_000_000_000
@@ -913,6 +925,7 @@ final class LessonSessionStore: ObservableObject {
                    token: bgToken,
                    wasBackgrounded: wasBackgrounded
                ) {
+                requestedAudioLessonIDs.remove(lessonID)
                 audioAvailabilityByLessonID[lessonID] = .failed(retryable: true, errorCode: nil)
             }
         }
