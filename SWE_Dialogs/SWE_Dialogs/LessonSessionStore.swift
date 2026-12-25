@@ -7,6 +7,8 @@ enum LessonAudioAvailability: Equatable {
     case missing
     case queued
     case generating
+    /// It exists on the server and is on its way to this phone.
+    case downloading
     case ready(URL, contentHash: String)
     case failed(retryable: Bool, errorCode: String?)
 
@@ -21,7 +23,7 @@ enum LessonAudioAvailability: Equatable {
     }
 
     var isInFlight: Bool {
-        self == .queued || self == .generating
+        self == .queued || self == .generating || self == .downloading
     }
 }
 
@@ -135,6 +137,9 @@ final class LessonSessionStore: ObservableObject {
     /// Lessons this phone changed on the server while a full download was under way;
     /// the downloaded copy of those is already out of date.
     private var lessonIDsUpdatedDuringDownload: Set<String> = []
+    /// Shared copies without audio opened since launch: usable as they are, and audio is
+    /// generated (paid) only when the learner asks for it.
+    @Published private var lessonIDsOpenedWithoutAudio: Set<String> = []
 
     init() {
         self.lessonSessionUploader = BackendClient.shared
@@ -167,6 +172,7 @@ final class LessonSessionStore: ObservableObject {
         audioReconciliationIDs = [:]
         audioAvailabilityByLessonID = [:]
         audioAutoGenerateByLessonID = [:]
+        lessonIDsOpenedWithoutAudio = []
         speakingCompleteByLessonID = [:]
 
         guard let userID else {
@@ -255,6 +261,7 @@ final class LessonSessionStore: ObservableObject {
 
     func adoptRegeneratedSession(_ session: BackendLessonSession) {
         cancelLessonAudioReconciliation(lessonID: session.lessonID)
+        lessonIDsOpenedWithoutAudio.remove(session.lessonID)
         records[session.lessonID] = record(from: session)
         updateServerAudioTracking(from: session)
         audioAvailabilityByLessonID[session.lessonID] = session.hasAudio == true ? .missing : .queued
@@ -497,7 +504,9 @@ final class LessonSessionStore: ObservableObject {
         records[lessonID] = record
         if isAudioReady {
             // Shown as loading until `loadSharedCopyAudio` has it.
-            audioAvailabilityByLessonID[lessonID] = .queued
+            audioAvailabilityByLessonID[lessonID] = .downloading
+        } else {
+            lessonIDsOpenedWithoutAudio.insert(lessonID)
         }
         markGenerated(lessonID: lessonID)
     }
@@ -831,7 +840,7 @@ final class LessonSessionStore: ObservableObject {
     }
 
     func isAudioOptional(for lessonID: String) -> Bool {
-        audioAutoGenerateByLessonID[lessonID] == false
+        audioAutoGenerateByLessonID[lessonID] == false || lessonIDsOpenedWithoutAudio.contains(lessonID)
     }
 
     func isSpeakingComplete(for lessonID: String) -> Bool {
@@ -860,7 +869,7 @@ final class LessonSessionStore: ObservableObject {
 
         do {
             var status = try await BackendClient.shared.lessonAudioStatus(lessonID: lessonID)
-            let autoGenerateAllowed = audioAutoGenerateByLessonID[lessonID] ?? true
+            let autoGenerateAllowed = !isAudioOptional(for: lessonID)
             if status.status == "missing" && requestIfMissing && autoGenerateAllowed {
                 status = try await BackendClient.shared.requestLessonAudio(lessonID: lessonID)
             }
@@ -887,6 +896,7 @@ final class LessonSessionStore: ObservableObject {
                 audioAvailabilityByLessonID[lessonID] = .ready(local, contentHash: expectedHash)
                 return
             }
+            audioAvailabilityByLessonID[lessonID] = .downloading
             let download = try await BackendClient.shared.lessonAudio(
                 lessonID: lessonID,
                 expectedContentHash: expectedHash

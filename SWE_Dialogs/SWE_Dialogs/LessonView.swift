@@ -2802,7 +2802,7 @@ private struct LessonInlineAudioPlayer: View {
                 readout
                 if hasAudio {
                     progressStrip
-                } else if availability.isInFlight, let loadStartedAt {
+                } else if availability.isInFlight, availability != .downloading, let loadStartedAt {
                     EstimatedLoadStrip(startedAt: loadStartedAt, expected: expectedLoad, segments: 16)
                         .padding(.vertical, 6)
                 } else if !availability.isInFlight {
@@ -2836,7 +2836,7 @@ private struct LessonInlineAudioPlayer: View {
         HStack(spacing: 6) {
             if hasAudio {
                 Text("\(audioPlayer.currentTime.lessonClockText) / \(audioPlayer.duration.lessonClockText)")
-            } else if availability.isInFlight, let loadStartedAt {
+            } else if availability.isInFlight, availability != .downloading, let loadStartedAt {
                 TimelineView(.periodic(from: loadStartedAt, by: 0.5)) { context in
                     let remaining = EstimatedLoadStrip.remainingSeconds(
                         elapsed: context.date.timeIntervalSince(loadStartedAt),
@@ -2893,6 +2893,8 @@ private struct LessonInlineAudioPlayer: View {
             return "LJUDET KÖAS…"
         case .generating:
             return "SPELAR IN…"
+        case .downloading:
+            return "HÄMTAR LJUD…"
         case .failed:
             return "LJUDFEL"
         case .missing, .ready:
@@ -3080,6 +3082,8 @@ private struct LessonExpandedPanel: View {
             return "Skapa ljud"
         case .queued, .generating:
             return "Skapar ljud…"
+        case .downloading:
+            return "Hämtar ljud…"
         case .ready:
             return "Ljudet är klart"
         }
